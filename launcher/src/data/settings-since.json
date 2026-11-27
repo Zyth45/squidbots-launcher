@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
- "next": "0.5.1",
- "catalog": "e063d9e06a03911d",
+ "next": "0.5.2",
+ "catalog": "8876d460a7bb667a",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1053,6 +1053,9 @@
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.EnchantOrders.Log": {
    "added": "0.5.1"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.QuestFollowNotice": {
+   "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
    "defaults": [

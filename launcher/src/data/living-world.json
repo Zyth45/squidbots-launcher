@@ -4300,6 +4300,26 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaLive.QuestFollowNotice",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "label": {
+    "en": "Bots say why they don't follow your quest",
+    "fr": "Les bots disent pourquoi ils ne suivent pas votre quête",
+    "ru": "Боты объясняют, почему не берут ваше задание",
+    "zh": "机器人会说明为何不跟随你的任务"
+   },
+   "help": {
+    "en": "A bot of your group that can't take the quest you take or share, or can't hand in one it never had, says why (needs level N, needs [quest] first, quest log full...) in the middle of the screen and in the chat, once per quest.",
+    "fr": "Un bot de votre groupe qui ne peut pas prendre la quête que vous prenez ou partagez, ou rendre une quête qu'il n'a jamais eue, dit pourquoi (niveau N requis, [quête] requise d'abord, journal de quêtes plein...) au milieu de l'écran et dans le chat, une fois par quête.",
+    "ru": "Бот вашей группы, который не может взять задание, которое вы берёте или которым делитесь, или сдать задание, которого у него никогда не было, объясняет почему (нужен уровень N, сначала нужно [задание], журнал заданий полон...) в центре экрана и в чате, один раз за задание.",
+    "zh": "队伍中的机器人如果无法接取你接取或共享的任务，或无法交付它从未接过的任务，会在屏幕中央和聊天中说明原因（需要 N 级、需要先完成[任务]、任务日志已满……），每个任务一次。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaMute.Enable",
    "file": "playerbots.conf",
    "group": "lw-social",
@@ -6440,6 +6460,7 @@
     "AiPlayerbot.CoaAltBags.Enable": 1,
     "AiPlayerbot.CoaPetPassiveOnStay": 1,
     "AiPlayerbot.CoaHearthWithMaster": 1,
+    "AiPlayerbot.CoaLive.QuestFollowNotice": 1,
     "AiPlayerbot.CoaMute.Enable": 1,
     "AiPlayerbot.CoaGiveToAlt.Enable": 1,
     "AiPlayerbot.CoaTrust.Enable": 1,
