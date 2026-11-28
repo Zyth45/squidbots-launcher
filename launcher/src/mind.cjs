@@ -7,12 +7,14 @@ const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 
-const KEYS = { enable: 'AiPlayerbot.CoaMind.Enable', url: 'AiPlayerbot.CoaMind.Url', model: 'AiPlayerbot.CoaMind.Model' };
+const KEYS = { enable: 'AiPlayerbot.CoaMind.Enable', url: 'AiPlayerbot.CoaMind.Url', model: 'AiPlayerbot.CoaMind.Model', keepAlive: 'AiPlayerbot.CoaMind.KeepAliveMinutes' };
 const DEFAULT_URL = 'http://127.0.0.1:11434';
-// The default of the module and its .dist in 3.4 (user's decision of 28/11: most players have an 8 GB card, shared
-// with the game; gemma3:12b for 12 GB, mistral-small for 16 GB or more).
+// The default of the module and its .dist in 3.4 (user's blind read of 28/11, coamind-34@317fed55): gemma3n:e4b for 8
+// and 12 GB, gemma3:12b for 16 GB or more, gemma3:4b for 6 GB or a weaker PC (the game shares the card).
 // "name" finds "name:latest"; an empty value stops every call, so it is never written.
-const DEFAULT_MODEL = 'gemma3:4b';
+const DEFAULT_MODEL = 'gemma3n:e4b';
+// Minutes the model stays in video memory after the last line, then Ollama frees the card for the game (1 to 60).
+const DEFAULT_KEEP = 10;
 const CONF = 'CoA-Bots/Core/configs/modules/playerbots.conf';
 const FRESH = 30;
 
@@ -79,19 +81,23 @@ async function status(root, { now = Date.now() } = {}) {
     // Older than 30 s: the world is off or the page that asks for it is closed.
     if (Number(data?.at) && now / 1000 - Number(data.at) <= FRESH) live = { reachable: data.reachable === true, lastError: String(data.lastError || '').slice(0, 300), model: String(data.model || ''), answers: Number(data.answers) || 0 };
   } catch {}
-  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, live };
+  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, keepAlive: keepOf(value(KEYS.keepAlive)) ?? DEFAULT_KEEP, live };
 }
 
 // The three values, checked, as changes for ServerConfig.save (with add: a key the file does not have yet gets its line).
-function changes({ enable, url, model }) {
+const keepOf = value => (/^\d{1,2}$/.test(String(value ?? '').trim()) && Number(value) >= 1 && Number(value) <= 60 ? Number(value) : undefined);
+function changes({ enable, url, model, keepAlive }) {
   const checked = checkUrl(url || DEFAULT_URL);
   const name = String(model ?? '').trim() || DEFAULT_MODEL;
   if (/["\r\n]/.test(name) || name.length > 120) throw new Error('This model name cannot be used.');
+  const keep = keepAlive === undefined || keepAlive === null || keepAlive === '' ? DEFAULT_KEEP : keepOf(keepAlive);
+  if (keep === undefined) throw new Error('Free the video card after 1 to 60 minutes.');
   return [
     { file: 'playerbots.conf', key: KEYS.enable, value: enable === true ? '1' : '0', kind: 'bool' },
     { file: 'playerbots.conf', key: KEYS.url, value: checked.url, kind: 'quoted' },
     { file: 'playerbots.conf', key: KEYS.model, value: name, kind: 'quoted' },
+    { file: 'playerbots.conf', key: KEYS.keepAlive, value: String(keep), kind: 'int' },
   ];
 }
 
-module.exports = { KEYS, DEFAULT_URL, DEFAULT_MODEL, checkUrl, modelsOf, test, status, changes, stateFile };
+module.exports = { KEYS, DEFAULT_URL, DEFAULT_MODEL, DEFAULT_KEEP, checkUrl, modelsOf, test, status, changes, stateFile };

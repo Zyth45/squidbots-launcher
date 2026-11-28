@@ -1907,7 +1907,7 @@
   "mind.test": "Проверить подключение",
   "mind.save": "Сохранить",
   "mind.getOllama": "Скачать Ollama (ollama.com)",
-  "mind.help": "Установите Ollama сами, затем загрузите модель под видеопамять ПК, на котором она работает (игра делит её с Ollama): 8 ГБ « ollama pull gemma3:4b » (по умолчанию), 12 ГБ gemma3:12b, 16 ГБ и больше mistral-small (говорит лучше всех). Применяется при следующем запуске сервера или сразу, если сервер уже работает.",
+  "mind.help": "Установите Ollama сами, затем загрузите модель под видеопамять ПК, на котором она работает (игра делит её с Ollama): 8 или 12 ГБ « ollama pull gemma3n:e4b » (по умолчанию), 16 ГБ и больше gemma3:12b, лёгкая для 6 ГБ или слабого ПК gemma3:4b. Применяется при следующем запуске сервера или сразу, если сервер уже работает.",
   "mind.savedNow": "Сохранено: работающий сервер сразу применил это.",
   "mind.savedRestart": "Сохранено: работающий сервер не смог перечитать настройки; они применятся при его следующем запуске.",
   "err:Use http:// (the bots module does not speak https to Ollama).": "Используйте http:// (модуль ботов не работает с Ollama по https).",
@@ -1918,5 +1918,7 @@
   "err:No answer within 4 s: is Ollama running there?": "Нет ответа за 4 с: запущена ли там Ollama?",
   "err:Nothing answers at this address: is Ollama running there?": "По этому адресу ничего не отвечает: запущена ли там Ollama?",
   "err:This model name cannot be used.": "Это имя модели использовать нельзя.",
-  "err:IA MIND+ comes with CoA Bots 3.4: update the server first.": "IA MIND+ появится в CoA Bots 3.4: сначала обновите сервер."
+  "err:IA MIND+ comes with CoA Bots 3.4: update the server first.": "IA MIND+ появится в CoA Bots 3.4: сначала обновите сервер.",
+  "mind.keep": "Освобождать видеокарту через (минут без разговора)",
+  "err:Free the video card after 1 to 60 minutes.": "Освобождать видеокарту можно через 1–60 минут."
 }

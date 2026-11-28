@@ -1913,7 +1913,7 @@
   "mind.test": "Tester la connexion",
   "mind.save": "Enregistrer",
   "mind.getOllama": "Obtenir Ollama (ollama.com)",
-  "mind.help": "Installez Ollama vous-même, puis récupérez le modèle qui convient à la mémoire vidéo du PC qui le fait tourner (le jeu la partage) : 8 Go « ollama pull gemma3:4b » (par défaut), 12 Go gemma3:12b, 16 Go ou plus mistral-small (celui qui parle le mieux). Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
+  "mind.help": "Installez Ollama vous-même, puis récupérez le modèle qui convient à la mémoire vidéo du PC qui le fait tourner (le jeu la partage) : 8 ou 12 Go « ollama pull gemma3n:e4b » (par défaut), 16 Go ou plus gemma3:12b, léger pour 6 Go ou un PC plus faible gemma3:4b. Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
   "mind.savedNow": "Enregistré : le serveur en marche l’a pris tout de suite.",
   "mind.savedRestart": "Enregistré : le serveur en marche n'a pas pu le relire ; ce sera pris à son prochain démarrage.",
   "err:Use http:// (the bots module does not speak https to Ollama).": "Utilisez http:// (le module des bots ne parle pas https avec Ollama).",
@@ -1924,5 +1924,7 @@
   "err:No answer within 4 s: is Ollama running there?": "Pas de réponse en 4 s : Ollama tourne-t-il là-bas ?",
   "err:Nothing answers at this address: is Ollama running there?": "Rien ne répond à cette adresse : Ollama tourne-t-il là-bas ?",
   "err:This model name cannot be used.": "Ce nom de modèle ne peut pas être utilisé.",
-  "err:IA MIND+ comes with CoA Bots 3.4: update the server first.": "IA MIND+ arrive avec CoA Bots 3.4 : mettez d'abord le serveur à jour."
+  "err:IA MIND+ comes with CoA Bots 3.4: update the server first.": "IA MIND+ arrive avec CoA Bots 3.4 : mettez d'abord le serveur à jour.",
+  "mind.keep": "Libérer la carte graphique après (minutes sans conversation)",
+  "err:Free the video card after 1 to 60 minutes.": "Libérez la carte graphique après 1 à 60 minutes."
 }

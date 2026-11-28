@@ -491,7 +491,7 @@ function loadMind() {
   App.state.mindLoading = true;
   App.api.mindStatus().then(state => {
     App.state.mind = state;
-    if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || 'gemma3:4b' };
+    if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || 'gemma3n:e4b', keepAlive: String(state.keepAlive ?? 10) };
   }).catch(error => { App.state.mind = { known: false, error: error.message }; })
     .finally(() => { App.state.mindLoading = false; App.refresh('modules'); });
 }
@@ -502,7 +502,7 @@ function mindCard() {
   const head = on => `${moduleArt('squidbots')}<header><h2>${icon('chat')}IA MIND+</h2>${moduleSwitch('mind-switch', on, !s.known)}</header>
       <p class="muted">${esc(t('mind.text', 'The bots chat with a language model you run with Ollama, on this PC or another one of your network. Off, or while Ollama does not answer, they answer from their message banks as before.'))}</p>`;
   if (!s.known) return `<section class="panel module-card soon">${head(false)}${note(t('mind.needs', 'Comes with CoA Bots 3.4.'))}</section>`;
-  const form = App.state.mindForm || { url: s.url, model: s.model };
+  const form = App.state.mindForm || { url: s.url, model: s.model, keepAlive: String(s.keepAlive ?? 10) };
   const test = App.state.mindTest;
   let local = true; try { local = /^http:\/\/(127\.|localhost|\[::1\])/i.test(form.url.trim()); } catch {}
   const models = test?.ok ? test.models : [];
@@ -516,17 +516,18 @@ function mindCard() {
       <label class="field"><span>${esc(t('mind.url', 'Address of Ollama'))}</span><input class="text-input" id="mind-url" type="text" maxlength="300" spellcheck="false" value="${esc(form.url)}" placeholder="http://127.0.0.1:11434"></label>
       ${local ? '' : note(t('mind.notLocal', 'This address is not on this PC: the Ollama there must accept your network (OLLAMA_HOST=0.0.0.0 on that PC), and what the players say goes over your network.'), 'warn')}
       <label class="field"><span>${esc(t('mind.model', 'Model'))}</span><input class="text-input" id="mind-model" type="text" maxlength="120" spellcheck="false" list="mind-models" value="${esc(form.model)}" placeholder="${esc(t('mind.modelHint', 'Test the connection to see the models'))}"><datalist id="mind-models">${models.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist></label>
+      <label class="field"><span>${esc(t('mind.keep', 'Free the video card after (minutes without a conversation)'))}</span><input class="text-input" id="mind-keep" type="number" min="1" max="60" step="1" value="${esc(form.keepAlive ?? '10')}"></label>
       ${result}${live}
       <div class="button-row module-actions"><button class="button ghost small" data-action="mind-test">${icon('refresh')}${esc(t('mind.test', 'Test connection'))}</button><button class="button small" data-action="mind-save">${icon('check')}${esc(t('mind.save', 'Save'))}</button><button class="link-button" data-action="mind-ollama">${icon('external')}${esc(t('mind.getOllama', 'Get Ollama (ollama.com)'))}</button></div>
-      ${note(t('mind.help', 'Install Ollama yourself, then get the model that fits the video memory of the PC running it (the game shares it): 8 GB « ollama pull gemma3:4b » (the default), 12 GB gemma3:12b, 16 GB or more mistral-small (talks best). Taken at the next start of the server, or at once by a running one.'))}
+      ${note(t('mind.help', 'Install Ollama yourself, then get the model that fits the video memory of the PC running it (the game shares it): 8 or 12 GB « ollama pull gemma3n:e4b » (the default), 16 GB or more gemma3:12b, light for 6 GB or a weaker PC gemma3:4b. Taken at the next start of the server, or at once by a running one.'))}
       ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
     </section>`;
 }
 async function mindSave(enable) {
   const form = App.state.mindForm || {};
-  const state = await App.api.mindSave({ enable, url: form.url, model: form.model });
+  const state = await App.api.mindSave({ enable, url: form.url, model: form.model, keepAlive: form.keepAlive });
   App.state.mind = state;
-  App.state.mindForm = { url: state.url, model: state.model };
+  App.state.mindForm = { url: state.url, model: state.model, keepAlive: String(state.keepAlive) };
   toast(state.reloaded ? t('mind.savedNow', 'Saved: the running server took it at once.')
     : state.running ? t('mind.savedRestart', 'Saved: the running server could not read it again; it applies at its next start.')
       : t('modules.restartNeeded', 'Saved: it applies at the next start of the server.'), 'success');
@@ -544,8 +545,9 @@ Object.assign(App.actions, {
   'mind-ollama': () => App.api.mindOllama().catch(() => {}),
 });
 document.addEventListener('input', event => {
-  if (event.target.id !== 'mind-url' && event.target.id !== 'mind-model') return;
-  App.state.mindForm = { ...(App.state.mindForm || {}), [event.target.id === 'mind-url' ? 'url' : 'model']: event.target.value };
+  const field = { 'mind-url': 'url', 'mind-model': 'model', 'mind-keep': 'keepAlive' }[event.target.id];
+  if (!field) return;
+  App.state.mindForm = { ...(App.state.mindForm || {}), [field]: event.target.value };
   if (event.target.id === 'mind-url') App.state.mindTest = null;
 });
 

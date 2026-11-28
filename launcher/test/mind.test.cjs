@@ -35,17 +35,20 @@ test('test: GET /api/tags without redirects, models named, failures said', async
   await assert.rejects(() => mind.test('https://x'), /http:\/\//);
 });
 
-test('changes: three keys, quoted url and model, never an empty model', () => {
-  const list = mind.changes({ enable: true, url: 'http://192.168.1.199:11434/', model: 'qwen3:8b' });
+test('changes: four keys, quoted url and model, never an empty model, keep-alive 1 to 60', () => {
+  const list = mind.changes({ enable: true, url: 'http://192.168.1.199:11434/', model: 'qwen3:8b', keepAlive: '25' });
   assert.deepEqual(list.map(change => [change.key, change.value, change.kind]), [
     ['AiPlayerbot.CoaMind.Enable', '1', 'bool'],
     ['AiPlayerbot.CoaMind.Url', 'http://192.168.1.199:11434', 'quoted'],
     ['AiPlayerbot.CoaMind.Model', 'qwen3:8b', 'quoted'],
+    ['AiPlayerbot.CoaMind.KeepAliveMinutes', '25', 'int'],
   ]);
   const empty = mind.changes({ enable: true, url: '', model: ' ' });
   assert.equal(empty[1].value, mind.DEFAULT_URL);
   // An empty model stops every call of the module: the default of 3.4 (IA MIND, 28/11) is written instead.
-  assert.equal(empty[2].value, 'gemma3:4b');
+  assert.equal(empty[2].value, 'gemma3n:e4b');
+  assert.equal(empty[3].value, '10');
+  for (const bad of ['0', '61', '2.5', 'abc']) assert.throws(() => mind.changes({ enable: false, url: '', model: '', keepAlive: bad }), /1 to 60/, bad);
   assert.throws(() => mind.changes({ enable: false, url: mind.DEFAULT_URL, model: 'a"b' }), /cannot be used/);
 });
 
@@ -57,7 +60,7 @@ test('status and save: unknown before 3.4, keys added once then edited in place,
   // CoA Bots 3.4: the keys are in the .dist (the player's playerbots.conf may not have them yet).
   await fsp.appendFile(`${file}.dist`, '\nAiPlayerbot.CoaMind.Enable = 0\nAiPlayerbot.CoaMind.Url = "http://127.0.0.1:11434"\nAiPlayerbot.CoaMind.Model = ""\n');
   const before = await mind.status(root);
-  assert.deepEqual({ known: before.known, enable: before.enable, url: before.url, model: before.model }, { known: true, enable: false, url: mind.DEFAULT_URL, model: 'gemma3:4b' });
+  assert.deepEqual({ known: before.known, enable: before.enable, url: before.url, model: before.model, keepAlive: before.keepAlive }, { known: true, enable: false, url: mind.DEFAULT_URL, model: 'gemma3n:e4b', keepAlive: 10 });
 
   const config = new ServerConfig(path.join(root, 'CoA-Bots'));
   // The hidden master greys the L2 settings of Living world: its value comes from the .dist until the file has it.

@@ -1334,7 +1334,7 @@ function registerIpc() {
   handle('mind:save', async value => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
     if (!(await mind.status(serverPath())).known) throw new Error('IA MIND+ comes with CoA Bots 3.4: update the server first.');
-    const changes = mind.changes({ enable: value?.enable === true, url: text(value?.url, 300), model: text(value?.model, 120) });
+    const changes = mind.changes({ enable: value?.enable === true, url: text(value?.url, 300), model: text(value?.model, 120), keepAlive: text(value?.keepAlive, 4) });
     await serverTools().config.save(changes, { add: Object.values(mind.KEYS) });
     // A running world takes it now by `.coamind reload` (contract of IA MIND §2, the dashboard's Reload button: it
     // reads the config files again, then applies AiPlayerbot.CoaMind.*); otherwise at its next start.
