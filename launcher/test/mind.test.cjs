@@ -60,10 +60,13 @@ test('status and save: unknown before 3.4, keys added once then edited in place,
   assert.deepEqual({ known: before.known, enable: before.enable, url: before.url, model: before.model }, { known: true, enable: false, url: mind.DEFAULT_URL, model: 'mistral-small' });
 
   const config = new ServerConfig(path.join(root, 'CoA-Bots'));
+  // The hidden master greys the L2 settings of Living world: its value comes from the .dist until the file has it.
+  assert.equal((await config.overview()).masters['AiPlayerbot.CoaMind.Enable'], '0');
   const add = Object.values(mind.KEYS);
   // Without add, a key the file does not have is refused (nothing written).
   await assert.rejects(() => config.save(mind.changes({ enable: false, url: '', model: '' })), /Not found/);
   await config.save(mind.changes({ enable: true, url: 'http://192.168.1.199:11434', model: 'qwen3:8b' }), { add });
+  assert.equal((await config.overview()).masters['AiPlayerbot.CoaMind.Enable'], '1');
   await config.save(mind.changes({ enable: false, url: 'http://127.0.0.1:11434', model: 'llama3.2' }), { add });
   const text = await fsp.readFile(file, 'utf8');
   for (const key of add) assert.equal(text.split(/\r?\n/).filter(line => line.startsWith(`${key} =`)).length, 1, key);

@@ -418,7 +418,13 @@ async function settingsOf(root, key, overview) {
     if (mine !== undefined) return { ...setting, coaValue: setting.value, value: unquote(setting, mine), origin: 'own' };
     return { ...setting, coaValue: setting.value, origin: 'coa' };
   });
-  return { ...overview, settings, realm: { key, id: saved.id, name: saved.name } };
+  // The masters not shown (overview.masters): the realm's own or imposed value wins over CoA's, as for the settings.
+  const masters = { ...(overview.masters || {}) };
+  for (const name of Object.keys(masters)) {
+    const value = [lock, own].map(source => Object.values(source).find(file => file?.[name] !== undefined)?.[name]).find(found => found !== undefined);
+    if (value !== undefined) masters[name] = String(value).replace(/^"|"$/g, '');
+  }
+  return { ...overview, settings, masters, realm: { key, id: saved.id, name: saved.name } };
 }
 
 // changes: [{ file, key, value }] or { file, key, reset: true } to follow CoA again. Saved only if all are valid.

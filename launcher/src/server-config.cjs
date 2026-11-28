@@ -247,8 +247,22 @@ class ServerConfig {
       if (!current) continue;
       settings.push({ ...setting, value: setting.kind === 'quoted' ? current.value.replace(/^"|"$/g, '') : current.value });
     }
+    // A master switch that is not shown here (hidden in the manifest, as AiPlayerbot.CoaMind.Enable, set on the IA MIND+
+    // card of Modules) still greys the settings it rules: its value comes from the file, else from the file's .dist.
+    const masters = {};
+    for (const setting of settings) {
+      const key = setting.offWhen?.key;
+      if (!key || Object.hasOwn(masters, key) || settings.some(item => item.key === key)) continue;
+      let current = (await valuesOf(setting.file))?.get(key);
+      if (!current) {
+        const dist = files.find(item => item.id === setting.file)?.dist;
+        if (dist) try { current = parseValues(await this.read(dist)).get(key); } catch {}
+      }
+      if (current) masters[key] = current.value.replace(/^"|"$/g, '');
+    }
     const changes = (await readJson(this.resolve(CHANGES))) || {};
     return {
+      masters,
       files: files.map(({ id, name, path: relative, scope, template }) => ({ id, name, path: relative, scope, template })),
       groups: CATALOG.groups,
       sections: CATALOG.sections || [],

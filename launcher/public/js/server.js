@@ -247,8 +247,11 @@ function selfFoundOn() {
 // A setting without effect while another holds one of its values (offWhen in the catalog): shown greyed.
 function settingOff(setting) {
   const rule = setting.offWhen;
-  const other = rule && App.state.conf?.settings.find(item => item.key === rule.key);
-  return !!other && rule.values.includes(String(confValue(other)).trim());
+  if (!rule) return false;
+  const other = App.state.conf?.settings.find(item => item.key === rule.key);
+  // A master not shown in these settings (overview's masters, for example IA MIND+ set on Modules).
+  const value = other ? confValue(other) : App.state.conf?.masters?.[rule.key];
+  return value !== undefined && rule.values.includes(String(value).trim());
 }
 
 // An override's condition: a value, a list of values, or { "min": n } for a number at least n.
