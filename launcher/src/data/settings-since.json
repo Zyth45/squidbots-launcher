@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.5.2",
- "catalog": "8876d460a7bb667a",
+ "catalog": "202a44627d481e3c",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1055,6 +1055,9 @@
    "added": "0.5.1"
   },
   "playerbots.conf|AiPlayerbot.CoaLive.QuestFollowNotice": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.InviteFinderLevel": {
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {

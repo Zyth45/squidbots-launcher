@@ -4320,6 +4320,26 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaLive.InviteFinderLevel",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "label": {
+    "en": "Invited bots fit the Dungeon Finder",
+    "fr": "Les bots invités conviennent à la Recherche de donjon",
+    "ru": "Приглашённые боты подходят для поиска подземелий",
+    "zh": "受邀机器人符合地下城查找器要求"
+   },
+   "help": {
+    "en": "A random bot you invite by hand that would keep your group out of the Dungeon Finder (under 15, or below your level at the cap) is brought to your level first; where bots keep their level it declines and says why. Your own characters are never changed.",
+    "fr": "Un bot aléatoire que vous invitez vous-même et qui empêcherait votre groupe d'utiliser la Recherche de donjon (moins de niveau 15, ou sous votre niveau au niveau maximum) est d'abord mis à votre niveau ; là où les bots gardent leur niveau, il refuse et dit pourquoi. Vos propres personnages ne sont jamais modifiés.",
+    "ru": "Случайный бот, которого вы приглашаете сами и который не позволил бы вашей группе пользоваться поиском подземелий (ниже 15-го уровня или ниже вашего уровня на максимальном), сначала получает ваш уровень; там, где боты сохраняют свой уровень, он отказывается и объясняет почему. Ваши собственные персонажи никогда не изменяются.",
+    "zh": "你亲手邀请的随机机器人如果会让你的队伍无法使用地下城查找器（低于 15 级，或在满级时低于你的等级），会先被提升到你的等级；在机器人保持自身等级的地方，它会拒绝并说明原因。你自己的角色永远不会被改动。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaMute.Enable",
    "file": "playerbots.conf",
    "group": "lw-social",
@@ -6461,6 +6481,7 @@
     "AiPlayerbot.CoaPetPassiveOnStay": 1,
     "AiPlayerbot.CoaHearthWithMaster": 1,
     "AiPlayerbot.CoaLive.QuestFollowNotice": 1,
+    "AiPlayerbot.CoaLive.InviteFinderLevel": 1,
     "AiPlayerbot.CoaMute.Enable": 1,
     "AiPlayerbot.CoaGiveToAlt.Enable": 1,
     "AiPlayerbot.CoaTrust.Enable": 1,

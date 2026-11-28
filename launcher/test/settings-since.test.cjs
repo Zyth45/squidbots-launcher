@@ -14,6 +14,7 @@ test('the « since » table matches the catalog shipped (run scripts/settings-si
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaEconomy.EnchantForSelf.PiecesPerStudy'].added, '0.5.0');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaWorld.ItemEvent.Enable'].added, '0.5.1');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.QuestFollowNotice'].added, TABLE.next);
+  assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.InviteFinderLevel'].added, TABLE.next);
   assert.deepEqual(TABLE.keys['playerbots.conf|AiPlayerbot.CoaCombat.LootNeedMinUpgradePct']?.defaults?.at(-1)?.slice(1), ['0', '10']);
 });
 
