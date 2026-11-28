@@ -9,9 +9,10 @@ const path = require('node:path');
 
 const KEYS = { enable: 'AiPlayerbot.CoaMind.Enable', url: 'AiPlayerbot.CoaMind.Url', model: 'AiPlayerbot.CoaMind.Model' };
 const DEFAULT_URL = 'http://127.0.0.1:11434';
-// The default of the module and its .dist in 3.4 (IA MIND, 28/11: best of its bench; gemma3:12b under 16 GB of VRAM).
+// The default of the module and its .dist in 3.4 (user's decision of 28/11: most players have an 8 GB card, shared
+// with the game; gemma3:12b for 12 GB, mistral-small for 16 GB or more).
 // "name" finds "name:latest"; an empty value stops every call, so it is never written.
-const DEFAULT_MODEL = 'mistral-small';
+const DEFAULT_MODEL = 'gemma3:4b';
 const CONF = 'CoA-Bots/Core/configs/modules/playerbots.conf';
 const FRESH = 30;
 

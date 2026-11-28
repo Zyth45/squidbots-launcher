@@ -45,7 +45,7 @@ test('changes: three keys, quoted url and model, never an empty model', () => {
   const empty = mind.changes({ enable: true, url: '', model: ' ' });
   assert.equal(empty[1].value, mind.DEFAULT_URL);
   // An empty model stops every call of the module: the default of 3.4 (IA MIND, 28/11) is written instead.
-  assert.equal(empty[2].value, 'mistral-small');
+  assert.equal(empty[2].value, 'gemma3:4b');
   assert.throws(() => mind.changes({ enable: false, url: mind.DEFAULT_URL, model: 'a"b' }), /cannot be used/);
 });
 
@@ -57,7 +57,7 @@ test('status and save: unknown before 3.4, keys added once then edited in place,
   // CoA Bots 3.4: the keys are in the .dist (the player's playerbots.conf may not have them yet).
   await fsp.appendFile(`${file}.dist`, '\nAiPlayerbot.CoaMind.Enable = 0\nAiPlayerbot.CoaMind.Url = "http://127.0.0.1:11434"\nAiPlayerbot.CoaMind.Model = ""\n');
   const before = await mind.status(root);
-  assert.deepEqual({ known: before.known, enable: before.enable, url: before.url, model: before.model }, { known: true, enable: false, url: mind.DEFAULT_URL, model: 'mistral-small' });
+  assert.deepEqual({ known: before.known, enable: before.enable, url: before.url, model: before.model }, { known: true, enable: false, url: mind.DEFAULT_URL, model: 'gemma3:4b' });
 
   const config = new ServerConfig(path.join(root, 'CoA-Bots'));
   // The hidden master greys the L2 settings of Living world: its value comes from the .dist until the file has it.
