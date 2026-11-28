@@ -28,6 +28,7 @@ const network = require('./network.cjs');
 const repackImport = require('./repack-import.cjs');
 const { cleanFeed } = require('./feed.cjs');
 const repackUpdate = require('./repack-update.cjs');
+const folderRules = require('./folder-rules.cjs');
 const updateBackups = require('./update-backups.cjs');
 const settingsSince = require('./settings-since.cjs');
 const addonSync = require('./addon-sync.cjs');
@@ -340,7 +341,13 @@ function assertFolder(folder) {
   const forbidden = [path.parse(target).root, app.getPath('home'), app.getPath('desktop'), app.getPath('documents'), process.env.WINDIR, process.env.ProgramFiles, process.env['ProgramFiles(x86)'], app.getPath('userData')]
     .filter(Boolean).map(item => path.resolve(item).toLowerCase());
   if (forbidden.includes(target)) throw new Error('Choose a dedicated folder, for example C:\\Games\\Conquest.');
-  if (target === launcherRoot || target.startsWith(launcherRoot + path.sep) || launcherRoot.startsWith(target + path.sep)) throw new Error('The game cannot live inside the launcher folder.');
+  if (folderRules.launcherClash(target, launcherRoot)) throw new Error('The game cannot live inside the launcher folder.');
+}
+
+// A server folder: the same rules, and a test launcher keeps its servers under its own folder.
+function assertServerFolder(folder) {
+  assertFolder(folder);
+  if (!folderRules.serverAllowed(folder)) throw new Error(`This test launcher only uses a server folder inside ${process.env.COA_UPDATE_ONLY_UNDER} (for example ${path.join(process.env.COA_UPDATE_ONLY_UNDER, "CoA-Repack")}). Nothing was changed.`);
 }
 
 // MySQL and the worldserver need a disk of this PC: on a network drive (a NAS, \\server\share) they lose or lock their files.
@@ -720,7 +727,7 @@ function registerIpc() {
         ? 'This is an update package, not the full repack. Choose the folder of the full repack you unpacked (the one with Start_All_Server.bat, Core and mysql inside), or import the full repack zip.'
         : 'This folder is not a complete repack: choose the one with Start_All_Server.bat, Core and mysql inside (or an empty folder).');
     }
-    assertFolder(folder);
+    assertServerFolder(folder);
     await assertLocalDrive(folder);
     if (gamePath() && path.resolve(gamePath()).toLowerCase() === folder.toLowerCase()) throw new Error('The server and the game need two different folders.');
     // The folder left and the one chosen both stay in the list of instances.
@@ -742,7 +749,7 @@ function registerIpc() {
     const result = await dialog.showOpenDialog(window, { title: 'Choose an EMPTY folder for the new server', properties: ['openDirectory', 'createDirectory'], defaultPath: serverPath() ? path.dirname(serverPath()) : 'C:\\' });
     if (result.canceled || !result.filePaths[0]) return null;
     const folder = path.resolve(result.filePaths[0]);
-    assertFolder(folder);
+    assertServerFolder(folder);
     await assertLocalDrive(folder);
     if ((await fs.readdir(folder).catch(() => [])).length) throw new Error('Choose an empty folder: the new server is installed there.');
     let ports = null;
@@ -817,7 +824,7 @@ function registerIpc() {
     const result = smokeDir && process.env.COA_SMOKE_IMPORT_DIR ? { filePaths: [process.env.COA_SMOKE_IMPORT_DIR] } : await dialog.showOpenDialog(window, { title: 'Choose an EMPTY folder for the server', properties: ['openDirectory', 'createDirectory'], defaultPath: created });
     if (result.canceled || !result.filePaths[0]) return null;
     const target = path.resolve(result.filePaths[0]);
-    assertFolder(target);
+    assertServerFolder(target);
     await assertLocalDrive(target);
     const ports = await repackImport.preparedPorts(target);
     if (!ports && (await fs.readdir(target).catch(() => [])).length) throw new Error('Choose an empty folder: the new server is installed there.');
@@ -2108,7 +2115,7 @@ function registerIpc() {
     if (upgradeState.running || busyFiles) throw new Error('Another operation is running.');
     assertServerFree();
     const target = path.resolve(text(options?.folder, 400));
-    assertFolder(target);
+    assertServerFolder(target);
     await assertLocalDrive(target);
     const old = inspectRepack(oldRoot);
     if (target.toLowerCase() === path.resolve(oldRoot).toLowerCase() || target.toLowerCase().startsWith(path.resolve(oldRoot).toLowerCase() + path.sep)) throw new Error('Install the new version next to the current one, not inside it.');
@@ -2238,7 +2245,7 @@ function registerIpc() {
     const free = freeBytes(path.dirname(old));
     if (free < need) throw new Error(`Free at least ${Math.ceil((need - free) / 1e9)} GB more on ${path.parse(old).root.replace(/\\$/, '')}: the new install goes next to the current one.`);
     const target = reinstallTarget(old);
-    assertFolder(target);
+    assertServerFolder(target);
     await assertLocalDrive(target);
     const before = inspectRepack(old);
     const oldRealms = (await realms.status(old, { live: false }).catch(() => ({ realms: [] }))).realms.filter(realm => realm.state !== 'absent').map(realm => realm.key);
