@@ -91,7 +91,8 @@
   "AiPlayerbot.Coa.HideReplayedAchievements",
   "AiPlayerbot.CoaLive.NpcStopAside",
   "AiPlayerbot.CoaLive.LevelupTeleportGuard",
-  "AiPlayerbot.CoaLive.LootNeedRecipe"
+  "AiPlayerbot.CoaLive.LootNeedRecipe",
+  "AiPlayerbot.CoaEconomy.HighRiskReward.Enable"
  ],
  "groups": [
   {
@@ -5930,6 +5931,156 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "label": {
+    "en": "High-Risk bot kill reward (capped)",
+    "fr": "Récompense pour un bot tué en Haut risque (plafonnée)",
+    "ru": "Награда за убийство бота в режиме высокого риска (с лимитом)",
+    "zh": "击杀高风险机器人的奖励（有上限）"
+   },
+   "help": {
+    "en": "A player who kills an enemy bot in High-Risk, in the open world and honorably (the bot not grey to him, level 15 or more), gets the gold of one creature of its level and a grey junk item of its level. Never the bot's own gear, nothing from its bags. Not for a bot of his own account, his group or one he commands. Capped per account and day.",
+    "fr": "Un joueur qui tue un bot ennemi en Haut risque, en monde ouvert et honorablement (bot pas gris pour lui, niveau 15 ou plus), reçoit l'or d'une créature de son niveau et un objet gris de camelote de son niveau. Jamais l'équipement du bot, rien de ses sacs. Pas pour un bot de son propre compte, de son groupe ou qu'il commande. Plafonné par compte et par jour.",
+    "ru": "Игрок, убивший вражеского бота в режиме высокого риска в открытом мире и с честью (бот не серый для него, уровень 15 и выше), получает золото одного существа его уровня и серый хлам его уровня. Никогда не снаряжение бота и ничего из его сумок. Не за бота своего аккаунта, своей группы или подчинённого ему. Лимит на аккаунт в день.",
+    "zh": "玩家在野外以荣誉方式（机器人对他不是灰色、等级 15 或以上）击杀处于高风险状态的敌方机器人时，获得一只同等级生物的金币和一件同等级的灰色垃圾物品。绝不会是机器人自身的装备，也不会来自它的背包。击杀自己账号、自己队伍或自己指挥的机器人没有奖励。每个账号每天有上限。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Item",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "High-Risk reward: the grey item too",
+    "fr": "Récompense Haut risque : l'objet gris aussi",
+    "ru": "Награда за высокий риск: и серый предмет",
+    "zh": "高风险奖励：也给灰色物品"
+   },
+   "help": {
+    "en": "Off: the gold only.",
+    "fr": "Coupé : l'or seulement.",
+    "ru": "Выключено: только золото.",
+    "zh": "关闭：只给金币。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.HighRiskReward.KillsPerDay",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "int",
+   "default": 10,
+   "min": 1,
+   "max": 100,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "High-Risk reward: rewarded kills per account and day",
+    "fr": "Récompense Haut risque : victimes récompensées par compte et par jour",
+    "ru": "Награда за высокий риск: оплачиваемых убийств на аккаунт в день",
+    "zh": "高风险奖励：每个账号每天有奖励的击杀数"
+   },
+   "help": {
+    "en": "The counts are kept in the characters database: a relog or a restart does not start them again.",
+    "fr": "Les compteurs sont gardés dans la base des personnages : une reconnexion ou un redémarrage ne les remet pas à zéro.",
+    "ru": "Счётчики хранятся в базе персонажей: перезаход или перезапуск их не сбрасывает.",
+    "zh": "计数保存在角色数据库中：重新登录或重启不会清零。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.HighRiskReward.CopperPerLevelPerDay",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "int",
+   "default": 100,
+   "min": 1,
+   "max": 10000,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "High-Risk reward: gold per account and day (copper x bot level)",
+    "fr": "Récompense Haut risque : or par compte et par jour (cuivre x niveau du bot)",
+    "ru": "Награда за высокий риск: золото на аккаунт в день (медь x уровень бота)",
+    "zh": "高风险奖励：每个账号每天的金币（铜币 x 机器人等级）"
+   },
+   "help": {
+    "en": "The day's gold per account: at most this times the killed bot's level (100: 60 silver at 60).",
+    "fr": "L'or du jour par compte : au plus ce nombre fois le niveau du bot tué (100 : 60 pièces d'argent au niveau 60).",
+    "ru": "Золото за день на аккаунт: не больше этого числа, умноженного на уровень убитого бота (100: 60 серебра на 60 уровне).",
+    "zh": "每个账号当天的金币：最多为此数乘以被击杀机器人的等级（100：60 级时为 60 银币）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.HighRiskReward.RekillMinutes",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "int",
+   "default": 30,
+   "min": 0,
+   "max": 1440,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "High-Risk reward: the same bot pays once per (minutes)",
+    "fr": "Récompense Haut risque : un même bot ne paie qu'une fois toutes les (minutes)",
+    "ru": "Награда за высокий риск: один и тот же бот платит раз в (минут)",
+    "zh": "高风险奖励：同一机器人每（分钟）只奖励一次"
+   },
+   "help": {
+    "en": "The same bot pays the same account once in this time.",
+    "fr": "Un même bot ne paie le même compte qu'une fois dans ce délai.",
+    "ru": "Один и тот же бот платит одному аккаунту не чаще раза за это время.",
+    "zh": "同一机器人在此时间内只向同一账号奖励一次。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.Professions.KeepOnHigherCap",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "bool",
+   "default": 0,
+   "when": "reload",
+   "label": {
+    "en": "Keep Inscription and Jewelcrafting for bots on realms above level 60",
+    "fr": "Garder la Calligraphie et la Joaillerie des bots sur les royaumes au-delà du niveau 60",
+    "ru": "Оставить ботам начертание и ювелирное дело в мирах выше 60 уровня",
+    "zh": "在等级上限高于 60 的服务器上为机器人保留铭文和珠宝加工"
+   },
+   "help": {
+    "en": "Since 3.3.1 the bots have neither Inscription nor Jewelcrafting. On: on a realm whose level cap is above 60 (Outland and Northrend open), the bots keep both: gems, glyphs and jewelry are made, learned and listed. A realm capped at 60 or less never changes.",
+    "fr": "Depuis la 3.3.1, les bots n'ont ni Calligraphie ni Joaillerie. Allumé : sur un royaume plafonné au-delà du niveau 60 (Outreterre et Norfendre ouverts), les bots gardent les deux : gemmes, glyphes et bijoux sont fabriqués, appris et mis en vente. Un royaume plafonné à 60 ou moins ne change jamais.",
+    "ru": "С 3.3.1 у ботов нет ни начертания, ни ювелирного дела. Включено: в мире с пределом уровня выше 60 (открыты Запределье и Нордскол) боты сохраняют обе профессии: самоцветы, символы и украшения создаются, изучаются и выставляются. Мир с пределом 60 и ниже не меняется.",
+    "zh": "自 3.3.1 起，机器人既没有铭文也没有珠宝加工。开启：在等级上限高于 60 的服务器上（外域和诺森德开放），机器人保留这两项：会制作、学习并上架宝石、雕文和首饰。上限为 60 或更低的服务器不会改变。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaLive.TalentsPerUpdate",
    "file": "playerbots.conf",
    "group": "lw-performance",
@@ -6719,7 +6870,9 @@
     "AiPlayerbot.CoaMind.Group": 1,
     "AiPlayerbot.CoaMind.Hold": 1,
     "AiPlayerbot.CoaMind.Actions": 1,
-    "AiPlayerbot.CoaMind.Events": 1
+    "AiPlayerbot.CoaMind.Events": 1,
+    "AiPlayerbot.CoaEconomy.HighRiskReward.Enable": 1,
+    "AiPlayerbot.CoaEconomy.HighRiskReward.Item": 1
    }
   }
  ]

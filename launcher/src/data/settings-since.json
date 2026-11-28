@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.5.2",
- "catalog": "dae5d3df281e2d45",
+ "catalog": "00f4e26dcfd3af75",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1082,6 +1082,24 @@
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.CoaMind.Events": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.Enable": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.Item": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.KillsPerDay": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.CopperPerLevelPerDay": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.RekillMinutes": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.Professions.KeepOnHigherCap": {
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
