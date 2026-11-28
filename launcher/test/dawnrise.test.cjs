@@ -207,3 +207,26 @@ test('game files: a patch of the game with the same name is kept, put back when 
   assert.strictEqual(await st(), 'disabled');
   await assert.rejects(dawnrise.installClient(root, ''), /Choose your game folder first/);
 });
+
+test('game files: the official game ships the same bytes: kept at Off; a new version of the island keeps the official file', async () => {
+  const root = tmp();
+  const client = tmp();
+  write(root, { [`${dawnrise.MODULE_DIR}/client/patch-ZZZT.MPQ`]: 'island T', [`${dawnrise.MODULE_DIR}/client/patch-ZZZW.MPQ`]: 'island W' });
+  write(client, { 'Data/patch-ZZZT.MPQ': 'island T', 'Wow.exe': '' });
+  const data = name => path.join(client, 'Data', name);
+  assert.strictEqual(await dawnrise.installClient(root, client), 'yes');
+  assert.ok(fs.existsSync(data('patch-ZZZT.MPQ.dawnrise-game')) && !fs.existsSync(data('patch-ZZZT.MPQ.before-dawnrise')));
+  await dawnrise.disableClient(client);
+  assert.strictEqual(fs.readFileSync(data('patch-ZZZT.MPQ'), 'utf8'), 'island T', 'the official file stays in the game');
+  assert.ok(!fs.existsSync(data('patch-ZZZT.MPQ.disabled')));
+  assert.strictEqual(fs.readFileSync(data('patch-ZZZW.MPQ.disabled'), 'utf8'), 'island W', 'ours goes');
+  // On again, then a new version of the island: the official file is kept aside and comes back at Off.
+  await dawnrise.installClient(root, client);
+  write(root, { [`${dawnrise.MODULE_DIR}/client/patch-ZZZT.MPQ`]: 'island T v2' });
+  await dawnrise.installClient(root, client);
+  assert.strictEqual(fs.readFileSync(data('patch-ZZZT.MPQ'), 'utf8'), 'island T v2');
+  assert.strictEqual(fs.readFileSync(data('patch-ZZZT.MPQ.before-dawnrise'), 'utf8'), 'island T');
+  await dawnrise.disableClient(client);
+  assert.strictEqual(fs.readFileSync(data('patch-ZZZT.MPQ'), 'utf8'), 'island T', 'the official file is back');
+  assert.ok(!fs.existsSync(data('patch-ZZZT.MPQ.dawnrise-ours')));
+});

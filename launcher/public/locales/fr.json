@@ -1897,5 +1897,6 @@
   "modules.dawnriseFilesUnknown": "Les deux fichiers de l'île ne sont encore dans aucun jeu : choisissez le dossier de votre jeu.",
   "modules.dawnriseFilesMissing": "Les deux fichiers de l'île ne sont pas encore dans votre jeu.",
   "modules.dawnriseClientInstall": "Installer les fichiers du jeu",
-  "modules.dawnriseStopAsk": "Pour la changer, le serveur et ses royaumes s'arrêtent quelques minutes (on vous le demande d'abord), puis redémarrent : une sauvegarde est faite d'abord."
+  "modules.dawnriseStopAsk": "Pour la changer, le serveur et ses royaumes s'arrêtent quelques minutes (on vous le demande d'abord), puis redémarrent : une sauvegarde est faite d'abord.",
+  "realms.modDawnrise": "L'île de Dawnrise vaut pour tout le serveur : activez-la sur la page de Conquest of Azeroth (choisissez CoA ci-dessus). Tous les royaumes l'ont alors."
 }

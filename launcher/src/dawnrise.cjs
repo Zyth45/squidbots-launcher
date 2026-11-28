@@ -143,29 +143,45 @@ const sameFile = async (a, b) => {
     return (await hash(a)) === (await hash(b));
   } catch { return false; }
 };
+// 0.5.2 (Pilote, 28/11): the official game can ship the very same two files. Markers next to them say whose a file is:
+// .dawnrise-ours (copied by the launcher) and .dawnrise-game (the game had it, byte for byte ours: left where it is).
+// A file of 0.5.1 (no marker) identical to ours is taken as the game's: removing an official file is the worse mistake.
+const OURS = '.dawnrise-ours';
+const GAME = '.dawnrise-game';
 async function installClient(root, client) {
   if (!client || !exists(path.join(client, 'Data'))) throw new Error('Choose your game folder first.');
   for (const name of CLIENT_MPQS) {
     const ours = path.join(root, MODULE_DIR, 'client', name);
     const file = path.join(client, 'Data', name);
-    if (exists(file) && !exists(`${file}${KEPT}`) && !(await sameFile(file, ours))) await fsp.copyFile(file, `${file}${KEPT}`);
+    const mine = exists(`${file}${OURS}`);
+    if (!exists(file)) await fsp.rm(`${file}${GAME}`, { force: true });
+    else if (!mine && await sameFile(file, ours)) {
+      // The game's own copy, the same bytes: nothing to copy, nothing to take away later.
+      await fsp.writeFile(`${file}${GAME}`, '');
+      await fsp.rm(`${file}.disabled`, { force: true });
+      continue;
+    } else if (!mine && !exists(`${file}${KEPT}`)) await fsp.copyFile(file, `${file}${KEPT}`);
     await fsp.rm(`${file}.disabled`, { force: true });
+    await fsp.rm(`${file}${GAME}`, { force: true });
     await fsp.copyFile(ours, file);
+    await fsp.writeFile(`${file}${OURS}`, '');
   }
   return clientState(client, root);
 }
 // Island off: the two files renamed to .disabled (nothing deleted; they replace whole files of the CoA game, which
 // they would otherwise hide after an update of the game). Back at the next « On ». A file of the game they had
-// replaced comes back.
+// replaced comes back; a file the game ships itself (.dawnrise-game) stays.
 async function disableClient(client) {
   if (clientState(client) === 'unknown') return 'unknown';
   for (const name of CLIENT_MPQS) {
     const file = path.join(client, 'Data', name);
+    if (exists(`${file}${GAME}`) && !exists(`${file}${OURS}`)) continue;
     if (exists(file)) {
       await fsp.rm(`${file}.disabled`, { force: true });
       await fsp.rename(file, `${file}.disabled`);
     }
     if (exists(`${file}${KEPT}`)) await fsp.rename(`${file}${KEPT}`, file);
+    await fsp.rm(`${file}${OURS}`, { force: true });
   }
   return clientState(client);
 }

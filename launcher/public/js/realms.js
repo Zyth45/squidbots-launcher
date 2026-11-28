@@ -749,7 +749,9 @@ function realmModulesView(key) {
     ${module.id === 'ahbot' && module.on ? `<div class="button-row module-actions"><button class="button ghost small" data-action="realm-ahbot-settings" data-key="${key}">${icon('settings')}${esc(t('ah.settings', 'Settings'))}</button></div>` : ''}</section>`;
   }).join('');
   const note = absent.length ? `<p class="modules-foot">${icon('info')} ${esc(t('realms.modAbsent', 'Not in this game mode: {list}.', { list: absent.join(', ') }))}</p>` : '';
-  return `<div class="grid-2 modules realm-mods">${cards}</div>${note}`;
+  // Dawnrise is in the world database every realm shares (user's test 27/11: « not switchable on Squidworld »): said here.
+  const dawnrise = `<p class="modules-foot">${icon('info')} ${esc(t('realms.modDawnrise', 'Dawnrise Island is for the whole server: switch it on the Conquest of Azeroth page (pick CoA above). Every realm then has it.'))}</p>`;
+  return `<div class="grid-2 modules realm-mods">${cards}</div>${note}${dawnrise}`;
 }
 
 // The realm picker and its banner above the modules (only when a realm exists besides CoA).
