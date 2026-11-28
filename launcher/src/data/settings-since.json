@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.5.2",
- "catalog": "202a44627d481e3c",
+ "catalog": "dae5d3df281e2d45",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1058,6 +1058,30 @@
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.CoaLive.InviteFinderLevel": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.Enable": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.Group": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.FloorSeconds": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.PartyPaceSeconds": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.Hold": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.HoldSeconds": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.Actions": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaMind.Events": {
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {

@@ -488,7 +488,7 @@ function loadMind() {
   App.state.mindLoading = true;
   App.api.mindStatus().then(state => {
     App.state.mind = state;
-    if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || '' };
+    if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || 'mistral-small' };
   }).catch(error => { App.state.mind = { known: false, error: error.message }; })
     .finally(() => { App.state.mindLoading = false; App.refresh('modules'); });
 }
@@ -515,7 +515,7 @@ function mindCard() {
       <label class="field"><span>${esc(t('mind.model', 'Model'))}</span><input class="text-input" id="mind-model" type="text" maxlength="120" spellcheck="false" list="mind-models" value="${esc(form.model)}" placeholder="${esc(t('mind.modelHint', 'Test the connection to see the models'))}"><datalist id="mind-models">${models.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist></label>
       ${result}${live}
       <div class="button-row module-actions"><button class="button ghost small" data-action="mind-test">${icon('refresh')}${esc(t('mind.test', 'Test connection'))}</button><button class="button small" data-action="mind-save">${icon('check')}${esc(t('mind.save', 'Save'))}</button><button class="link-button" data-action="mind-ollama">${icon('external')}${esc(t('mind.getOllama', 'Get Ollama (ollama.com)'))}</button></div>
-      ${note(t('mind.help', 'Install Ollama yourself, then get a model there (for example « ollama pull qwen3:8b »). Taken at the next start of the server, or at once by a running one.'))}
+      ${note(t('mind.help', 'Install Ollama yourself, then get a model there (« ollama pull mistral-small », or gemma3:12b with less than 16 GB of video memory). Taken at the next start of the server, or at once by a running one.'))}
       ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
     </section>`;
 }

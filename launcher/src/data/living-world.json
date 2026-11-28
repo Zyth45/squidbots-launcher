@@ -4340,6 +4340,215 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaMind.Enable",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 0,
+   "when": "reload",
+   "hidden": true,
+   "label": {
+    "en": "IA MIND+: bots chat with your Ollama",
+    "fr": "IA MIND+ : les bots discutent avec votre Ollama",
+    "ru": "IA MIND+: боты общаются через вашу Ollama",
+    "zh": "IA MIND+：机器人通过你的 Ollama 聊天"
+   },
+   "help": {
+    "en": "Set on the Modules page (IA MIND+ card), with the address of Ollama and the model.",
+    "fr": "Se règle sur la page Modules (carte IA MIND+), avec l'adresse d'Ollama et le modèle.",
+    "ru": "Настраивается на странице «Модули» (карточка IA MIND+) вместе с адресом Ollama и моделью.",
+    "zh": "在模块页面（IA MIND+ 卡片）中设置，同时设置 Ollama 地址和模型。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.Group",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: bots answer your party line and your targeted /say",
+    "fr": "IA MIND+ : les bots répondent à vos lignes de groupe et à votre /dire ciblé",
+    "ru": "IA MIND+: боты отвечают на ваши реплики в группе и на /сказать с целью",
+    "zh": "IA MIND+：机器人回应你的小队发言和有目标的 /说"
+   },
+   "help": {
+    "en": "One bot answers each line. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Un seul bot répond à chaque ligne. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "На каждую реплику отвечает один бот. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "每句话只有一个机器人回应。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.FloorSeconds",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "int",
+   "default": 60,
+   "min": 10,
+   "max": 600,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: the bot you talk with keeps the floor (seconds)",
+    "fr": "IA MIND+ : le bot avec qui vous parlez garde la parole (secondes)",
+    "ru": "IA MIND+: бот, с которым вы говорите, сохраняет слово (секунд)",
+    "zh": "IA MIND+：与你交谈的机器人保持发言权（秒）"
+   },
+   "help": {
+    "en": "How long the bot you talk with keeps the floor. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Combien de temps le bot avec qui vous parlez garde la parole. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Как долго бот, с которым вы говорите, сохраняет слово. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "与你交谈的机器人保持发言权的时长。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.PartyPaceSeconds",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 120,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: at most one answer to your party lines per (seconds)",
+    "fr": "IA MIND+ : une réponse au plus à vos lignes de groupe toutes les (secondes)",
+    "ru": "IA MIND+: не больше одного ответа на ваши реплики в группе за (секунд)",
+    "zh": "IA MIND+：每（秒）最多回应一次你的小队发言"
+   },
+   "help": {
+    "en": "At most one model answer to your party lines in this time. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Une réponse du modèle au plus à vos lignes de groupe dans ce délai. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Не больше одного ответа модели на ваши реплики в группе за это время. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "在此时间内，模型最多回应一次你的小队发言。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.Hold",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: a bot you talk with stops and faces you",
+    "fr": "IA MIND+ : un bot avec qui vous parlez s'arrête et vous fait face",
+    "ru": "IA MIND+: бот, с которым вы говорите, останавливается и поворачивается к вам",
+    "zh": "IA MIND+：与你交谈的机器人会停下并面向你"
+   },
+   "help": {
+    "en": "It stops, faces you and waits (never in combat). Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Il s'arrête, vous fait face et attend (jamais en combat). Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Он останавливается, поворачивается к вам и ждёт (никогда в бою). Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "它会停下、面向你并等待（战斗中不会）。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.HoldSeconds",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "int",
+   "default": 60,
+   "min": 0,
+   "max": 300,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: how long it waits after its last line (seconds)",
+    "fr": "IA MIND+ : combien de temps il attend après sa dernière réplique (secondes)",
+    "ru": "IA MIND+: сколько он ждёт после своей последней реплики (секунд)",
+    "zh": "IA MIND+：最后一句话后等待多久（秒）"
+   },
+   "help": {
+    "en": "How long a bot you talk with waits after its last line. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Combien de temps un bot avec qui vous parlez attend après sa dernière réplique. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Сколько бот, с которым вы говорите, ждёт после своей последней реплики. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "与你交谈的机器人在最后一句话后等待的时长。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.Actions",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: bots do what they say",
+    "fr": "IA MIND+ : les bots font ce qu'ils disent",
+    "ru": "IA MIND+: боты делают то, что говорят",
+    "zh": "IA MIND+：机器人言出必行"
+   },
+   "help": {
+    "en": "Invite, follow, wait: checked by the game. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Inviter, suivre, attendre : vérifié par le jeu. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Пригласить, следовать, ждать: проверяется игрой. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "邀请、跟随、等待：由游戏检查。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaMind.Events",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaMind.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "IA MIND+: bots remember moments you lived together",
+    "fr": "IA MIND+ : les bots se souviennent des moments vécus ensemble",
+    "ru": "IA MIND+: боты помнят пережитые вместе моменты",
+    "zh": "IA MIND+：机器人记得你们共同经历的时刻"
+   },
+   "help": {
+    "en": "A dungeon, a resurrection, a duel, an order. Needs IA MIND+ on (Modules page, CoA Bots 3.4).",
+    "fr": "Un donjon, une résurrection, un duel, un ordre. Demande IA MIND+ allumé (page Modules, CoA Bots 3.4).",
+    "ru": "Подземелье, воскрешение, дуэль, приказ. Нужен включённый IA MIND+ (страница «Модули», CoA Bots 3.4).",
+    "zh": "一次地下城、一次复活、一场决斗、一个命令。 需要开启 IA MIND+（模块页面，CoA Bots 3.4）。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaMute.Enable",
    "file": "playerbots.conf",
    "group": "lw-social",
@@ -6506,7 +6715,11 @@
     "AiPlayerbot.Coa.HideReplayedAchievements": "1",
     "AiPlayerbot.CoaLive.NpcStopAside": "1",
     "AiPlayerbot.CoaLive.LevelupTeleportGuard": "1",
-    "AiPlayerbot.CoaLive.LootNeedRecipe": 1
+    "AiPlayerbot.CoaLive.LootNeedRecipe": 1,
+    "AiPlayerbot.CoaMind.Group": 1,
+    "AiPlayerbot.CoaMind.Hold": 1,
+    "AiPlayerbot.CoaMind.Actions": 1,
+    "AiPlayerbot.CoaMind.Events": 1
    }
   }
  ]

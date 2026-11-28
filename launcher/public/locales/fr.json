@@ -1913,7 +1913,7 @@
   "mind.test": "Tester la connexion",
   "mind.save": "Enregistrer",
   "mind.getOllama": "Obtenir Ollama (ollama.com)",
-  "mind.help": "Installez Ollama vous-même, puis récupérez-y un modèle (par exemple « ollama pull qwen3:8b »). Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
+  "mind.help": "Installez Ollama vous-même, puis récupérez-y un modèle (« ollama pull mistral-small », ou gemma3:12b avec moins de 16 Go de mémoire vidéo). Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
   "mind.savedNow": "Enregistré : le serveur en marche l’a pris tout de suite.",
   "mind.savedRestart": "Enregistré : le serveur en marche n'a pas pu le relire ; ce sera pris à son prochain démarrage.",
   "err:Use http:// (the bots module does not speak https to Ollama).": "Utilisez http:// (le module des bots ne parle pas https avec Ollama).",
@@ -1924,6 +1924,5 @@
   "err:No answer within 4 s: is Ollama running there?": "Pas de réponse en 4 s : Ollama tourne-t-il là-bas ?",
   "err:Nothing answers at this address: is Ollama running there?": "Rien ne répond à cette adresse : Ollama tourne-t-il là-bas ?",
   "err:This model name cannot be used.": "Ce nom de modèle ne peut pas être utilisé.",
-  "err:Choose a model first: test the connection, then pick one.": "Choisissez d'abord un modèle : testez la connexion, puis choisissez-en un.",
   "err:IA MIND+ comes with CoA Bots 3.4: update the server first.": "IA MIND+ arrive avec CoA Bots 3.4 : mettez d'abord le serveur à jour."
 }

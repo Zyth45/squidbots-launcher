@@ -9,6 +9,9 @@ const path = require('node:path');
 
 const KEYS = { enable: 'AiPlayerbot.CoaMind.Enable', url: 'AiPlayerbot.CoaMind.Url', model: 'AiPlayerbot.CoaMind.Model' };
 const DEFAULT_URL = 'http://127.0.0.1:11434';
+// The default of the module and its .dist in 3.4 (IA MIND, 28/11: best of its bench; gemma3:12b under 16 GB of VRAM).
+// "name" finds "name:latest"; an empty value stops every call, so it is never written.
+const DEFAULT_MODEL = 'mistral-small';
 const CONF = 'CoA-Bots/Core/configs/modules/playerbots.conf';
 const FRESH = 30;
 
@@ -75,15 +78,14 @@ async function status(root, { now = Date.now() } = {}) {
     // Older than 30 s: the world is off or the page that asks for it is closed.
     if (Number(data?.at) && now / 1000 - Number(data.at) <= FRESH) live = { reachable: data.reachable === true, lastError: String(data.lastError || '').slice(0, 300), model: String(data.model || ''), answers: Number(data.answers) || 0 };
   } catch {}
-  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || '', live };
+  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, live };
 }
 
 // The three values, checked, as changes for ServerConfig.save (with add: a key the file does not have yet gets its line).
 function changes({ enable, url, model }) {
   const checked = checkUrl(url || DEFAULT_URL);
-  const name = String(model ?? '').trim();
+  const name = String(model ?? '').trim() || DEFAULT_MODEL;
   if (/["\r\n]/.test(name) || name.length > 120) throw new Error('This model name cannot be used.');
-  if (enable === true && !name) throw new Error('Choose a model first: test the connection, then pick one.');
   return [
     { file: 'playerbots.conf', key: KEYS.enable, value: enable === true ? '1' : '0', kind: 'bool' },
     { file: 'playerbots.conf', key: KEYS.url, value: checked.url, kind: 'quoted' },
@@ -91,4 +93,4 @@ function changes({ enable, url, model }) {
   ];
 }
 
-module.exports = { KEYS, DEFAULT_URL, checkUrl, modelsOf, test, status, changes, stateFile };
+module.exports = { KEYS, DEFAULT_URL, DEFAULT_MODEL, checkUrl, modelsOf, test, status, changes, stateFile };
