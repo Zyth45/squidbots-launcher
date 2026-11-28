@@ -5,7 +5,9 @@
 const crypto = require('node:crypto');
 
 function compareVersions(a, b) {
-  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  // The leading numbers only (0.5.2-mind.1 is 0.5.2, not 0.5.0).
+  const nums = value => (/^\d+(?:\.\d+)*/.exec(String(value || '').trim())?.[0] || '0').split('.').map(Number);
+  const pa = nums(a), pb = nums(b);
   for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
   return 0;
 }

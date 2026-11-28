@@ -376,10 +376,17 @@ function bigUpdate(u) {
 
 // An update offered only with a launcher recent enough, and never while a new launcher is on its way:
 // the player installs the launcher first (it may be the one that knows how to install this update).
+// The same order as compareVersions (src/repack-update.cjs): number by number, then a beta/test build below the stable
+// one of the same number, then its step. 0.5.2-mind.1 is 0.5.2 (it was read as 0.5.0: Number('2-mind') is NaN).
 function versionBelow(a, b) {
-  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
-  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
-  return false;
+  const key = value => {
+    const match = /^(\d+(?:\.\d+)*)(.*)$/.exec(String(value || '').trim()) || [null, '0', ''];
+    return { nums: match[1].split('.').map(Number), beta: /alpha|beta|rc|pre|test|dev/i.test(match[2]), step: Number(/(\d+)/.exec(match[2])?.[1] || 0) };
+  };
+  const x = key(a), y = key(b);
+  for (let i = 0; i < Math.max(x.nums.length, y.nums.length); i++) if ((x.nums[i] || 0) !== (y.nums[i] || 0)) return (x.nums[i] || 0) < (y.nums[i] || 0);
+  if (x.beta !== y.beta) return x.beta;
+  return x.step < y.step;
 }
 function launcherFirst(u) {
   const phase = App.state.launcherUpdate?.phase;
