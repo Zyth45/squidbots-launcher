@@ -253,3 +253,16 @@ test('a UTF-8 BOM is removed from the .conf files only, bytes after it unchanged
   assert.match(await fsp.readFile(path.join(root, 'logs', 'launcher-config.log'), 'utf8'), /BOM removed.*bom-test\.conf/);
   assert.deepEqual(await config.removeBoms(), []);
 });
+
+test('the old "llm" group (BotMinds.*) shows only when the installed .dist knows its keys; the file is left as it is', async () => {
+  const root = await copyRepack();
+  const file = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', 'mod_bot_minds.conf');
+  const text = 'BotMinds.Enable = 1\nBotMinds.Model = "old"\n';
+  await fsp.writeFile(file, text);
+  const config = new ServerConfig(root);
+  const llm = async () => (await config.overview()).settings.filter(setting => setting.group === 'llm').map(setting => setting.key);
+  assert.deepEqual(await llm(), []);
+  await fsp.writeFile(`${file}.dist`, 'BotMinds.Enable = 0\n');
+  assert.deepEqual(await llm(), ['BotMinds.Enable']);
+  assert.equal(await fsp.readFile(file, 'utf8'), text);
+});

@@ -237,8 +237,21 @@ class ServerConfig {
       }
       return cache.get(fileId);
     };
+    // A group with needsDist (the old "llm" group, BotMinds.*: no module of ours reads those keys, Pilote 28/11) shows
+    // only the keys the installed .dist of their file knows. Nothing is removed from the player's file.
+    const distCache = new Map();
+    const distKnows = async setting => {
+      if (!distCache.has(setting.file)) {
+        const dist = files.find(item => item.id === setting.file)?.dist;
+        let known = null;
+        if (dist) try { known = parseValues(await this.read(dist)); } catch {}
+        distCache.set(setting.file, known);
+      }
+      return !!distCache.get(setting.file)?.get(setting.key);
+    };
     const settings = [];
     for (const setting of CATALOG.settings) {
+      if (CATALOG.groups.find(group => group.id === setting.group)?.needsDist && !(await distKnows(setting))) continue;
       const values = await valuesOf(setting.file);
       let current = values?.get(setting.key);
       // A setting of a newer core, absent from a file updated from an older one: shown at its default, its line written
