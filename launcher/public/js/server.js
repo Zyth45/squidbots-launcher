@@ -408,7 +408,8 @@ function modulesView() {
       <p class="module-note">${icon('info')}${esc(t('modules.newModule', 'New module, not tried with the bots yet: feedback is welcome.'))}</p>
       ${moduleCredit('core', 'Conquest of Azeroth (core)')}
     </section>
-    ${App.state.config.hasMultirace ? `<section class="panel module-card"><header><h2>${icon('user')}Multirace</h2>${moduleSwitch('modules-multirace', r.enabled, m.worldRunning || (!r.enabled && (!r.core || r.dbc < r.dbcNeeded)))}</header>
+    ${mindCard()}
+    ${App.state.config.hasMultirace ?`<section class="panel module-card"><header><h2>${icon('user')}Multirace</h2>${moduleSwitch('modules-multirace', r.enabled, m.worldRunning || (!r.enabled && (!r.core || r.dbc < r.dbcNeeded)))}</header>
       <p class="muted">${esc(t('modules.multiraceText', 'More playable races. Every player then needs the patched game client: a game without it crashes when it meets a character or a bot of an added race.'))}</p>
       <ul class="module-facts">${facts.map(([ok, text]) => `<li class="${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'warning')}<span>${esc(text)}</span></li>`).join('')}<li class="${r.client.state === 'yes' ? 'ok' : 'warn'}">${icon(r.client.state === 'yes' ? 'check' : 'info')}<span>${esc(client)}</span></li></ul>${clientAction || getClient ? `<div class="button-row module-actions">${clientAction}${getClient}</div>` : ''}
       <p class="small">${esc(r.enabled ? (r.bots ? t('modules.multiraceOnBots', 'On, bots included.') : t('modules.multiraceOn', 'On, players only.')) : t('modules.multiraceOff', 'Off.'))}</p>${stopFirst}
@@ -478,6 +479,72 @@ async function maybeProposeDawnrise() {
     await guard(() => dawnriseSwitch(true));
   } finally { dawnriseAsking = false; }
 }
+
+// IA MIND+ (CoA Bots 3.4, user 28/11): the bots' chat written by an Ollama the player runs himself, on this PC or another
+// one of his network. The launcher connects and configures (Enable, Url, Model of playerbots.conf, as the dashboard
+// does); it never blocks a start: off, or with Ollama silent, the bots answer from their message banks.
+function loadMind() {
+  if (App.state.mindLoading) return;
+  App.state.mindLoading = true;
+  App.api.mindStatus().then(state => {
+    App.state.mind = state;
+    if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || '' };
+  }).catch(error => { App.state.mind = { known: false, error: error.message }; })
+    .finally(() => { App.state.mindLoading = false; App.refresh('modules'); });
+}
+function mindCard() {
+  const s = App.state.mind;
+  if (!s) { loadMind(); return ''; }
+  const note = (text, cls = '') => `<p class="module-note ${cls}">${icon(cls === 'warn' ? 'warning' : 'info')}${esc(text)}</p>`;
+  const head = on => `${moduleArt('squidbots')}<header><h2>${icon('chat')}IA MIND+</h2>${moduleSwitch('mind-switch', on, !s.known)}</header>
+      <p class="muted">${esc(t('mind.text', 'The bots chat with a language model you run with Ollama, on this PC or another one of your network. Off, or while Ollama does not answer, they answer from their message banks as before.'))}</p>`;
+  if (!s.known) return `<section class="panel module-card soon">${head(false)}${note(t('mind.needs', 'Comes with CoA Bots 3.4.'))}</section>`;
+  const form = App.state.mindForm || { url: s.url, model: s.model };
+  const test = App.state.mindTest;
+  let local = true; try { local = /^http:\/\/(127\.|localhost|\[::1\])/i.test(form.url.trim()); } catch {}
+  const models = test?.ok ? test.models : [];
+  const result = !test ? '' : test.busy ? note(t('mind.testing', 'Asking Ollama…'))
+    : test.ok ? note(test.models.length ? t('mind.testOk', 'Ollama answers ({ms} ms): {n} model(s). Pick one below.', { ms: test.ms, n: test.models.length }) : t('mind.testNoModel', 'Ollama answers, but has no model yet: run « ollama pull <model> » on that PC first.'), test.models.length ? '' : 'warn')
+    : note(translateError(test.error), 'warn');
+  // What the server itself saw (mind.json of the world, fresh only while the dashboard page or the world asks for it).
+  const live = s.enable && s.live ? (s.live.reachable ? note(t('mind.liveOk', 'The server reaches Ollama ({answers} answers since it started).', { answers: s.live.answers }))
+    : note(t('mind.liveBad', 'The server cannot reach Ollama: the bots answer from their banks. {error}', { error: s.live.lastError }), 'warn')) : '';
+  return `<section class="panel module-card mind-card">${head(s.enable)}
+      <label class="field"><span>${esc(t('mind.url', 'Address of Ollama'))}</span><input class="text-input" id="mind-url" type="text" maxlength="300" spellcheck="false" value="${esc(form.url)}" placeholder="http://127.0.0.1:11434"></label>
+      ${local ? '' : note(t('mind.notLocal', 'This address is not on this PC: the Ollama there must accept your network (OLLAMA_HOST=0.0.0.0 on that PC), and what the players say goes over your network.'), 'warn')}
+      <label class="field"><span>${esc(t('mind.model', 'Model'))}</span><input class="text-input" id="mind-model" type="text" maxlength="120" spellcheck="false" list="mind-models" value="${esc(form.model)}" placeholder="${esc(t('mind.modelHint', 'Test the connection to see the models'))}"><datalist id="mind-models">${models.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist></label>
+      ${result}${live}
+      <div class="button-row module-actions"><button class="button ghost small" data-action="mind-test">${icon('refresh')}${esc(t('mind.test', 'Test connection'))}</button><button class="button small" data-action="mind-save">${icon('check')}${esc(t('mind.save', 'Save'))}</button><button class="link-button" data-action="mind-ollama">${icon('external')}${esc(t('mind.getOllama', 'Get Ollama (ollama.com)'))}</button></div>
+      ${note(t('mind.help', 'Install Ollama yourself, then get a model there (for example « ollama pull qwen3:8b »). Taken at the next start of the server, or at once by a running one.'))}
+      ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
+    </section>`;
+}
+async function mindSave(enable) {
+  const form = App.state.mindForm || {};
+  const state = await App.api.mindSave({ enable, url: form.url, model: form.model });
+  App.state.mind = state;
+  App.state.mindForm = { url: state.url, model: state.model };
+  toast(state.reloaded ? t('mind.savedNow', 'Saved: the running server took it at once.')
+    : state.running ? t('mind.savedRestart', 'Saved: the running server could not read it again; it applies at its next start.')
+      : t('modules.restartNeeded', 'Saved: it applies at the next start of the server.'), 'success');
+  App.render();
+}
+Object.assign(App.actions, {
+  'mind-test': button => guard(async () => {
+    const url = App.state.mindForm?.url || '';
+    App.state.mindTest = { busy: true }; App.render();
+    try { App.state.mindTest = await App.api.mindTest(url); } catch (error) { App.state.mindTest = { ok: false, error: error.message }; }
+    App.render();
+  }, button),
+  'mind-save': button => guard(() => mindSave(App.state.mind?.enable === true), button),
+  'mind-switch': button => guard(() => mindSave(button.dataset.on !== '1'), button),
+  'mind-ollama': () => App.api.mindOllama().catch(() => {}),
+});
+document.addEventListener('input', event => {
+  if (event.target.id !== 'mind-url' && event.target.id !== 'mind-model') return;
+  App.state.mindForm = { ...(App.state.mindForm || {}), [event.target.id === 'mind-url' ? 'url' : 'model']: event.target.value };
+  if (event.target.id === 'mind-url') App.state.mindTest = null;
+});
 
 function dawnriseCard(d, running) {
   const on = !!(d?.available && d.enabled);

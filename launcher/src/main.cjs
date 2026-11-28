@@ -40,6 +40,7 @@ const tweaks = require('./repack-tweaks.cjs');
 const live = require('./live.cjs');
 const modules = require('./modules.cjs');
 const dawnrise = require('./dawnrise.cjs');
+const mind = require('./mind.cjs');
 const realms = require('./realms.cjs');
 const { createNuma } = require('./numa.cjs');
 const eco = require('./eco.cjs');
@@ -1327,6 +1328,21 @@ function registerIpc() {
     const reloaded = running ? await live.raCommand(serverPath(), 'reload config', 30000).then(() => true, () => false) : false;
     return { ...(await modulesStatus()), reloaded };
   });
+  // IA MIND+ (CoA Bots 3.4): Ollama, run by the player, connected and configured; never a condition to start.
+  handle('mind:status', () => mind.status(serverPath()));
+  handle('mind:test', url => mind.test(text(url, 300), { fetchImpl: netFetch }));
+  handle('mind:save', async value => {
+    if (!serverPath()) throw new Error('Choose the server folder first.');
+    if (!(await mind.status(serverPath())).known) throw new Error('IA MIND+ comes with CoA Bots 3.4: update the server first.');
+    const changes = mind.changes({ enable: value?.enable === true, url: text(value?.url, 300), model: text(value?.model, 120) });
+    await serverTools().config.save(changes, { add: Object.values(mind.KEYS) });
+    // A running world takes it now by `.coamind reload` (contract of IA MIND §2, the dashboard's Reload button: it
+    // reads the config files again, then applies AiPlayerbot.CoaMind.*); otherwise at its next start.
+    const running = await worldRunning();
+    const reloaded = running ? await live.raCommand(serverPath(), 'coamind reload', 30000).then(out => /settings read again/i.test(String(out || '')), () => false) : false;
+    return { ...(await mind.status(serverPath())), running, reloaded };
+  });
+  handle('mind:ollama', () => shell.openExternal('https://ollama.com/download'));
   // The Dawnrise component's signed list: the one read at the last refresh, else the last one seen (offline: its size
   // is shown, nothing is downloaded from it).
   const dawnriseOffer = async () => {

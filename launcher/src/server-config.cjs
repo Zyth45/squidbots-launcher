@@ -368,7 +368,9 @@ class ServerConfig {
   }
 
   // changes: [{ file, key, value }]. Nothing is written unless every value is valid.
-  async save(changes, { record = true } = {}) {
+  // add: keys the caller may give a line of their own at the end of the file when it has none yet (IA MIND+: the CoA
+  // Mind keys of a module that knows them, in a playerbots.conf made before them).
+  async save(changes, { record = true, add = [] } = {}) {
     if (!Array.isArray(changes) || !changes.length || changes.length > 500) throw new Error('Nothing to save.');
     const files = await this.files();
     const byFile = new Map();
@@ -411,7 +413,7 @@ class ServerConfig {
         missing.delete(match[2]);
       }
       // A catalogued setting with a default (see overview) gets its line at the end of the file.
-      const added = [...missing].filter(key => CATALOG.settings.some(setting => setting.file === file.id && setting.key === key && setting.default !== undefined));
+      const added = [...missing].filter(key => add.includes(key) || CATALOG.settings.some(setting => setting.file === file.id && setting.key === key && setting.default !== undefined));
       for (const key of added) missing.delete(key);
       if (missing.size) throw new Error(`Not found in ${file.name}: ${[...missing].join(', ')}.`);
       if (added.length) {
