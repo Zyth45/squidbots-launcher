@@ -446,7 +446,8 @@ class ServerControl {
   // console (asked again while it does not answer, for up to a minute), then given the save time; ended by force only
   // as a last resort. The realms' worlds (same exe, own pids) are never touched.
   async worldsLeftInside() {
-    const skip = new Set(this.realmPids ? await this.realmPids().catch(() => []) : []);
+    // A plain list or a promise (a failing one: no realm skipped is safer than no stop at all).
+    const skip = new Set(this.realmPids ? await Promise.resolve().then(() => this.realmPids()).catch(() => []) : []);
     return (await this.processesInside(['worldserver.exe', 'authserver.exe'])).filter(item => !skip.has(item.pid));
   }
 
