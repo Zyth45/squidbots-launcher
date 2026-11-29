@@ -4421,7 +4421,7 @@
    "file": "playerbots.conf",
    "group": "lw-social",
    "type": "int",
-   "default": 10,
+   "default": 3,
    "min": 0,
    "max": 120,
    "when": "reload",
