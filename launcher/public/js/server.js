@@ -1020,8 +1020,11 @@ Object.assign(App.actions, {
   'service-start-all': button => guard(async () => {
     // Starting the server takes a while (with realms: MySQL, their worlds, then the login): the home page says so meanwhile.
     App.state.startingAll = true;
+    App.state.startFailed = '';
     App.render();
+    // A failed start stays said on the home page (a toast goes after a few seconds) until the next start.
     try { App.state.server = await App.api.startService('all'); }
+    catch (error) { App.state.startFailed = String(error?.message || error); throw error; }
     finally { App.state.startingAll = false; App.render(); if (typeof loadRealms === 'function') loadRealms(); }
     App.refresh('server');
     toast(t('server.allGood', 'Everything is running'), 'success');

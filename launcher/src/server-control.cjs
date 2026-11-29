@@ -81,15 +81,20 @@ class ServerControl {
     this.ending = new Set();
     // Services whose start script gave up while they still load (SQL updates): « the database is being updated ».
     this.late = new Set();
+    // When a loading seen only from .state was first seen (status): past the longest start it is stuck.
+    this.loadingSince = new Map();
   }
 
   // Runs a repack command to completion, logging its output; stdin lines are sent then closed.
-  async run(command, logId, input = [], secrets = []) {
+  // keepTree (a start script): at its time only the script is ended, never what it started — a world loading on a
+  // slow disk lives on (Pilote 29/11: the 600 s of the script ended a first start with /T, its world included).
+  async run(command, logId, input = [], secrets = [], { keepTree = false, onSpawn = null } = {}) {
     const exe = this.resolve(command.exe);
     if (!fs.existsSync(exe)) throw new Error(`${command.exe} is missing. Install or repair the repack first.`);
     await fsp.mkdir(path.dirname(this.logFile(logId)), { recursive: true });
     return new Promise((resolve, reject) => {
       const child = spawn(exe, command.args.map(arg => arg.replace(/\{root\}/g, this.root)), { cwd: this.root, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+      onSpawn?.(child);
       let output = '';
       const collect = chunk => { output += chunk.toString(); if (output.length > 200000) output = output.slice(-100000); };
       child.stdout.on('data', collect);
@@ -98,7 +103,11 @@ class ServerControl {
       child.stdin.on('error', () => {});
       for (const line of input) { try { child.stdin.write(`${line}\r\n`); } catch (error) { if (!PIPE_GONE.has(error.code)) throw error; } }
       try { child.stdin.end(); } catch {}
-      const timer = setTimeout(() => { exec('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }).catch(() => child.kill()); reject(new Error(`${command.exe} took too long.`)); }, command.timeout * 1000);
+      const timer = setTimeout(() => {
+        if (keepTree) { try { child.kill(); } catch {} }
+        else exec('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }).catch(() => child.kill());
+        reject(Object.assign(new Error(`${command.exe} took too long.`), { code: 'TIMEOUT' }));
+      }, command.timeout * 1000);
       child.once('error', error => { clearTimeout(timer); reject(error); });
       child.once('exit', code => {
         clearTimeout(timer);
@@ -197,12 +206,19 @@ class ServerControl {
       // While it stops, the world closes its port first and saves for a few seconds more: still « stopping ».
       if (state === 'stopped' && await this.processAlive(service.id)) state = transient === 'stopping' || this.ending.has(service.id) ? 'stopping' : 'starting';
       else if (state === 'stopped') this.ending.delete(service.id);
+      // Loading seen only from .state (no start of the launcher): past the longest start, it is stuck, not starting
+      // for ever (Pilote 29/11, 14 min of « CoA is starting »): the home page then offers to force it to stop.
+      let stuck = false;
+      if (state === 'starting' && !transient && !this.pending?.has(service.id)) {
+        if (!this.loadingSince.has(service.id)) this.loadingSince.set(service.id, Date.now());
+        stuck = Date.now() - this.loadingSince.get(service.id) > (this.stuckAfter ?? (service.startTimeout + (service.id === 'world' ? UPDATING_MAX : 0)) * 1000);
+      } else this.loadingSince.delete(service.id);
       let other = '';
       if (state === 'running') {
         const owner = await this.portOwner(service.port);
         if (owner?.inside === false) { state = 'foreign'; other = owner.file; }
       }
-      result.push({ id: service.id, name: service.name, port: service.port, state, other, variant: this.variant(service), updating: state === 'starting' && this.late.has(service.id), managed: this.children.has(service.id), console: service.console && this.children.has(service.id) });
+      result.push({ id: service.id, name: service.name, port: service.port, state, other, variant: this.variant(service), updating: state === 'starting' && this.late.has(service.id), stuck, managed: this.children.has(service.id), console: service.console && this.children.has(service.id) });
     }
     return result;
   }
@@ -237,13 +253,21 @@ class ServerControl {
       this.states.set(id, 'starting');
       await this.emit();
       const began = Date.now();
-      try { await this.run({ ...start, timeout: Math.max(start.timeout, service.startTimeout) }, id); }
+      let script = null;
+      const watch = this.watchStart(service, () => script);
+      try { await this.run({ ...start, timeout: Math.max(start.timeout, service.startTimeout) }, id, [], [], { keepTree: true, onSpawn: child => { script = child; } }); }
       catch (error) {
+        // The world (and its supervisor) ended while loading: said at once, in words, not 10 minutes later.
+        if (watch.died) throw new Error(`${service.name} stopped while loading. Look at its log (Core\\Logs\\Server.log), then start the server again.`);
         // CoA 2.9.2 and older give up after 20 s on a slow or busy PC while the supervisor still starts the world:
         // the start is only failed once nothing of it is alive any more, or after the service's own time.
-        if (!(await this.lateStart(service, began))) throw error;
+        if (!(await this.lateStart(service, began))) {
+          // Still alive but silent: the launcher stops waiting, it never ends a world that loads.
+          if (await this.processAlive(id) || (id === 'world' && await this.processAlive('supervisor'))) throw new Error(`${service.name} is still loading after ${Math.round((Date.now() - began) / 60000)} minutes and does not answer yet. It was not stopped: the page shows it as soon as it is up; if it never comes, force it to stop from the home page.`);
+          throw error;
+        }
       }
-      finally { this.states.delete(id); await this.emit(); }
+      finally { watch.stop(); this.states.delete(id); await this.emit(); }
       if (!(await portOpen(service.port))) throw new Error(`${service.name} did not open port ${service.port}. Look at its log.`);
       if (id === 'auth') await this.onAuthStarted?.().catch(() => {});
       return;
@@ -282,6 +306,26 @@ class ServerControl {
     this.states.delete(id);
     await this.emit();
     throw new Error(`${service.name} did not open port ${service.port} in time. Look at its log.`);
+  }
+
+  // While the start script runs: once the service (or the world's supervisor) was seen alive, both gone for two looks
+  // in a row with the port closed is a death while loading — the script is ended (only it) and the start fails.
+  watchStart(service, script) {
+    const state = { died: false, stopped: false, stop() { this.stopped = true; } };
+    (async () => {
+      let seen = false, misses = 0;
+      while (!state.stopped) {
+        await pause(this.watchDelay ?? 5000);
+        if (state.stopped || await portOpen(service.port)) return;
+        const alive = await this.processAlive(service.id) || (service.id === 'world' && await this.processAlive('supervisor'));
+        if (alive) { seen = true; misses = 0; continue; }
+        if (!seen || ++misses < 2 || state.stopped) continue;
+        state.died = true;
+        try { const child = script(); if (child && child.exitCode === null) child.kill(); } catch {}
+        return;
+      }
+    })().catch(() => {});
+    return state;
   }
 
   // The port opened after the start script gave up, while the repack's supervisor or the service's own process lived.
