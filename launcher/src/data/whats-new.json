@@ -10,6 +10,7 @@
         "items": {
             "en": [
                 "IA MIND+ on the Modules page: connect the bots to your own Ollama (on this PC or on your network), test it, choose the model that fits your video card, and free the video card after a few minutes. Off by default.",
+                "IA MIND+ comes second on the Modules page, right after SquidBots, and the Conquest of Azeroth realm card shows whether it is on and whether Ollama answers: one click leads to its settings.",
                 "With IA MIND+ on, new settings in Living World: bots answer your party and remember moments you lived together.",
                 "A capped reward for killing High-Risk bots, and a choice to keep Inscription and Jewelcrafting for bots on realms above level 60 (off by default).",
                 "Bots of your group say why they cannot follow your quest, and a bot you invite is brought to the Dungeon Finder level.",
@@ -18,6 +19,7 @@
             ],
             "fr": [
                 "IA MIND+ sur la page Modules : reliez les bots à votre propre Ollama (sur ce PC ou sur votre réseau), testez-le, choisissez le modèle qui convient à votre carte graphique, et libérez la carte graphique après quelques minutes. Désactivé par défaut.",
+                "IA MIND+ arrive en deuxième sur la page Modules, juste après SquidBots, et la carte du royaume Conquest of Azeroth montre s'il est activé et si Ollama répond : un clic mène à ses réglages.",
                 "Avec IA MIND+ activé, de nouveaux réglages dans Monde vivant : les bots répondent à votre groupe et se souviennent des moments vécus ensemble.",
                 "Une récompense plafonnée pour les bots tués en Haut risque, et le choix de garder la Calligraphie et la Joaillerie des bots sur les royaumes au-delà du niveau 60 (désactivé par défaut).",
                 "Les bots de votre groupe disent pourquoi ils ne peuvent pas suivre votre quête, et un bot que vous invitez est amené au niveau de la Recherche de donjon.",
@@ -26,6 +28,7 @@
             ],
             "ru": [
                 "IA MIND+ на странице «Модули»: подключите ботов к своему Ollama (на этом ПК или в вашей сети), проверьте связь, выберите модель под свою видеокарту и освобождайте видеокарту через несколько минут. По умолчанию выключено.",
+                "IA MIND+ теперь второй на странице «Модули», сразу после SquidBots, а карточка мира Conquest of Azeroth показывает, включён ли он и отвечает ли Ollama: один щелчок ведёт к его настройкам.",
                 "Когда IA MIND+ включён, в «Живом мире» появляются новые настройки: боты отвечают вашей группе и помнят пережитые вместе моменты.",
                 "Награда с лимитом за убийство ботов в режиме высокого риска и возможность оставить ботам начертание и ювелирное дело в мирах выше 60 уровня (по умолчанию выключено).",
                 "Боты вашей группы говорят, почему не могут взять ваше задание, а приглашённый бот подтягивается до уровня поиска подземелий.",
@@ -34,6 +37,7 @@
             ],
             "zh": [
                 "“模块”页面上的 IA MIND+：将机器人连接到你自己的 Ollama（本机或局域网），测试连接，选择适合你显卡的模型，并在几分钟后释放显卡。默认关闭。",
+                "IA MIND+ 现在位于“模块”页面第二位，紧随 SquidBots 之后；Conquest of Azeroth 服务器卡片会显示它是否开启以及 Ollama 是否响应，点击即可进入其设置。",
                 "开启 IA MIND+ 后，“鲜活世界”中有新的设置：机器人会回应你的队伍，并记住你们一起经历的时刻。",
                 "击杀高风险机器人的奖励（有上限），以及在等级上限高于 60 的服务器上为机器人保留铭文和珠宝加工的选项（默认关闭）。",
                 "队伍中的机器人会说明为何无法接你的任务，你邀请的机器人会被调整到地下城查找器的等级。",
