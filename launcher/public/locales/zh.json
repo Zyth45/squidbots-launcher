@@ -1922,7 +1922,7 @@
   "mind.test": "测试连接",
   "mind.save": "保存",
   "mind.getOllama": "获取 Ollama（ollama.com）",
-  "mind.help": "请自行安装 Ollama，然后根据运行它的电脑的显存选择模型（游戏会共用显存）：8 或 12 GB「ollama pull gemma3n:e4b」（默认），16 GB 及以上 gemma3:12b，6 GB 或较弱的电脑用轻量的 gemma3:4b。将在服务器下次启动时生效，若服务器正在运行则立即生效。",
+  "mind.help": "请自行安装 Ollama，然后根据运行它的电脑的显存选择模型（游戏会共用显存）：8 或 12 GB「ollama pull gemma3n:e4b」（默认），16 GB 及以上 gemma3:12b，6 GB 或较弱的电脑用轻量的 gemma3:4b。使用默认模型时，Ollama 还会在该电脑上占用约 6 GB 内存。将在服务器下次启动时生效，若服务器正在运行则立即生效。",
   "mind.savedNow": "已保存：正在运行的服务器已立即生效。",
   "mind.savedRestart": "已保存：正在运行的服务器未能重新读取；将在其下次启动时生效。",
   "err:Use http:// (the bots module does not speak https to Ollama).": "请使用 http://（机器人模块不通过 https 连接 Ollama）。",

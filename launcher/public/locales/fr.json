@@ -1922,7 +1922,7 @@
   "mind.test": "Tester la connexion",
   "mind.save": "Enregistrer",
   "mind.getOllama": "Obtenir Ollama (ollama.com)",
-  "mind.help": "Installez Ollama vous-même, puis récupérez le modèle qui convient à la mémoire vidéo du PC qui le fait tourner (le jeu la partage) : 8 ou 12 Go « ollama pull gemma3n:e4b » (par défaut), 16 Go ou plus gemma3:12b, léger pour 6 Go ou un PC plus faible gemma3:4b. Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
+  "mind.help": "Installez Ollama vous-même, puis récupérez le modèle qui convient à la mémoire vidéo du PC qui le fait tourner (le jeu la partage) : 8 ou 12 Go « ollama pull gemma3n:e4b » (par défaut), 16 Go ou plus gemma3:12b, léger pour 6 Go ou un PC plus faible gemma3:4b. Avec le modèle par défaut, Ollama prend aussi environ 6 Go de mémoire vive sur ce PC. Pris en compte au prochain démarrage du serveur, ou tout de suite par un serveur en marche.",
   "mind.savedNow": "Enregistré : le serveur en marche l’a pris tout de suite.",
   "mind.savedRestart": "Enregistré : le serveur en marche n'a pas pu le relire ; ce sera pris à son prochain démarrage.",
   "err:Use http:// (the bots module does not speak https to Ollama).": "Utilisez http:// (le module des bots ne parle pas https avec Ollama).",

@@ -540,7 +540,7 @@ function mindCard() {
       <label class="field"><span>${esc(t('mind.keep', 'Free the video card after (minutes without a conversation)'))}</span><input class="text-input" id="mind-keep" type="number" min="1" max="60" step="1" value="${esc(form.keepAlive ?? '10')}"></label>
       ${result}${live}
       <div class="button-row module-actions"><button class="button ghost small" data-action="mind-test">${icon('refresh')}${esc(t('mind.test', 'Test connection'))}</button><button class="button small" data-action="mind-save">${icon('check')}${esc(t('mind.save', 'Save'))}</button><button class="link-button" data-action="mind-ollama">${icon('external')}${esc(t('mind.getOllama', 'Get Ollama (ollama.com)'))}</button></div>
-      ${note(t('mind.help', 'Install Ollama yourself, then get the model that fits the video memory of the PC running it (the game shares it): 8 or 12 GB « ollama pull gemma3n:e4b » (the default), 16 GB or more gemma3:12b, light for 6 GB or a weaker PC gemma3:4b. Taken at the next start of the server, or at once by a running one.'))}
+      ${note(t('mind.help', 'Install Ollama yourself, then get the model that fits the video memory of the PC running it (the game shares it): 8 or 12 GB « ollama pull gemma3n:e4b » (the default), 16 GB or more gemma3:12b, light for 6 GB or a weaker PC gemma3:4b. With the default model, Ollama also takes about 6 GB of RAM on that PC. Taken at the next start of the server, or at once by a running one.'))}
       ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
     </section>`;
 }
