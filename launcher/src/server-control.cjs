@@ -66,8 +66,12 @@ const UPDATING_MAX = 20 * 60;
 const LOGS_QUIET = 3 * 60 * 1000;
 
 class ServerControl {
-  constructor({ root, services, commands = {}, notify = () => {}, onAuthStarted = null, pin = null }) {
+  constructor({ root, services, commands = {}, notify = () => {}, onAuthStarted = null, pin = null, shutdownWorld = null, realmPids = null }) {
     this.onAuthStarted = onAuthStarted;
+    // A world left running after the repack's stop-all (stopWorldLeft): asked to save and stop through the remote
+    // console (shutdownWorld), never one of the realms' worlds (realmPids: the pids of their worldserver.exe).
+    this.shutdownWorld = shutdownWorld;
+    this.realmPids = realmPids;
     // On a several-node NUMA machine, keeps the world and MySQL on one node (src/numa.cjs); nothing on one node.
     this.pin = pin;
     this.root = path.resolve(root);
@@ -436,6 +440,43 @@ class ServerControl {
 
   // Never under a world or an authserver still at work (the world closes its port first and saves for a while):
   // once they are gone, a MySQL of this server still running gets a minute to end, then is ended.
+  // The CoA world and the authserver of THIS repack (the exe under its folder) still alive after the repack's stop-all.
+  // Rehearsal 29/11: manage.py's supervisor died on a locked .state\world.json, its worldserver went on alone, stop-all
+  // said all was stopped and « Stop the server » left it running. The world is asked to save and stop by the remote
+  // console (asked again while it does not answer, for up to a minute), then given the save time; ended by force only
+  // as a last resort. The realms' worlds (same exe, own pids) are never touched.
+  async worldsLeftInside() {
+    const skip = new Set(this.realmPids ? await this.realmPids().catch(() => []) : []);
+    return (await this.processesInside(['worldserver.exe', 'authserver.exe'])).filter(item => !skip.has(item.pid));
+  }
+
+  // taskkill /T (the program is asked to end), or /T /F (forced).
+  endProcess(pid, force) { return exec('taskkill.exe', ['/PID', String(pid), '/T', ...(force ? ['/F'] : [])], { windowsHide: true }).catch(() => {}); }
+
+  async stopWorldLeft() {
+    let found = await this.worldsLeftInside();
+    if (!found.length) return;
+    const list = () => found.map(item => `${path.basename(item.file)} PID ${item.pid}`).join(', ');
+    this.note('world', `Still running after the stop (${list()}): asked to save and stop.`);
+    const isWorld = item => /worldserver\.exe$/i.test(item.file);
+    // The authserver keeps nothing: ended as usual.
+    for (const item of found.filter(item => !isWorld(item))) await this.endProcess(item.pid, false);
+    let asked = !found.some(isWorld);
+    const answer = Date.now() + (this.shutdownWait ?? 60000);
+    while (!asked && Date.now() < answer) {
+      asked = this.shutdownWorld ? await this.shutdownWorld().then(() => true, () => false) : false;
+      if (!asked) { await pause(this.shutdownRetry ?? 10000); if (!(found = await this.worldsLeftInside()).some(isWorld)) { asked = true; } }
+    }
+    const until = Date.now() + (asked ? (this.saveWait ?? 300000) : 0);
+    while ((found = await this.worldsLeftInside()).length && Date.now() < until) await pause(this.leftPoll ?? 2000);
+    if (!found.length) { this.note('world', 'Stopped.'); return; }
+    for (const item of found) await this.endProcess(item.pid, false);
+    const last = Date.now() + (this.killWait ?? 20000);
+    while ((found = await this.worldsLeftInside()).length && Date.now() < last) await pause(this.leftPoll ?? 2000);
+    for (const item of found) await this.endProcess(item.pid, true);
+    if (found.length) this.note('world', `Forced to stop (${list()}).`);
+  }
+
   async stopMysqlLeft() {
     const mysql = this.services.find(service => service.id === 'mysql');
     if (!mysql || process.platform !== 'win32') return;
@@ -460,7 +501,7 @@ class ServerControl {
     if (found.length) this.note('mysql', `MySQL forced to stop (${found.map(item => `PID ${item.pid}`).join(', ')}).`);
   }
 
-  note(id, text) { try { fs.appendFileSync(this.logFile(id), `\n==== ${new Date().toISOString()} ${text}\n`); } catch {} }
+  note(id, text) { try { fs.mkdirSync(path.dirname(this.logFile(id)), { recursive: true }); fs.appendFileSync(this.logFile(id), `\n==== ${new Date().toISOString()} ${text}\n`); } catch {} }
 
   async stopAll() {
     this.lastStop = Date.now();
@@ -476,6 +517,8 @@ class ServerControl {
           await pause(this.retryDelay ?? 15000);
           try { await this.run(this.commands.stopAll, 'stop-all'); } catch (error) { failure = error; }
         }
+        // A world or authserver of this repack still running (its supervisor died, 29/11): saved and stopped anyway.
+        await this.stopWorldLeft();
         // MySQL left behind (the stop script failed, or a previous launcher started it): stopped anyway.
         await this.stopMysqlLeft();
       } finally { this.states.clear(); await this.emit(); }
