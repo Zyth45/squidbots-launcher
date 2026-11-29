@@ -493,7 +493,28 @@ function loadMind() {
     App.state.mind = state;
     if (!App.state.mindForm) App.state.mindForm = { url: state.url || 'http://127.0.0.1:11434', model: state.model || 'gemma3n:e4b', keepAlive: String(state.keepAlive ?? 10) };
   }).catch(error => { App.state.mind = { known: false, error: error.message }; })
-    .finally(() => { App.state.mindLoading = false; App.refresh('modules'); });
+    .finally(() => { App.state.mindLoading = false; App.refresh('modules'); App.refresh('realms'); });
+}
+
+// IA MIND+ on the CoA realm card, beside the chat settings (user 29/11): its state and a link to its card on Modules,
+// never a second switch (one place changes it, the race of 29/11 stays closed). Shown only with CoA Bots 3.4.
+function mindLink() {
+  const s = App.state.mind;
+  if (!s) { loadMind(); return ''; }
+  if (!s.known) return '';
+  const on = mindEnable();
+  // Does Ollama answer? What the running server saw, else a test of the address (one, in the background).
+  const test = App.state.mindTest;
+  if (on && !s.live && !test && !App.state.mindAutoTest) {
+    App.state.mindAutoTest = true;
+    App.api.mindTest(s.url).then(result => { App.state.mindTest = result; }, error => { App.state.mindTest = { ok: false, error: error.message }; }).finally(() => App.refresh('realms'));
+  }
+  const reach = s.enable && s.live ? s.live.reachable : test && !test.busy ? test.ok : null;
+  const [cls, text] = !on ? ['', t('mind.linkOff', 'IA MIND+: off · turn it on')]
+    : reach === true ? ['ok', t('mind.linkOk', 'IA MIND+: on · Ollama answers')]
+    : reach === false ? ['warn', t('mind.linkBad', 'IA MIND+: on · Ollama does not answer')]
+    : ['ok', t('mind.linkOn', 'IA MIND+: on')];
+  return `<button class="link-button mind-link" data-action="mind-open" title="${esc(t('mind.linkHint', 'IA MIND+ is set on the Modules page'))}"><span class="pill ${cls}">${icon('chat')}${esc(text)}</span></button>`;
 }
 function mindCard() {
   const s = App.state.mind;
@@ -549,6 +570,8 @@ function mindSave(enable) {
   return job;
 }
 Object.assign(App.actions, {
+  // From the realm card: the Modules page, its IA MIND+ card in view.
+  'mind-open': () => { App.go('modules'); requestAnimationFrame(() => document.querySelector('.mind-card')?.scrollIntoView({ block: 'center', behavior: 'smooth' })); },
   'mind-test': button => guard(async () => {
     const url = App.state.mindForm?.url || '';
     App.state.mindTest = { busy: true }; App.render();

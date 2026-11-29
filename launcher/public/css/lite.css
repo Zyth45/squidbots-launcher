@@ -651,3 +651,7 @@ summary.damage-row::-webkit-details-marker { display: none; }
 .toast-crash { display: block; font-size: 12px; white-space: pre-wrap; word-break: break-word; color: var(--muted); }
 .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .toast-close { flex: none; margin: -4px -6px 0 0; }
+/* IA MIND+ beside « Chat settings » on the CoA realm card (29/11): a pill that leads to its Modules card. */
+.mind-link { margin-left: 12px; padding: 0; text-decoration: none; }
+.mind-link .pill { cursor: pointer; }
+.mind-link:hover .pill { border-color: currentColor; }
