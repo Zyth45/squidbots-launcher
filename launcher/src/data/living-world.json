@@ -92,7 +92,8 @@
   "AiPlayerbot.CoaLive.NpcStopAside",
   "AiPlayerbot.CoaLive.LevelupTeleportGuard",
   "AiPlayerbot.CoaLive.LootNeedRecipe",
-  "AiPlayerbot.CoaEconomy.HighRiskReward.Enable"
+  "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
+  "AiPlayerbot.CoaEconomy.ItemTrail.Enable"
  ],
  "groups": [
   {
@@ -5689,6 +5690,81 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaEconomy.ItemTrail.Enable",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.Events.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Item trail: follow the bots' bind-on-equip epics",
+    "fr": "Suivi des objets : les épiques liés quand équipés des bots",
+    "ru": "След предметов: эпики ботов, привязываемые при надевании",
+    "zh": "物品追踪：跟踪机器人的装备后绑定史诗"
+   },
+   "help": {
+    "en": "The dashboard shows, next to each find, what became of a bot's bind-on-equip epic: looted, first worn, listed and sold at the auction house (price and buyer), expired, sold to a vendor, disenchanted or destroyed. Needs the world events (AiPlayerbot.CoaWorld.Events.Enable).",
+    "fr": "Le dashboard montre, à côté de chaque trouvaille, ce que devient l'épique lié quand équipé d'un bot : ramassé, porté la première fois, mis et vendu à l'hôtel des ventes (prix et acheteur), expiré, vendu à un marchand, désenchanté ou détruit. Demande les événements du monde (AiPlayerbot.CoaWorld.Events.Enable).",
+    "ru": "Панель показывает рядом с каждой находкой, что стало с эпиком бота, привязываемым при надевании: подобран, впервые надет, выставлен и продан на аукционе (цена и покупатель), истёк, продан торговцу, распылён или уничтожен. Нужны события мира (AiPlayerbot.CoaWorld.Events.Enable).",
+    "zh": "仪表盘会在每件掉落旁显示机器人装备后绑定史诗的去向：拾取、首次穿戴、在拍卖行上架并售出（价格和买家）、过期、卖给商人、分解或摧毁。需要世界事件（AiPlayerbot.CoaWorld.Events.Enable）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.ItemTrail.MinQuality",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "choice",
+   "default": 4,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.ItemTrail.Enable",
+    "values": [
+     0
+    ]
+   },
+   "choices": [
+    {
+     "value": 3,
+     "label": {
+      "en": "Rares and better",
+      "fr": "Rares et mieux",
+      "ru": "Редкие и выше",
+      "zh": "稀有及以上"
+     }
+    },
+    {
+     "value": 4,
+     "label": {
+      "en": "Epics and better",
+      "fr": "Épiques et mieux",
+      "ru": "Эпические и выше",
+      "zh": "史诗及以上"
+     }
+    },
+    {
+     "value": 5,
+     "label": {
+      "en": "Legendaries only",
+      "fr": "Légendaires seulement",
+      "ru": "Только легендарные",
+      "zh": "仅传说"
+     }
+    }
+   ],
+   "label": {
+    "en": "Item trail: lowest quality followed",
+    "fr": "Suivi des objets : qualité la plus basse suivie",
+    "ru": "След предметов: самое низкое отслеживаемое качество",
+    "zh": "物品追踪：跟踪的最低品质"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaEconomy.AuctionClock.Enable",
    "file": "playerbots.conf",
    "group": "lw-economy",
@@ -6872,7 +6948,8 @@
     "AiPlayerbot.CoaMind.Actions": 1,
     "AiPlayerbot.CoaMind.Events": 1,
     "AiPlayerbot.CoaEconomy.HighRiskReward.Enable": 1,
-    "AiPlayerbot.CoaEconomy.HighRiskReward.Item": 1
+    "AiPlayerbot.CoaEconomy.HighRiskReward.Item": 1,
+    "AiPlayerbot.CoaEconomy.ItemTrail.Enable": 1
    }
   }
  ]

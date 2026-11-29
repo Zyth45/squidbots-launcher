@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.5.2",
- "catalog": "00f4e26dcfd3af75",
+ "catalog": "e04f792b2b1e37fb",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1082,6 +1082,12 @@
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.CoaMind.Events": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.ItemTrail.Enable": {
+   "added": "0.5.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.ItemTrail.MinQuality": {
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.Enable": {
