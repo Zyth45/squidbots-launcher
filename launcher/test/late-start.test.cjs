@@ -50,11 +50,11 @@ test('past its own time, a world whose logs keep moving is still waited for, wit
   assert.equal((await item.status())[0].updating, false);
 });
 
-test('past its own time, a world whose logs stay silent is stuck: the script\'s error is the answer', async () => {
+test('past its own time, a world whose logs stay silent: no more waiting, said as still loading, never ended (29/11)', async () => {
   const item = control(await freePort(), new Set(['world']));
   item.services[0].startTimeout = 0.2;
   item.logsChanged = () => 0;
   const began = Date.now();
-  await assert.rejects(item.start('world'), /stopped during startup/);
+  await assert.rejects(item.start('world'), /still loading after \d+ minutes and does not answer yet\. It was not stopped/);
   assert.ok(Date.now() - began < 2000);
 });

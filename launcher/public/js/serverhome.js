@@ -356,6 +356,15 @@ function homeState({ services = [], realmsOn = [], realms = null, busy = '', bus
   return { items, running, total: items.length, moving, realmsUp, realmsOnly: realmsUp.length > 0 && baseOn && !worldOn, worldOn };
 }
 
+// The last failed start, in the player's words: what happened and what to do.
+function startFailedText(message) {
+  if (!message) return '';
+  if (/stopped while loading/i.test(message)) return t('home.startDied', 'The world stopped while loading. Look at Core\\Logs\\Server.log, then start the server again.');
+  const slow = /still loading after (\d+) minutes/i.exec(message);
+  if (slow) return t('home.startSlow', 'The world is still loading after {n} minutes. It was not stopped: this page shows it as soon as it is up.', { n: slow[1] });
+  return t('home.startFailed', 'The server did not start: {error}', { error: translateError(message) });
+}
+
 function homeView() {
   const s = App.state;
   const info = s.server;
@@ -403,18 +412,23 @@ function homeView() {
   const busy = all && !realmsOnly && s.live?.running && s.live.consoleBusy;
   // Silent for more than 20 minutes: not bot creation any more, the world is stuck (a shutdown that never ends).
   const stuck = busy && s.live.busyFor > 20 * 60 * 1000;
+  // Loading for longer than any start, the launcher not starting it (seen from the repack's state): stuck too.
+  const loadStuck = !App.state.startingAll && !App.state.stoppingAll && services.some(service => /world/i.test(service.id) && service.state === 'starting' && service.stuck);
+  const failed = !worldOn && !moving && !realmsOnly ? startFailedText(s.startFailed) : '';
   // A realm (CoA included) starting or stopping from its card: named, so nobody presses Start a second time.
   const movingName = moving?.realm ? moving.name : '';
-  const button = moving ? ['refresh', movingName ? (moving.state === 'starting' ? t('home.realmStarting', '{name} is starting…', { name: movingName }) : t('home.realmStopping', '{name} is stopping…', { name: movingName })) : moving.state === 'starting' ? t('server.startingAll', 'Starting the server…') : t('server.stoppingAll', 'Stopping the server…'), '', 'busy']
+  const button = loadStuck ? ['warning', t('home.forceStop', 'Force the world to stop'), 'world-force-stop', 'ready']
+    : moving ? ['refresh', movingName ? (moving.state === 'starting' ? t('home.realmStarting', '{name} is starting…', { name: movingName }) : t('home.realmStopping', '{name} is stopping…', { name: movingName })) : moving.state === 'starting' ? t('server.startingAll', 'Starting the server…') : t('server.stoppingAll', 'Stopping the server…'), '', 'busy']
     : stuck ? ['warning', t('home.forceStop', 'Force the world to stop'), 'world-force-stop', 'ready']
     : busy ? ['refresh', t('home.botsCreating', 'Bots on the way…'), '', 'busy']
     // The big button follows the world: MySQL alone (a crash of the world, a database task) still offers to start.
     : worldOn || realmsOnly ? ['pause', t('home.stop', 'Stop the server'), 'service-stop-all', 'ready'] : ['play', t('home.start', 'Start the server'), 'service-start-all', 'update'];
   // The world's start goes on past its script: it applies the SQL updates of an install or an update.
   const updating = !App.state.stoppingAll && (info.services || []).some(service => service.updating);
-  const status = App.state.stoppingAll ? t('server.stoppingAll', 'Stopping the server…') : updating ? t('server.dbUpdating', 'First start: the database is being updated, this can take several minutes. Keep the launcher open.') : App.state.startingAll ? t('server.startingAll', 'Starting the server…') : stuck ? t('home.stuckText', 'The world has not answered for {n} minutes: it is stuck. Force it to stop, then start the server again.', { n: Math.round(s.live.busyFor / 60000) })
+  const status = App.state.stoppingAll ? t('server.stoppingAll', 'Stopping the server…') : updating ? t('server.dbUpdating', 'First start: the database is being updated, this can take several minutes. Keep the launcher open.') : App.state.startingAll ? t('server.startingAll', 'Starting the server…') : loadStuck ? t('home.loadStuckText', 'The world has been loading for longer than any start without opening: it is stuck. Force it to stop, then start the server again.') : stuck ? t('home.stuckText', 'The world has not answered for {n} minutes: it is stuck. Force it to stop, then start the server again.', { n: Math.round(s.live.busyFor / 60000) })
     : movingName && moving.state === 'starting' ? (moving.firstStart ? t('home.realmFirstStart', '{name} is starting: first start, a few minutes (auction house, new bots). No need to press Start again.', { name: movingName }) : t('home.realmStartingText', '{name} is starting: about a minute.', { name: movingName }))
     : movingName ? t('home.realmStoppingText', '{name} is stopping: it saves its characters and bots first.', { name: movingName })
+    : failed ? failed
     : busy ? t('home.botsCreatingText', 'The server is creating its bots (about 10 minutes at a first start). Do not close it: it can be stopped as soon as it answers again.')
     : foreign ? t('home.foreign', '{name}: port {port} is taken by another program.', { name: foreign.name, port: foreign.port })
     // The address the players use: this PC, or the one given in "Who can join" when the server is open.
@@ -922,6 +936,7 @@ Object.assign(App.actions, {
   'world-force-stop': button => guard(async () => {
     if (!await confirmDialog({ title: t('home.forceStop', 'Force the world to stop'), body: esc(t('home.forceStopBody', 'Only the worldserver of this server is ended; the database keeps everything saved. What players did since the last save may be lost. The rest of the server is then stopped normally.')), confirm: t('home.forceStop', 'Force the world to stop'), danger: true })) return;
     App.state.server = await App.api.forceStopWorld();
+    App.state.startFailed = '';
     App.state.live = null;
     toast(t('home.forceStopped', 'The server is stopped. You can start it again.'), 'success');
     App.render();
