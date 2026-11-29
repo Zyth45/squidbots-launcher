@@ -347,7 +347,7 @@ function assertFolder(folder) {
 // A server folder: the same rules, and a test launcher keeps its servers under its own folder.
 function assertServerFolder(folder) {
   assertFolder(folder);
-  if (!folderRules.serverAllowed(folder)) throw new Error(`This test launcher only uses a server folder inside ${process.env.COA_UPDATE_ONLY_UNDER} (for example ${path.join(process.env.COA_UPDATE_ONLY_UNDER, "CoA-Repack")}). Nothing was changed.`);
+  if (!folderRules.serverAllowed(folder)) throw new Error(process.env.COA_SERVER_ONLY ? `This test launcher only uses the server folder ${process.env.COA_SERVER_ONLY}. Nothing was changed.` : `This test launcher only uses a server folder inside ${process.env.COA_UPDATE_ONLY_UNDER} (for example ${path.join(process.env.COA_UPDATE_ONLY_UNDER, "CoA-Repack")}). Nothing was changed.`);
 }
 
 // MySQL and the worldserver need a disk of this PC: on a network drive (a NAS, \\server\share) they lose or lock their files.
@@ -1056,7 +1056,7 @@ function registerIpc() {
     if (update.busy) throw new Error('An update is already running.');
     assertServerFree();
     if (state.state !== 'available') throw new Error('No update to install for this server.');
-    if (!repackUpdate.updateAllowed(folder)) throw new Error(`This test launcher only updates the copy under ${process.env.COA_UPDATE_ONLY_UNDER}. Nothing was changed.`);
+    if (!repackUpdate.updateAllowed(folder)) throw new Error(`This test launcher only updates the copy in ${repackUpdate.allowedPlace()}. Nothing was changed.`);
     // The update stops and starts the MySQL and world of this folder: a port held by another server's program (the
     // original running beside its copy) would send the update's SQL to that other server's database.
     const foreign = await serverControl()?.foreignListeners().catch(() => []) || [];

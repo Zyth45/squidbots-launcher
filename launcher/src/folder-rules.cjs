@@ -10,7 +10,7 @@ function launcherClash(folder, launcherRoot) {
 }
 
 // A test launcher (COA_UPDATE_ONLY_UNDER set) installs, takes or moves a server only under that folder. Unset: no limit.
-// Strictly under it, like its updates (the root itself is not a server folder).
-const serverAllowed = (folder, only = process.env.COA_UPDATE_ONLY_UNDER) => updateAllowed(folder, only);
+// Strictly under it, like its updates (the root itself is not a server folder); or exactly COA_SERVER_ONLY.
+const serverAllowed = (folder, only = process.env.COA_UPDATE_ONLY_UNDER, exact = process.env.COA_SERVER_ONLY) => updateAllowed(folder, only, exact);
 
 module.exports = { launcherClash, serverAllowed };
