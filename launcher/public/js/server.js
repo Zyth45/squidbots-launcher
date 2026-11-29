@@ -512,7 +512,7 @@ function mindCard() {
   // What the server itself saw (mind.json of the world, fresh only while the dashboard page or the world asks for it).
   const live = s.enable && s.live ? (s.live.reachable ? note(t('mind.liveOk', 'The server reaches Ollama ({answers} answers since it started).', { answers: s.live.answers }))
     : note(t('mind.liveBad', 'The server cannot reach Ollama: the bots answer from their banks. {error}', { error: s.live.lastError }), 'warn')) : '';
-  return `<section class="panel module-card mind-card">${head(s.enable)}
+  return `<section class="panel module-card mind-card">${head(mindEnable())}
       <label class="field"><span>${esc(t('mind.url', 'Address of Ollama'))}</span><input class="text-input" id="mind-url" type="text" maxlength="300" spellcheck="false" value="${esc(form.url)}" placeholder="http://127.0.0.1:11434"></label>
       ${local ? '' : note(t('mind.notLocal', 'This address is not on this PC: the Ollama there must accept your network (OLLAMA_HOST=0.0.0.0 on that PC), and what the players say goes over your network.'), 'warn')}
       <label class="field"><span>${esc(t('mind.model', 'Model'))}</span><input class="text-input" id="mind-model" type="text" maxlength="120" spellcheck="false" list="mind-models" value="${esc(form.model)}" placeholder="${esc(t('mind.modelHint', 'Test the connection to see the models'))}"><datalist id="mind-models">${models.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist></label>
@@ -523,15 +523,30 @@ function mindCard() {
       ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
     </section>`;
 }
-async function mindSave(enable) {
-  const form = App.state.mindForm || {};
-  const state = await App.api.mindSave({ enable, url: form.url, model: form.model, keepAlive: form.keepAlive });
-  App.state.mind = state;
-  App.state.mindForm = { url: state.url, model: state.model, keepAlive: String(state.keepAlive) };
-  toast(state.reloaded ? t('mind.savedNow', 'Saved: the running server took it at once.')
-    : state.running ? t('mind.savedRestart', 'Saved: the running server could not read it again; it applies at its next start.')
-      : t('modules.restartNeeded', 'Saved: it applies at the next start of the server.'), 'success');
-  App.render();
+// One save at a time (Pilote 29/11): the switch saves at once, and « Save » clicked while that save (and the reload by the
+// running server) is still going used to send the old Enable and write it last. The value asked for (mindWanted) wins
+// until every queued save has answered; the switch shows it at once.
+let mindQueue = Promise.resolve();
+let mindQueued = 0;
+function mindEnable() { return App.state.mindWanted ?? (App.state.mind?.enable === true); }
+function mindSave(enable) {
+  if (typeof enable === 'boolean') App.state.mindWanted = enable;
+  mindQueued++;
+  const job = mindQueue.then(async () => {
+    const form = App.state.mindForm || {};
+    const state = await App.api.mindSave({ enable: mindEnable(), url: form.url, model: form.model, keepAlive: form.keepAlive });
+    App.state.mind = state;
+    if (mindQueued === 1) {
+      App.state.mindWanted = undefined;
+      App.state.mindForm = { url: state.url, model: state.model, keepAlive: String(state.keepAlive) };
+      toast(state.reloaded ? t('mind.savedNow', 'Saved: the running server took it at once.')
+        : state.running ? t('mind.savedRestart', 'Saved: the running server could not read it again; it applies at its next start.')
+          : t('modules.restartNeeded', 'Saved: it applies at the next start of the server.'), 'success');
+    }
+  }).catch(error => { App.state.mindWanted = undefined; throw error; })
+    .finally(() => { mindQueued--; App.render(); });
+  mindQueue = job.catch(() => {});
+  return job;
 }
 Object.assign(App.actions, {
   'mind-test': button => guard(async () => {
@@ -540,8 +555,8 @@ Object.assign(App.actions, {
     try { App.state.mindTest = await App.api.mindTest(url); } catch (error) { App.state.mindTest = { ok: false, error: error.message }; }
     App.render();
   }, button),
-  'mind-save': button => guard(() => mindSave(App.state.mind?.enable === true), button),
-  'mind-switch': button => guard(() => mindSave(button.dataset.on !== '1'), button),
+  'mind-save': button => guard(() => mindSave(), button),
+  'mind-switch': button => guard(() => { const next = !mindEnable(); App.state.mindWanted = next; App.render(); return mindSave(next); }, button),
   'mind-ollama': () => App.api.mindOllama().catch(() => {}),
 });
 document.addEventListener('input', event => {

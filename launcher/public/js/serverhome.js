@@ -545,6 +545,8 @@ async function refreshLive() {
   if (liveBusy || App.state.tab !== 'home' || !App.state.server?.installed || document.hidden) return;
   liveBusy = true;
   try { App.state.live = await App.api.liveStats(); } catch { App.state.live = null; }
+  // The dashboard tile too (Pilote 29/11): a dashboard that died went on showing « Running » until the Dashboard tab.
+  try { App.state.dashboard = await App.api.dashboardStatus(); } catch {}
   liveBusy = false;
   if (App.state.tab !== 'home' || $('#dialog').open || document.querySelector('.split-menu:not([hidden])')) return;
   // An account being typed is kept: only the figures are redrawn.
