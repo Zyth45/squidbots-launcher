@@ -2,6 +2,7 @@
 // CoA Launcher Lite, main process: the game (install, update, addons, play) and a local server
 // (repack + bot package: services, updates, backups, upgrades). No account, no store, no web API:
 // every download is a signed static file.
+const netGuard = require('./net-guard.cjs');
 const { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, session, clipboard, Tray, Menu, Notification, nativeImage, screen } = require('electron');
 const path = require('node:path');
 const os = require('node:os');
@@ -2758,6 +2759,8 @@ function whatsNew() {
 }
 
 async function main() {
+  // A status Electron cannot hold (0, 600, 999…) is read as 502 and logged, never an error box (net-guard.cjs).
+  netGuard.guardSession(session.defaultSession, launcherLog);
   config = loadConfig(path.join(__dirname, '../launcher.config.json'), path.join(app.getPath('userData'), 'launcher.config.json'));
   settingsFile = path.join(app.getPath('userData'), 'settings.json');
   const firstRun = !(await statOrNull(settingsFile).catch(() => null));
@@ -2848,6 +2851,13 @@ async function main() {
   setTimeout(() => refreshComponents(), 6000).unref();
   setInterval(() => refreshComponents(), 30 * 60 * 1000).unref();
 }
+
+// launcher.log under the profile: what escaped, and the address and code of a status read as 502.
+function launcherLog(line) {
+  const logs = path.join(app.getPath('userData'), 'logs');
+  fs.mkdir(logs, { recursive: true }).then(() => fs.appendFile(path.join(logs, 'launcher.log'), `${new Date().toISOString()} ${line}\n`)).catch(() => {});
+}
+netGuard.guardProcess(process, { log: launcherLog, showErrorBox: (title, body) => dialog.showErrorBox(title, body) });
 
 if (!smokeDir && !app.requestSingleInstanceLock()) app.quit();
 else {
