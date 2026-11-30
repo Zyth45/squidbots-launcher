@@ -1,5 +1,28 @@
 [
     {
+        "version": "0.5.3",
+        "title": {
+            "en": "A steadier start",
+            "fr": "Un démarrage plus sûr",
+            "ru": "Более надёжный запуск",
+            "zh": "更稳定的启动"
+        },
+        "items": {
+            "en": [
+                "A proxy or antivirus answering with an invalid HTTP status no longer shows an \"Uncaught Exception\" box at start: the launcher logs the address and the code in logs\\launcher.log and carries on."
+            ],
+            "fr": [
+                "Un proxy ou un antivirus qui répond avec un code HTTP invalide n'affiche plus de fenêtre « Uncaught Exception » au démarrage : le launcher note l'adresse et le code dans logs\\launcher.log et continue."
+            ],
+            "ru": [
+                "Прокси или антивирус, отвечающий неверным HTTP-кодом, больше не вызывает окно «Uncaught Exception» при запуске: лаунчер записывает адрес и код в logs\\launcher.log и продолжает работу."
+            ],
+            "zh": [
+                "代理或杀毒软件返回无效的 HTTP 状态码时，启动时不再弹出“Uncaught Exception”窗口：启动器会把地址和状态码记录到 logs\\launcher.log 并继续运行。"
+            ]
+        }
+    },
+    {
         "version": "0.5.2",
         "title": {
             "en": "Ready for CoA Bots 3.4",
