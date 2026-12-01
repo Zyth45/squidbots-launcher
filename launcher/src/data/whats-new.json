@@ -1,5 +1,36 @@
 [
     {
+        "version": "0.5.4",
+        "title": {
+            "en": "IA MIND+ gets its own page",
+            "fr": "IA MIND+ a sa propre page",
+            "ru": "У IA MIND+ своя страница",
+            "zh": "IA MIND+ 有了自己的页面"
+        },
+        "items": {
+            "en": [
+                "A tile on the home page tells whether IA MIND+ is ready: Ollama answers, the model is installed, loaded or asleep. A click opens its page.",
+                "The IA MIND+ page: a checklist, a Test button that asks the model one sentence, the settings, a short how-to, the model's last answers and how many came from the model, the message banks or the filter.",
+                "The answers can be recorded with or without the players' lines; nothing is changed in your settings until you tick or save."
+            ],
+            "fr": [
+                "Une tuile de l'accueil indique si IA MIND+ est prête : Ollama répond, le modèle est installé, chargé ou en veille. Un clic ouvre sa page.",
+                "La page IA MIND+ : une liste de contrôle, un bouton Tester qui demande une phrase au modèle, les réglages, un mini tutoriel, les dernières réponses du modèle et la part du modèle, des banques de messages et du filtre.",
+                "Les réponses peuvent être enregistrées avec ou sans les phrases des joueurs ; rien ne change dans vos réglages tant que vous ne cochez ni n'enregistrez."
+            ],
+            "ru": [
+                "Плитка на главной показывает, готов ли IA MIND+: Ollama отвечает, модель установлена, загружена или спит. Щелчок открывает его страницу.",
+                "Страница IA MIND+: список проверок, кнопка «Проверить», которая просит у модели одну фразу, настройки, краткая инструкция, последние ответы модели и доля модели, банков сообщений и фильтра.",
+                "Ответы можно записывать с фразами игроков или без них; ваши настройки не меняются, пока вы не отметите или не сохраните."
+            ],
+            "zh": [
+                "主页上的卡片显示 IA MIND+ 是否就绪：Ollama 有回应，模型已安装、已加载或处于休眠。点击即可打开它的页面。",
+                "IA MIND+ 页面：检查清单、让模型说一句话的“测试”按钮、设置、简短教程、模型最近的回答，以及模型、消息库和过滤器各占多少。",
+                "可以记录回答，带或不带玩家的话；在你勾选或保存之前，设置不会改变。"
+            ]
+        }
+    },
+    {
         "version": "0.5.3",
         "title": {
             "en": "A steadier start",
