@@ -84,7 +84,13 @@ function createLauncherUpdates(app, { feedUrl, key, fetchImpl, retryDelay = 2000
         }
         return false;
       })().then(ok => {
-        if (!ok) { downloaded = null; set('error', 'The new launcher does not match its signature. It was not installed.'); return; }
+        if (!ok) {
+          downloaded = null;
+          // What was compared, so a refusal can be explained (02/12: one refusal on the real feed left no trace).
+          (async () => log(`Launcher update refused: installer ${info?.version} ${info?.downloadedFile ? await sha512(info.downloadedFile).catch(error => `(${error.message})`) : '(no file)'}, launcher.json ${signed ? `${signed.version} ${signed.sha512}` : '(not read)'}`))().catch(() => {});
+          set('error', 'The new launcher does not match its signature. It was not installed.');
+          return;
+        }
         downloaded = info;
         set('downloaded', `Launcher ${info.version} is ready. Restart to install it.`, { version: info.version });
       }).catch(error => failed(error, 'Launcher update failed'));

@@ -137,3 +137,23 @@ test('an update host that fails (404, 504, timeout, no network) gives a neutral 
   assert.strictEqual(hostUnavailable(Object.assign(new Error('The release signature is invalid.'), { badSignature: true })), false);
   assert.strictEqual(hostUnavailable(new Error('The new launcher does not match its signature.')), false);
 });
+
+test('an installer refused against launcher.json is logged with what was compared (02/12: a refusal left no trace)', async () => {
+  const { createLauncherUpdates } = require('../src/launcher-updates.cjs');
+  const { EventEmitter } = require('node:events');
+  const { publicKey: pub, privateKey } = crypto.generateKeyPairSync('ed25519');
+  const key = pub.export({ type: 'spki', format: 'der' }).subarray(12).toString('base64');
+  const dir = await tempDir();
+  const file = path.join(dir, 'Setup-0.5.4.exe');
+  await fsp.writeFile(file, 'not the signed installer');
+  const body = Buffer.from(JSON.stringify({ schema: 1, version: '0.5.4', file: 'Setup-0.5.4.exe', sha512: 'A'.repeat(86) + '==', size: 1 }));
+  const fetchImpl = async url => new Response(String(url).endsWith('.sig') ? crypto.sign(null, body, privateKey).toString('base64') : body);
+  const logged = [];
+  const updater = Object.assign(new EventEmitter(), { setFeedURL() {}, checkForUpdates: async () => {} });
+  const updates = createLauncherUpdates({ isPackaged: true }, { feedUrl: 'http://updates.test/', key, updater, fetchImpl, retryDelay: 5, log: line => logged.push(line) }, () => {}, async () => {});
+  await updates.check();
+  updater.emit('update-downloaded', { version: '0.5.4', downloadedFile: file });
+  for (let i = 0; i < 100 && !logged.length; i++) await new Promise(resolve => setTimeout(resolve, 10));
+  assert.strictEqual(updates.status.phase, 'error');
+  assert.match(logged[0], /refused: installer 0\.5\.4 \S+, launcher\.json 0\.5\.4 A{86}==/);
+});
