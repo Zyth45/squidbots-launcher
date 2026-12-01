@@ -1358,7 +1358,7 @@ function registerIpc() {
   handle('mind:ollama', () => shell.openExternal('https://ollama.com/download'));
   // The IA MIND+ page and home tile (user 01/12).
   handle('mind:probe', value => mind.probe(text(value?.url, 300), text(value?.model, 120), { fetchImpl: netFetch }));
-  handle('mind:ask', value => mind.ask(text(value?.url, 300), text(value?.model, 120), text(value?.keepAlive, 4), { language: settings.language, fetchImpl: netFetch }));
+  handle('mind:ask', async value => mind.ask(text(value?.url, 300), text(value?.model, 120), text(value?.keepAlive, 4), { language: settings.language, fetchImpl: netFetch, numCtx: (await mind.status(serverPath()).catch(() => ({}))).numCtx }));
   handle('mind:watch', () => mind.watch(serverPath()).catch(() => false));
   handle('mind:ollamaExe', () => !!mind.ollamaExe());
   handle('mind:startOllama', () => {

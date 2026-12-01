@@ -36,10 +36,14 @@ test('ask: one POST /api/generate, not streamed, with the keep-alive, its answer
   assert.equal(sent.options.method, 'POST');
   assert.equal(sent.options.redirect, 'error');
   assert.deepEqual([sent.body.model, sent.body.stream, sent.body.keep_alive], ['gemma3n:e4b', false, '15m']);
+  // The chat's context by default (another one reloads a warm model), or the one of the conf.
+  assert.deepEqual([sent.body.options.num_ctx, sent.body.think], [4096, false]);
   assert.match(sent.body.prompt, /donjon/);
   assert.deepEqual([answer.ok, answer.text, answer.loadMs], [true, 'Avec plaisir !', 2500]);
   assert.equal((await mind.ask('http://127.0.0.1:11434', 'nope', 10, { fetchImpl: async () => json({ error: 'model not found' }, 404) })).error, 'Ollama does not have this model: get it with « ollama pull » on that PC.');
   assert.equal((await mind.ask('http://127.0.0.1:11434', '', 10)).error, 'No model set.');
+  await mind.ask('http://127.0.0.1:11434', 'gemma3n:e4b', 10, { numCtx: 8192, fetchImpl: async (url, options) => { sent = JSON.parse(options.body); return json({ response: 'ok' }); } });
+  assert.equal(sent.options.num_ctx, 8192);
 });
 
 test('liveOf: the figures, the 50 last entries, the players\' lines only when the module gave them', () => {

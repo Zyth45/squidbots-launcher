@@ -15,6 +15,9 @@ const DEFAULT_URL = 'http://127.0.0.1:11434';
 const DEFAULT_MODEL = 'gemma3n:e4b';
 // Minutes the model stays in video memory after the last line, then Ollama frees the card for the game (1 to 60).
 const DEFAULT_KEEP = 10;
+// The context of the chat (module default 4096).
+const DEFAULT_CTX = 4096;
+const ctxOf = value => (/^\d{3,6}$/.test(String(value ?? '').trim()) && Number(value) >= 256 && Number(value) <= 131072 ? Number(value) : undefined);
 const CONF = 'CoA-Bots/Core/configs/modules/playerbots.conf';
 const LOG_KEY = 'AiPlayerbot.CoaMind.LogConversations';
 const FRESH = 30;
@@ -86,7 +89,9 @@ const PROMPTS = {
   ru: 'Ты дружелюбный игрок World of Warcraft. Игрок шепчет тебе: «Привет! Пойдёшь со мной в подземелье?» Ответь одной короткой фразой по-русски.',
   zh: '你是一个友好的魔兽世界玩家。一位玩家悄悄对你说：“你好！想和我一起下副本吗？”请用一句简短的中文回答。',
 };
-async function ask(value, model, keepAlive, { language = 'en', fetchImpl = fetch, timeout = 120000 } = {}) {
+// The same num_ctx as the bots' chat (AiPlayerbot.CoaMind.NumCtx): another context makes Ollama load the model AGAIN,
+// for this test and for the next bot's line (real test of 01/12 on the user's PC: 3.4 s of a warm model reloaded).
+async function ask(value, model, keepAlive, { language = 'en', fetchImpl = fetch, timeout = 120000, numCtx = DEFAULT_CTX } = {}) {
   const { url } = checkUrl(value);
   const name = String(model || '').trim();
   if (!name) return { ok: false, error: 'No model set.' };
@@ -95,7 +100,7 @@ async function ask(value, model, keepAlive, { language = 'en', fetchImpl = fetch
   try {
     const response = await fetchImpl(`${url}/api/generate`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(timeout),
-      body: JSON.stringify({ model: name, prompt: PROMPTS[language] || PROMPTS.en, stream: false, keep_alive: `${keep}m`, options: { num_predict: 80 } }),
+      body: JSON.stringify({ model: name, prompt: PROMPTS[language] || PROMPTS.en, stream: false, keep_alive: `${keep}m`, think: false, options: { num_predict: 80, num_ctx: ctxOf(numCtx) ?? DEFAULT_CTX } }),
     });
     const text = await response.text();
     if (response.status === 404) return { ok: false, error: 'Ollama does not have this model: get it with « ollama pull » on that PC.' };
@@ -180,7 +185,7 @@ async function status(root, { now = Date.now() } = {}) {
     // Older than 30 s: the world is off or the page that asks for it is closed.
     if (Number(data?.at) && now / 1000 - Number(data.at) <= FRESH) live = liveOf(data);
   } catch {}
-  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, keepAlive: keepOf(value(KEYS.keepAlive)) ?? DEFAULT_KEEP, logMode: Number(value(LOG_KEY)) || 0, answersOnly: confValue(dist, LOG_KEY) === '2' || (live?.logMode ?? null) !== null, live };
+  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, keepAlive: keepOf(value(KEYS.keepAlive)) ?? DEFAULT_KEEP, numCtx: ctxOf(value('AiPlayerbot.CoaMind.NumCtx')) ?? DEFAULT_CTX, logMode: Number(value(LOG_KEY)) || 0, answersOnly: confValue(dist, LOG_KEY) === '2' || (live?.logMode ?? null) !== null, live };
 }
 
 // The three values, checked, as changes for ServerConfig.save (with add: a key the file does not have yet gets its line).
