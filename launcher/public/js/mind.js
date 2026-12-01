@@ -89,7 +89,7 @@ function mindChecklist() {
     `<button class="button ghost small" data-action="mind-copy" data-text="ollama pull ${esc(s.model)}">${icon('copy')}${esc(t('mind.copyPull', 'Copy the command'))}</button>`));
   else steps.push(mindStep('ok', t('mind.stepModel', 'The model is installed'), p.loaded
     ? t('mind.stepLoaded', '{model} · in video memory ({gb} GB) until {time}', { model: p.installedAs, gb: mb(p.loaded.vram || p.loaded.size), time: clock(p.loaded.expiresAt) })
-    : t('mind.stepAsleep', '{model} · asleep: it loads on the first message (normal after {n} minutes without a conversation)', { model: p.installedAs, n: s.keepAlive })));
+    : t('mind.stepAsleep', '{model} · asleep: it loads on the first message (normal about {n} minutes after the last conversation)', { model: p.installedAs, n: 2 * (Number(s.keepAlive) || 10) })));
   // 3. The option is on.
   steps.push(on ? mindStep('ok', t('mind.stepOn', 'IA MIND+ is on'), '')
     : mindStep('bad', t('mind.stepOn', 'IA MIND+ is on'), t('mind.stepOff', 'Off: the bots answer from their message banks.'), `<button class="button small" data-action="mind-switch">${icon('check')}${esc(t('mind.turnOn', 'Turn it on'))}</button>`));
@@ -169,7 +169,7 @@ function mindHowTo() {
     t('mind.how4', 'In game, whisper to a bot, or talk to your party: the bot answers with the model. When the model is slow or Ollama is off, it answers from its message bank, as before.'),
   ];
   return `<section class="panel mind-how"><header><h2>${icon('info')}${esc(t('mind.howTitle', 'How it works'))}</h2></header><ol class="mind-howto">${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-      <p class="muted small">${esc(t('mind.howNote', 'After {n} minutes without a conversation, Ollama frees the video card for the game. The first message after that loads the model again and gets a usual sentence from the bank; try again 10 s later.', { n: App.state.mind?.keepAlive ?? 10 }))}</p></section>`;
+      <p class="muted small">${esc(t('mind.howNote', 'About {n} minutes after the last conversation, Ollama frees the video card for the game. The first message after that loads the model again and gets a usual sentence from the bank; try again 10 s later.', { n: 2 * (Number(App.state.mind?.keepAlive) || 10) }))}</p></section>`;
 }
 
 function mindView() {
