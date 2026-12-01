@@ -84,6 +84,7 @@ test('status and save: unknown before 3.4, keys added once then edited in place,
   await fsp.mkdir(path.dirname(state), { recursive: true });
   const now = Date.now();
   await fsp.writeFile(state, JSON.stringify({ at: Math.floor(now / 1000) - 5, reachable: false, lastError: 'connect refused', model: 'llama3.2', answers: 3 }));
-  assert.deepEqual((await mind.status(root, { now })).live, { reachable: false, lastError: 'connect refused', model: 'llama3.2', answers: 3 });
+  const seen = (await mind.status(root, { now })).live;
+  assert.deepEqual({ reachable: seen.reachable, lastError: seen.lastError, model: seen.model, answers: seen.answers, logMode: seen.logMode, log: seen.log }, { reachable: false, lastError: 'connect refused', model: 'llama3.2', answers: 3, logMode: null, log: [] });
   assert.equal((await mind.status(root, { now: now + 60000 })).live, null);
 });

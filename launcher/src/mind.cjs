@@ -16,6 +16,7 @@ const DEFAULT_MODEL = 'gemma3n:e4b';
 // Minutes the model stays in video memory after the last line, then Ollama frees the card for the game (1 to 60).
 const DEFAULT_KEEP = 10;
 const CONF = 'CoA-Bots/Core/configs/modules/playerbots.conf';
+const LOG_KEY = 'AiPlayerbot.CoaMind.LogConversations';
 const FRESH = 30;
 
 // The module takes http://host[:port] only (ParseUrl, CoaMindHttp.h): no https, no user:pass@. The slashes at the end
@@ -58,6 +59,104 @@ const confValue = (text, key) => {
 };
 const read = file => { try { return fs.readFileSync(file, 'utf8'); } catch { return null; } };
 
+// "name" finds "name:latest", as the module does.
+const sameModel = (name, model) => { const a = String(name || '').toLowerCase(), b = String(model || '').toLowerCase(); return !!b && (a === b || a === `${b}:latest` || `${a}:latest` === b); };
+
+// The IA MIND+ page and tile (user 01/12): does Ollama answer, is the model there, is it in video memory now? GET
+// /api/tags (installed) and /api/ps (loaded; unloaded after KeepAliveMinutes: normal, it loads on the first message).
+async function probe(value, model, { fetchImpl = fetch, timeout = 4000 } = {}) {
+  const base = await test(value, { fetchImpl, timeout });
+  if (!base.ok) return base;
+  let loaded = null;
+  try {
+    const response = await fetchImpl(`${base.url}/api/ps`, { signal: AbortSignal.timeout(timeout), redirect: 'error' });
+    const text = response.ok ? await response.text() : '';
+    const list = text && text.length < 1 << 20 ? JSON.parse(text)?.models : null;
+    const hit = Array.isArray(list) ? list.find(entry => sameModel(entry?.name, model)) : null;
+    if (hit) loaded = { name: String(hit.name), vram: Number(hit.size_vram) || 0, size: Number(hit.size) || 0, expiresAt: String(hit.expires_at || '').slice(0, 40) };
+  } catch {}
+  const installed = base.models.find(name => sameModel(name, model)) || '';
+  return { ...base, model: String(model || ''), installed: !!installed, installedAs: installed, loaded };
+}
+
+// « Test »: one sentence to the model, its answer and the time (a cold model loads first: up to a minute or more).
+const PROMPTS = {
+  en: 'You are a friendly World of Warcraft player. A player whispers to you: "Hi! Want to run a dungeon with me?" Answer in one short sentence, in English.',
+  fr: 'Tu es un joueur sympathique de World of Warcraft. Un joueur te chuchote : « Salut ! Tu veux faire un donjon avec moi ? » Réponds en une phrase courte, en français.',
+  ru: 'Ты дружелюбный игрок World of Warcraft. Игрок шепчет тебе: «Привет! Пойдёшь со мной в подземелье?» Ответь одной короткой фразой по-русски.',
+  zh: '你是一个友好的魔兽世界玩家。一位玩家悄悄对你说：“你好！想和我一起下副本吗？”请用一句简短的中文回答。',
+};
+async function ask(value, model, keepAlive, { language = 'en', fetchImpl = fetch, timeout = 120000 } = {}) {
+  const { url } = checkUrl(value);
+  const name = String(model || '').trim();
+  if (!name) return { ok: false, error: 'No model set.' };
+  const keep = keepOf(keepAlive) ?? DEFAULT_KEEP;
+  const started = Date.now();
+  try {
+    const response = await fetchImpl(`${url}/api/generate`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(timeout),
+      body: JSON.stringify({ model: name, prompt: PROMPTS[language] || PROMPTS.en, stream: false, keep_alive: `${keep}m`, options: { num_predict: 80 } }),
+    });
+    const text = await response.text();
+    if (response.status === 404) return { ok: false, error: 'Ollama does not have this model: get it with « ollama pull » on that PC.' };
+    if (!response.ok) return { ok: false, error: `Ollama answered ${response.status}.` };
+    let data; try { data = JSON.parse(text); } catch { return { ok: false, error: 'This address answers, but not like Ollama.' }; }
+    return { ok: true, text: String(data?.response || '').trim().slice(0, 600), ms: Date.now() - started, loadMs: Math.round((Number(data?.load_duration) || 0) / 1e6) };
+  } catch (error) {
+    const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+    return { ok: false, error: timedOut ? 'The model did not answer within 2 minutes.' : 'Nothing answers at this address: is Ollama running there?' };
+  }
+}
+
+// What the running world wrote in mind.json (contract of IA MIND, 01/12): the figures, and its log. logMode 0 nothing,
+// 1 full (player, line), 2 the answers only (the default planned for 3.5); absent: a 3.4 module (log only when full).
+function liveOf(data) {
+  const n = value => Number(value) || 0;
+  const s = (value, max) => String(value ?? '').slice(0, max);
+  const fallback = data?.fallback || {};
+  const log = (Array.isArray(data?.log) ? data.log : []).slice(-50).map(entry => ({
+    at: n(entry?.at), bot: s(entry?.bot, 40), ch: s(entry?.ch, 16), ms: n(entry?.ms), say: s(entry?.say, 600),
+    ...(entry?.line !== undefined ? { player: s(entry?.player, 40), line: s(entry?.line, 600) } : {}),
+  })).filter(entry => entry.say);
+  return {
+    reachable: data.reachable === true, lastError: s(data.lastError, 300), model: s(data.model, 120), answers: n(data.answers),
+    url: s(data.url, 300), enable: data.enable === true, pingMs: n(data.pingMs), p50: n(data.p50), p95: n(data.p95), queued: n(data.queued),
+    fallback: { timeout: n(fallback.timeout), http: n(fallback.http), filter: n(fallback.filter), queue: n(fallback.queue) },
+    logMode: data.logMode === undefined ? null : n(data.logMode), log,
+  };
+}
+
+// mind.json is written only while squidbot/watch.json asks for "mind" (less than 90 s old): {"at": first, an integer
+// of unix seconds, "topics": [...]}, 4 KB at most. The dashboard's topics ("world", "economy"...) are kept while its
+// request is fresh; a stale file is not woken up by us. .tmp beside it, renamed over it.
+async function watch(root, { now = Date.now() } = {}) {
+  if (!root) return false;
+  const dir = path.dirname(stateFile(root, read(path.join(root, CONF)) || ''));
+  try { await fsp.access(dir); } catch { return false; }
+  const file = path.join(dir, 'watch.json');
+  let topics = [];
+  try {
+    const old = JSON.parse(await fsp.readFile(file, 'utf8'));
+    const at = Number(old?.at) || Math.floor((await fsp.stat(file)).mtimeMs / 1000);
+    if (Math.abs(now / 1000 - at) <= 90 && Array.isArray(old?.topics)) topics = old.topics.filter(topic => typeof topic === 'string' && /^[\w-]{1,40}$/.test(topic)).slice(0, 40);
+  } catch {}
+  if (!topics.includes('mind')) topics.push('mind');
+  const tmp = `${file}.${process.pid}.tmp`;
+  await fsp.writeFile(tmp, JSON.stringify({ at: Math.floor(now / 1000), topics }));
+  await fsp.rename(tmp, file);
+  return true;
+}
+
+// Ollama of this PC, started from the page when it does not answer (its tray app, which starts its server).
+function ollamaExe(env = process.env) {
+  const candidates = [env.LOCALAPPDATA && path.join(env.LOCALAPPDATA, 'Programs', 'Ollama', 'ollama app.exe'), env.ProgramFiles && path.join(env.ProgramFiles, 'Ollama', 'ollama app.exe')].filter(Boolean);
+  return candidates.find(file => fs.existsSync(file)) || '';
+}
+
+// The full log (players' lines too) or the answers only: AiPlayerbot.CoaMind.LogConversations 1 or 2.
+// A 3.4 module reads the key as a boolean (2 is a bad value there): 0 instead of 2 until it knows the answers-only mode.
+function logChange(full, answersOnly = true) { return [{ file: 'playerbots.conf', key: LOG_KEY, value: full ? '1' : answersOnly ? '2' : '0', kind: 'int' }]; }
+
 // Where the module writes mind.json: <CoaDataDir>, else <LogsDir of the bots' world>/squidbot.
 function stateFile(root, conf) {
   const dataDir = confValue(conf, 'AiPlayerbot.CoaDataDir');
@@ -79,9 +178,9 @@ async function status(root, { now = Date.now() } = {}) {
   try {
     const data = JSON.parse(await fsp.readFile(stateFile(root, conf || ''), 'utf8'));
     // Older than 30 s: the world is off or the page that asks for it is closed.
-    if (Number(data?.at) && now / 1000 - Number(data.at) <= FRESH) live = { reachable: data.reachable === true, lastError: String(data.lastError || '').slice(0, 300), model: String(data.model || ''), answers: Number(data.answers) || 0 };
+    if (Number(data?.at) && now / 1000 - Number(data.at) <= FRESH) live = liveOf(data);
   } catch {}
-  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, keepAlive: keepOf(value(KEYS.keepAlive)) ?? DEFAULT_KEEP, live };
+  return { known: true, enable: value(KEYS.enable) === '1', url: value(KEYS.url) || DEFAULT_URL, model: value(KEYS.model) || DEFAULT_MODEL, keepAlive: keepOf(value(KEYS.keepAlive)) ?? DEFAULT_KEEP, logMode: Number(value(LOG_KEY)) || 0, answersOnly: confValue(dist, LOG_KEY) === '2' || (live?.logMode ?? null) !== null, live };
 }
 
 // The three values, checked, as changes for ServerConfig.save (with add: a key the file does not have yet gets its line).
@@ -100,4 +199,4 @@ function changes({ enable, url, model, keepAlive }) {
   ];
 }
 
-module.exports = { KEYS, DEFAULT_URL, DEFAULT_MODEL, DEFAULT_KEEP, checkUrl, modelsOf, test, status, changes, stateFile };
+module.exports = { KEYS, LOG_KEY, DEFAULT_URL, DEFAULT_MODEL, DEFAULT_KEEP, checkUrl, modelsOf, test, probe, ask, liveOf, watch, ollamaExe, logChange, status, changes, stateFile, sameModel };

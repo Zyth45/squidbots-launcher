@@ -655,3 +655,35 @@ summary.damage-row::-webkit-details-marker { display: none; }
 .mind-link { margin-left: 12px; padding: 0; text-decoration: none; }
 .mind-link .pill { cursor: pointer; }
 .mind-link:hover .pill { border-color: currentColor; }
+
+/* IA MIND+, its page and its home tile (user 01/12): simple and easy to read. */
+.mind-tile .light { flex: none; margin: 0 4px 0 auto; }
+.mind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .mind-grid { grid-template-columns: 1fr; } }
+.mind-page > .link-button { margin-bottom: 6px; }
+.mind-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.mind-head > div { max-width: 720px; display: grid; gap: 6px; }
+.mind-master { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); }
+.mind-col { display: grid; gap: 18px; align-content: start; }
+.mind-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mind-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.mind-step:last-child { border-bottom: 0; }
+.mind-step .light { margin-top: 4px; }
+.mind-step > div { display: grid; gap: 3px; min-width: 0; }
+.mind-step small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.mind-step.bad strong { color: var(--bad); }
+.mind-step.warn strong { color: var(--warn); }
+.mind-step.wait strong { color: var(--muted); }
+.mind-step-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.mind-bubble { margin: 0; padding: 12px 14px; border-radius: 12px 12px 12px 3px; background: var(--panel-2); border: 1px solid var(--line-strong); color: #ff8ee8; font-style: italic; }
+.mind-bar { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--warn) 35%, transparent); overflow: hidden; }
+.mind-bar span { display: block; height: 100%; background: var(--ok); }
+.ok-text { color: var(--ok); }
+.warn-text { color: var(--warn); }
+.mind-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.mind-log li { padding: 8px 10px; border-radius: 8px; background: var(--panel-2); display: grid; gap: 3px; }
+.mind-log p { margin: 0; overflow-wrap: anywhere; }
+.mind-log .mind-line { color: var(--muted); font-size: 12.5px; }
+.mind-log .mind-line span { font-weight: 700; }
+.mind-howto { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.mind-page > .link-button .icon { transform: scaleX(-1); }

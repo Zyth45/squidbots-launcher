@@ -1344,7 +1344,11 @@ function registerIpc() {
     if (!serverPath()) throw new Error('Choose the server folder first.');
     if (!(await mind.status(serverPath())).known) throw new Error('IA MIND+ comes with CoA Bots 3.4: update the server first.');
     const changes = mind.changes({ enable: value?.enable === true, url: text(value?.url, 300), model: text(value?.model, 120), keepAlive: text(value?.keepAlive, 4) });
-    await serverTools().config.save(changes, { add: Object.values(mind.KEYS) });
+    // Turned on from here with LogConversations still 0: the answers only are recorded (2, user 01/12; the players'
+    // lines never by default). A value the player chose himself (1 or 2) stays.
+    const before = await mind.status(serverPath());
+    const logToo = value?.enable === true && before.logMode === 0 && before.answersOnly ? mind.logChange(false) : [];
+    await serverTools().config.save([...changes, ...logToo], { add: [...Object.values(mind.KEYS), mind.LOG_KEY] });
     // A running world takes it now by `.coamind reload` (contract of IA MIND §2, the dashboard's Reload button: it
     // reads the config files again, then applies AiPlayerbot.CoaMind.*); otherwise at its next start.
     const running = await worldRunning();
@@ -1352,6 +1356,24 @@ function registerIpc() {
     return { ...(await mind.status(serverPath())), running, reloaded };
   });
   handle('mind:ollama', () => shell.openExternal('https://ollama.com/download'));
+  // The IA MIND+ page and home tile (user 01/12).
+  handle('mind:probe', value => mind.probe(text(value?.url, 300), text(value?.model, 120), { fetchImpl: netFetch }));
+  handle('mind:ask', value => mind.ask(text(value?.url, 300), text(value?.model, 120), text(value?.keepAlive, 4), { language: settings.language, fetchImpl: netFetch }));
+  handle('mind:watch', () => mind.watch(serverPath()).catch(() => false));
+  handle('mind:ollamaExe', () => !!mind.ollamaExe());
+  handle('mind:startOllama', () => {
+    const exe = mind.ollamaExe();
+    if (!exe) return { started: false };
+    require('node:child_process').spawn(exe, [], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+    return { started: true };
+  });
+  handle('mind:log', async full => {
+    if (!serverPath() || !(await mind.status(serverPath())).known) throw new Error('IA MIND+ comes with CoA Bots 3.4: update the server first.');
+    await serverTools().config.save(mind.logChange(full === true, (await mind.status(serverPath())).answersOnly), { add: [mind.LOG_KEY] });
+    const running = await worldRunning();
+    const reloaded = running ? await live.raCommand(serverPath(), 'coamind reload', 30000).then(out => /settings read again/i.test(String(out || '')), () => false) : false;
+    return { ...(await mind.status(serverPath())), running, reloaded };
+  });
   // The Dawnrise component's signed list: the one read at the last refresh, else the last one seen (offline: its size
   // is shown, nothing is downloaded from it).
   const dawnriseOffer = async () => {

@@ -514,36 +514,10 @@ function mindLink() {
     : reach === true ? ['ok', t('mind.linkOk', 'IA MIND+: on · Ollama answers')]
     : reach === false ? ['warn', t('mind.linkBad', 'IA MIND+: on · Ollama does not answer')]
     : ['ok', t('mind.linkOn', 'IA MIND+: on')];
-  return `<button class="link-button mind-link" data-action="mind-open" title="${esc(t('mind.linkHint', 'IA MIND+ is set on the Modules page'))}"><span class="pill ${cls}">${icon('chat')}${esc(text)}</span></button>`;
+  return `<button class="link-button mind-link" data-action="mind-open" title="${esc(t('mind.linkPage', 'Open the IA MIND+ page'))}"><span class="pill ${cls}">${icon('chat')}${esc(text)}</span></button>`;
 }
-function mindCard() {
-  const s = App.state.mind;
-  if (!s) { loadMind(); return ''; }
-  const note = (text, cls = '') => `<p class="module-note ${cls}">${icon(cls === 'warn' ? 'warning' : 'info')}${esc(text)}</p>`;
-  const head = on => `${moduleArt('squidbots')}<header><h2>${icon('chat')}IA MIND+</h2>${moduleSwitch('mind-switch', on, !s.known)}</header>
-      <p class="muted">${esc(t('mind.text', 'The bots chat with a language model you run with Ollama, on this PC or another one of your network. Off, or while Ollama does not answer, they answer from their message banks as before.'))}</p>`;
-  if (!s.known) return `<section class="panel module-card soon">${head(false)}${note(t('mind.needs', 'Comes with CoA Bots 3.4.'))}</section>`;
-  const form = App.state.mindForm || { url: s.url, model: s.model, keepAlive: String(s.keepAlive ?? 10) };
-  const test = App.state.mindTest;
-  let local = true; try { local = /^http:\/\/(127\.|localhost|\[::1\])/i.test(form.url.trim()); } catch {}
-  const models = test?.ok ? test.models : [];
-  const result = !test ? '' : test.busy ? note(t('mind.testing', 'Asking Ollama…'))
-    : test.ok ? note(test.models.length ? t('mind.testOk', 'Ollama answers ({ms} ms): {n} model(s). Pick one below.', { ms: test.ms, n: test.models.length }) : t('mind.testNoModel', 'Ollama answers, but has no model yet: run « ollama pull <model> » on that PC first.'), test.models.length ? '' : 'warn')
-    : note(translateError(test.error), 'warn');
-  // What the server itself saw (mind.json of the world, fresh only while the dashboard page or the world asks for it).
-  const live = s.enable && s.live ? (s.live.reachable ? note(t('mind.liveOk', 'The server reaches Ollama ({answers} answers since it started).', { answers: s.live.answers }))
-    : note(t('mind.liveBad', 'The server cannot reach Ollama: the bots answer from their banks. {error}', { error: s.live.lastError }), 'warn')) : '';
-  return `<section class="panel module-card mind-card">${head(mindEnable())}
-      <label class="field"><span>${esc(t('mind.url', 'Address of Ollama'))}</span><input class="text-input" id="mind-url" type="text" maxlength="300" spellcheck="false" value="${esc(form.url)}" placeholder="http://127.0.0.1:11434"></label>
-      ${local ? '' : note(t('mind.notLocal', 'This address is not on this PC: the Ollama there must accept your network (OLLAMA_HOST=0.0.0.0 on that PC), and what the players say goes over your network.'), 'warn')}
-      <label class="field"><span>${esc(t('mind.model', 'Model'))}</span><input class="text-input" id="mind-model" type="text" maxlength="120" spellcheck="false" list="mind-models" value="${esc(form.model)}" placeholder="${esc(t('mind.modelHint', 'Test the connection to see the models'))}"><datalist id="mind-models">${models.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist></label>
-      <label class="field"><span>${esc(t('mind.keep', 'Free the video card after (minutes without a conversation)'))}</span><input class="text-input" id="mind-keep" type="number" min="1" max="60" step="1" value="${esc(form.keepAlive ?? '10')}"></label>
-      ${result}${live}
-      <div class="button-row module-actions"><button class="button ghost small" data-action="mind-test">${icon('refresh')}${esc(t('mind.test', 'Test connection'))}</button><button class="button small" data-action="mind-save">${icon('check')}${esc(t('mind.save', 'Save'))}</button><button class="link-button" data-action="mind-ollama">${icon('external')}${esc(t('mind.getOllama', 'Get Ollama (ollama.com)'))}</button></div>
-      ${note(t('mind.help', 'Install Ollama yourself, then get the model that fits the video memory of the PC running it (the game shares it): 8 or 12 GB « ollama pull gemma3n:e4b » (the default), 16 GB or more gemma3:12b, light for 6 GB or a weaker PC gemma3:4b. With the default model, Ollama also takes about 6 GB of RAM on that PC. Taken at the next start of the server, or at once by a running one.'))}
-      ${moduleCredit('squidbots', 'SquidBots (Zyth45)')}
-    </section>`;
-}
+// Its short card on Modules, the page of its own beside (mind.js, user 01/12).
+function mindCard() { return typeof mindModuleCard === 'function' ? mindModuleCard() : ''; }
 // One save at a time (Pilote 29/11): the switch saves at once, and « Save » clicked while that save (and the reload by the
 // running server) is still going used to send the old Enable and write it last. The value asked for (mindWanted) wins
 // until every queued save has answered; the switch shows it at once.
@@ -571,7 +545,7 @@ function mindSave(enable) {
 }
 Object.assign(App.actions, {
   // From the realm card: the Modules page, its IA MIND+ card in view.
-  'mind-open': () => { App.go('modules'); requestAnimationFrame(() => document.querySelector('.mind-card')?.scrollIntoView({ block: 'center', behavior: 'smooth' })); },
+  'mind-open': () => { App.go('mind'); if (typeof mindPoll === 'function') mindPoll(true); },
   'mind-test': button => guard(async () => {
     const url = App.state.mindForm?.url || '';
     App.state.mindTest = { busy: true }; App.render();
