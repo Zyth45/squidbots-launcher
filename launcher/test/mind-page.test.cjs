@@ -52,7 +52,11 @@ test('liveOf: the figures, the 50 last entries, the players\' lines only when th
   assert.equal(live.log.length, 50);
   assert.equal(live.log.at(-1).say, 'answer 59');
   assert.equal('line' in live.log[0], false);
-  assert.deepEqual(live.fallback, { timeout: 7, http: 1, filter: 2, queue: 0 });
+  assert.deepEqual(live.fallback, { timeout: 7, http: 1, filter: 2, queue: 0, filters: [] });
+  // The filter's refusals by reason, the biggest first; nothing but lower-case reasons and counts.
+  const filtered = mind.liveOf({ fallback: { filter: 15, filters: { repete: 3, interdit: 12, 'Bad Key': 9, vide: 0 } } });
+  assert.deepEqual(filtered.fallback.filters, [{ reason: 'interdit', count: 12 }, { reason: 'repete', count: 3 }]);
+  assert.deepEqual(mind.liveOf({ fallback: { filters: ['x'] } }).fallback.filters, []);
   assert.equal(live.logMode, 2);
   const full = mind.liveOf({ logMode: 1, log: [{ at: 1, bot: 'Tharn', player: 'Zyth', line: 'hi', say: 'hello' }] });
   assert.deepEqual([full.log[0].player, full.log[0].line], ['Zyth', 'hi']);

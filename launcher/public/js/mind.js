@@ -136,13 +136,16 @@ function mindSettings() {
 function mindShare() {
   const live = App.state.mind?.live;
   if (!live || !mindWorldOn()) return `<section class="panel mind-share"><header><h2>${icon('chart')}${esc(t('mind.shareTitle', 'Model or message bank'))}</h2></header><p class="muted small">${esc(t('mind.shareOff', 'Counted while the server runs.'))}</p></section>`;
-  const f = live.fallback, bank = f.timeout + f.http + f.queue, total = live.answers + bank;
+  const f = live.fallback, bank = f.timeout + f.http + f.filter + f.queue, total = live.answers + bank;
+  // The filter's refusals by reason: what gave the cause of the « bots » word refused in 3.4.1 (Pilote, 01/12).
+  const why = { interdit: t('mind.whyForbidden', 'forbidden word'), insulte: t('mind.whyInsult', 'insult'), repete: t('mind.whyRepeat', 'repeated'), long: t('mind.whyLong', 'too long'), length: t('mind.whyLong', 'too long'), vide: t('mind.whyEmpty', 'empty'), markdown: t('mind.whyMarkdown', 'formatting'), json: t('mind.whyMarkdown', 'formatting'), abrev: t('mind.whyAbbrev', 'abbreviations only') };
+  const filters = f.filter ? `<p class="muted small">${esc(t('mind.shareFilter', '{n} refused by the filter', { n: f.filter }))}${(f.filters || []).length ? ` : ${esc(f.filters.map(x => `${why[x.reason] || x.reason} ${x.count}`).join(' · '))}` : ''}</p>` : '';
   const pct = total ? Math.round(live.answers * 100 / total) : 0;
   const advice = f.timeout > live.answers && f.timeout >= 3 ? `<p class="module-note warn">${icon('warning')}${esc(t('mind.shareSlow', 'The banks answer more often than the model: it is too slow for this PC (more than 6 s). Try a lighter model, gemma3:4b for example.'))}</p>` : '';
   return `<section class="panel mind-share"><header><h2>${icon('chart')}${esc(t('mind.shareTitle', 'Model or message bank'))}</h2></header>
-      <div class="mind-bar" title="${esc(`${pct}%`)}"><span style="width:${total ? pct : 0}%"></span></div>
+      <div class="mind-bar" title="${esc(`${pct}%`)}"><span data-pct="${total ? pct : 0}"></span></div>
       <p class="small"><strong class="ok-text">${esc(t('mind.shareModel', '{n} by the model', { n: live.answers }))}</strong> · <span class="muted">${esc(t('mind.shareBank', '{n} by the banks', { n: bank }))}${f.timeout ? esc(t('mind.shareTimeout', ' ({n} too slow)', { n: f.timeout })) : ''}</span></p>
-      ${live.p50 ? `<p class="muted small">${esc(t('mind.shareTimes', 'Usual answer time {p50} s, slowest {p95} s', { p50: secs(live.p50), p95: secs(live.p95) }))}</p>` : ''}${advice}
+      ${live.p50 ? `<p class="muted small">${esc(t('mind.shareTimes', 'Usual answer time {p50} s, slowest {p95} s', { p50: secs(live.p50), p95: secs(live.p95) }))}</p>` : ''}${filters}${advice}
     </section>`;
 }
 

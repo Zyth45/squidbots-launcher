@@ -115,6 +115,12 @@ async function ask(value, model, keepAlive, { language = 'en', fetchImpl = fetch
 
 // What the running world wrote in mind.json (contract of IA MIND, 01/12): the figures, and its log. logMode 0 nothing,
 // 1 full (player, line), 2 the answers only (the default planned for 3.5); absent: a 3.4 module (log only when full).
+// The filter's refusals by reason ("interdit", "repete", "length"...: counts, never texts), the biggest first, 12 at most.
+function filtersOf(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+  return Object.entries(value).filter(([key, count]) => /^[a-z_]{1,16}$/.test(key) && Number(count) > 0)
+    .map(([reason, count]) => ({ reason, count: Number(count) })).sort((a, b) => b.count - a.count).slice(0, 12);
+}
 function liveOf(data) {
   const n = value => Number(value) || 0;
   const s = (value, max) => String(value ?? '').slice(0, max);
@@ -126,7 +132,7 @@ function liveOf(data) {
   return {
     reachable: data.reachable === true, lastError: s(data.lastError, 300), model: s(data.model, 120), answers: n(data.answers),
     url: s(data.url, 300), enable: data.enable === true, pingMs: n(data.pingMs), p50: n(data.p50), p95: n(data.p95), queued: n(data.queued),
-    fallback: { timeout: n(fallback.timeout), http: n(fallback.http), filter: n(fallback.filter), queue: n(fallback.queue) },
+    fallback: { timeout: n(fallback.timeout), http: n(fallback.http), filter: n(fallback.filter), queue: n(fallback.queue), filters: filtersOf(fallback.filters) },
     logMode: data.logMode === undefined ? null : n(data.logMode), log,
   };
 }
