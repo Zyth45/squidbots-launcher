@@ -51,8 +51,10 @@ function createLauncherUpdates(app, { feedUrl, key, fetchImpl, retryDelay = 2000
   };
 
   // launcher.json, signed: the version and SHA-512 of the only installer the launcher accepts.
-  async function readSigned() {
+  // fresh: an address past the caches (a host can hand out the previous launcher.json with its own valid signature).
+  async function readSigned(fresh = false) {
     const url = new URL('launcher.json', feedUrl.endsWith('/') ? feedUrl : `${feedUrl}/`);
+    if (fresh) url.searchParams.set('fresh', String(Date.now()));
     const result = await fetchSigned(url, { key: trustKey, fetchImpl, signal: AbortSignal.timeout(20000), maxBytes: 64 * 1024, redirect: 'follow' });
     const data = result.data;
     if (typeof data?.version !== 'string' || !/^[A-Za-z0-9+/]{86}==$/.test(data.sha512 || '')) throw new Error('launcher.json is malformed.');
@@ -79,7 +81,7 @@ function createLauncherUpdates(app, { feedUrl, key, fetchImpl, retryDelay = 2000
       // twice, 20 s apart, before refusing the installer.
       (async () => {
         for (let attempt = 0; attempt < 3; attempt++) {
-          if (attempt) { await new Promise(resolve => setTimeout(resolve, retryDelay)); await readSigned().catch(() => {}); }
+          if (attempt) { await new Promise(resolve => setTimeout(resolve, retryDelay)); await readSigned(true).catch(() => {}); }
           if (await matchesSignature(info)) return true;
         }
         return false;
@@ -88,7 +90,13 @@ function createLauncherUpdates(app, { feedUrl, key, fetchImpl, retryDelay = 2000
           downloaded = null;
           // What was compared, so a refusal can be explained (02/12: one refusal on the real feed left no trace).
           (async () => log(`Launcher update refused: installer ${info?.version} ${info?.downloadedFile ? await sha512(info.downloadedFile).catch(error => `(${error.message})`) : '(no file)'}, launcher.json ${signed ? `${signed.version} ${signed.sha512}` : '(not read)'}`))().catch(() => {});
-          set('error', 'The new launcher does not match its signature. It was not installed.');
+          // Nothing is installed. Reproduced on 02/12: a launcher.json one release behind latest.yml (a host
+          // still handing out the previous one) gives exactly this; so a neutral note and a check again later,
+          // like a host that does not answer, rather than a red error the player cannot do anything about.
+          set('unavailable', UNAVAILABLE, { detail: 'The new launcher does not match launcher.json yet. It was not installed.' });
+          clearTimeout(later);
+          later = setTimeout(() => { later = null; api.check().catch(() => {}); }, retryLater);
+          later.unref?.();
           return;
         }
         downloaded = info;
