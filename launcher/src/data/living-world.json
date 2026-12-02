@@ -1298,7 +1298,7 @@
    "type": "int",
    "default": 52,
    "min": 0,
-   "max": 100,
+   "max": 300,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
     "values": [
@@ -1326,7 +1326,7 @@
    "type": "int",
    "default": 61,
    "min": 0,
-   "max": 100,
+   "max": 300,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
     "values": [
@@ -1941,17 +1941,17 @@
     "zh": "机器人用荣誉购买 PvP 装备"
    },
    "help": {
-    "en": "Only a piece that improves its gear, from a vendor in the world that sells it for honor. With the honor of simulated battlegrounds and, since CoA Bots 3.4.2, of real ones too, even with simulated battlegrounds off.",
-    "fr": "Seulement une pièce qui améliore son équipement, chez un vendeur du monde qui la vend contre de l'honneur. Avec l'honneur des champs de bataille simulés et, depuis CoA Bots 3.4.2, aussi celui des vrais, même avec les champs de bataille simulés coupés.",
-    "ru": "Только предмет, улучшающий снаряжение, у торговца в мире, продающего его за честь. За честь из симулированных полей боя, а с CoA Bots 3.4.2 и из настоящих, даже если симулированные поля боя выключены.",
-    "zh": "只购买能提升装备的部件，且来自世界中以荣誉出售的商人。使用模拟战场的荣誉；自 CoA Bots 3.4.2 起也使用真实战场的荣誉，即使模拟战场已关闭。"
+    "en": "Only a piece that improves its gear, from a vendor in the world that sells it for honor. Since CoA Bots 3.4.2, with the honor of real battlegrounds too, even with simulated battlegrounds off: when a bot leaves one, and in rounds.",
+    "fr": "Seulement une pièce qui améliore son équipement, chez un vendeur du monde qui la vend contre de l'honneur. Depuis CoA Bots 3.4.2, aussi avec l'honneur des vrais champs de bataille, même avec les champs de bataille simulés coupés : quand un bot en sort, et par tournées.",
+    "ru": "Только предмет, улучшающий снаряжение, у торговца в мире, продающего его за честь. С CoA Bots 3.4.2 также за честь из настоящих полей боя, даже если симулированные выключены: когда бот выходит с поля боя и во время регулярных закупок.",
+    "zh": "只购买能提升装备的部件，且来自世界中以荣誉出售的商人。自 CoA Bots 3.4.2 起也使用真实战场的荣誉，即使模拟战场已关闭：机器人离开战场时，以及定期采购时。"
    }
   },
   {
    "file": "playerbots.conf",
    "group": "lw-pvp",
    "type": "int",
-   "when": "restart",
+   "when": "reload",
    "key": "AiPlayerbot.CoaWorld.BgSim.ShopEveryMinutes",
    "default": 20,
    "min": 0,
@@ -1969,17 +1969,17 @@
     "zh": "荣誉商店：每（分钟）一轮采购"
    },
    "help": {
-    "en": "The honor of real battlegrounds is spent too: random bots with enough honor go shopping. 0: only after a simulated battleground.",
-    "fr": "L'honneur des vrais champs de bataille est dépensé lui aussi : les bots aléatoires qui en ont assez vont faire leurs achats. 0 : seulement après un champ de bataille simulé.",
-    "ru": "Честь из настоящих полей боя тоже тратится: случайные боты, у которых её достаточно, идут за покупками. 0: только после симулированного поля боя.",
-    "zh": "真实战场的荣誉也会被花掉：荣誉足够的随机机器人会去采购。0：仅在模拟战场之后。"
+    "en": "The honor of real battlegrounds is spent too: random bots with enough honor go shopping, even with simulated battlegrounds off. 0: no rounds; bots still shop after a simulated battleground and when they leave a real one.",
+    "fr": "L'honneur des vrais champs de bataille est dépensé lui aussi : les bots aléatoires qui en ont assez vont faire leurs achats, même avec les champs de bataille simulés coupés. 0 : pas de tournée ; les bots achètent encore après un champ de bataille simulé et à la sortie d'un vrai.",
+    "ru": "Честь из настоящих полей боя тоже тратится: случайные боты, у которых её достаточно, идут за покупками, даже если симулированные поля боя выключены. 0: без регулярных закупок; боты всё равно покупают после симулированного поля боя и при выходе с настоящего.",
+    "zh": "真实战场的荣誉也会被花掉：荣誉足够的随机机器人会去采购，即使模拟战场已关闭。0：不做定期采购；机器人在模拟战场之后以及离开真实战场时仍会采购。"
    }
   },
   {
    "file": "playerbots.conf",
    "group": "lw-pvp",
    "type": "int",
-   "when": "restart",
+   "when": "reload",
    "key": "AiPlayerbot.CoaWorld.BgSim.ShopPieces",
    "default": 3,
    "min": 1,
@@ -2007,7 +2007,7 @@
    "file": "playerbots.conf",
    "group": "lw-pvp",
    "type": "int",
-   "when": "restart",
+   "when": "reload",
    "key": "AiPlayerbot.CoaWorld.BgSim.ShopBotsPerTick",
    "default": 4,
    "min": 1,
