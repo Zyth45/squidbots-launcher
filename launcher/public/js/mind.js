@@ -188,7 +188,7 @@ function mindView() {
       <label class="mind-master"><span>${esc(mindEnable() ? t('mind.on', 'On') : t('mind.off', 'Off'))}</span>${moduleSwitch('mind-switch', mindEnable(), false)}</label></div>
     <div class="mind-grid">
       <div class="mind-col">${mindChecklist()}${mindLog()}</div>
-      <div class="mind-col">${mindTry()}${mindShare()}${mindSettings()}${mindHowTo()}</div>
+      <div class="mind-col">${mindTry()}${mindShare()}${mindSettings()}${typeof botLangControl === 'function' ? botLangControl('mind') : ''}${mindHowTo()}</div>
     </div></div>`;
 }
 

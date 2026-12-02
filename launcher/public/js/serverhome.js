@@ -467,6 +467,7 @@ function homeView() {
         ${dash?.available ? `<button class="side-card" data-action="${dash.running ? 'dashboard-open' : 'dashboard-start'}">${icon('chart')}<span><strong>${esc(t('home.dashboard', 'Bots dashboard'))}</strong><small>${esc(dash.running ? t('home.dashboardOpen', 'Running on localhost:{port}: open it', { port: dash.port }) : t('home.dashboardStart', 'Map, bots, stats, chat: start it'))}</small></span>${icon('next')}</button>` : ''}
         ${typeof mindTile === 'function' ? mindTile() : ''}
         <button class="side-card" data-action="network-open">${icon('globe')}<span><strong>${esc(t('net.card', 'Who can join'))}</strong><small>${esc(s.network?.mode === 'open' ? t('net.cardOpen', 'Other PCs: {address}', { address: s.network.address }) : t('net.cardLocal', 'This PC only'))}</small></span>${icon('next')}</button>
+        ${botLangControl('home')}
       </aside>
     </section>
     ${feedNewsRow(false)}
@@ -792,9 +793,75 @@ function launcherBanner() {
   return '';
 }
 
+// ---------------------------------------------------------------- Bots' language (user, 02/12)
+// One choice next to « Who can join »: AiPlayerbot.BotTextLocale of the main realm, the key the dashboard offers too
+// (contract 3.4.2). IA MIND+ and the message banks follow it from CoA Bots 3.4.2; before, or without the key, the
+// choice is greyed and nothing is written. Written only when the player changes it, and only this key.
+const BOT_LANG_KEY = 'AiPlayerbot.BotTextLocale';
+const BOT_LANG_CHOICES = ['-1', '0', '2', '6'];
+const BOT_LANG_SINCE = [3, 4, 2];
+function botLangOld(version) {
+  const nums = (/^\d+(?:\.\d+)*/.exec(String(version || '').trim())?.[0] || '0').split('.').map(Number);
+  for (let i = 0; i < 3; i++) if ((nums[i] || 0) !== BOT_LANG_SINCE[i]) return (nums[i] || 0) < BOT_LANG_SINCE[i];
+  return false;
+}
+let botLangLoading = false;
+async function botLangLoad() {
+  if (botLangLoading || !App.state.server?.path) return;
+  botLangLoading = true;
+  try {
+    const conf = await App.api.serverSettings('');
+    App.state.botLang = { setting: (conf?.settings || []).find(item => item.key === BOT_LANG_KEY && item.file === 'playerbots.conf') || null };
+  } catch { App.state.botLang = { setting: null }; }
+  finally { botLangLoading = false; }
+  if (['home', 'mind'].includes(App.state.tab)) App.render();
+}
+// '' while not known; else { off, reason, value, options: [[value, label]] }.
+function botLangModel() {
+  const info = App.state.server, s = App.state.botLang;
+  if (!info?.bots?.installed || !s) return null;
+  const setting = s.setting;
+  const off = botLangOld(info.bots.version) || !setting;
+  const value = setting ? String(setting.value).trim() : '-1';
+  const label = v => { const choice = (setting?.choices || []).find(item => String(item.value) === v); return choice ? loc(choice.label) : v; };
+  // A value set elsewhere (German, Russian…) stays shown as it is: never changed by just opening the page.
+  const values = BOT_LANG_CHOICES.includes(value) ? BOT_LANG_CHOICES : [...BOT_LANG_CHOICES, value];
+  return { off, value, options: values.map(v => [v, label(v)]), reason: off ? t('botLang.needs', 'Comes with CoA Bots 3.4.2: update the bots to choose it here.') : '' };
+}
+function botLangSelect(m) {
+  return `<select class="bot-lang-select" data-bot-lang aria-label="${esc(t('botLang.title', 'Bots\' language'))}" ${m.off ? 'disabled' : ''}>${m.options.map(([v, l]) => `<option value="${esc(v)}" ${v === m.value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+}
+// where: 'home' (a side card) or 'mind' (a panel of the IA MIND+ page).
+function botLangControl(where = 'home') {
+  if (!App.state.botLang) botLangLoad();
+  const m = botLangModel();
+  if (!m) return '';
+  const hint = m.off ? m.reason : t('botLang.hint', 'IA MIND+ and the bots\' chat lines.');
+  if (where === 'mind') return `<section class="panel bot-lang-panel${m.off ? ' off' : ''}"><header><h2>${icon('globe')}${esc(t('botLang.title', 'Bots\' language'))}</h2></header><p class="muted small">${esc(m.off ? m.reason : t('botLang.mindHint', 'The language the bots answer in by default. An order in the game (« speak english ») or the flag of an alt in the dashboard comes first.'))}</p>${botLangSelect(m)}</section>`;
+  return `<div class="side-card bot-lang${m.off ? ' off' : ''}">${icon('chat')}<span><strong>${esc(t('botLang.title', 'Bots\' language'))}</strong><small title="${esc(hint)}">${esc(hint)}</small></span>${botLangSelect(m)}</div>`;
+}
+async function botLangSave(value) {
+  const s = App.state.botLang, m = botLangModel();
+  if (!s?.setting || !m || m.off || !/^-?\d{1,2}$/.test(value) || value === m.value) return;
+  await App.api.saveServerSettings([{ file: 'playerbots.conf', key: BOT_LANG_KEY, value, kind: s.setting.kind }], '');
+  s.setting.value = value;
+  if (App.state.conf && !App.state.conf.error && confRealm() === '') for (const setting of App.state.conf.settings || []) if (setting.key === BOT_LANG_KEY) setting.value = value;
+  if (worldRunning(App.state.server)) {
+    await App.api.consoleRun('reload config', '')
+      .then(() => toast(t('conf.reloaded', 'Applied at once: the server read its settings again.'), 'success'))
+      .catch(() => toast(t('conf.reloadFailed', 'The server did not answer: these settings apply at its next start.'), 'info'));
+  } else toast(t('net.saved', 'Saved: the server uses it at its next start.'), 'success');
+  App.render();
+}
+document.addEventListener('change', event => {
+  const select = event.target.closest?.('[data-bot-lang]');
+  if (select) guard(() => botLangSave(select.value));
+});
+
 App.pages.home = {
   render: homeView,
   mount() {
+    if (App.state.server?.path) botLangLoad();
     if (!App.state.server) App.api.serverInfo().then(info => { App.state.server = info; App.refresh('home'); }).catch(() => {});
     if (!App.state.dashboard) refreshDashboard();
     if (!App.state.network && App.state.server?.path) App.api.networkInfo().then(data => { App.state.network = data.network; if (App.state.tab === 'home') App.render(); }).catch(() => {});
