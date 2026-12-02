@@ -569,6 +569,7 @@
   "net.address": "Adresse donnée aux joueurs",
   "net.addressHint": "Maison : l'IP de ce PC. Internet : votre IP publique, ports {auth} et {world} redirigés vers ce PC.",
   "net.card": "Qui peut rejoindre",
+  "botLang.game": "La langue du jeu de chaque joueur",
   "botLang.title": "Langue des bots",
   "botLang.hint": "IA MIND+ et les messages des bots.",
   "botLang.mindHint": "La langue dans laquelle les bots répondent par défaut. Un ordre en jeu (« parle anglais ») ou le drapeau d'un alt dans le dashboard passe avant.",

@@ -53,6 +53,7 @@
 .bot-lang-select { flex: none; max-width: 46%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
 .bot-lang-select:disabled { opacity: .55; cursor: not-allowed; }
 .side-card.bot-lang.off > .icon:first-child { color: var(--muted); }
+.side-card.bot-lang.off small { white-space: normal; }
 .bot-lang-panel .bot-lang-select { max-width: 100%; min-width: 260px; }
 .side-card .dot { position: static; }
 

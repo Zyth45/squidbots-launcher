@@ -64,18 +64,25 @@ test('bots language: greyed with a line before CoA Bots 3.4.2 or without the key
     assert.match(html, /bot-lang off/);
     assert.match(html, /disabled/);
     assert.match(html, /Comes with CoA Bots 3\.4\.2/);
+    // The names show even without the key (02/12 capture: it gave -1, 0, 2, 6).
+    assert.match(html, /<option value="-1"[^>]*>The language of each player's game<\/option><option value="0"[^>]*>English<\/option><option value="2"[^>]*>(French|Français)<\/option><option value="6"[^>]*>(Spanish|Español)</);
     await context.botLangSave('2');
     assert.deepEqual(calls.filter(c => c[0] !== 'read'), [], JSON.stringify(options));
   }
 });
 
-test('bots language: a value set elsewhere stays shown and untouched; the same value writes nothing', async () => {
+test('bots language: a value set elsewhere (3, 8) stays shown and untouched; the same value writes nothing', async () => {
+  for (const [value, name] of [['3', 'German'], ['8', 'Russian']]) {
+    const { context, calls } = world({ value });
+    await context.botLangLoad();
+    const html = context.botLangControl('home');
+    assert.match(html, new RegExp(`<option value="${value}" selected>${name}`));
+    assert.doesNotMatch(html, /disabled/);
+    await context.botLangSave(value);
+    assert.deepEqual(calls.filter(c => c[0] !== 'read'), [], value);
+  }
   const { context, calls } = world({ value: '3' });
   await context.botLangLoad();
-  const html = context.botLangControl('home');
-  assert.match(html, /<option value="3" selected>German/);
-  await context.botLangSave('3');
-  assert.deepEqual(calls.filter(c => c[0] !== 'read'), []);
   await context.botLangSave('5; drop');
   assert.deepEqual(calls.filter(c => c[0] !== 'read'), []);
 });

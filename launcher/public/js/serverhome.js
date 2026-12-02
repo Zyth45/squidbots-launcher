@@ -823,7 +823,9 @@ function botLangModel() {
   const setting = s.setting;
   const off = botLangOld(info.bots.version) || !setting;
   const value = setting ? String(setting.value).trim() : '-1';
-  const label = v => { const choice = (setting?.choices || []).find(item => String(item.value) === v); return choice ? loc(choice.label) : v; };
+  // Without the key (a server before 3.4.2), the names still show in the greyed choice.
+  const fallback = { '-1': t('botLang.game', 'The language of each player\'s game'), 0: 'English', 2: 'Français', 6: 'Español' };
+  const label = v => { const choice = (setting?.choices || []).find(item => String(item.value) === v); return choice ? loc(choice.label) : fallback[v] || v; };
   // A value set elsewhere (German, Russian…) stays shown as it is: never changed by just opening the page.
   const values = BOT_LANG_CHOICES.includes(value) ? BOT_LANG_CHOICES : [...BOT_LANG_CHOICES, value];
   return { off, value, options: values.map(v => [v, label(v)]), reason: off ? t('botLang.needs', 'Comes with CoA Bots 3.4.2: update the bots to choose it here.') : '' };
