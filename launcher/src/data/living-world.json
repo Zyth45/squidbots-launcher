@@ -1294,6 +1294,62 @@
    "file": "playerbots.conf",
    "when": "reload",
    "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.HeroicMinItemLevel",
+   "type": "int",
+   "default": 52,
+   "min": 0,
+   "max": 100,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "label": {
+    "en": "Bot dungeons in heroic from this item level",
+    "fr": "Donjons des bots en héroïque à partir de ce niveau d'objet",
+    "ru": "Подземелья ботов в героическом режиме с этого уровня предметов",
+    "zh": "机器人副本从此物品等级起为英雄难度"
+   },
+   "help": {
+    "en": "A group of five level 60 bots goes heroic when its worst geared member wears this mean item level (15 pieces, an empty slot counts 0): the heroic loot of the bosses, a run 25 % longer. 0: never.",
+    "fr": "Un groupe de cinq bots de niveau 60 passe en héroïque quand son membre le moins bien équipé porte ce niveau d'objet moyen (15 pièces, un emplacement vide compte 0) : le butin héroïque des boss, une sortie 25 % plus longue. 0 : jamais.",
+    "ru": "Группа из пяти ботов 60 уровня идёт в героический режим, когда хуже всех одетый участник носит этот средний уровень предметов (15 предметов, пустой слот считается за 0): героическая добыча боссов, поход на 25 % дольше. 0: никогда.",
+    "zh": "五个 60 级机器人的队伍中，装备最差的成员平均物品等级达到此值（15 件，空位按 0 计）时进入英雄难度：首领的英雄战利品，耗时多 25%。0：从不。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.MythicMinItemLevel",
+   "type": "int",
+   "default": 61,
+   "min": 0,
+   "max": 100,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "label": {
+    "en": "Bot dungeons in mythic from this item level",
+    "fr": "Donjons des bots en mythique à partir de ce niveau d'objet",
+    "ru": "Подземелья ботов в мифическом режиме с этого уровня предметов",
+    "zh": "机器人副本从此物品等级起为史诗难度"
+   },
+   "help": {
+    "en": "The same rule for mythic: the mythic loot of the bosses, a run 50 % longer. 0: never.",
+    "fr": "La même règle pour le mythique : le butin mythique des boss, une sortie 50 % plus longue. 0 : jamais.",
+    "ru": "То же правило для мифического режима: мифическая добыча боссов, поход на 50 % дольше. 0: никогда.",
+    "zh": "史诗难度同理：首领的史诗战利品，耗时多 50%。0：从不。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
    "key": "AiPlayerbot.CoaWorld.Recovery.Enable",
    "type": "bool",
    "default": 1,
@@ -1878,12 +1934,6 @@
    "type": "bool",
    "default": 1,
    "when": "restart",
-   "idleWhen": {
-    "key": "AiPlayerbot.CoaWorld.BgSim.Enable",
-    "values": [
-     0
-    ]
-   },
    "label": {
     "en": "Bots buy PvP pieces with their honor",
     "fr": "Les bots achètent des pièces JcJ avec leur honneur",
@@ -1891,10 +1941,94 @@
     "zh": "机器人用荣誉购买 PvP 装备"
    },
    "help": {
-    "en": "Only a piece that improves its gear, from a vendor in the world that sells it for honor.",
-    "fr": "Seulement une pièce qui améliore son équipement, chez un vendeur du monde qui la vend contre de l'honneur.",
-    "ru": "Только предмет, улучшающий снаряжение, у торговца в мире, продающего его за честь.",
-    "zh": "只购买能提升装备的部件，且来自世界中以荣誉出售的商人。"
+    "en": "Only a piece that improves its gear, from a vendor in the world that sells it for honor. With the honor of simulated battlegrounds and, since CoA Bots 3.4.2, of real ones too, even with simulated battlegrounds off.",
+    "fr": "Seulement une pièce qui améliore son équipement, chez un vendeur du monde qui la vend contre de l'honneur. Avec l'honneur des champs de bataille simulés et, depuis CoA Bots 3.4.2, aussi celui des vrais, même avec les champs de bataille simulés coupés.",
+    "ru": "Только предмет, улучшающий снаряжение, у торговца в мире, продающего его за честь. За честь из симулированных полей боя, а с CoA Bots 3.4.2 и из настоящих, даже если симулированные поля боя выключены.",
+    "zh": "只购买能提升装备的部件，且来自世界中以荣誉出售的商人。使用模拟战场的荣誉；自 CoA Bots 3.4.2 起也使用真实战场的荣誉，即使模拟战场已关闭。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "type": "int",
+   "when": "restart",
+   "key": "AiPlayerbot.CoaWorld.BgSim.ShopEveryMinutes",
+   "default": 20,
+   "min": 0,
+   "max": 1440,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.Shop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Honor shop: a round of purchases every (minutes)",
+    "fr": "Boutique d'honneur : une tournée d'achats toutes les (minutes)",
+    "ru": "Магазин чести: закупки каждые (минут)",
+    "zh": "荣誉商店：每（分钟）一轮采购"
+   },
+   "help": {
+    "en": "The honor of real battlegrounds is spent too: random bots with enough honor go shopping. 0: only after a simulated battleground.",
+    "fr": "L'honneur des vrais champs de bataille est dépensé lui aussi : les bots aléatoires qui en ont assez vont faire leurs achats. 0 : seulement après un champ de bataille simulé.",
+    "ru": "Честь из настоящих полей боя тоже тратится: случайные боты, у которых её достаточно, идут за покупками. 0: только после симулированного поля боя.",
+    "zh": "真实战场的荣誉也会被花掉：荣誉足够的随机机器人会去采购。0：仅在模拟战场之后。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "type": "int",
+   "when": "restart",
+   "key": "AiPlayerbot.CoaWorld.BgSim.ShopPieces",
+   "default": 3,
+   "min": 1,
+   "max": 17,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.Shop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Honor shop: pieces a bot may buy per visit",
+    "fr": "Boutique d'honneur : pièces qu'un bot peut acheter par visite",
+    "ru": "Магазин чести: предметов за один визит бота",
+    "zh": "荣誉商店：机器人每次最多购买的部件数"
+   },
+   "help": {
+    "en": "The best upgrade first, worn at once.",
+    "fr": "La meilleure amélioration d’abord, portée tout de suite.",
+    "ru": "Сначала лучшее улучшение, надевается сразу.",
+    "zh": "先买提升最大的，买后立即穿上。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "type": "int",
+   "when": "restart",
+   "key": "AiPlayerbot.CoaWorld.BgSim.ShopBotsPerTick",
+   "default": 4,
+   "min": 1,
+   "max": 50,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.Shop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Honor shop: bots that shop every 30 seconds",
+    "fr": "Boutique d'honneur : bots qui font leurs achats toutes les 30 secondes",
+    "ru": "Магазин чести: ботов за покупками каждые 30 секунд",
+    "zh": "荣誉商店：每 30 秒采购的机器人数"
+   },
+   "help": {
+    "en": "Spreads a round over time, so the server does not feel it.",
+    "fr": "Étale une tournée dans le temps, pour que le serveur ne la sente pas.",
+    "ru": "Растягивает закупки во времени, чтобы сервер их не почувствовал.",
+    "zh": "把一轮采购分散开，服务器不会感到负担。"
    }
   },
   {
