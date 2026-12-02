@@ -798,7 +798,7 @@ function launcherBanner() {
 // (contract 3.4.2). IA MIND+ and the message banks follow it from CoA Bots 3.4.2; before, or without the key, the
 // choice is greyed and nothing is written. Written only when the player changes it, and only this key.
 const BOT_LANG_KEY = 'AiPlayerbot.BotTextLocale';
-const BOT_LANG_CHOICES = ['-1', '0', '2', '6'];
+const BOT_LANG_CHOICES = ['0', '2', '6'];
 const BOT_LANG_SINCE = [3, 4, 2];
 function botLangOld(version) {
   const nums = (/^\d+(?:\.\d+)*/.exec(String(version || '').trim())?.[0] || '0').split('.').map(Number);
@@ -816,35 +816,48 @@ async function botLangLoad() {
   finally { botLangLoading = false; }
   if (['home', 'mind'].includes(App.state.tab)) App.render();
 }
-// '' while not known; else { off, reason, value, options: [[value, label]] }.
+// Flags drawn here (simple SVG, no licensed pack). English: the Union Jack, simplified (the user, 02/12).
+const BOT_LANG_FLAGS = {
+  0: '<svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>',
+  2: '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>',
+  6: '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>',
+};
+const BOT_LANG_NAMES = { 0: 'English', 2: 'Français', 6: 'Español' };
+// null while not known; else { off, reason, value, active, other }.
+// The game client is English only (user, 02/12): -1 (each player's game language) works as English, so English shows
+// as chosen; the file keeps -1 until the player clicks a flag. Another value (3 German, 8 Russian…) stays as it is,
+// no flag chosen, named on a small line.
 function botLangModel() {
   const info = App.state.server, s = App.state.botLang;
   if (!info?.bots?.installed || !s) return null;
   const setting = s.setting;
   const off = botLangOld(info.bots.version) || !setting;
-  const value = setting ? String(setting.value).trim() : '-1';
-  // Without the key (a server before 3.4.2), the names still show in the greyed choice.
-  const fallback = { '-1': t('botLang.game', 'The language of each player\'s game'), 0: 'English', 2: 'Français', 6: 'Español' };
-  const label = v => { const choice = (setting?.choices || []).find(item => String(item.value) === v); return choice ? loc(choice.label) : fallback[v] || v; };
-  // A value set elsewhere (German, Russian…) stays shown as it is: never changed by just opening the page.
-  const values = BOT_LANG_CHOICES.includes(value) ? BOT_LANG_CHOICES : [...BOT_LANG_CHOICES, value];
-  return { off, value, options: values.map(v => [v, label(v)]), reason: off ? t('botLang.needs', 'Comes with CoA Bots 3.4.2: update the bots to choose it here.') : '' };
+  const value = setting ? String(setting.value).trim() : '0';
+  const active = value === '-1' ? '0' : BOT_LANG_CHOICES.includes(value) ? value : '';
+  const choice = (setting?.choices || []).find(item => String(item.value) === value);
+  const other = active ? '' : (choice ? loc(choice.label) : value);
+  return { off, value, active, other, reason: off ? t('botLang.needs', 'Comes with CoA Bots 3.4.2: update the bots to choose it here.') : '' };
 }
-function botLangSelect(m) {
-  return `<select class="bot-lang-select" data-bot-lang aria-label="${esc(t('botLang.title', 'Bots\' language'))}" ${m.off ? 'disabled' : ''}>${m.options.map(([v, l]) => `<option value="${esc(v)}" ${v === m.value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+function botLangFlags(m) {
+  const buttons = BOT_LANG_CHOICES.map(v => `<button class="flag-btn${v === m.active ? ' active' : ''}" data-action="bot-lang" data-value="${v}" aria-pressed="${v === m.active}" ${m.off ? 'disabled' : ''}>${BOT_LANG_FLAGS[v]}<span>${BOT_LANG_NAMES[v]}</span></button>`).join('');
+  const other = m.other ? `<small class="bot-lang-other">${esc(t('botLang.other', 'Set elsewhere: {name}. Kept as it is until you choose a flag.', { name: m.other }))}</small>` : '';
+  return `<div class="bot-lang-flags" role="group" aria-label="${esc(t('botLang.title', 'Bots\' language'))}">${buttons}</div>${other}`;
 }
 // where: 'home' (a side card) or 'mind' (a panel of the IA MIND+ page).
 function botLangControl(where = 'home') {
   if (!App.state.botLang) botLangLoad();
   const m = botLangModel();
   if (!m) return '';
-  const hint = m.off ? m.reason : t('botLang.hint', 'IA MIND+ and the bots\' chat lines.');
-  if (where === 'mind') return `<section class="panel bot-lang-panel${m.off ? ' off' : ''}"><header><h2>${icon('globe')}${esc(t('botLang.title', 'Bots\' language'))}</h2></header><p class="muted small">${esc(m.off ? m.reason : t('botLang.mindHint', 'The language the bots answer in by default. An order in the game (« speak english ») or the flag of an alt in the dashboard comes first.'))}</p>${botLangSelect(m)}</section>`;
-  return `<div class="side-card bot-lang${m.off ? ' off' : ''}">${icon('chat')}<span><strong>${esc(t('botLang.title', 'Bots\' language'))}</strong><small title="${esc(hint)}">${esc(hint)}</small></span>${botLangSelect(m)}</div>`;
+  const hint = m.off ? m.reason : t('botLang.everywhere', 'The bots speak this language everywhere. If a player writes to them in another language, they answer in theirs.');
+  if (where === 'mind') return `<section class="panel bot-lang-panel${m.off ? ' off' : ''}"><header><h2>${icon('globe')}${esc(t('botLang.title', 'Bots\' language'))}</h2></header><p class="muted small">${esc(hint)}</p>${botLangFlags(m)}${m.off ? '' : `<p class="muted small">${esc(t('botLang.mindHint', 'The language the bots answer in by default. An order in the game (« speak english ») or the flag of an alt in the dashboard comes first.'))}</p>`}</section>`;
+  // On the home card, half wide: two short lines at most; the whole sentence in its tooltip and on the IA MIND+ page.
+  const short = m.off ? m.reason : t('botLang.short', 'Everywhere. To a player who writes in another language, they answer in theirs.');
+  return `<div class="side-card bot-lang${m.off ? ' off' : ''}">${icon('chat')}<span><strong>${esc(t('botLang.title', 'Bots\' language'))}</strong><small title="${esc(hint)}">${esc(short)}</small></span>${botLangFlags(m)}</div>`;
 }
+// A click on a flag: written only when it changes the file (-1 clicked to English writes 0, the player chose it).
 async function botLangSave(value) {
   const s = App.state.botLang, m = botLangModel();
-  if (!s?.setting || !m || m.off || !/^-?\d{1,2}$/.test(value) || value === m.value) return;
+  if (!s?.setting || !m || m.off || !BOT_LANG_CHOICES.includes(value) || value === m.value) return;
   await App.api.saveServerSettings([{ file: 'playerbots.conf', key: BOT_LANG_KEY, value, kind: s.setting.kind }], '');
   s.setting.value = value;
   if (App.state.conf && !App.state.conf.error && confRealm() === '') for (const setting of App.state.conf.settings || []) if (setting.key === BOT_LANG_KEY) setting.value = value;
@@ -855,10 +868,8 @@ async function botLangSave(value) {
   } else toast(t('net.saved', 'Saved: the server uses it at its next start.'), 'success');
   App.render();
 }
-document.addEventListener('change', event => {
-  const select = event.target.closest?.('[data-bot-lang]');
-  if (select) guard(() => botLangSave(select.value));
-});
+// end of the bots' language block
+Object.assign(App.actions, { 'bot-lang': button => guard(() => botLangSave(button.dataset.value), button) });
 
 App.pages.home = {
   render: homeView,
