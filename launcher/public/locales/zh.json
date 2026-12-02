@@ -838,7 +838,7 @@
   "net.addressHint": "局域网：这台电脑的 IP。互联网：你的公网 IP，并将端口 {auth} 和 {world} 转发到这台电脑。",
   "net.card": "谁可以加入",
   "botLang.title": "机器人语言",
-  "botLang.sub": "机器人使用的语言",
+  "botLang.sub": "机器人默认使用的语言",
   "botLang.other": "已在别处设置：{name}。在您选择语言之前保持不变。",
   "botLang.everywhere": "机器人在所有地方都说这种语言。如果玩家用其他语言给它们写信，它们会用玩家的语言回复。",
   "botLang.mindHint": "机器人默认回复所用的语言。游戏内的指令（“speak english”）或仪表盘中小号的旗帜优先。",

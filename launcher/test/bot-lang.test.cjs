@@ -55,7 +55,7 @@ test('bots language: one button with the language in use; its list (English, Fra
   assert.equal(face(html), 'Français');
   assert.match(html, /aria-expanded="false"/);
   assert.deepEqual(menu(html), []);
-  assert.match(html, /<small title="The bots speak this language everywhere[^"]*">The language the bots speak<\/small>/);
+  assert.match(html, /<small title="The bots speak this language everywhere[^"]*">The language bots speak by default<\/small>/);
   assert.doesNotMatch(html, /disabled|each player|Auto/);
   assert.deepEqual(closed.calls, [['read', '']]);
 

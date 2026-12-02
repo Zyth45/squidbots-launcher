@@ -570,7 +570,7 @@
   "net.addressHint": "Maison : l'IP de ce PC. Internet : votre IP publique, ports {auth} et {world} redirigés vers ce PC.",
   "net.card": "Qui peut rejoindre",
   "botLang.title": "Langue des bots",
-  "botLang.sub": "La langue que parlent les bots",
+  "botLang.sub": "La langue que parlent les bots par défaut",
   "botLang.other": "Réglé ailleurs : {name}. Gardé tel quel tant que vous ne choisissez pas une langue.",
   "botLang.everywhere": "Les bots parlent cette langue partout. Si un joueur leur écrit dans une autre langue, ils lui répondent dans la sienne.",
   "botLang.mindHint": "La langue dans laquelle les bots répondent par défaut. Un ordre en jeu (« parle anglais ») ou le drapeau d'un alt dans le dashboard passe avant.",

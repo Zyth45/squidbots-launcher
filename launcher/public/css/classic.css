@@ -68,7 +68,7 @@
 .lang-option > .icon { width: 16px; height: 16px; color: var(--gold); }
 .bot-lang-other { flex: 1 1 100%; color: var(--muted); font-size: 12px; white-space: normal !important; }
 .side-card.bot-lang.off > .icon:first-child { color: var(--muted); }
-.side-card.bot-lang.off small { white-space: normal; }
+.side-card.bot-lang small { white-space: normal; }
 .bot-lang-panel .lang-pick-wrap { margin: 4px 0 8px; }
 .bot-lang-panel { position: relative; z-index: 3; }
 .lang-pick > .icon:first-child { color: var(--muted); }

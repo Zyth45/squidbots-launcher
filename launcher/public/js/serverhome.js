@@ -856,7 +856,7 @@ function botLangControl(where = 'home') {
   if (!m) return '';
   const hint = m.off ? m.reason : t('botLang.everywhere', 'The bots speak this language everywhere. If a player writes to them in another language, they answer in theirs.');
   if (where === 'mind') return `<section class="panel bot-lang-panel${m.off ? ' off' : ''}"><header><h2>${icon('globe')}${esc(t('botLang.title', 'Bots\' language'))}</h2></header><p class="muted small">${esc(hint)}</p>${botLangPicker(m, 'mind')}${m.off ? '' : `<p class="muted small">${esc(t('botLang.mindHint', 'The language the bots answer in by default. An order in the game (« speak english ») or the flag of an alt in the dashboard comes first.'))}</p>`}</section>`;
-  const sub = m.off ? m.reason : t('botLang.sub', 'The language the bots speak');
+  const sub = m.off ? m.reason : t('botLang.sub', 'The language bots speak by default');
   return `<div class="side-card bot-lang${m.off ? ' off' : ''}">${icon('chat')}<span><strong>${esc(t('botLang.title', 'Bots\' language'))}</strong><small title="${esc(hint)}">${esc(sub)}</small></span>${botLangPicker(m, 'home')}</div>`;
 }
 // A language picked: written only when it changes the file (-1 picked as English writes 0, the player chose it).
