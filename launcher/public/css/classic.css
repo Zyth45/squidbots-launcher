@@ -50,7 +50,8 @@
 .side-card:hover, .classic-side .realm-badge:hover { border-color: rgba(240, 138, 60, .6); }
 .side-card.discord > .icon:first-child { color: #8f9cff; }
 /* Bots' language (02/12): a choice in the card itself; greyed before CoA Bots 3.4.2. */
-.bot-lang-select { flex: none; max-width: 46%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
+.side-card.bot-lang { flex-wrap: wrap; row-gap: 8px; }
+.bot-lang-select { flex: 1 1 100%; max-width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
 .bot-lang-select:disabled { opacity: .55; cursor: not-allowed; }
 .side-card.bot-lang.off > .icon:first-child { color: var(--muted); }
 .side-card.bot-lang.off small { white-space: normal; }

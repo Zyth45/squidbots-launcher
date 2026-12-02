@@ -89,7 +89,7 @@ function mindChecklist() {
     `<button class="button ghost small" data-action="mind-copy" data-text="ollama pull ${esc(s.model)}">${icon('copy')}${esc(t('mind.copyPull', 'Copy the command'))}</button>`));
   else steps.push(mindStep('ok', t('mind.stepModel', 'The model is installed'), p.loaded
     ? t('mind.stepLoaded', '{model} · in video memory ({gb} GB) until {time}', { model: p.installedAs, gb: mb(p.loaded.vram || p.loaded.size), time: clock(p.loaded.expiresAt) })
-    : t('mind.stepAsleep', '{model} · asleep: it loads on the first message (normal about {n} minutes after the last conversation)', { model: p.installedAs, n: 2 * (Number(s.keepAlive) || 10) })));
+    : t('mind.stepAsleep', '{model} · asleep: it loads on the first message (normal about {n} minutes after the last conversation)', { model: p.installedAs || s.model, n: 2 * (Number(s.keepAlive) || 10) })));
   // 3. The option is on.
   steps.push(on ? mindStep('ok', t('mind.stepOn', 'IA MIND+ is on'), '')
     : mindStep('bad', t('mind.stepOn', 'IA MIND+ is on'), t('mind.stepOff', 'Off: the bots answer from their message banks.'), `<button class="button small" data-action="mind-switch">${icon('check')}${esc(t('mind.turnOn', 'Turn it on'))}</button>`));
