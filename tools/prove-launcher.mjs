@@ -104,7 +104,9 @@ if (args.previous) {
 const profile = path.join(dir, '..', `${path.basename(dir)}-profile`);
 fs.mkdirSync(profile, { recursive: true });
 const child = spawn(path.join(dir, exe), [`--remote-debugging-port=${port}`, '--remote-debugging-address=127.0.0.1'], { env: { ...process.env, COA_LAUNCHER_PROFILE: profile }, detached: true, stdio: 'ignore' });
-const stop = () => spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+// Its own process only, through its handle (never taskkill /T: a reused parent PID takes unrelated programs with it).
+// Electron's other processes end with it.
+const stop = () => child.kill();
 let home = null;
 for (let i = 0; i < 60 && !home; i++) {
   await new Promise(resolve => setTimeout(resolve, 1000));
