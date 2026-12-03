@@ -15,7 +15,7 @@ test('the « since » table matches the catalog shipped (run scripts/settings-si
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaWorld.ItemEvent.Enable'].added, '0.5.1');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.QuestFollowNotice'].added, '0.5.2');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.InviteFinderLevel'].added, '0.5.2');
-  for (const key of ['BgSim.ShopEveryMinutes', 'BgSim.ShopPieces', 'BgSim.ShopBotsPerTick', 'DungeonSim.HeroicMinItemLevel', 'DungeonSim.MythicMinItemLevel']) assert.equal(TABLE.keys[`playerbots.conf|AiPlayerbot.CoaWorld.${key}`].added, TABLE.next, key);
+  for (const key of ['BgSim.ShopEveryMinutes', 'BgSim.ShopPieces', 'BgSim.ShopBotsPerTick', 'DungeonSim.HeroicMinItemLevel', 'DungeonSim.MythicMinItemLevel', 'DungeonSim.Reputation', 'BgSim.RepShop', 'BgSim.RepShopGoldFloor', 'BgSim.RepShopMaxPercent', 'BgSim.RepShopBotDays', 'BgSim.RepShopPerDay']) assert.equal(TABLE.keys[`playerbots.conf|AiPlayerbot.CoaWorld.${key}`].added, TABLE.next, key);
   assert.deepEqual(TABLE.keys['playerbots.conf|AiPlayerbot.CoaCombat.LootNeedMinUpgradePct']?.defaults?.at(-1)?.slice(1), ['0', '10']);
 });
 

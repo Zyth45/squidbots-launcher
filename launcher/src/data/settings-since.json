@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.5.5",
- "catalog": "6a228a86707c1307",
+ "catalog": "682989798d250458",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1114,6 +1114,9 @@
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.MythicMinItemLevel": {
    "added": "0.5.5"
   },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Reputation": {
+   "added": "0.5.5"
+  },
   "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.ShopEveryMinutes": {
    "added": "0.5.5"
   },
@@ -1121,6 +1124,21 @@
    "added": "0.5.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.ShopBotsPerTick": {
+   "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShop": {
+   "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShopGoldFloor": {
+   "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShopMaxPercent": {
+   "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShopBotDays": {
+   "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShopPerDay": {
    "added": "0.5.5"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {

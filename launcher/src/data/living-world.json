@@ -1350,6 +1350,32 @@
    "file": "playerbots.conf",
    "when": "reload",
    "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.Reputation",
+   "type": "bool",
+   "default": 1,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "label": {
+    "en": "Bot dungeon runs give reputation",
+    "fr": "Les donjons des bots donnent de la réputation",
+    "ru": "Подземелья ботов дают репутацию",
+    "zh": "机器人副本给予声望"
+   },
+   "help": {
+    "en": "The bots of a run get the reputation its bosses give on kill, as a player would: the Argent Dawn of Stratholme and Scholomance, on the way to the reputation vendors' epics. Bosses only.",
+    "fr": "Les bots d'une sortie reçoivent la réputation que ses boss donnent à leur mort, comme un joueur : l'Aube d'argent de Stratholme et de Scholomance, sur le chemin des épiques des vendeurs de réputation. Les boss seulement.",
+    "ru": "Боты в походе получают репутацию, которую дают его боссы при убийстве, как игрок: Серебряный Рассвет в Стратхольме и Некроситете, на пути к эпическим предметам торговцев репутации. Только боссы.",
+    "zh": "副本中的机器人像玩家一样获得首领击杀给予的声望：斯坦索姆和通灵学院的银色黎明，为声望商人的史诗装备做准备。仅限首领。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
    "key": "AiPlayerbot.CoaWorld.Recovery.Enable",
    "type": "bool",
    "default": 1,
@@ -2029,6 +2055,144 @@
     "fr": "Étale une tournée dans le temps, pour que le serveur ne la sente pas.",
     "ru": "Растягивает закупки во времени, чтобы сервер их не почувствовал.",
     "zh": "把一轮采购分散开，服务器不会感到负担。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "when": "reload",
+   "key": "AiPlayerbot.CoaWorld.BgSim.RepShop",
+   "type": "bool",
+   "default": 1,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.Shop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Bots buy reputation epics with their gold",
+    "fr": "Les bots achètent des épiques de réputation avec leur or",
+    "ru": "Боты покупают эпические предметы за репутацию на своё золото",
+    "zh": "机器人用金币购买声望史诗装备"
+   },
+   "help": {
+    "en": "In the same visits as the honor shop: the blues and epics the factions' quartermasters sell for gold at honored or better, at the price a player of that reputation pays. Only an upgrade, for its class, side, level and slot, worn at once. Random bots only.",
+    "fr": "Pendant les mêmes visites que la boutique d'honneur : les bleus et les épiques que les intendants des factions vendent contre de l'or à partir d'Honoré, au prix que paie un joueur de cette réputation. Seulement une amélioration, pour sa classe, son camp, son niveau et son emplacement, portée tout de suite. Bots aléatoires seulement.",
+    "ru": "Во время тех же визитов, что и в магазин чести: синие и эпические предметы, которые интенданты фракций продают за золото от уровня «Уважение», по цене для игрока с такой репутацией. Только улучшение, по классу, стороне, уровню и слоту, надевается сразу. Только случайные боты.",
+    "zh": "与荣誉商店同一次采购中进行：阵营军需官在尊敬及以上声望时以金币出售的蓝装和史诗装备，价格按该声望的玩家计算。仅购买提升装备的部件，符合职业、阵营、等级和部位，买后立即穿上。仅限随机机器人。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "when": "reload",
+   "key": "AiPlayerbot.CoaWorld.BgSim.RepShopGoldFloor",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 100000,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.RepShop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Reputation shop: gold a bot keeps after a purchase",
+    "fr": "Boutique de réputation : or qu'un bot garde après un achat",
+    "ru": "Магазин репутации: золото, которое бот сохраняет после покупки",
+    "zh": "声望商店：购买后机器人保留的金币"
+   },
+   "help": {
+    "en": "In gold pieces. A bot never spends below this.",
+    "fr": "En pièces d'or. Un bot ne descend jamais en dessous.",
+    "ru": "В золотых монетах. Бот никогда не тратит ниже этого.",
+    "zh": "以金币计。机器人的花费不会低于此值。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "when": "reload",
+   "key": "AiPlayerbot.CoaWorld.BgSim.RepShopMaxPercent",
+   "type": "int",
+   "default": 50,
+   "min": 1,
+   "max": 100,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.RepShop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Reputation shop: most of its gold for one piece (%)",
+    "fr": "Boutique de réputation : part de son or au plus pour une pièce (%)",
+    "ru": "Магазин репутации: не больше этой доли золота на один предмет (%)",
+    "zh": "声望商店：单件最多花费金币的比例（%）"
+   },
+   "help": {
+    "en": "A piece costing more than this share of the bot’s gold waits.",
+    "fr": "Une pièce qui coûte plus que cette part de l'or du bot attend.",
+    "ru": "Предмет дороже этой доли золота бота откладывается.",
+    "zh": "价格超过机器人金币此比例的部件暂不购买。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "when": "reload",
+   "key": "AiPlayerbot.CoaWorld.BgSim.RepShopBotDays",
+   "type": "int",
+   "default": 7,
+   "min": 0,
+   "max": 365,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.RepShop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Reputation shop: one piece per bot every (days)",
+    "fr": "Boutique de réputation : une pièce par bot tous les (jours)",
+    "ru": "Магазин репутации: один предмет на бота раз в (дней)",
+    "zh": "声望商店：每个机器人每（天）一件"
+   },
+   "help": {
+    "en": "0: no wait between two pieces of the same bot; the limit per day still holds.",
+    "fr": "0 : pas d'attente entre deux pièces d'un même bot ; la limite par jour reste.",
+    "ru": "0: без ожидания между покупками одного бота; дневной предел остаётся.",
+    "zh": "0：同一机器人两次购买之间无需等待；每日上限仍然有效。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "group": "lw-pvp",
+   "when": "reload",
+   "key": "AiPlayerbot.CoaWorld.BgSim.RepShopPerDay",
+   "type": "int",
+   "default": 20,
+   "min": 0,
+   "max": 1000,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.RepShop",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Reputation shop: pieces a day, all bots together",
+    "fr": "Boutique de réputation : pièces par jour, tous les bots ensemble",
+    "ru": "Магазин репутации: предметов в день, все боты вместе",
+    "zh": "声望商店：所有机器人每天合计购买件数"
+   },
+   "help": {
+    "en": "0: none.",
+    "fr": "0 : aucune.",
+    "ru": "0: ни одного.",
+    "zh": "0：不购买。"
    }
   },
   {
@@ -6973,6 +7137,7 @@
     "AiPlayerbot.CoaCombat.PullGuardSight.Enable": 1,
     "AiPlayerbot.CoaLive.Sessions.Enable": 0,
     "AiPlayerbot.CoaWorld.DungeonSim.Enable": 1,
+    "AiPlayerbot.CoaWorld.DungeonSim.Reputation": 1,
     "AiPlayerbot.CoaWorld.Recovery.Enable": 1,
     "AiPlayerbot.CoaWorld.Travel.Enable": 1,
     "AiPlayerbot.CoaWorld.Travel.Hearthstone": 1,
@@ -7022,6 +7187,7 @@
     "AiPlayerbot.CoaWorld.Events.Addon": 1,
     "AiPlayerbot.CoaWorld.BgSim.ReplaceAutoJoin": 0,
     "AiPlayerbot.CoaWorld.BgSim.Shop": 1,
+    "AiPlayerbot.CoaWorld.BgSim.RepShop": 1,
     "AiPlayerbot.CoaWorld.BgSim.Announce": 1,
     "AiPlayerbot.CoaWorld.Guilds.Charters": 1,
     "AiPlayerbot.CoaWorld.Guilds.PlayerGuildOnline": 1,
