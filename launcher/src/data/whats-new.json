@@ -1,5 +1,36 @@
 [
     {
+        "version": "0.5.5",
+        "title": {
+            "en": "The bots' language in one click",
+            "fr": "La langue des bots en un clic",
+            "ru": "Язык ботов в один щелчок",
+            "zh": "一键设置机器人语言"
+        },
+        "items": {
+            "en": [
+                "A « Bots' language » button next to « Who can join »: English, Français or Español, the language bots speak by default, the IA MIND+ bots included. It comes with CoA Bots 3.4.2; nothing is written until you pick one.",
+                "The new CoA Bots 3.4.2 settings in Living world: bots spend the honor of real battlegrounds on PvP pieces, buy the reputation epics with their gold, run their dungeons in heroic or mythic once well geared, and earn reputation there.",
+                "Launcher updates: a launcher.json not yet in step with the installer is read again past the cache, then tried again later, instead of refusing the update."
+            ],
+            "fr": [
+                "Un bouton « Langue des bots » à côté de « Qui peut rejoindre » : English, Français ou Español, la langue que parlent les bots par défaut, bots IA MIND+ compris. Il arrive avec CoA Bots 3.4.2 ; rien n'est écrit tant que vous n'en choisissez pas une.",
+                "Les nouveaux réglages de CoA Bots 3.4.2 dans Monde vivant : les bots dépensent l'honneur des vrais champs de bataille en pièces JcJ, achètent les épiques de réputation avec leur or, font leurs donjons en héroïque ou en mythique une fois bien équipés, et y gagnent de la réputation.",
+                "Mises à jour du launcher : un launcher.json pas encore à jour par rapport à l'installeur est relu sans le cache, puis réessayé plus tard, au lieu de refuser la mise à jour."
+            ],
+            "ru": [
+                "Кнопка «Язык ботов» рядом с «Кто может присоединиться»: English, Français или Español — язык, на котором боты говорят по умолчанию, включая ботов IA MIND+. Появляется с CoA Bots 3.4.2; ничего не записывается, пока вы не выберете язык.",
+                "Новые настройки CoA Bots 3.4.2 в «Живом мире»: боты тратят честь из настоящих полей боя на PvP-предметы, покупают эпические предметы за репутацию на своё золото, проходят подземелья в героическом или мифическом режиме, когда хорошо одеты, и получают там репутацию.",
+                "Обновления лаунчера: launcher.json, ещё не совпадающий с установщиком, перечитывается мимо кэша и проверяется позже, вместо отказа в обновлении."
+            ],
+            "zh": [
+                "“谁可以加入”旁新增“机器人语言”按钮：English、Français 或 Español，即机器人默认使用的语言，包括 IA MIND+ 机器人。随 CoA Bots 3.4.2 提供；在您选择之前不会写入任何内容。",
+                "“鲜活世界”中的 CoA Bots 3.4.2 新设置：机器人用真实战场的荣誉购买 PvP 装备，用金币购买声望史诗装备，装备足够好时以英雄或史诗难度进行副本，并在副本中获得声望。",
+                "启动器更新：与安装程序尚未同步的 launcher.json 会绕过缓存重新读取，并稍后重试，而不是拒绝更新。"
+            ]
+        }
+    },
+    {
         "version": "0.5.4",
         "title": {
             "en": "IA MIND+ gets its own page",
