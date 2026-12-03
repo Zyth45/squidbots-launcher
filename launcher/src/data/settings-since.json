@@ -1,6 +1,6 @@
 {
  "from": "0.3.59",
- "next": "0.5.5",
+ "next": "0.5.6",
  "catalog": "682989798d250458",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {

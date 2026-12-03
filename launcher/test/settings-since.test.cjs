@@ -9,13 +9,13 @@ const { sanitize } = require('../src/settings.cjs');
 test('the « since » table matches the catalog shipped (run scripts/settings-since.cjs after a manifest change)', () => {
   assert.equal(TABLE.catalog, since.signature(require('../src/data/server-settings.json'), require('../src/data/living-world.json')));
   // The 3.2 keys of the module came with 0.4.7, the 3.2.2 enchanting keys came with 0.5.0, the 3.3.1 gear history with
-  // 0.5.1, the 3.3.2 quest notice with 0.5.2, the 3.4.2 gear60 keys are new in the next launcher, the 3.1.6 combat defaults changed in 0.4.5.
+  // 0.5.1, the 3.3.2 quest notice with 0.5.2, the 3.4.2 gear60 keys with 0.5.5, the 3.1.6 combat defaults changed in 0.4.5.
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaSelfFound.Rolls'].added, '0.4.7');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaEconomy.EnchantForSelf.PiecesPerStudy'].added, '0.5.0');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaWorld.ItemEvent.Enable'].added, '0.5.1');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.QuestFollowNotice'].added, '0.5.2');
   assert.equal(TABLE.keys['playerbots.conf|AiPlayerbot.CoaLive.InviteFinderLevel'].added, '0.5.2');
-  for (const key of ['BgSim.ShopEveryMinutes', 'BgSim.ShopPieces', 'BgSim.ShopBotsPerTick', 'DungeonSim.HeroicMinItemLevel', 'DungeonSim.MythicMinItemLevel', 'DungeonSim.Reputation', 'BgSim.RepShop', 'BgSim.RepShopGoldFloor', 'BgSim.RepShopMaxPercent', 'BgSim.RepShopBotDays', 'BgSim.RepShopPerDay']) assert.equal(TABLE.keys[`playerbots.conf|AiPlayerbot.CoaWorld.${key}`].added, TABLE.next, key);
+  for (const key of ['BgSim.ShopEveryMinutes', 'BgSim.ShopPieces', 'BgSim.ShopBotsPerTick', 'DungeonSim.HeroicMinItemLevel', 'DungeonSim.MythicMinItemLevel', 'DungeonSim.Reputation', 'BgSim.RepShop', 'BgSim.RepShopGoldFloor', 'BgSim.RepShopMaxPercent', 'BgSim.RepShopBotDays', 'BgSim.RepShopPerDay']) assert.equal(TABLE.keys[`playerbots.conf|AiPlayerbot.CoaWorld.${key}`].added, '0.5.5', key);
   assert.deepEqual(TABLE.keys['playerbots.conf|AiPlayerbot.CoaCombat.LootNeedMinUpgradePct']?.defaults?.at(-1)?.slice(1), ['0', '10']);
 });
 

@@ -808,12 +808,15 @@ let botLangLoading = false;
 async function botLangLoad() {
   if (botLangLoading || !App.state.server?.path) return;
   botLangLoading = true;
+  const before = JSON.stringify(App.state.botLang);
   try {
     const conf = await App.api.serverSettings('');
     App.state.botLang = { setting: (conf?.settings || []).find(item => item.key === BOT_LANG_KEY && item.file === 'playerbots.conf') || null };
   } catch { App.state.botLang = { setting: null }; }
   finally { botLangLoading = false; }
-  if (['home', 'mind'].includes(App.state.tab)) App.render();
+  // Drawn again only when something changed: drawing the home page reads this again (mount). Without this test the page
+  // was redrawn without end and no click got through (0.5.5, 03/12).
+  if (JSON.stringify(App.state.botLang) !== before && ['home', 'mind'].includes(App.state.tab)) App.render();
 }
 // The languages offered, in this order: one line each (code, BotTextLocale value, name, flag). Adding Russian (8) or
 // Chinese (4) later is one more line and its flag; the button and its list take any number of them.

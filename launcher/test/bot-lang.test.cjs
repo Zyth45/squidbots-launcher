@@ -47,6 +47,18 @@ test('bots language: versions before 3.4.2 are old, 3.4.2 and later (and their t
   for (const v of ['3.4.2', '3.4.2-test1', '3.4.10', '3.5', '4.0.0']) assert.equal(context.botLangOld(v), false, v);
 });
 
+test('bots language: the home page is not redrawn without end (0.5.5: no click got through)', async () => {
+  for (const options of [{}, { version: '3.4.1', has: false }]) {
+    const { context } = world(options);
+    let draws = 0;
+    // As App.render does: drawing the page mounts it, and the home page's mount reads the language again.
+    context.App.render = () => { if (++draws < 50) context.botLangLoad(); };
+    context.App.render();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    assert.equal(draws, 2, 'the first drawing, then one when the language is known');
+  }
+});
+
 test('bots language: one button with the language in use; its list (English, Français, Español) only when open', async () => {
   const closed = world({ value: '2' });
   await closed.context.botLangLoad();

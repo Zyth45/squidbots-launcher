@@ -1,5 +1,28 @@
 [
     {
+        "version": "0.5.6",
+        "title": {
+            "en": "The buttons answer again",
+            "fr": "Les boutons répondent à nouveau",
+            "ru": "Кнопки снова работают",
+            "zh": "按钮恢复响应"
+        },
+        "items": {
+            "en": [
+                "Fixed: in 0.5.5, the buttons and tabs of the home page did not react to clicks."
+            ],
+            "fr": [
+                "Corrigé : dans la 0.5.5, les boutons et les onglets de la page d'accueil ne réagissaient pas aux clics."
+            ],
+            "ru": [
+                "Исправлено: в версии 0.5.5 кнопки и вкладки главной страницы не реагировали на щелчки."
+            ],
+            "zh": [
+                "已修复：在 0.5.5 中，主页的按钮和标签页对点击没有反应。"
+            ]
+        }
+    },
+    {
         "version": "0.5.5",
         "title": {
             "en": "The bots' language in one click",
