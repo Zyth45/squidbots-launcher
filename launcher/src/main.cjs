@@ -146,7 +146,7 @@ function serverControl() {
   const services = config.server.services.map(service => ({ ...service, port: ports[service.id] || service.port }));
   const key = `${path.resolve(serverPath())}|${services.map(service => service.port).join(',')}`;
   if (!control || control.key !== key) {
-    control = new ServerControl({ root: serverPath(), services, commands: config.server.commands, notify: status => send('repack:services', status), onAuthStarted: () => realms.onlineRunning(serverPath()), pin: pinNuma,
+    control = new ServerControl({ root: serverPath(), services, commands: config.server.commands, notify: status => { send('repack:services', status); if (status.some(service => service.id === 'mysql' && service.state === 'running')) protectLocal(); else localGuard.at = 0; }, onAuthStarted: () => realms.onlineRunning(serverPath()), pin: pinNuma,
       shutdownWorld: () => live.raCommand(serverPath(), 'server shutdown 1s 0', 20000), realmPids: () => realms.realmPids(serverPath()) });
     control.key = key;
   }
@@ -442,6 +442,21 @@ function publicConfig() {
 // choice, the bots installer, the preparation...) is stopped again when it ends, so the home page never shows
 // « 1 service of 3 running » that the player did not start. Left as it was when it already ran, or when a world,
 // the authserver or a realm runs.
+// The administrator account LOCAL, locked to this PC while other PCs may connect (network.cjs): as soon as MySQL runs,
+// whoever started it, then looked at again every minute (a database made again has it unlocked).
+const localGuard = { root: '', at: 0, busy: false };
+async function protectLocal({ now = false } = {}) {
+  const root = serverPath();
+  if (smokeDir || previewMode || !config.server || !root || localGuard.busy) return;
+  if (!now && localGuard.root === root && Date.now() - localGuard.at < 60 * 1000) return;
+  localGuard.busy = true;
+  try {
+    const done = await network.protectLocal(root, serverTools().backup);
+    Object.assign(localGuard, { root, at: done === 'closed' ? 0 : Date.now() });
+    if (done === 'done') send('local:locked', {});
+  } catch { localGuard.at = 0; /* MySQL stopped, or still starting: tried again */ }
+  finally { localGuard.busy = false; }
+}
 const mysqlState = async () => (serverControl() ? await serverControl().status().catch(() => []) : []);
 const anyRealmRunning = async () => (serverPath() ? (await realms.status(serverPath(), { live: false })).realms.some(realm => ['running', 'starting', 'stopping'].includes(realm.state)) : false);
 // The worldservers of this repack alive besides the CoA world: its realms (by name), and any other worldserver.exe of
@@ -700,6 +715,7 @@ function registerIpc() {
   handle('network:save', async value => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
     const result = await network.saveNetwork(serverPath(), { mode: text(value?.mode, 10), address: text(value?.address, 253), name: text(value?.name, 32) });
+    await protectLocal({ now: true });
     return { ...result, running: (await serverControl().status()).some(service => service.state === 'running') };
   });
   handle('network:firewall', async () => {
@@ -2859,6 +2875,8 @@ async function main() {
   if (config.edition === 'server' && !smokeDir) createTray().catch(() => {});
   // The server watched every 20 seconds, window shown or not: ready, crash (and restart), the daily backup.
   if (!smokeDir) setInterval(() => serverWatch?.().catch(() => {}), 20000).unref();
+  // A server already open when the launcher starts, or started by its own scripts.
+  if (!smokeDir) { setTimeout(() => protectLocal(), 3000).unref(); setInterval(() => protectLocal(), 15000).unref(); }
   // Eco mode of the realms: the player's value back at once for the worlds that do not run (then serverWatch).
   if (!smokeDir) eco.wakeStopped(serverPath()).catch(() => {});
   // Scripts/manage.py fixed at once: a realm task can start MySQL before any server start.

@@ -197,7 +197,7 @@ function addonCard() {
   const a = App.state.addon;
   if (!a || a.state === 'none') return '';
   const r = a.realmlist;
-  const realmBad = a.client && r && r.state !== 'ok';
+  const realmBad = a.client && r && (r.state !== 'ok' || !!r.viaNetwork);
   const text = a.state === 'noclient' ? t('addon.cardPick', 'Choose your game folder')
     : realmBad ? t('game.cardRealm', 'Realmlist to fix')
     : a.state === 'missing' ? t('addon.cardMissing', 'Not in your game yet: install it')
@@ -224,7 +224,7 @@ function showAddon() {
   const rows = (a.addons || []).map(addon => `<li><strong>${esc(addon.name)}</strong> · ${esc(addon.installed ? t('addon.installedIn', 'in your game: {version}', { version: addon.installed }) : t('addon.notInGame', 'not in your game'))} · ${esc(t('addon.inRepack', 'in the server: {version}', { version: addon.available }))}</li>`).join('');
   const realm = !r ? '' : `<h3>${esc(t('game.realmTitle', 'Realmlist'))}</h3>
     ${r.files.length ? `<ul class="notes">${r.files.map(item => `<li><code>${esc(item.file)}</code> · <strong>${esc(item.value)}</strong></li>`).join('')}</ul>` : `<p class="muted">${esc(t('game.realmNone', 'No realmlist found in this game.'))}</p>`}
-    <div class="line-action">${icon(r.state === 'ok' ? 'check' : 'warning')}<span>${esc(r.state === 'ok' ? t('game.realmOk', 'Your game points at this server.') : t('game.realmWrong', 'Your game does not point at this server: it should use {expected}. The launcher can set it (game closed); the replaced files are kept.', { expected: r.expected }))}</span><button class="button ${r.state === 'ok' ? 'ghost' : 'primary'} small" data-action="addon-realmlist">${esc(t('game.realmSet', 'Set the realmlist'))}</button></div>`;
+    <div class="line-action">${icon(r.state === 'ok' ? 'check' : 'warning')}<span>${esc(r.viaNetwork ? t('game.realmVia', 'Your game reaches this server through {address}. An account locked to this PC (LOCAL) is refused there: with {expected} it works.', { address: r.viaNetwork, expected: r.expected }) : r.state === 'ok' ? t('game.realmOk', 'Your game points at this server.') : t('game.realmWrong', 'Your game does not point at this server: it should use {expected}. The launcher can set it (game closed); the replaced files are kept.', { expected: r.expected }))}</span><button class="button ${r.state === 'ok' ? 'ghost' : 'primary'} small" data-action="addon-realmlist">${esc(t('game.realmSet', 'Set the realmlist'))}</button></div>`;
   dialog.open(`${dialog.header(t('game.cardTitle', 'Your game'), a.client || '')}<div class="dialog-content">
     <h3>${esc(t('addon.cardTitle', 'SquidBots addon'))}</h3>
     <p>${esc(t('addon.what', 'The addon to command your bots in game. The launcher copies it into your game and updates it by itself when the server brings a new version (never while the game is open). What it saved in the game is kept.'))}</p>
@@ -248,7 +248,7 @@ Object.assign(App.actions, {
       const yes = await confirmDialog({ title: t('addon.cardTitle', 'SquidBots addon'), body: esc(t('addon.useSuggested', 'Install it in {path} (the game used by the bots installer)?', { path: a.suggested })), confirm: t('addon.install', 'Install in my game') });
       addonDone(() => App.api.addonSetup(yes), button);
     } else if (a.state === 'noclient') addonDone(() => App.api.addonSetup(false), button);
-    else if (a.realmlist && a.realmlist.state !== 'ok') showAddon();
+    else if (a.realmlist && (a.realmlist.state !== 'ok' || a.realmlist.viaNetwork)) showAddon();
     else if (a.state === 'outdated' || a.state === 'missing') addonDone(() => App.api.addonInstall(), button);
     else showAddon();
   },

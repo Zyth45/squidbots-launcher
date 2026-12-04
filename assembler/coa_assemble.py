@@ -924,8 +924,13 @@ def build_databases(m, tree, info, root, state):
 
 def create_account(m, root, username, password):
     salt, verifier = srp6(username, password)
-    code, _, err = sql(m, "INSERT IGNORE INTO account (username, salt, verifier, expansion) VALUES "
-                          f"('{username.upper()}', 0x{salt.hex()}, 0x{verifier.hex()}, 2);"
+    # Né verrouillé sur ce PC : le compte est administrateur et son mot de passe est connu. Le témoin dit à manage.py et au
+    # launcher que ce verrou vient de nous : ils le retirent si le joueur change le mot de passe.
+    mark = ROOT / ".state" / "local-account-locked"
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    mark.touch()
+    code, _, err = sql(m, "INSERT IGNORE INTO account (username, salt, verifier, expansion, locked, last_ip) VALUES "
+                          f"('{username.upper()}', 0x{salt.hex()}, 0x{verifier.hex()}, 2, 1, '127.0.0.1');"
                           f"INSERT IGNORE INTO account_access (id, gmlevel, RealmID, comment) SELECT id, 3, -1, 'Default local GM' FROM account "
                           f"WHERE username = '{username.upper()}';", password=root, database="acore_auth")
     if code:

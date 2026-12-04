@@ -1080,8 +1080,6 @@
   "glance.recreateLaterTitle": "已保存：新机器人会这样开始",
   "glance.recreateLater": "{name} 中已有的机器人保留等级。要让所有机器人这样开始，请停止该国度，然后使用“重新创建机器人”（工具）。",
   "glance.addr2": "服务器地址（realmlist）",
-  "glance.addrOpen2": "“开始游戏”会在你的游戏中设置它；在其他电脑上，把这一行写入其 realmlist.wtf。",
-  "glance.addrLocal2": "仅限本机：“开始游戏”会在你的游戏中设置它。“服务器 > 网络”可向家中其他电脑开放服务器。",
   "glance.copy": "复制",
   "glance.inList": "然后在游戏的国度列表中",
   "glance.version": "版本",
@@ -2031,5 +2029,12 @@
   "mind.tileLoadedShort": "{model} · 已加载",
   "mind.tileAsleepShort": "{model} · 休眠中",
   "mind.tileNoOllamaShort": "Ollama 没有响应",
-  "mind.tileNoModelShort": "模型未安装"
+  "mind.tileNoModelShort": "模型未安装",
+  "net.localVia": "本机的游戏通过 {address} 连接：LOCAL 在该地址会被拒绝。使用 {expected} 即可。",
+  "net.localAdvice": "请创建你自己的账号，并为每位朋友各建一个（游戏账号，服务器需运行），切勿将 LOCAL 交给任何人。",
+  "game.realmVia": "你的游戏通过 {address} 连接此服务器。锁定到本机的账号（LOCAL）在该地址会被拒绝：使用 {expected} 即可。",
+  "glance.addrOpen3": "在其他电脑上，请将此行写入其 realmlist.wtf。在本机上，游戏使用 127.0.0.1：可通过主页的“你的游戏”卡片设置。",
+  "glance.addrLocal3": "仅限本机：主页的“你的游戏”卡片会将其写入你的游戏。“谁可以加入”可向家中其他电脑开放服务器。",
+  "net.localLock": "LOCAL 账号是管理员。当其他电脑可以连接时，启动器会将它锁定到本机（除非你已更改其密码）：只能在本机的游戏中通过 127.0.0.1 使用。",
+  "net.localDone": "管理员账号 LOCAL 现已锁定到本机（127.0.0.1）。其他电脑需要各自的账号。"
 }

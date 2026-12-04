@@ -1195,13 +1195,14 @@ Object.assign(App.actions, {
     dialog.open(`${dialog.header(t('net.title', 'Who can join'), t('net.subtitle', 'Kept by the launcher: written again after every update of the server'))}<div class="dialog-content">
       <label class="toggle-row"><input type="radio" name="net-mode" value="local" ${n.mode === 'local' ? 'checked' : ''}><span><strong>${esc(t('net.local', 'This PC only'))}</strong><small>${esc(t('net.localHint', 'The game on this PC connects to 127.0.0.1{suffix}. Nobody else can join.', { suffix }))}</small></span></label>
       <label class="toggle-row"><input type="radio" name="net-mode" value="open" ${n.mode === 'open' ? 'checked' : ''}><span><strong>${esc(t('net.open', 'Other PCs too (home network or Internet)'))}</strong><small>${esc(t('net.openHint', 'The server listens on every network card and gives the address below to the players.'))}</small></span></label>
+      ${localAccountNote(n.mode === 'open')}
       <div class="field-pair"><div class="field"><span>${esc(t('net.address', 'Address given to the players'))}</span><input id="net-address" value="${esc(n.address)}" spellcheck="false"><small>${esc(t('net.addressHint', 'Home: the IP of this PC. Internet: your public IP, ports {auth} and {world} forwarded to this PC.', { auth: authPort, world: worldPort }))}</small>${chips ? `<div class="button-row">${chips}</div>` : ''}</div>
       <div class="field"><span>${esc(t('net.name', 'Realm name'))}</span><input id="net-name" value="${esc(n.name)}" maxlength="32"></div></div>
       <div class="line-action">${icon('shield')}<span>${esc(t('net.firewall', 'Windows Firewall: open ports {auth} and {world} (administrator).', { auth: authPort, world: worldPort }))}</span><button class="button ghost small" data-action="network-firewall">${esc(t('net.firewallButton', 'Open the firewall'))}</button></div>
       <div class="line-action" title="Data\\enUS\\realmlist.wtf">${icon('user')}<span>${esc(t('net.friends', 'Your friends, in their realmlist.wtf:'))}<code id="net-friends" data-suffix="${esc(suffix)}">set realmlist ${esc(n.address)}${esc(suffix)}</code></span><button class="button ghost small" data-action="network-copy">${icon('copy')}${esc(t('common.copy', 'Copy'))}</button></div>
     </div><footer class="dialog-foot"><button class="button ghost" data-action="dialog-close">${esc(t('common.cancel', 'Cancel'))}</button><button class="button primary" data-action="network-save">${esc(t('common.save', 'Save'))}</button></footer>`, 'wide');
   }, button),
-  'network-ip': button => { const input = $('#net-address'); if (input) input.value = button.dataset.ip; const open = $('input[name=net-mode][value=open]'); if (open) open.checked = true; friendsLine(); },
+  'network-ip': button => { const input = $('#net-address'); if (input) input.value = button.dataset.ip; const open = $('input[name=net-mode][value=open]'); if (open) open.checked = true; friendsLine(); showLocalNote(); },
   'network-copy': async () => {
     const line = friendsLine();
     try { await App.api.copyText(line); toast(t('net.copied', 'Copied: {line}', { line }), 'success'); }
@@ -1260,6 +1261,16 @@ Object.assign(App.actions, {
   }, button),
   'instance-forget': button => guard(async () => { await App.api.forgetInstance(button.dataset.path); App.actions['instance-pick'](button); }, button),
 });
+
+// The administrator account LOCAL, told as soon as other PCs may connect.
+function localAccountNote(shown) {
+  const via = App.state.addon?.realmlist?.viaNetwork;
+  const game = via ? `<div class="line-action">${icon('warning')}<span>${esc(t('net.localVia', 'The game of this PC connects through {address}: LOCAL is refused there. With {expected} it works.', { address: via, expected: App.state.addon.realmlist.expected }))}</span><button class="button ghost small" data-action="addon-realmlist">${esc(t('game.realmSet', 'Set the realmlist'))}</button></div>` : '';
+  return `<div id="net-local-note" ${shown ? '' : 'hidden'}><div class="line-action net-local warn">${icon('shield')}<span>${esc(t('net.localLock', 'The account LOCAL is an administrator. When other PCs may connect, the launcher locks it to this PC (unless you changed its password): it only works in the game of this PC, with 127.0.0.1.'))}<br>${esc(t('net.localAdvice', 'Create your own account and one for each friend (Game account, server running), and never give LOCAL to anyone.'))}</span></div>${game}</div>`;
+}
+App.api.onLocalLocked?.(() => { toast(t('net.localDone', 'The administrator account LOCAL is now locked to this PC (127.0.0.1). Other PCs need an account of their own.'), 'info'); refreshAddon(); });
+function showLocalNote() { const note = $('#net-local-note'); if (note) note.hidden = $('input[name=net-mode]:checked')?.value !== 'open'; }
+document.addEventListener('change', event => { if (event.target.name === 'net-mode') showLocalNote(); });
 
 // The line the friends put in their game: follows the address typed in "Who can join".
 function friendsLine() {

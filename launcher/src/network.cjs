@@ -131,4 +131,49 @@ function firewallBlocks(root) {
   });
 }
 
-module.exports = { readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallBlocks, parseBlocks };
+// The account made at the install (LOCAL, password LOCAL) is an administrator. While other PCs may connect, it is locked
+// to this PC (account.locked with last_ip): the game here (127.0.0.1) keeps it, any other address is refused. Only while
+// its password is still the one of the install: a player who changed it plays from any PC. The same rule as the
+// server's own Scripts/manage.py (3.4.3 and later), which also lifts the lock when the password was changed; the file
+// below tells both that the lock is ours, so a lock the player put is never lifted. Nothing here changes a password.
+const LOCK_MARK = '.state/local-account-locked';
+const SRP_N = BigInt('0x894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7');
+const littleEndian = bytes => BigInt(`0x${Buffer.from(bytes).reverse().toString('hex')}`);
+function installPassword(salt, verifier) {
+  const sha1 = (...parts) => require('node:crypto').createHash('sha1').update(Buffer.concat(parts)).digest();
+  let exponent = littleEndian(sha1(Buffer.from(salt, 'hex'), sha1(Buffer.from('LOCAL:LOCAL'))));
+  let base = 7n;
+  let result = 1n;
+  for (; exponent > 0n; exponent >>= 1n) { if (exponent & 1n) result = (result * base) % SRP_N; base = (base * base) % SRP_N; }
+  return result === littleEndian(Buffer.from(verifier, 'hex'));
+}
+
+// rows: "locked, last_ip, hex salt, hex verifier". 'open' is the only state to act on, 'changed' when the password was
+// changed by the player.
+function localAccount(rows) {
+  if (!rows.length) return 'absent';
+  const [locked, ip, salt, verifier] = String(rows[0]).split('\t');
+  const here = Number(locked) === 1 && ip === '127.0.0.1';
+  if (!installPassword(salt, verifier)) return here ? 'changed-locked' : 'changed';
+  return here ? 'locked' : 'open';
+}
+
+// Back to « This PC only », the lock stays: 127.0.0.1 is then the only address anyway.
+// backup: the database of this server (ready() refuses the MySQL of another one). Returns what was done or why not.
+async function protectLocal(root, backup) {
+  if ((await readNetwork(root)).mode !== 'open') return 'closed';
+  await backup.ready();
+  const state = localAccount(await backup.query("SELECT locked, last_ip, HEX(salt), HEX(verifier) FROM acore_auth.account WHERE username = 'LOCAL'"));
+  const mark = path.join(root, LOCK_MARK);
+  if (state === 'changed-locked' && await fs.access(mark).then(() => true, () => false)) {
+    await backup.query("UPDATE acore_auth.account SET locked = 0 WHERE username = 'LOCAL'");
+    await fs.rm(mark, { force: true });
+    return 'released';
+  }
+  if (state !== 'open') return state;
+  await fs.mkdir(path.dirname(mark), { recursive: true }).then(() => fs.writeFile(mark, '')).catch(() => {});
+  await backup.query("UPDATE acore_auth.account SET locked = 1, last_ip = '127.0.0.1' WHERE username = 'LOCAL'");
+  return 'done';
+}
+
+module.exports = { localAccount, protectLocal, readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallBlocks, parseBlocks };

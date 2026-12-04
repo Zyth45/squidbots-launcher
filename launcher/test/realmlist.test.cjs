@@ -35,3 +35,9 @@ test('the right port is required, a LAN address of this PC is accepted, no file 
   assert.equal((await realmlistStatus(client({ 'Data/enUS/realmlist.wtf': 'set realmlist 127.0.0.1\r\n' }), { hosts: ['127.0.0.1'], port: 3724 })).state, 'ok');
   assert.equal((await realmlistStatus(client({}), ours)).state, 'missing');
 });
+
+test('a game going through the network address of this PC is told apart: an account locked to 127.0.0.1 is refused there', async () => {
+  assert.equal((await realmlistStatus(client({ 'Data/enUS/realmlist.wtf': 'set realmlist 192.168.1.83:3730\r\n' }), ours)).viaNetwork, '192.168.1.83');
+  assert.equal((await realmlistStatus(client({ 'Data/enUS/realmlist.wtf': 'set realmlist 127.0.0.1:3730\r\n' }), ours)).viaNetwork, '');
+  assert.equal((await realmlistStatus(client({ 'Data/enUS/realmlist.wtf': 'set realmlist logon.example.org\r\n' }), ours)).viaNetwork, '');
+});

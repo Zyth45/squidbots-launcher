@@ -21,7 +21,7 @@ async function build(dist, installer, proof = true) {
   const hash = crypto.createHash('sha512').update(installer).digest('base64');
   await fsp.writeFile(path.join(dist, 'latest.yml'), `version: 1.2.0\nfiles:\n  - url: Setup-1.2.0.exe\n    sha512: ${hash}\npath: Setup-1.2.0.exe\nsha512: ${hash}\n`);
   // What tools/prove-launcher.mjs writes once the installer installed and reached its home screen.
-  if (proof) await fsp.writeFile(path.join(dist, 'Setup-1.2.0.exe.proof.json'), JSON.stringify({ installer: 'Setup-1.2.0.exe', sha512: hash, version: '1.2.0', home: 'ACCUEIL' }));
+  if (proof) await fsp.writeFile(path.join(dist, 'Setup-1.2.0.exe.proof.json'), JSON.stringify({ installer: 'Setup-1.2.0.exe', sha512: hash, version: '1.2.0', home: 'ACCUEIL', clicks: { total: 2, previous: { clicks: 1 }, new: { clicks: 1 } }, relaunch: { of: 10 } }));
 }
 
 test('publish-launcher publishes nothing without a proof that this installer installs and starts (user, 13/11)', async () => {

@@ -1075,8 +1075,6 @@
   "glance.recreateLaterTitle": "Enregistré : les nouveaux bots partent ainsi",
   "glance.recreateLater": "Les bots déjà sur {name} gardent leur niveau. Pour que tous partent ainsi, arrêtez le royaume, puis utilisez Recréer les bots (Outils).",
   "glance.addr2": "Adresse du serveur (realmlist)",
-  "glance.addrOpen2": "Le bouton Jouer l'écrit dans votre jeu ; sur un autre PC, mettez cette ligne dans son realmlist.wtf.",
-  "glance.addrLocal2": "Ce PC seulement : le bouton Jouer l'écrit dans votre jeu. Serveur > Réseau ouvre le serveur aux autres PC de la maison.",
   "glance.copy": "Copier",
   "glance.inList": "Puis, dans la liste des royaumes du jeu",
   "glance.version": "Version",
@@ -2031,5 +2029,12 @@
   "mind.tileLoadedShort": "{model} · chargé",
   "mind.tileAsleepShort": "{model} · en veille",
   "mind.tileNoOllamaShort": "Ollama ne répond pas",
-  "mind.tileNoModelShort": "Modèle non installé"
+  "mind.tileNoModelShort": "Modèle non installé",
+  "net.localVia": "Le jeu de ce PC se connecte par {address} : LOCAL y est refusé. Avec {expected}, il marche.",
+  "net.localAdvice": "Créez votre propre compte et un compte par ami (Compte de jeu, serveur démarré), et ne donnez jamais LOCAL à personne.",
+  "game.realmVia": "Votre jeu rejoint ce serveur par {address}. Un compte verrouillé sur ce PC (LOCAL) y est refusé : avec {expected}, il marche.",
+  "glance.addrOpen3": "Sur un autre PC, mettez cette ligne dans son realmlist.wtf. Sur ce PC, le jeu utilise 127.0.0.1 : la carte « Votre jeu » de l'accueil s'en charge.",
+  "glance.addrLocal3": "Ce PC seulement : la carte « Votre jeu » de l'accueil l'écrit dans votre jeu. « Qui peut rejoindre » ouvre le serveur aux autres PC de la maison.",
+  "net.localLock": "Le compte LOCAL est administrateur. Quand d'autres PC peuvent se connecter, le launcher le verrouille sur ce PC (sauf si vous avez changé son mot de passe) : il ne marche que dans le jeu de ce PC, avec 127.0.0.1.",
+  "net.localDone": "Le compte administrateur LOCAL est maintenant verrouillé sur ce PC (127.0.0.1). Les autres PC ont besoin de leur propre compte."
 }

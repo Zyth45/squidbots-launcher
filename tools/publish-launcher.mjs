@@ -31,8 +31,8 @@ if (sha512 !== listed) { console.error(`${installer} does not match the SHA-512 
 // No installer leaves without a proof that this very file installs and starts (tools/prove-launcher.mjs).
 const proofFile = path.join(dist, `${installer}.proof.json`);
 const proof = fs.existsSync(proofFile) ? JSON.parse(fs.readFileSync(proofFile, 'utf8')) : null;
-if (!proof || proof.sha512 !== sha512 || proof.version !== version || !proof.home || !proof.clicks?.clicks) {
-  console.error(`REFUSED: no proof for this ${installer}. Run first: node tools/prove-launcher.mjs ${path.join(dist, installer)} --dir <empty folder> --server <test server> --previous <published app.asar>`);
+if (!proof || proof.sha512 !== sha512 || proof.version !== version || !proof.home || !proof.clicks?.total || !proof.clicks.previous || !proof.clicks.new || !proof.relaunch) {
+  console.error(`REFUSED: no proof for this ${installer}. Run first: node tools/prove-launcher.mjs ${path.join(dist, installer)} --dir <empty folder> --server <new server> --server-previous <previous server> --previous <published app.asar>, then tools/prove-relaunch.mjs`);
   process.exit(2);
 }
 

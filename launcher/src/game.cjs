@@ -84,7 +84,11 @@ async function realmlistStatus(root, { hosts, port }) {
     const [host, given] = value.toLowerCase().split(':');
     return hosts.includes(host) && Number(given || 3724) === port;
   };
-  return { state: !files.length ? 'missing' : files.every(item => good(item.value)) ? 'ok' : 'wrong', files, expected };
+  const state = !files.length ? 'missing' : files.every(item => good(item.value)) ? 'ok' : 'wrong';
+  // The game reads Config.wtf first. Through a network address of this PC, the server does not see 127.0.0.1: an
+  // account locked to this PC is refused.
+  const host = state === 'ok' ? files[0].value.split(':')[0] : '';
+  return { state, files, expected, viaNetwork: host && !['127.0.0.1', 'localhost'].includes(host.toLowerCase()) ? host : '' };
 }
 
 function launch(root, executable, onExit) {

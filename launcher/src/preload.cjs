@@ -168,6 +168,7 @@ contextBridge.exposeInMainWorld('launcher', Object.freeze({
   realmsModule: (key, id, state) => call('realms:module', key, id, state),
   onRealmsProgress: on('realms:progress'),
   onRealmsFailed: on('realms:failed'),
+  onLocalLocked: on('local:locked'),
   serviceLog: id => call('repack:tail', id),
   createGameAccount: (name, password, gm) => call('repack:account', name, password, gm === true),
   setAccountPassword: (name, password) => call('repack:accountPassword', name, password),

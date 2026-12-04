@@ -1,5 +1,32 @@
 [
     {
+        "version": "0.5.7",
+        "title": {
+            "en": "A safer open server",
+            "fr": "Un serveur ouvert plus sûr",
+            "ru": "Открытый сервер стал безопаснее",
+            "zh": "开放服务器更安全"
+        },
+        "items": {
+            "en": [
+                "When « Who can join » is open to other PCs, the administrator account LOCAL now only works on the PC of the server, unless you changed its password. Playing from another PC? Create an account for it (Game account, server running).",
+                "If your game connects through the network address of this PC, « Your game » offers to set it back to 127.0.0.1."
+            ],
+            "fr": [
+                "Quand « Qui peut rejoindre » est ouvert à d'autres PC, le compte administrateur LOCAL ne marche plus que sur le PC du serveur, sauf si vous avez changé son mot de passe. Vous jouez depuis un autre PC ? Créez-lui un compte (Compte de jeu, serveur démarré).",
+                "Si votre jeu se connecte par l'adresse réseau de ce PC, « Votre jeu » propose de le remettre sur 127.0.0.1."
+            ],
+            "ru": [
+                "Когда «Кто может подключиться» открыт для других ПК, учётная запись администратора LOCAL работает только на ПК сервера, если вы не меняли её пароль. Играете с другого ПК? Создайте для него учётную запись (Игровая учётная запись, сервер запущен).",
+                "Если игра подключается через сетевой адрес этого ПК, «Ваша игра» предложит вернуть 127.0.0.1."
+            ],
+            "zh": [
+                "当“谁可以加入”对其他电脑开放时，管理员账号 LOCAL 只能在服务器所在的电脑上使用（除非你已更改其密码）。从其他电脑游玩？请为其创建账号（游戏账号，服务器需运行）。",
+                "如果你的游戏通过本机的网络地址连接，“你的游戏”会提供改回 127.0.0.1 的选项。"
+            ]
+        }
+    },
+    {
         "version": "0.5.6",
         "title": {
             "en": "The buttons answer again",
