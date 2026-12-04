@@ -714,3 +714,9 @@ test('worldsRunning: a realm whose world process is alive counts (Dawnrise waits
   fs.writeFileSync(path.join(dir, '.state.json'), JSON.stringify({ pid: process.pid }));
   assert.deepStrictEqual(await realms.worldsRunning(root), ['Bronzebeard']);
 });
+
+test('a world that ends by itself is followed as running while it saves, so its end is seen', () => {
+  let state = null;
+  const seen = ['stopped', 'starting', 'running', 'starting', 'stopped', 'starting', 'running', 'stopping', 'stopped'].map(now => (state = realms.followed(state, now)));
+  assert.deepEqual(seen, ['stopped', 'starting', 'running', 'running', 'stopped', 'starting', 'running', 'stopping', 'stopped']);
+});

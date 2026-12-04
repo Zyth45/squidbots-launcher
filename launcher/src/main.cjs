@@ -2006,7 +2006,7 @@ function registerIpc() {
     if (!services) return;
     // Eco mode of the worlds (eco.cjs): a look every minute, never during an update or another server task.
     if (quiet && Date.now() - watch.ecoAt >= 60000) { watch.ecoAt = Date.now(); await eco.tick(root).catch(() => {}); }
-    const world = services.find(service => /world/i.test(service.id))?.state || null;
+    const world = realms.followed(watch.world, services.find(service => /world/i.test(service.id))?.state || null);
     const count = (await verify.crashes(root, 2).catch(() => [])).length;
     const crashed = watch.crashes !== null && count > watch.crashes;
     const before = watch.world;
@@ -2034,6 +2034,7 @@ function registerIpc() {
     const realmList = await realms.status(root, { live: false }).then(result => result.realms).catch(() => null);
     for (const realm of realmList || []) {
       const was = watch.realms[realm.key];
+      realm.state = realms.followed(was, realm.state);
       watch.realms[realm.key] = realm.state;
       if (realm.state === 'running' && was !== 'running') watch.realmSince[realm.key] = Date.now();
       if (was !== 'running' || realm.state !== 'stopped' || realms.stoppedOnPurpose(realm.key)) continue;

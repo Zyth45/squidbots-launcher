@@ -900,6 +900,9 @@ function endKind({ code, log = '' } = {}) {
   const last = String(log).split(/\r?\n/).filter(line => line.trim()).slice(-15).join('\n');
   return /Halting process/i.test(last) ? 'shutdown' : 'crash';
 }
+// A world that ends by itself closes its port first and saves for a few seconds more: its process alive with no port
+// reads as « starting ». Followed as still running until it is gone, or its end would never be seen.
+const followed = (before, now) => (before === 'running' && now === 'starting' ? 'running' : now);
 async function logTail(file, bytes = 8192) {
   const handle = await fsp.open(file, 'r').catch(() => null);
   if (!handle) return '';
@@ -1379,4 +1382,4 @@ async function resetCoa(root, { confirmName, realmName, backup, io = { ...realIo
   return { backup: saved, structure: dir, preview, emptied };
 }
 
-module.exports = { RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };
+module.exports = { followed, RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };
