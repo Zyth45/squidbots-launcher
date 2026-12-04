@@ -2049,5 +2049,6 @@
   "err:The password must not be the name of the account.": "Пароль не должен совпадать с именем учётной записи.",
   "err:An account with this name already exists.": "Учётная запись с таким именем уже существует.",
   "err:No account with this name.": "Нет учётной записи с таким именем.",
-  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "Имя: 3–17 букв или цифр; пароль: 6–16 символов без пробелов."
+  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "Имя: 3–17 букв или цифр; пароль: 6–16 символов без пробелов.",
+  "accounts.apply": "Применить"
 }

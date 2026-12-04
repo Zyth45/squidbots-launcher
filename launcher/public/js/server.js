@@ -998,7 +998,7 @@ function accountRights() {
   return `<label class="ga-rights"><select id="ga-level" data-account-new aria-label="${esc(t('accounts.rights', 'Rights'))}">${levelOptions(level)}</select><small class="muted">${esc(accountLevels()[level][1])}</small>${said ? `<small class="ga-said ${said.ok ? 'ok' : 'bad'}" role="status">${esc(said.text)}</small>` : ''}</label>`;
 }
 function accountsDialog(list) {
-  const rows = list.map(item => `<label class="account-row"><strong>${esc(item.name)}</strong><select data-account="${esc(item.name)}">${levelOptions(item.level)}</select></label>`).join('');
+  const rows = list.map(item => `<div class="account-row"><strong>${esc(item.name)}</strong><select data-account="${esc(item.name)}" data-now="${item.level}" aria-label="${esc(item.name)}">${levelOptions(item.level)}</select><button class="button primary small" data-action="account-apply" disabled>${esc(t('accounts.apply', 'Apply'))}</button></div>`).join('');
   dialog.open(`${dialog.header(t('accounts.title', 'Rights of the accounts'), t('accounts.hint', 'On every realm of this server. A player already in the game must log in again.'))}<div class="dialog-content"><div class="account-list">${rows || `<p class="muted">${esc(t('accounts.none', 'No account yet: create one first.'))}</p>`}</div><ul class="muted small">${accountLevels().map(([name, about]) => `<li><strong>${esc(name)}</strong> : ${esc(about)}</li>`).join('')}</ul></div>`);
 }
 document.addEventListener('change', event => {
@@ -1006,22 +1006,8 @@ document.addEventListener('change', event => {
   if (select.matches?.('[data-account-new]')) {
     App.state.accountLevel = Number(select.value);
     select.nextElementSibling.textContent = accountLevels()[App.state.accountLevel][1];
-  } else if (select.matches?.('[data-account]')) {
-    select.disabled = true;
-    const name = select.dataset.account;
-    guard(async () => {
-      try {
-        const list = await App.api.setAccountLevel(name, select.value);
-        toast(t('accounts.changed', '{name}: {rights}.', { name, rights: accountLevels()[list.find(item => item.name === name).level][0] }), 'success');
-      } catch (error) {
-        // The list shows the real rights again.
-        const list = await App.api.gameAccounts().catch(() => null);
-        const now = list?.find(item => item.name === name);
-        if (now) select.value = now.level;
-        throw error;
-      } finally { select.disabled = false; }
-    });
-  }
+  // Rights are only given by the button: the keyboard goes through every level of the list.
+  } else if (select.matches?.('[data-account]')) select.nextElementSibling.disabled = select.value === select.dataset.now;
 });
 
 document.addEventListener('submit', event => {
@@ -1046,6 +1032,16 @@ document.addEventListener('submit', event => {
 });
 
 Object.assign(App.actions, {
+  'account-apply': button => guard(async () => {
+    const select = button.previousElementSibling;
+    const name = select.dataset.account;
+    select.disabled = true;
+    try {
+      const list = await App.api.setAccountLevel(name, select.value);
+      select.dataset.now = select.value = list.find(item => item.name === name).level;
+      toast(t('accounts.changed', '{name}: {rights}.', { name, rights: accountLevels()[select.value][0] }), 'success');
+    } finally { select.disabled = false; }
+  }, button).then(() => { const select = button.previousElementSibling; button.disabled = select.value === select.dataset.now; }),
   'accounts-open': button => guard(async () => accountsDialog(await App.api.gameAccounts()), button),
   // An existing account gets the password typed in the form (the console's account set password).
   'account-password': button => guard(async () => {

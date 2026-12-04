@@ -2055,5 +2055,6 @@
   "err:The password must not be the name of the account.": "密码不能与账号名相同。",
   "err:An account with this name already exists.": "已存在同名账号。",
   "err:No account with this name.": "没有此名称的账号。",
-  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "账号名为 3–17 个字母或数字；密码为 6–16 个字符，不含空格。"
+  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "账号名为 3–17 个字母或数字；密码为 6–16 个字符，不含空格。",
+  "accounts.apply": "应用"
 }

@@ -2055,5 +2055,6 @@
   "err:The password must not be the name of the account.": "Le mot de passe ne doit pas être le nom du compte.",
   "err:An account with this name already exists.": "Un compte porte déjà ce nom.",
   "err:No account with this name.": "Aucun compte ne porte ce nom.",
-  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "Le nom fait 3 à 17 lettres ou chiffres, le mot de passe 6 à 16 caractères sans espace."
+  "err:Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.": "Le nom fait 3 à 17 lettres ou chiffres, le mot de passe 6 à 16 caractères sans espace.",
+  "accounts.apply": "Appliquer"
 }
