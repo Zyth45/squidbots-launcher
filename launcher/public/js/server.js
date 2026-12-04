@@ -58,7 +58,7 @@ function servicesView(info) {
       ${summary}<div class="service-list">${list}</div></section>
     <section class="panel"><header><h2>${icon('user')}${esc(t('server.account', 'Game account'))}</h2></header>
       <p class="muted">${esc(t('server.accountHint', 'Create the account you log in with on your own server. The worldserver must be running.'))}</p>
-      <form id="game-account" class="form-grid"><input id="ga-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ga-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password"><label class="check"><input type="checkbox" id="ga-gm" class="ga-gm"><span>${esc(t('server.gm', 'Game master'))}</span></label><button class="button primary small" type="submit" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.create', 'Create'))}</button><button class="button ghost small" type="button" data-action="account-password" title="${esc(t('server.passwordHint', 'Give this existing account the password typed here'))}" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.newPassword', 'New password'))}</button></form>
+      <form id="game-account" class="form-grid"><input id="ga-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ga-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password">${accountRights()}<button class="button primary small" type="submit" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.create', 'Create'))}</button><button class="button ghost small" type="button" data-action="account-password" title="${esc(t('server.passwordHint', 'Give this existing account the password typed here'))}" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.newPassword', 'New password'))}</button><button class="button ghost small" type="button" data-action="accounts-open" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('accounts.open', 'Rights of the accounts'))}</button></form>
       ${info.bots?.installed && info.canPurgeBots ? `<div class="line-action">${icon('bot')}<span>${esc(t('server.purgeHint', 'Bots acting strangely after an update? Recreate them: your own characters stay.'))}</span><button class="button ghost small" data-action="purge-bots" ${worldRunning(info) ? 'disabled' : ''}>${esc(t('server.purge', 'Recreate the bots'))}</button>${worldRunning(info) ? `<small class="muted purge-stop">${esc(t('server.purgeStop', 'Stop the server first.'))}</small>` : ''}</div>` : ''}
     </section></div>`;
 }
@@ -978,6 +978,52 @@ async function installBotsNow() {
   if (App.state.verify && typeof runVerify === 'function') runVerify(false);
 }
 
+// What an account may do (accounts.cjs), from the lowest rights. The choice outlives the redraws of the page.
+const accountLevels = () => [
+  [t('accounts.player', 'Player'), t('accounts.playerAbout', 'Plays. No command of the game masters, no dashboard.')],
+  [t('accounts.moderator', 'Moderator (1)'), t('accounts.moderatorAbout', 'GM mode, and goes anywhere or to any player. No dashboard.')],
+  [t('accounts.gm', 'Game master (2)'), t('accounts.gmAbout', 'Also gives items, money and levels, kicks and bans. Can log in to the dashboard.')],
+  [t('accounts.admin', 'Administrator (3)'), t('accounts.adminAbout', 'Everything: the rights of the accounts, stopping and restarting the server. Can log in to the dashboard. For you only.')],
+];
+const levelOptions = level => accountLevels().map(([name], value) => `<option value="${value}" ${value === level ? 'selected' : ''}>${esc(name)}</option>`).join('');
+// The answer is said in the form for 20 s: a message over the page would hide its buttons.
+function accountSay(text = '', ok = false) {
+  App.state.accountSaid = text ? { text, ok, until: Date.now() + 20000 } : null;
+  const rights = document.querySelector('.ga-rights');
+  if (rights) rights.outerHTML = accountRights();
+}
+function accountRights() {
+  const level = App.state.accountLevel || 0;
+  const said = App.state.accountSaid?.until > Date.now() ? App.state.accountSaid : null;
+  return `<label class="ga-rights"><select id="ga-level" data-account-new aria-label="${esc(t('accounts.rights', 'Rights'))}">${levelOptions(level)}</select><small class="muted">${esc(accountLevels()[level][1])}</small>${said ? `<small class="ga-said ${said.ok ? 'ok' : 'bad'}" role="status">${esc(said.text)}</small>` : ''}</label>`;
+}
+function accountsDialog(list) {
+  const rows = list.map(item => `<label class="account-row"><strong>${esc(item.name)}</strong><select data-account="${esc(item.name)}">${levelOptions(item.level)}</select></label>`).join('');
+  dialog.open(`${dialog.header(t('accounts.title', 'Rights of the accounts'), t('accounts.hint', 'On every realm of this server. A player already in the game must log in again.'))}<div class="dialog-content"><div class="account-list">${rows || `<p class="muted">${esc(t('accounts.none', 'No account yet: create one first.'))}</p>`}</div><ul class="muted small">${accountLevels().map(([name, about]) => `<li><strong>${esc(name)}</strong> : ${esc(about)}</li>`).join('')}</ul></div>`);
+}
+document.addEventListener('change', event => {
+  const select = event.target;
+  if (select.matches?.('[data-account-new]')) {
+    App.state.accountLevel = Number(select.value);
+    select.nextElementSibling.textContent = accountLevels()[App.state.accountLevel][1];
+  } else if (select.matches?.('[data-account]')) {
+    select.disabled = true;
+    const name = select.dataset.account;
+    guard(async () => {
+      try {
+        const list = await App.api.setAccountLevel(name, select.value);
+        toast(t('accounts.changed', '{name}: {rights}.', { name, rights: accountLevels()[list.find(item => item.name === name).level][0] }), 'success');
+      } catch (error) {
+        // The list shows the real rights again.
+        const list = await App.api.gameAccounts().catch(() => null);
+        const now = list?.find(item => item.name === name);
+        if (now) select.value = now.level;
+        throw error;
+      } finally { select.disabled = false; }
+    });
+  }
+});
+
 document.addEventListener('submit', event => {
   const form = event.target;
   if (form.id !== 'game-account' && form.id !== 'home-account') return;
@@ -986,14 +1032,21 @@ document.addEventListener('submit', event => {
   const [nameInput, passwordInput] = form.querySelectorAll('input');
   guard(async () => {
     const name = nameInput.value.trim();
-    const output = await App.api.createGameAccount(name, passwordInput.value, !!form.querySelector('#ga-gm, .ga-gm')?.checked);
-    passwordInput.value = '';
-    if (form.id === 'home-account') nameInput.value = '';
-    toast(output || t('server.accountCreated', 'Account {name} created.', { name: name.toUpperCase() }), 'success');
+    const password = passwordInput.value;
+    accountSay();
+    try { await App.api.createGameAccount(name, password, App.state.accountLevel || 0); }
+    catch (error) { accountSay(translateError(error.message)); return; }
+    const rights = accountLevels()[App.state.accountLevel || 0][0];
+    App.state.accountLevel = 0;
+    // The fields may have been drawn again meanwhile, or the next account may already be being typed.
+    const [nameNow, passwordNow] = document.querySelectorAll(`#${form.id} input`);
+    if (nameNow?.value.trim() === name) { passwordNow.value = ''; if (form.id === 'home-account') nameNow.value = ''; }
+    accountSay(t('accounts.changed', '{name}: {rights}.', { name: name.toUpperCase(), rights }), true);
   }, button);
 });
 
 Object.assign(App.actions, {
+  'accounts-open': button => guard(async () => accountsDialog(await App.api.gameAccounts()), button),
   // An existing account gets the password typed in the form (the console's account set password).
   'account-password': button => guard(async () => {
     const name = $('#ga-name').value.trim();

@@ -1,5 +1,32 @@
 [
     {
+        "version": "0.5.8",
+        "title": {
+            "en": "The rights of the accounts",
+            "fr": "Les droits des comptes",
+            "ru": "Права учётных записей",
+            "zh": "账号权限"
+        },
+        "items": {
+            "en": [
+                "Game account: choose what each account may do (player, moderator, game master, administrator), and change it later with « Rights of the accounts ».",
+                "A world restarted by a game master starts again by itself more reliably."
+            ],
+            "fr": [
+                "Compte de jeu : choisissez ce que chaque compte peut faire (joueur, modérateur, maître du jeu, administrateur), et changez-le plus tard avec « Droits des comptes ».",
+                "Un monde redémarré par un maître du jeu repart tout seul plus sûrement."
+            ],
+            "ru": [
+                "Игровая учётная запись: выберите, что она может делать (игрок, модератор, гейм-мастер, администратор), и измените это позже в «Права учётных записей».",
+                "Мир, перезапущенный гейм-мастером, надёжнее запускается снова сам."
+            ],
+            "zh": [
+                "游戏账号：可选择每个账号的权限（玩家、版主、游戏管理员、管理员），之后可在“账号权限”中修改。",
+                "由游戏管理员重启的世界能更可靠地自动重新启动。"
+            ]
+        }
+    },
+    {
         "version": "0.5.7",
         "title": {
             "en": "A safer open server",

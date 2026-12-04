@@ -95,7 +95,7 @@ function pageOf(ws) {
     await sleep(350);
     return 'ok';
   };
-  return { ev, closeDialogs, clickOn, click: (selector, hold) => clickOn(`document.querySelector(${JSON.stringify(selector)})`, hold), close: () => ws.close() };
+  return { send, ev, closeDialogs, clickOn, click: (selector, hold) => clickOn(`document.querySelector(${JSON.stringify(selector)})`, hold), close: () => ws.close() };
 }
 
 // ---------------------------------------------------------------- every button, by real clicks

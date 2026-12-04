@@ -530,15 +530,25 @@ class ServerControl {
   }
 
   // Creates a game account (or gives an existing one a new password) through the repack console command, or the worldserver we started.
-  async createAccount(name, password, gm, { change = false } = {}) {
+  // level: its rights on every realm (0 player to 3 administrator), see accounts.cjs.
+  async createAccount(name, password, level, { change = false } = {}) {
     if (!ACCOUNT.test(name) || !PASSWORD.test(password)) throw new Error('Account names use 3-17 letters or digits; passwords 6-16 characters without spaces.');
-    const commands = change ? [`account set password ${name} ${password} ${password}`] : [`account create ${name} ${password}`, ...(gm ? [`account set gmlevel ${name} 3 -1`] : [])];
+    const commands = change ? [`account set password ${name} ${password} ${password}`] : [`account create ${name} ${password}`, ...(level ? [`account set gmlevel ${name} ${Number(level)} -1`] : [])];
+    return this.accountCommands(commands, password);
+  }
+
+  accountLevel(name, level) {
+    if (!ACCOUNT.test(name)) throw new Error('Account names use 3 to 17 letters or digits.');
+    return this.accountCommands([`account set gmlevel ${name} ${Number(level)} -1`]);
+  }
+
+  async accountCommands(commands, password = '') {
     if (this.commands.console) {
       const lines = [...commands, 'exit'];
-      const output = await this.run(this.commands.console, 'console', lines, [password]);
+      const output = await this.run(this.commands.console, 'console', lines, password ? [password] : []);
       // The password went through stdin only; strip it from anything we keep or show.
       // The console echoes its "AC>" prompt around each answer: keep the answers only.
-      return output.split(password).join('********').split(/\r?\n/).map(line => line.replace(/AC>\s*/g, '').trim())
+      return (password ? output.split(password).join('********') : output).split(/\r?\n/).map(line => line.replace(/AC>\s*/g, '').trim())
         .filter(line => line && !/^World console/i.test(line)).slice(-6).join('\n');
     }
     const world = this.services.find(service => service.console);

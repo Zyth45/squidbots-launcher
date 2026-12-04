@@ -691,3 +691,10 @@ summary.damage-row::-webkit-details-marker { display: none; }
 #net-local-note[hidden] { display: none; }
 .net-local.warn { color: var(--text); outline: 1px solid var(--warn, #e0a030); }
 .net-local.warn .icon { color: var(--warn, #e0a030); }
+.ga-rights { grid-column: 1 / -1; display: grid; gap: 4px; }
+.home-account-form .ga-rights + .button { grid-column: 1; }
+.account-list { display: grid; gap: 8px; max-height: 320px; overflow: auto; margin-bottom: 14px; }
+.account-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; align-items: center; }
+.ga-said { font-weight: 600; }
+.ga-said.ok { color: var(--accent, #35d9c0); }
+.ga-said.bad { color: var(--bad); }

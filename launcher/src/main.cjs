@@ -38,6 +38,7 @@ const components = require('./components.cjs');
 const sqlConsole = require('./sql-console.cjs');
 const realmCards = require('./realm-cards.cjs');
 const botAchievements = require('./bot-achievements.cjs');
+const accounts = require('./accounts.cjs');
 const tweaks = require('./repack-tweaks.cjs');
 const live = require('./live.cjs');
 const modules = require('./modules.cjs');
@@ -1875,8 +1876,10 @@ function registerIpc() {
       return { answer };
     } finally { await fs.unlink(copy).catch(() => {}); }
   });
-  handle('repack:account', (name, password, gm) => requireControl().createAccount(text(name, 20), text(password, 20), gm === true));
-  handle('repack:accountPassword', (name, password) => requireControl().createAccount(text(name, 20), text(password, 20), false, { change: true }));
+  handle('repack:account', (name, password, level) => accounts.create(serverPath(), serverTools().backup, requireControl(), text(name, 20), text(password, 20), level));
+  handle('repack:accountPassword', (name, password) => accounts.password(serverPath(), requireControl(), text(name, 20), text(password, 20)));
+  handle('repack:accounts', () => accounts.list(serverPath(), serverTools().backup));
+  handle('repack:accountLevel', (name, level) => accounts.setLevel(serverPath(), serverTools().backup, requireControl(), text(name, 20), level));
   // The server's logs (CoreLogs): the console scrolls too fast, the files keep everything.
   handle('repack:openLogs', async () => {
     if (!serverPath()) throw new Error('Choose the server folder first.');

@@ -57,7 +57,12 @@ const App = {
     const banner = $('#launcher-banner');
     if (banner) banner.innerHTML = App.state.config.edition === 'server' && typeof launcherBanner === 'function' ? launcherBanner() : '';
     const page = App.pages[App.state.tab];
+    // An account being typed outlives the redraw of its page.
+    const typed = [...document.querySelectorAll('#home-account input, #game-account input')].map(input => [input.id, input.value]);
+    const focused = document.activeElement?.closest?.('#home-account, #game-account') ? document.activeElement.id : '';
     $('#view').innerHTML = page.render();
+    for (const [id, value] of typed) { const input = document.getElementById(id); if (input && value) input.value = value; }
+    if (focused) document.getElementById(focused)?.focus();
     applyBars();
     page.mount?.();
   },

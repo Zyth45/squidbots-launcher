@@ -552,7 +552,7 @@ let liveBusy = false;
 function homeAccount() {
   return `<div class="live-account"><strong>${icon('user')}${esc(t('server.account', 'Game account'))}</strong>
     <p class="muted small">${esc(t('home.accountHint', 'Create your game accounts here.'))}</p>
-    <form id="home-account" class="home-account-form"><input id="ha-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ha-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password"><label class="check"><input type="checkbox" class="ga-gm"><span>${esc(t('server.gm', 'Game master'))}</span></label><button class="button primary small" type="submit">${esc(t('server.create', 'Create'))}</button></form></div>`;
+    <form id="home-account" class="home-account-form"><input id="ha-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ha-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password">${accountRights()}<button class="button ghost small" type="button" data-action="accounts-open">${esc(t('accounts.open', 'Rights of the accounts'))}</button><button class="button primary small" type="submit">${esc(t('server.create', 'Create'))}</button></form></div>`;
 }
 
 App.actions['live-wait-close'] = () => { App.state.waitClosed = true; document.querySelector('.live-toast')?.remove(); };
