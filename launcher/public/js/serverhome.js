@@ -322,7 +322,7 @@ App.pages.verify = {
     if (!App.state.verify && !App.state.verifying && App.state.server?.path && !App.state.server.assembly?.needed) runVerify(false);
     if (!App.state.reinstall && !App.state.reinstallLoading && App.state.server?.path) {
       App.state.reinstallLoading = true;
-      App.api.reinstallPrepare().then(info => { App.state.reinstall = info; if (App.state.tab === 'verify') App.render(); }).catch(() => {}).finally(() => { App.state.reinstallLoading = false; });
+      App.api.reinstallPrepare().then(info => { App.state.reinstall = info; if (App.state.tab === 'verify') App.redraw(); }).catch(() => {}).finally(() => { App.state.reinstallLoading = false; });
     }
   },
 };
@@ -373,7 +373,7 @@ function homeView() {
   if (info.installed && s.updateFor !== info.path) {
     s.updateFor = info.path;
     setTimeout(() => {
-      App.api.updateRefresh().then(state => { if (state) { s.update.state = state; if (s.tab === 'home' && !$('#dialog').open) App.render(); } }).catch(() => {});
+      App.api.updateRefresh().then(state => { if (state) { s.update.state = state; if (s.tab === 'home' && !$('#dialog').open) App.redraw(); } }).catch(() => {});
       refreshAddon(true);
     }, 0);
   }
@@ -579,7 +579,7 @@ async function refreshLive() {
     live.querySelector('.live-toast')?.remove();
     if (toast) live.append(toast);
     if (typeof applyBars === 'function') applyBars(live);
-  } else App.render();
+  } else App.redraw();
 }
 setInterval(refreshLive, 10000);
 setTimeout(refreshLive, 1500);
@@ -909,7 +909,7 @@ App.pages.home = {
     if (App.state.server?.path) botLangLoad();
     if (!App.state.server) App.api.serverInfo().then(info => { App.state.server = info; App.refresh('home'); }).catch(() => {});
     if (!App.state.dashboard) refreshDashboard();
-    if (!App.state.network && App.state.server?.path) App.api.networkInfo().then(data => { App.state.network = data.network; if (App.state.tab === 'home') App.render(); }).catch(() => {});
+    if (!App.state.network && App.state.server?.path) App.api.networkInfo().then(data => { App.state.network = data.network; if (App.state.tab === 'home') App.redraw(); }).catch(() => {});
     if (!App.state.verify && !App.state.verifying && App.state.server?.path && !App.state.server.assembly?.needed) runVerify(false);
   },
 };

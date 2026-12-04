@@ -66,10 +66,17 @@ const App = {
     applyBars();
     page.mount?.();
   },
-  refresh(tab) { if (!tab || App.state.tab === tab || (tab === 'play' && App.state.tab === 'addons') || (tab === 'server' && App.state.tab === 'home')) App.render(); },
+  refresh(tab) { if (!tab || App.state.tab === tab || (tab === 'play' && App.state.tab === 'addons') || (tab === 'server' && App.state.tab === 'home')) App.redraw(); },
+  // A redraw between the press and the release of the mouse would lose the click: it waits for the release.
+  redraw() { if (Date.now() - pressedAt < 2000) redrawDue = true; else App.render(); },
   go(tab) { App.state.tab = tab; if (tab === 'dash') App.state.dashFresh = false; if (tab === 'modules') { App.state.modulesFresh = false; markSeen('modules'); } App.render(); if (tab === 'home' && typeof refreshLive === 'function') refreshLive(); },
 };
 window.App = App;
+let pressedAt = 0;
+let redrawDue = false;
+addEventListener('pointerdown', () => { pressedAt = Date.now(); }, true);
+// « blur » of the window only: every press also takes the focus off something.
+for (const name of ['pointerup', 'pointercancel', 'blur']) addEventListener(name, event => { if (name === 'blur' && event.target !== window) return; pressedAt = 0; if (redrawDue) { redrawDue = false; setTimeout(() => App.render(), 50); } }, true);
 
 // New core or bots published? Drives the red dots on "Local server" and on its sub-tabs.
 const hasUpdates = () => !!(App.state.updates.core || App.state.updates.bots);
@@ -77,7 +84,7 @@ async function refreshUpdates() {
   if (!App.state.config?.server) return;
   const before = JSON.stringify(App.state.updates);
   try { App.state.updates = await App.api.peekUpdates(); } catch { return; }
-  if (JSON.stringify(App.state.updates) !== before && !$('#dialog').open) App.render();
+  if (JSON.stringify(App.state.updates) !== before && !$('#dialog').open) App.redraw();
 }
 
 // One look: the classic skin with the SquidBots emblem (older settings may still name another one).

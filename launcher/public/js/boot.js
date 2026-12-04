@@ -63,7 +63,7 @@ function subscribe() {
     }
     App.state.assembleError = '';
     // The folder was just installed: the home page switches from the install card to the assembly one.
-    if (!App.state.assembleProgress && !App.state.server?.assembly?.applies) App.api.serverInfo().then(info => { App.state.server = info; if (App.state.tab === 'home') App.render(); }).catch(() => {});
+    if (!App.state.assembleProgress && !App.state.server?.assembly?.applies) App.api.serverInfo().then(info => { App.state.server = info; if (App.state.tab === 'home') App.redraw(); }).catch(() => {});
     const previous = App.state.assembleProgress || {};
     // The time of a step counts from its start (a new step, or the first news of the run).
     const since = event.step && event.step === previous.step && previous.since ? previous.since : Date.now();
@@ -116,10 +116,10 @@ function subscribe() {
   });
   api.onAddonProgress(({ done, total }) => { if (total) toast(t('addon.downloading', 'Downloading addons… {pct}%', { pct: Math.floor((100 * done) / total) })); });
   api.onRepackNotice(notice => toast(t(notice.key, notice.text), 'success'));
-  api.onComponents(state => { App.state.components = state; if (App.state.tab === 'home' && !$('#dialog').open) App.render(); });
-  api.onUpdateState(state => { App.state.update.state = state; followUpdate(state); if (App.state.tab === 'home' && !$('#dialog').open) App.render(); });
+  api.onComponents(state => { App.state.components = state; if (App.state.tab === 'home' && !$('#dialog').open) App.redraw(); });
+  api.onUpdateState(state => { App.state.update.state = state; followUpdate(state); if (App.state.tab === 'home' && !$('#dialog').open) App.redraw(); });
   api.onUpdateEvent(event => onUpdateEvent(event));
-  api.onFeed(feed => { App.state.feed = feed; if (['home', 'server'].includes(App.state.tab) && !$('#dialog').open) App.render(); });
+  api.onFeed(feed => { App.state.feed = feed; if (['home', 'server'].includes(App.state.tab) && !$('#dialog').open) App.redraw(); });
   api.onLauncherUpdate(status => {
     App.state.launcherUpdate = status;
     // Only the bar is redrawn: the page underneath (a form being filled…) is left alone.
@@ -144,9 +144,9 @@ App.reloadAll = async () => {
   App.render();
   if (App.state.config.edition !== 'server') return;
   if (typeof refreshAddon === 'function') refreshAddon(true);
-  App.api.notes().then(notes => { App.state.notes = notes; if (App.state.tab === 'home' && !$('#dialog').open) App.render(); }).catch(() => {});
-  App.api.updateRefresh().then(state => { if (state && !App.state.update.run) App.state.update.state = state; if (App.state.tab === 'home' && !$('#dialog').open) App.render(); }).catch(() => {});
-  App.api.componentsRefresh().then(state => { App.state.components = state; if (App.state.tab === 'home' && !$('#dialog').open) App.render(); }).catch(() => {});
+  App.api.notes().then(notes => { App.state.notes = notes; if (App.state.tab === 'home' && !$('#dialog').open) App.redraw(); }).catch(() => {});
+  App.api.updateRefresh().then(state => { if (state && !App.state.update.run) App.state.update.state = state; if (App.state.tab === 'home' && !$('#dialog').open) App.redraw(); }).catch(() => {});
+  App.api.componentsRefresh().then(state => { App.state.components = state; if (App.state.tab === 'home' && !$('#dialog').open) App.redraw(); }).catch(() => {});
   if (App.state.server?.path && !App.state.server.assembly?.needed && typeof runVerify === 'function') runVerify(false);
 };
 
@@ -220,7 +220,7 @@ App.actions['whats-new-discord'] = () => { App.api.openDiscord().catch(() => {})
   // Compare the game with its latest release at start (nothing is downloaded without asking).
   // An update still running in the main process (the page was reloaded): its window comes back, locked.
   if (data.config.edition === 'server') App.api.updateState().then(state => { if (state?.busy) { App.state.update.state = state; followUpdate(state); } }).catch(() => {});
-  if (data.config.edition === 'server') { refreshAddon(true); App.api.updateRefresh().then(state => { if (state) { App.state.update.state = state; if (App.state.tab === 'home') App.render(); } }).catch(() => {}); App.api.componentsRefresh().then(state => { App.state.components = state; if (App.state.tab === 'home') App.render(); }).catch(() => {}).finally(() => maybeProposeDawnrise()); App.api.notes().then(notes => { App.state.notes = notes; if (App.state.tab === 'home') App.render(); }).catch(() => {}); App.api.updateState().then(state => { if (!App.state.update.state) App.state.update.state = state; if (App.state.tab === 'home') App.render(); }).catch(() => {}); loadNews(); App.api.feed().then(feed => { App.state.feed = feed; if (App.state.tab === 'home') App.render(); }).catch(() => {}); }
+  if (data.config.edition === 'server') { refreshAddon(true); App.api.updateRefresh().then(state => { if (state) { App.state.update.state = state; if (App.state.tab === 'home') App.redraw(); } }).catch(() => {}); App.api.componentsRefresh().then(state => { App.state.components = state; if (App.state.tab === 'home') App.redraw(); }).catch(() => {}).finally(() => maybeProposeDawnrise()); App.api.notes().then(notes => { App.state.notes = notes; if (App.state.tab === 'home') App.redraw(); }).catch(() => {}); App.api.updateState().then(state => { if (!App.state.update.state) App.state.update.state = state; if (App.state.tab === 'home') App.redraw(); }).catch(() => {}); loadNews(); App.api.feed().then(feed => { App.state.feed = feed; if (App.state.tab === 'home') App.redraw(); }).catch(() => {}); }
   else if (data.client.installed && data.config.game.hasClient) checkClient(false, true).catch(error => { App.state.client.progress = { phase: 'error', message: error.message }; App.refresh('play'); });
   if (data.config.edition !== 'server' && data.config.game.hasAddons && (data.settings.autoCheckAddons || data.client.installed)) loadAddons();
   if (data.config.server) App.api.serverInfo().then(info => { App.state.server = info; if (info.installed) checkServer(false, true).catch(() => {}); refreshUpdates(); }).catch(() => {});
