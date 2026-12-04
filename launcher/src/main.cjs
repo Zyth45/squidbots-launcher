@@ -1989,6 +1989,8 @@ function registerIpc() {
   const EARLY_STOP_MS = 3 * 60 * 1000;
   // A realm started again after a crash: its world alone (MySQL and the authserver if they are not up), never CoA.
   const restartRealm = async key => { await realmBase(false); await realms.start(serverPath(), key); await requireControl().start('auth'); await realmsOnline(); };
+  // The CoA world alone, the same way: « Start all » leaves it out when the player chose so, and starts stopped realms.
+  const restartCoa = async () => { await prepareStart(); await ensureMysql(); const c = requireControl(); await c.start(c.services.find(service => /world/i.test(service.id)).id); await c.start('auth'); await realmsOnline(); };
   serverStartOnOpen = async () => {
     if (!serverPath() || !inspectRepack(serverPath()).repack || serverBusy()) return;
     const services = await requireControl().status();
@@ -2022,11 +2024,11 @@ function registerIpc() {
     const stoppedByUs = Date.now() - (found.lastStop || 0) < 5 * 60 * 1000;
     const coaEnd = stoppedByUs ? '' : before === 'running' && world === 'stopped' && quiet ? (crashed ? 'crash' : realms.endKind({ code: realms.lastWorldExit(await realms.logTail(path.join(root, 'Core', 'Logs', 'supervisor.log'))), log: await realms.logTail(path.join(root, 'Core', 'Logs', 'world-console.log')) })) : before === 'running' && world !== 'running' && crashed ? 'crash' : '';
     // A GM's .server restart (exit 2, read from the 3.0 supervisor): started again once, not counted.
-    if (coaEnd === 'restart') startEverything().catch(() => {});
+    if (coaEnd === 'restart') restartCoa().catch(() => {});
     if (coaEnd === 'crash') {
       // At most 3 restarts an hour: a world that crashes at every start is left stopped.
       watch.restarts = watch.restarts.filter(at => Date.now() - at < 3600000);
-      if (quiet && settings.restartWorldOnCrash && world === 'stopped' && ranLong && watch.restarts.length < 3) { watch.restarts.push(Date.now()); notifyUser('restarted'); startEverything().catch(() => {}); }
+      if (quiet && settings.restartWorldOnCrash && world === 'stopped' && ranLong && watch.restarts.length < 3) { watch.restarts.push(Date.now()); notifyUser('restarted'); restartCoa().catch(() => {}); }
       else notifyUser('crash');
     }
     // The realm worlds: one that was running and ended without the launcher stopping it is a crash, handled like the
