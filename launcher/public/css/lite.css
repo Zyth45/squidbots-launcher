@@ -698,5 +698,3 @@ summary.damage-row::-webkit-details-marker { display: none; }
 .ga-said { font-weight: 600; }
 .ga-said.ok { color: var(--accent, #35d9c0); }
 .ga-said.bad { color: var(--bad); }
-/* The wait notice stays on the left: in the middle it hid the buttons of « Game account ». */
-.live-wait.live-toast { left: 32px; transform: none; width: min(400px, calc(100% - 64px)); }

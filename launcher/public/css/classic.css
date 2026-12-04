@@ -404,7 +404,7 @@ label.switch input:checked + span::after, button.switch.on span::before { conten
 .home-account-form .check { grid-column: 1; }
 .home-account-form button { grid-column: 2; justify-self: stretch; justify-content: center; }
 /* The "wait before logging in" notice: a bar floating at the bottom of the window. */
-.live-wait.live-toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; width: min(640px, calc(100% - 48px)); margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: var(--panel-solid, #0a2233); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+.live-wait.live-toast { position: fixed; left: 32px; bottom: 18px; z-index: 30; width: min(400px, calc(100% - 64px)); margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: var(--panel-solid, #0a2233); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
 .live-toast span { flex: 1; }
 .live-toast .icon-button { width: 28px; height: 28px; flex: none; }
 .news-art { place-items: end center; padding-bottom: 10px; }
