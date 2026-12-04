@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Proves the self-update of a launcher up to its relaunch, before it is published. Windows only, after prove-launcher.mjs.
 //   node tools/prove-relaunch.mjs <Setup.exe> --from <published Setup.exe> --dir <empty install folder> --server <test server> --key <TEST private key> --pub <TEST public key>
+// Once published, --public instead of --key and --pub: the real public feed, <Setup.exe> being the downloaded one.
 // <Setup.exe> must have its .blockmap and latest.yml next to it. The feed is local and signed with the TEST key.
 // 1. Installs the published version in its own folder, which then downloads the new one by itself.
 // 2. Presses « Restart and update » with a REAL mouse click: the launcher closes, the installer runs and opens the new one.
@@ -16,16 +17,16 @@ import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { parseArgs, loadPrivateKey, writeSigned } from './lib.mjs';
 import { sleep, setAside, installLocations, menuLink, running, processesOf, killOf, openPage } from './launcher-lab.mjs';
 
-const args = parseArgs(process.argv.slice(2));
+const args = parseArgs(process.argv.slice(2), { public: 'bool' });
 const setup = args._[0] && path.resolve(args._[0]);
-const missing = ['from', 'dir', 'server', 'key', 'pub'].filter(name => !args[name]);
+const missing = ['from', 'dir', 'server', ...(args.public ? [] : ['key', 'pub'])].filter(name => !args[name]);
 if (!setup || missing.length) {
   console.log('Usage: node tools/prove-relaunch.mjs <Setup.exe> --from <published Setup.exe> --dir <empty install folder> --server <test server> --key <TEST private key> --pub <TEST public key>');
   process.exit(1);
 }
 // The key itself, or the file that holds it.
-const pub = fs.existsSync(args.pub) ? fs.readFileSync(args.pub, 'utf8').trim() : args.pub;
-if (Buffer.from(pub, 'base64').length !== 32) { console.error('REFUSED: --pub is not a public key.'); process.exit(2); }
+const pub = args.public ? '' : fs.existsSync(args.pub) ? fs.readFileSync(args.pub, 'utf8').trim() : args.pub;
+if (!args.public && Buffer.from(pub, 'base64').length !== 32) { console.error('REFUSED: --pub is not a public key.'); process.exit(2); }
 const dir = path.resolve(args.dir), exe = path.join(dir, 'SquidBots Server.exe'), server = path.resolve(args.server);
 const work = `${dir}-relaunch`, profile = path.join(work, 'profile'), feed = path.join(work, 'feed');
 if (/\s/.test(dir)) { console.error('REFUSED: no space in --dir.'); process.exit(2); }
@@ -49,7 +50,7 @@ async function run() {
   fs.mkdirSync(feed);
   for (const name of [file, `${file}.blockmap`, 'latest.yml']) fs.copyFileSync(path.join(path.dirname(setup), name), path.join(feed, name));
   if (!fs.readFileSync(path.join(feed, 'latest.yml'), 'utf8').includes(sha512)) throw new Error('latest.yml is not of this installer');
-  await writeSigned(path.join(feed, 'launcher.json'), { schema: 1, version: proof.version, file, sha512, size: bytes.length }, loadPrivateKey(args.key));
+  if (!args.public) await writeSigned(path.join(feed, 'launcher.json'), { schema: 1, version: proof.version, file, sha512, size: bytes.length }, loadPrivateKey(args.key));
   const config = JSON.parse(fs.readFileSync(new URL('../launcher/editions/server/launcher.config.json', import.meta.url), 'utf8'));
   config.launcherUpdateUrl = `http://127.0.0.1:${FEED}/`;
   config.launcherUpdateKey = pub;
@@ -78,7 +79,7 @@ async function run() {
   alone();
   step('shortcut', 'kept by an update');
 
-  spawn(exe, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`], { env: { ...process.env, COA_LAUNCHER_PROFILE: profile, COA_LAUNCHER_CONFIG: path.join(work, 'config.json') }, detached: true, stdio: 'ignore' }).unref();
+  spawn(exe, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`], { env: { ...process.env, COA_LAUNCHER_PROFILE: profile, ...(args.public ? {} : { COA_LAUNCHER_CONFIG: path.join(work, 'config.json') }) }, detached: true, stdio: 'ignore' }).unref();
   let page = await openPage(PORT);
   if (!page) throw new Error('the published launcher shows no page');
   await sleep(12000);
