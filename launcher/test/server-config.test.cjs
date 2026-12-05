@@ -266,3 +266,23 @@ test('the old "llm" group (BotMinds.*) shows only when the installed .dist knows
   assert.deepEqual(await llm(), ['BotMinds.Enable']);
   assert.equal(await fsp.readFile(file, 'utf8'), text);
 });
+
+// Discord report (05/12): a server whose own folder has no coa.conf showed none of the CoA.* settings, only the two
+// difficulty settings of the bot server's files. Its bot server's coa.conf is the one read and written.
+test('coa.conf found only in the bot server: its settings are shown and saved there', async () => {
+  const root = await tempDir();
+  const modules = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules');
+  await fsp.mkdir(modules, { recursive: true });
+  await fsp.writeFile(path.join(modules, 'coa.conf'), 'CoA.CreatureScaling.Enable = 0\nCoA.CreatureScaling.Dungeon.Health = 2.5\n');
+  await fsp.writeFile(path.join(modules, 'coa.conf.dist'), 'CoA.CreatureScaling.Enable = 0\nCoA.CreatureScaling.Dungeon.Health = 2.5\n');
+  const config = new ServerConfig(root);
+  const coa = (await config.files()).find(file => file.id === 'coa.conf');
+  assert.equal(coa.path, 'CoA-Bots/Core/configs/modules/coa.conf');
+  const overview = await config.overview();
+  assert.equal(overview.settings.find(setting => setting.key === 'CoA.CreatureScaling.Enable')?.value, '0');
+  await config.save([{ file: 'coa.conf', key: 'CoA.CreatureScaling.Enable', value: '1' }]);
+  assert.match(fs.readFileSync(path.join(modules, 'coa.conf'), 'utf8'), /^CoA\.CreatureScaling\.Enable = 1$/m);
+  // A repack with its own coa.conf keeps its template first.
+  const repack = await copyRepack();
+  if (fs.existsSync(path.join(repack, 'Settings', 'coa.conf.template'))) assert.equal((await new ServerConfig(repack).files()).find(file => file.id === 'coa.conf').path, 'Settings/coa.conf.template');
+});
