@@ -3424,6 +3424,7 @@
   },
   {
    "key": "Ascension.CallboardCache.CachePoints",
+   "default": "150",
    "file": "coa.conf",
    "group": "progression",
    "kind": "int",
@@ -3445,6 +3446,7 @@
   },
   {
    "key": "Ascension.CallboardCache.GoldMin",
+   "default": "5",
    "file": "coa.conf",
    "group": "progression",
    "kind": "int",
@@ -3466,6 +3468,7 @@
   },
   {
    "key": "Ascension.CallboardCache.GoldMax",
+   "default": "15",
    "file": "coa.conf",
    "group": "progression",
    "kind": "int",
@@ -3776,6 +3779,7 @@
   },
   {
    "key": "CoA.CreatureScaling.Enable",
+   "default": "0",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "bool",
@@ -3795,6 +3799,7 @@
   },
   {
    "key": "CoA.CreatureScaling.World.Health",
+   "default": "1.17 + 0.013 * level",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -3814,6 +3819,7 @@
   },
   {
    "key": "CoA.CreatureScaling.Dungeon.Health",
+   "default": "2.5",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -3833,6 +3839,7 @@
   },
   {
    "key": "CoA.CreatureScaling.Raid.Health",
+   "default": "2.2",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -3852,6 +3859,7 @@
   },
   {
    "key": "CoA.CreatureScaling.World.Damage",
+   "default": "2.16 + 0.013 * level",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -3871,6 +3879,7 @@
   },
   {
    "key": "CoA.CreatureScaling.Dungeon.Damage",
+   "default": "1.5",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -3890,6 +3899,7 @@
   },
   {
    "key": "CoA.CreatureScaling.Raid.Damage",
+   "default": "1.0",
    "file": "coa.conf",
    "group": "difficulty",
    "kind": "float",
@@ -4063,6 +4073,7 @@
   },
   {
    "key": "CoA.CollectionsForBots",
+   "default": "1",
    "file": "coa.conf",
    "group": "collections",
    "kind": "choice",

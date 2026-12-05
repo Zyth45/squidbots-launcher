@@ -267,22 +267,28 @@ test('the old "llm" group (BotMinds.*) shows only when the installed .dist knows
   assert.equal(await fsp.readFile(file, 'utf8'), text);
 });
 
-// Discord report (05/12): a server whose own folder has no coa.conf showed none of the CoA.* settings, only the two
-// difficulty settings of the bot server's files. Its bot server's coa.conf is the one read and written.
-test('coa.conf found only in the bot server: its settings are shown and saved there', async () => {
+// Discord report (05/12): a new server (Base 3.4.2) has a Settings\coa.conf.template of 43 keys out of 259. The 11
+// catalogued CoA.* settings it lacks (creature difficulty, Callboard cache, collections for bots) are shown at the
+// value the core takes without them (its own default, not the .dist: CreatureScaling.Enable is 1 there, 0 in the
+// core), and a change adds its line to the template (manage.py and coa_bots.py copy it on at every start).
+test('CoA.* settings absent from a new template are shown at the core default and added when changed', async () => {
   const root = await tempDir();
-  const modules = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules');
-  await fsp.mkdir(modules, { recursive: true });
-  await fsp.writeFile(path.join(modules, 'coa.conf'), 'CoA.CreatureScaling.Enable = 0\nCoA.CreatureScaling.Dungeon.Health = 2.5\n');
-  await fsp.writeFile(path.join(modules, 'coa.conf.dist'), 'CoA.CreatureScaling.Enable = 0\nCoA.CreatureScaling.Dungeon.Health = 2.5\n');
+  await fsp.mkdir(path.join(root, 'Settings'), { recursive: true });
+  await fsp.mkdir(path.join(root, 'Core', 'configs', 'modules'), { recursive: true });
+  await fsp.writeFile(path.join(root, 'Settings', 'coa.conf.template'), 'HighRisk.Losses = 0\n');
+  await fsp.writeFile(path.join(root, 'Core', 'configs', 'modules', 'coa.conf'), 'HighRisk.Losses = 0\n');
+  await fsp.writeFile(path.join(root, 'Core', 'configs', 'modules', 'coa.conf.dist'), 'HighRisk.Losses = 0\nCoA.CreatureScaling.Enable = 1\n');
   const config = new ServerConfig(root);
-  const coa = (await config.files()).find(file => file.id === 'coa.conf');
-  assert.equal(coa.path, 'CoA-Bots/Core/configs/modules/coa.conf');
   const overview = await config.overview();
-  assert.equal(overview.settings.find(setting => setting.key === 'CoA.CreatureScaling.Enable')?.value, '0');
-  await config.save([{ file: 'coa.conf', key: 'CoA.CreatureScaling.Enable', value: '1' }]);
-  assert.match(fs.readFileSync(path.join(modules, 'coa.conf'), 'utf8'), /^CoA\.CreatureScaling\.Enable = 1$/m);
-  // A repack with its own coa.conf keeps its template first.
-  const repack = await copyRepack();
-  if (fs.existsSync(path.join(repack, 'Settings', 'coa.conf.template'))) assert.equal((await new ServerConfig(repack).files()).find(file => file.id === 'coa.conf').path, 'Settings/coa.conf.template');
+  const shown = key => overview.settings.find(setting => setting.key === key)?.value;
+  for (const key of ['CoA.CreatureScaling.Enable', 'CoA.CreatureScaling.World.Health', 'CoA.CreatureScaling.Dungeon.Health', 'CoA.CreatureScaling.Raid.Health', 'CoA.CreatureScaling.World.Damage', 'CoA.CreatureScaling.Dungeon.Damage', 'CoA.CreatureScaling.Raid.Damage', 'Ascension.CallboardCache.CachePoints', 'Ascension.CallboardCache.GoldMin', 'Ascension.CallboardCache.GoldMax', 'CoA.CollectionsForBots']) assert.ok(shown(key) !== undefined, key);
+  assert.equal(shown('CoA.CreatureScaling.Enable'), '0');
+  assert.equal(shown('HighRisk.Losses'), '0');
+  await config.save([{ file: 'coa.conf', key: 'CoA.CreatureScaling.Enable', value: '1' }, { file: 'coa.conf', key: 'CoA.CreatureScaling.Dungeon.Health', value: '3.1' }]);
+  const template = fs.readFileSync(path.join(root, 'Settings', 'coa.conf.template'), 'utf8');
+  assert.match(template, /^CoA\.CreatureScaling\.Enable = 1$/m);
+  assert.match(template, /^CoA\.CreatureScaling\.Dungeon\.Health = 3\.1$/m);
+  assert.match(template, /^HighRisk\.Losses = 0$/m);
+  assert.equal((await config.overview()).settings.find(setting => setting.key === 'CoA.CreatureScaling.Enable').value, '1');
+  await assert.rejects(config.save([{ file: 'coa.conf', key: 'CoA.NoSuchKey', value: '1' }]), /Not found/);
 });

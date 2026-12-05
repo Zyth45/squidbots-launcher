@@ -205,10 +205,6 @@ class ServerConfig {
       }
     }
     for (const name of TEMPLATED) add(name, `Core/configs/${name === 'coa.conf' ? 'modules/' : ''}${name}`, `Core/configs/${name === 'coa.conf' ? 'modules/' : ''}${name}.dist`, 'server');
-    // A server whose own folder has no coa.conf (neither its template nor Core\configs\modules): the bot server's is
-    // the one its worldserver reads, and coa_bots.py copies nothing over it. Without this, every CoA.* setting
-    // (creature difficulty, High Risk, caches, collections) was hidden (Discord report, 05/12).
-    add('coa.conf', 'CoA-Bots/Core/configs/modules/coa.conf', 'CoA-Bots/Core/configs/modules/coa.conf.dist', 'bots');
     return found;
   }
 
