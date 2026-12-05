@@ -29,10 +29,10 @@ test('opening turns the shared page on (port 8090, every card), the other keys k
   assert.strictEqual(ACCESS_PORT, 8090);
   assert.strictEqual(await dashboard.setShared(root, true), 'on');
   assert.deepStrictEqual(read(file), { ...before, access: { tickets: 2, port: 8090, listen: '0.0.0.0' } });
-  assert.deepStrictEqual(await dashboard.shared(root), { port: 8090, ours: true });
+  assert.deepStrictEqual(await dashboard.shared(root), { port: 8090, network: true, ours: true });
   assert.strictEqual(await dashboard.setShared(root, false), 'off');
   assert.deepStrictEqual(read(file), before);
-  assert.deepStrictEqual(await dashboard.shared(root), { port: 0, ours: false });
+  assert.deepStrictEqual(await dashboard.shared(root), { port: 0, network: false, ours: false });
 });
 
 test('a listen address the player chose is kept, and taken away with nothing else; access made by us is removed whole', async () => {
@@ -48,11 +48,27 @@ test('a listen address the player chose is kept, and taken away with nothing els
   assert.deepStrictEqual(read(bare.file), { port: 8088 });
 });
 
-test('never the port of the private page nor of lanPort', async () => {
-  const { root, file } = repack({ port: 8090, lanPort: 8091 });
-  assert.strictEqual(await new Dashboard().setShared(root, true), 'on');
-  assert.strictEqual(read(file).access.port, 8092);
-  assert.strictEqual(read(file).port, 8090);
+test('port 8090 never forced: the private page, lanPort or another program on it, nothing written', async () => {
+  for (const settings of [{ port: 8090 }, { lanPort: 8090 }]) {
+    const { root, file } = repack(settings);
+    assert.strictEqual(await new Dashboard().setShared(root, true), 'busy');
+    assert.deepStrictEqual(read(file), settings);
+  }
+  const server = require('node:net').createServer().listen(8090, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  try {
+    const { root, file } = repack({ port: 8088 });
+    assert.strictEqual(await new Dashboard().setShared(root, true), 'busy');
+    assert.deepStrictEqual(read(file), { port: 8088 });
+  } finally { server.close(); }
+});
+
+test('a page of the player listening on this PC only: kept, and seen as not reachable (no rule, the dialog says it)', async () => {
+  const { root } = repack({ access: { port: 9000 } });
+  assert.strictEqual(await new Dashboard().setShared(root, true), 'kept');
+  assert.deepStrictEqual(await new Dashboard().shared(root), { port: 9000, network: false, ours: false });
+  const list = repack({ access: { port: 9000, listen: ['127.0.0.1', '192.168.1.20'] } });
+  assert.strictEqual((await new Dashboard().shared(list.root)).network, true);
 });
 
 test('a page the player turned on is never turned off by the launcher, nor its port changed', async () => {

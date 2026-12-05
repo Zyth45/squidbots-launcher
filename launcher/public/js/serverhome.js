@@ -1199,7 +1199,8 @@ Object.assign(App.actions, {
       <div class="field-pair"><div class="field"><span>${esc(t('net.address', 'Address given to the players'))}</span><input id="net-address" value="${esc(n.address)}" spellcheck="false"><small>${esc(t('net.addressHint', 'Home: the IP of this PC. Internet: your public IP, ports {auth} and {world} forwarded to this PC.', { auth: authPort, world: worldPort }))}</small>${chips ? `<div class="button-row">${chips}</div>` : ''}</div>
       <div class="field"><span>${esc(t('net.name', 'Realm name'))}</span><input id="net-name" value="${esc(n.name)}" maxlength="32"></div></div>
       <div class="line-action">${icon('shield')}<span>${esc(t('net.firewall', 'Windows Firewall: open ports {auth} and {world} (administrator).', { auth: authPort, world: worldPort }))}</span><button class="button ghost small" data-action="network-firewall">${esc(t('net.firewallButton', 'Open the firewall'))}</button></div>
-      ${data.dashboard?.url ? `<div class="line-action">${icon('globe')}<span>${esc(t('net.dashboard', 'Bots dashboard for the home network (with an account):'))}<code>${esc(data.dashboard.url)}</code></span></div>` : ''}
+      ${data.dashboard?.url ? `<div class="line-action">${icon('globe')}<span>${esc(t('net.dashboard', 'Bots dashboard for the home network:'))}<code>${esc(data.dashboard.url)}</code><small>${esc(t('net.dashboardWho', 'Visitors see the public pages without an account. Staff sign in with their game account; an Administrator account can restart or stop the world from this page.'))}</small></span></div>` : ''}
+      ${data.dashboard?.local ? `<div class="line-action">${icon('globe')}<span>${esc(t('net.dashboardLocal', 'The shared page of the bots dashboard (port {port}) is set to listen on this PC only: the launcher leaves your setting and opens nothing for it.', { port: data.dashboard.port }))}</span></div>` : ''}
       <div class="line-action" title="Data\\enUS\\realmlist.wtf">${icon('user')}<span>${esc(t('net.friends', 'Your friends, in their realmlist.wtf:'))}<code id="net-friends" data-suffix="${esc(suffix)}">set realmlist ${esc(n.address)}${esc(suffix)}</code></span><button class="button ghost small" data-action="network-copy">${icon('copy')}${esc(t('common.copy', 'Copy'))}</button></div>
     </div><footer class="dialog-foot"><button class="button ghost" data-action="dialog-close">${esc(t('common.cancel', 'Cancel'))}</button><button class="button primary" data-action="network-save">${esc(t('common.save', 'Save'))}</button></footer>`, 'wide');
   }, button),
@@ -1220,7 +1221,8 @@ Object.assign(App.actions, {
     if (mode === 'open' && result.shared !== 'same') {
       try {
         await App.api.openFirewall();
-        const old = result.shared === 'old' ? ` ${t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.')}` : '';
+        const old = result.shared === 'old' ? ` ${t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.')}`
+          : result.shared === 'busy' ? ` ${t('net.dashboardBusy', 'Port 8090 is already used on this PC: the bots dashboard was not opened to the home network.')}` : '';
         toast(`${saved} ${result.dashboard?.url ? t('net.openDone', 'Firewall opened. Bots dashboard on the home network: {url}', { url: result.dashboard.url }) : t('net.firewallDone', 'Firewall rules added.')}${old}`, 'success');
       } catch { toast(`${saved} ${t('net.firewallLater', 'The firewall was not changed: use « Open the firewall » in « Who can join ».')}`, 'info'); }
     } else toast(saved, 'success');

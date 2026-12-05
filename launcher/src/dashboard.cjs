@@ -19,6 +19,7 @@ const portOpen = port => new Promise(resolve => {
 // page, 8089 the read-only lanPort one), and the mark that says the launcher turned it on (with what it added).
 const ACCESS_SINCE = '3.4.3';
 const ACCESS_PORT = 8090;
+const LOCAL = /^(127\.\d+\.\d+\.\d+|localhost|::1)$/i;
 const LAN_MARK = '.state/dashboard-lan-by-launcher';
 const atLeast = (version, wanted) => {
   if (!version) return false;
@@ -51,7 +52,9 @@ class Dashboard {
     let value = {};
     try { value = JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')); } catch {}
     const port = Number(value?.access?.port) || 0;
-    return { port: port > 0 && port < 65536 ? port : 0, ours: fs.existsSync(path.join(root, LAN_MARK)) };
+    // listen: one address or a list; without it the dashboard listens on 127.0.0.1 (this PC only).
+    const listen = [value?.access?.listen ?? '127.0.0.1'].flat().map(String);
+    return { port: port > 0 && port < 65536 ? port : 0, network: listen.some(address => !LOCAL.test(address)), ours: fs.existsSync(path.join(root, LAN_MARK)) };
   }
 
   // Turned on when the server opens to other PCs, off when it goes back to « This PC only », but only if the launcher
@@ -59,7 +62,8 @@ class Dashboard {
   // (this runs at the change of mode only, never at a start). Only access.port and access.listen change (listen only
   // when absent or this PC's own 127.0.0.1): every other key stays as it is, the private page (port, 8088 on
   // 127.0.0.1, full admin without login) above all. The dashboard reads the file at its start only: one the launcher
-  // runs is restarted. Returns 'on', 'off', 'kept', 'old' (a dashboard before 3.4.3) or 'none'.
+  // runs is restarted. Returns 'on', 'off', 'kept', 'busy' (port 8090 taken), 'old' (a dashboard
+  // before 3.4.3) or 'none'.
   async setShared(root, on) {
     const file = this.paths(root).settings;
     if (!fs.existsSync(this.paths(root).script)) return 'none';
@@ -76,12 +80,12 @@ class Dashboard {
     if (on) {
       if (current > 0) return 'kept';
       if (!atLeast(this.version(root), ACCESS_SINCE)) return 'old';
-      // A port of its own: never the private page's, nor the read-only page's (lanPort).
-      const taken = new Set([Number(value.port) || 8088, Number(value.lanPort) || 0]);
-      let port = ACCESS_PORT;
-      while (taken.has(port)) port++;
+      // Port 8090, never forced: taken by the private page, the read-only page (lanPort) or any program of this PC,
+      // nothing is written and the player is told.
+      const port = ACCESS_PORT;
+      if (new Set([Number(value.port) || 8088, Number(value.lanPort) || 0]).has(port) || await portOpen(port)) return 'busy';
       const next = { ...(access || {}), port };
-      added = { listen: !next.listen || /^(127\.0\.0\.1|localhost)$/i.test(String(next.listen)) };
+      added = { listen: !next.listen || [next.listen].flat().every(address => LOCAL.test(String(address))) };
       if (added.listen) next.listen = '0.0.0.0';
       value.access = next;
     } else {

@@ -449,10 +449,12 @@ const localGuard = { root: '', at: 0, busy: false };
 // The shared page of the dashboard as other PCs reach it: the address given to the players when it is one of this PC,
 // else its first address on the home network (the page answers the home network only).
 async function sharedDashboard(current, lan) {
-  const { port } = await dashboard.shared(serverPath());
-  if (!port || current.mode !== 'open') return { port, url: '' };
+  const { port, network: reachable } = await dashboard.shared(serverPath());
+  // A page of the player that listens on this PC only (listen 127.0.0.1) is left so: nothing opened, the dialog says it.
+  if (!port || current.mode !== 'open') return { port, local: false, url: '' };
+  if (!reachable) return { port, local: true, url: '' };
   const host = lan.includes(current.address) ? current.address : lan[0];
-  return { port, url: host ? `http://${host}:${port}/` : '' };
+  return { port, local: false, url: host ? `http://${host}:${port}/` : '' };
 }
 
 async function protectLocal({ now = false } = {}) {
@@ -740,7 +742,8 @@ function registerIpc() {
     const ports = inspectRepack(serverPath()).ports;
     const extra = (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.map(realm => realm.worldPort).filter(Boolean);
     const open = (await network.readNetwork(serverPath())).mode === 'open';
-    const dashboardPort = open ? (await dashboard.shared(serverPath())).port : 0;
+    const page = open ? await dashboard.shared(serverPath()) : { port: 0 };
+    const dashboardPort = page.network ? page.port : 0;
     // Tests from the sources only: the script is written to this file instead of run as the administrator.
     if (!app.isPackaged && process.env.COA_TEST_FIREWALL_SCRIPT) {
       await fs.writeFile(process.env.COA_TEST_FIREWALL_SCRIPT, network.firewallScript(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort }).join('\r\n'));
