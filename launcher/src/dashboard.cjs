@@ -57,12 +57,35 @@ class Dashboard {
     return { port: port > 0 && port < 65536 ? port : 0, network: listen.some(address => !LOCAL.test(address)), ours: fs.existsSync(path.join(root, LAN_MARK)) };
   }
 
+  // What « Who can join » shows about the shared page, without changing anything. state: 'on' (reachable from the
+  // home network), 'local' (the player's page listens on this PC only), 'restart' (written, the running dashboard has
+  // not read it yet), 'declined' (the player turned it off), 'old' (before 3.4.3), 'busy' (8090 taken), 'off' (turned
+  // on at the next Save or « Open the firewall »), 'none' (no dashboard).
+  async sharedState(root) {
+    if (!fs.existsSync(this.paths(root).script)) return { state: 'none', port: 0 };
+    const page = await this.shared(root);
+    let mark = null;
+    try { mark = JSON.parse(fs.readFileSync(path.join(root, LAN_MARK), 'utf8') || '{}'); } catch {}
+    if (page.port) {
+      if (!page.network) return { state: 'local', port: page.port };
+      const running = await portOpen(await this.port(root));
+      return { state: running && !await portOpen(page.port) ? 'restart' : 'on', port: page.port };
+    }
+    if (mark) return { state: 'declined', port: 0 };
+    if (!atLeast(this.version(root), ACCESS_SINCE)) return { state: 'old', port: 0 };
+    let value = {};
+    try { value = JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')); } catch {}
+    if (new Set([Number(value.port) || 8088, Number(value.lanPort) || 0]).has(ACCESS_PORT) || await portOpen(ACCESS_PORT)) return { state: 'busy', port: ACCESS_PORT };
+    return { state: 'off', port: ACCESS_PORT };
+  }
+
   // Turned on when the server opens to other PCs, off when it goes back to « This PC only », but only if the launcher
   // turned it on (the mark): a page the player turned on stays on, and a player who turns it off is never overruled
-  // (this runs at the change of mode only, never at a start). Only access.port and access.listen change (listen only
+  // (the mark then says declined). Runs at a Save of « Who can join » and at « Open the firewall » (a server already
+  // open gets it too), never at a start. Only access.port and access.listen change (listen only
   // when absent or this PC's own 127.0.0.1): every other key stays as it is, the private page (port, 8088 on
   // 127.0.0.1, full admin without login) above all. The dashboard reads the file at its start only: one the launcher
-  // runs is restarted. Returns 'on', 'off', 'kept', 'busy' (port 8090 taken), 'old' (a dashboard
+  // runs is restarted. Returns 'on', 'off', 'kept', 'declined', 'busy' (port 8090 taken), 'old' (a dashboard
   // before 3.4.3) or 'none'.
   async setShared(root, on) {
     const file = this.paths(root).settings;
@@ -77,8 +100,13 @@ class Dashboard {
     const current = Number(access?.port) || 0;
     const mark = path.join(root, LAN_MARK);
     let added = {};
+    let before = null;
+    try { before = JSON.parse(fs.readFileSync(mark, 'utf8') || '{}'); } catch {}
     if (on) {
       if (current > 0) return 'kept';
+      // The launcher turned it on and it is off now: the player turned it off. That is his choice, kept for good.
+      if (before?.declined) return 'declined';
+      if (before && !before.declined) { await fsp.writeFile(mark, JSON.stringify({ declined: true })); return 'declined'; }
       if (!atLeast(this.version(root), ACCESS_SINCE)) return 'old';
       // Port 8090, never forced: taken by the private page, the read-only page (lanPort) or any program of this PC,
       // nothing is written and the player is told.
@@ -89,8 +117,8 @@ class Dashboard {
       if (added.listen) next.listen = '0.0.0.0';
       value.access = next;
     } else {
-      if (!current || !fs.existsSync(mark)) return 'kept';
-      try { added = JSON.parse(fs.readFileSync(mark, 'utf8') || '{}'); } catch {}
+      if (!current || !before || before.declined) return 'kept';
+      added = before;
       const next = { ...access };
       delete next.port;
       if (added.listen) delete next.listen;
@@ -99,7 +127,7 @@ class Dashboard {
     const temp = `${file}.tmp-${process.pid}`;
     await fsp.writeFile(temp, `${JSON.stringify(value, null, 2)}\n`);
     await fsp.rename(temp, file);
-    if (on) await fsp.mkdir(path.dirname(mark), { recursive: true }).then(() => fsp.writeFile(mark, JSON.stringify(added)));
+    if (on) await fsp.mkdir(path.dirname(mark), { recursive: true }).then(() => fsp.writeFile(mark, JSON.stringify({ on: true, ...added })));
     else await fsp.rm(mark, { force: true });
     if (this.child && this.root === root) { await this.stop(); await this.start(root).catch(() => {}); }
     return on ? 'on' : 'off';

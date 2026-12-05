@@ -107,3 +107,25 @@ test('the firewall script: a home-network rule for the shared page, removed when
   assert.doesNotMatch(off, /add rule name="SquidBots MyServer dashboard"/);
   assert.doesNotMatch(off, /8090/);
 });
+
+test('a player who turned off the page the launcher turned on: declined for good, never turned on again', async () => {
+  const { root, file } = repack({ port: 8088 });
+  const dashboard = new Dashboard();
+  assert.strictEqual(await dashboard.setShared(root, true), 'on');
+  const value = read(file); delete value.access; fs.writeFileSync(file, JSON.stringify(value));
+  assert.strictEqual(await dashboard.setShared(root, true), 'declined');
+  assert.strictEqual(await dashboard.setShared(root, true), 'declined');
+  assert.deepStrictEqual(read(file), { port: 8088 });
+  assert.strictEqual((await dashboard.sharedState(root)).state, 'declined');
+});
+
+test('what « Who can join » shows: off before, on with its port after, old / local / none', async () => {
+  const { root } = repack({ port: 8088 });
+  const dashboard = new Dashboard();
+  assert.deepStrictEqual(await dashboard.sharedState(root), { state: 'off', port: 8090 });
+  await dashboard.setShared(root, true);
+  assert.deepStrictEqual(await dashboard.sharedState(root), { state: 'on', port: 8090 });
+  assert.strictEqual((await dashboard.sharedState(repack({ port: 8088 }, '3.4.2').root)).state, 'old');
+  assert.deepStrictEqual(await dashboard.sharedState(repack({ access: { port: 9000 } }).root), { state: 'local', port: 9000 });
+  assert.strictEqual((await dashboard.sharedState(fs.mkdtempSync(path.join(os.tmpdir(), 'dash-none-')))).state, 'none');
+});

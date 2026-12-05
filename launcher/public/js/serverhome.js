@@ -1198,9 +1198,10 @@ Object.assign(App.actions, {
       ${localAccountNote(n.mode === 'open')}
       <div class="field-pair"><div class="field"><span>${esc(t('net.address', 'Address given to the players'))}</span><input id="net-address" value="${esc(n.address)}" spellcheck="false"><small>${esc(t('net.addressHint', 'Home: the IP of this PC. Internet: your public IP, ports {auth} and {world} forwarded to this PC.', { auth: authPort, world: worldPort }))}</small>${chips ? `<div class="button-row">${chips}</div>` : ''}</div>
       <div class="field"><span>${esc(t('net.name', 'Realm name'))}</span><input id="net-name" value="${esc(n.name)}" maxlength="32"></div></div>
-      <div class="line-action">${icon('shield')}<span>${esc(t('net.firewall', 'Windows Firewall: open ports {auth} and {world} (administrator).', { auth: authPort, world: worldPort }))}</span><button class="button ghost small" data-action="network-firewall">${esc(t('net.firewallButton', 'Open the firewall'))}</button></div>
-      ${data.dashboard?.url ? `<div class="line-action">${icon('globe')}<span>${esc(t('net.dashboard', 'Bots dashboard for the home network:'))}<code>${esc(data.dashboard.url)}</code><small>${esc(t('net.dashboardWho', 'Visitors see the public pages without an account. Staff sign in with their game account; an Administrator account can restart or stop the world from this page.'))}</small></span></div>` : ''}
-      ${data.dashboard?.local ? `<div class="line-action">${icon('globe')}<span>${esc(t('net.dashboardLocal', 'The shared page of the bots dashboard (port {port}) is set to listen on this PC only: the launcher leaves your setting and opens nothing for it.', { port: data.dashboard.port }))}</span></div>` : ''}
+      <div class="line-action">${icon('shield')}<span>${esc(n.mode === 'open' && ['on', 'off', 'restart'].includes(data.dashboard?.state)
+        ? t('net.firewallDash', 'Windows Firewall: open ports {auth}, {world} and {dash} (bots dashboard) (administrator).', { auth: authPort, world: worldPort, dash: data.dashboard.port })
+        : t('net.firewall', 'Windows Firewall: open ports {auth} and {world} (administrator).', { auth: authPort, world: worldPort }))}</span><button class="button ghost small" data-action="network-firewall">${esc(t('net.firewallButton', 'Open the firewall'))}</button></div>
+      ${dashboardNote(data.dashboard, n.mode === 'open')}
       <div class="line-action" title="Data\\enUS\\realmlist.wtf">${icon('user')}<span>${esc(t('net.friends', 'Your friends, in their realmlist.wtf:'))}<code id="net-friends" data-suffix="${esc(suffix)}">set realmlist ${esc(n.address)}${esc(suffix)}</code></span><button class="button ghost small" data-action="network-copy">${icon('copy')}${esc(t('common.copy', 'Copy'))}</button></div>
     </div><footer class="dialog-foot"><button class="button ghost" data-action="dialog-close">${esc(t('common.cancel', 'Cancel'))}</button><button class="button primary" data-action="network-save">${esc(t('common.save', 'Save'))}</button></footer>`, 'wide');
   }, button),
@@ -1217,18 +1218,23 @@ Object.assign(App.actions, {
     dialog.close();
     refreshAddon();
     const saved = result.running ? t('net.savedRestart', 'Saved. Restart the server for it to take effect.') : t('net.saved', 'Saved: the server uses it at its next start.');
-    // Opened to other PCs: the firewall rules too (Windows asks the administrator), the shared dashboard page with them.
-    if (mode === 'open' && result.shared !== 'same') {
+    // Opened to other PCs (or its dashboard page just turned on): the firewall rules too (Windows asks the
+    // administrator), the dashboard's rule with them.
+    if (result.firewall) {
       try {
-        await App.api.openFirewall();
-        const old = result.shared === 'old' ? ` ${t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.')}`
-          : result.shared === 'busy' ? ` ${t('net.dashboardBusy', 'Port 8090 is already used on this PC: the bots dashboard was not opened to the home network.')}` : '';
-        toast(`${saved} ${result.dashboard?.url ? t('net.openDone', 'Firewall opened. Bots dashboard on the home network: {url}', { url: result.dashboard.url }) : t('net.firewallDone', 'Firewall rules added.')}${old}`, 'success');
-      } catch { toast(`${saved} ${t('net.firewallLater', 'The firewall was not changed: use « Open the firewall » in « Who can join ».')}`, 'info'); }
-    } else toast(saved, 'success');
+        const done = await App.api.openFirewall();
+        toast(`${saved} ${t('net.firewallDone', 'Firewall rules added.')} ${dashboardSaid(done.dashboard)}`.trim(), 'success');
+      } catch { toast(`${saved} ${t('net.firewallLater', 'The firewall was not changed: use « Open the firewall » in « Who can join ».')} ${dashboardSaid(result.dashboard)}`.trim(), 'info'); }
+    } else toast(`${saved} ${mode === 'open' ? dashboardSaid(result.dashboard) : ''}`.trim(), 'success');
     App.render();
   }, button),
-  'network-firewall': button => guard(async () => { await App.api.openFirewall(); toast(t('net.firewallDone', 'Firewall rules added.'), 'success'); }, button),
+  'network-firewall': button => guard(async () => {
+    const done = await App.api.openFirewall();
+    toast(`${t('net.firewallDone', 'Firewall rules added.')} ${dashboardSaid(done?.dashboard)}`.trim(), 'success');
+    // The dialog stays open: its dashboard line now says what was done.
+    const note = $('#net-dashboard-note');
+    if (note && done?.dashboard) note.outerHTML = dashboardNote(done.dashboard, true);
+  }, button),
   // A clean instance: an empty folder, the repack and its bots installed there; the others stay as they are.
   'instance-new': () => {
     dialog.open(`${dialog.header(t('instance.title', 'Create a new server'), t('instance.subtitle', 'A clean instance in a folder of its own'))}<div class="dialog-content">
@@ -1280,7 +1286,34 @@ function localAccountNote(shown) {
   return `<div id="net-local-note" ${shown ? '' : 'hidden'}><div class="line-action net-local warn">${icon('shield')}<span>${esc(t('net.localLock', 'The account LOCAL is an administrator. When other PCs may connect, the launcher locks it to this PC (unless you changed its password): it only works in the game of this PC, with 127.0.0.1.'))}<br>${esc(t('net.localAdvice', 'Create your own account and one for each friend (Game account, server running), and never give LOCAL to anyone.'))}</span></div>${game}</div>`;
 }
 App.api.onLocalLocked?.(() => { toast(t('net.localDone', 'The administrator account LOCAL is now locked to this PC (127.0.0.1). Other PCs need an account of their own.'), 'info'); refreshAddon(); });
-function showLocalNote() { const note = $('#net-local-note'); if (note) note.hidden = $('input[name=net-mode]:checked')?.value !== 'open'; }
+// The bots dashboard for the other PCs, shown while « Other PCs too » is chosen: its address, or why it has none.
+function dashboardNote(d, shown) {
+  if (!d || d.state === 'none') return '';
+  const who = `<small>${esc(t('net.dashboardWho', 'Visitors see the public pages without an account. Staff sign in with their game account; an Administrator account can restart or stop the world from this page.'))}</small>`;
+  const body = d.state === 'on' ? `${esc(t('net.dashboard', 'Bots dashboard for the home network:'))}<code>${esc(d.url)}</code>${who}`
+    : d.state === 'restart' ? `${esc(t('net.dashboard', 'Bots dashboard for the home network:'))}<code>${esc(d.url)}</code><small>${esc(t('net.dashboardRestart', 'Restart the bots dashboard for this page to open.'))}</small>${who}`
+    : d.state === 'off' ? `${esc(t('net.dashboardOff', 'Bots dashboard for the home network: turned on (port {port}) when you save or open the firewall.', { port: d.port }))}${who}`
+    : d.state === 'local' ? esc(t('net.dashboardLocal', 'The shared page of the bots dashboard (port {port}) is set to listen on this PC only: the launcher leaves your setting and opens nothing for it.', { port: d.port }))
+    : d.state === 'declined' ? esc(t('net.dashboardDeclined', 'You turned off the shared page of the bots dashboard: the launcher leaves it off.'))
+    : d.state === 'old' ? esc(t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.'))
+    : esc(t('net.dashboardBusy', 'Port 8090 is already used on this PC: the bots dashboard was not opened to the home network.'));
+  return `<div id="net-dashboard-note" ${shown ? '' : 'hidden'}><div class="line-action">${icon('globe')}<span>${body}</span></div></div>`;
+}
+// One sentence for a toast.
+function dashboardSaid(d) {
+  if (!d || d.state === 'none') return '';
+  if (d.state === 'on') return t('net.dashboardAt', 'Bots dashboard on the home network: {url}', { url: d.url });
+  if (d.state === 'restart') return `${t('net.dashboardAt', 'Bots dashboard on the home network: {url}', { url: d.url })} ${t('net.dashboardRestart', 'Restart the bots dashboard for this page to open.')}`;
+  if (d.state === 'declined') return t('net.dashboardDeclined', 'You turned off the shared page of the bots dashboard: the launcher leaves it off.');
+  if (d.state === 'old') return t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.');
+  if (d.state === 'busy') return t('net.dashboardBusy', 'Port 8090 is already used on this PC: the bots dashboard was not opened to the home network.');
+  if (d.state === 'local') return t('net.dashboardLocal', 'The shared page of the bots dashboard (port {port}) is set to listen on this PC only: the launcher leaves your setting and opens nothing for it.', { port: d.port });
+  return '';
+}
+function showLocalNote() {
+  const open = $('input[name=net-mode]:checked')?.value === 'open';
+  for (const id of ['#net-local-note', '#net-dashboard-note']) { const note = $(id); if (note) note.hidden = !open; }
+}
 document.addEventListener('change', event => { if (event.target.name === 'net-mode') showLocalNote(); });
 
 // The line the friends put in their game: follows the address typed in "Who can join".

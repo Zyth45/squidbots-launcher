@@ -449,12 +449,10 @@ const localGuard = { root: '', at: 0, busy: false };
 // The shared page of the dashboard as other PCs reach it: the address given to the players when it is one of this PC,
 // else its first address on the home network (the page answers the home network only).
 async function sharedDashboard(current, lan) {
-  const { port, network: reachable } = await dashboard.shared(serverPath());
+  const { state, port } = await dashboard.sharedState(serverPath());
   // A page of the player that listens on this PC only (listen 127.0.0.1) is left so: nothing opened, the dialog says it.
-  if (!port || current.mode !== 'open') return { port, local: false, url: '' };
-  if (!reachable) return { port, local: true, url: '' };
   const host = lan.includes(current.address) ? current.address : lan[0];
-  return { port, local: false, url: host ? `http://${host}:${port}/` : '' };
+  return { state, port, url: ['on', 'restart'].includes(state) && host ? `http://${host}:${port}/` : '' };
 }
 
 async function protectLocal({ now = false } = {}) {
@@ -734,22 +732,28 @@ function registerIpc() {
     const result = await network.saveNetwork(serverPath(), { mode: text(value?.mode, 10), address: text(value?.address, 253), name: text(value?.name, 32) });
     await protectLocal({ now: true });
     const open = result.network.mode === 'open';
-    const shared = before === result.network.mode ? 'same' : await dashboard.setShared(serverPath(), open).catch(() => 'kept');
-    return { ...result, shared, dashboard: await sharedDashboard(result.network, network.lanAddresses()), running: (await serverControl().status()).some(service => service.state === 'running') };
+    // Open: turned on at every Save (a server opened before this launcher gets it too); back to local: turned off.
+    const shared = open ? await dashboard.setShared(serverPath(), true).catch(() => 'kept') : before === 'open' ? await dashboard.setShared(serverPath(), false).catch(() => 'kept') : 'same';
+    return { ...result, shared, firewall: open && (before !== 'open' || shared === 'on'), dashboard: await sharedDashboard(result.network, network.lanAddresses()), running: (await serverControl().status()).some(service => service.state === 'running') };
   });
   handle('network:firewall', async () => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
     const ports = inspectRepack(serverPath()).ports;
     const extra = (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.map(realm => realm.worldPort).filter(Boolean);
-    const open = (await network.readNetwork(serverPath())).mode === 'open';
+    const current = await network.readNetwork(serverPath());
+    const open = current.mode === 'open';
+    // A server already open to other PCs: its dashboard page is turned on here too, its rule in the same prompt.
+    const shared = open ? await dashboard.setShared(serverPath(), true).catch(() => 'kept') : 'same';
     const page = open ? await dashboard.shared(serverPath()) : { port: 0 };
     const dashboardPort = page.network ? page.port : 0;
+    const done = async () => ({ shared, dashboardPort, dashboard: await sharedDashboard(current, network.lanAddresses()) });
     // Tests from the sources only: the script is written to this file instead of run as the administrator.
     if (!app.isPackaged && process.env.COA_TEST_FIREWALL_SCRIPT) {
       await fs.writeFile(process.env.COA_TEST_FIREWALL_SCRIPT, network.firewallScript(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort }).join('\r\n'));
-      return true;
+      return done();
     }
-    return network.openFirewall(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort });
+    await network.openFirewall(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort });
+    return done();
   });
   handle('updates:peek', () => (config.server ? peekUpdates({ folder: serverPath(), repack: repackUpdater, bots }) : { core: null, bots: null }));
   handle('repack:choose', async () => {
