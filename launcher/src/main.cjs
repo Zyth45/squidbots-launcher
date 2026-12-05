@@ -446,6 +446,15 @@ function publicConfig() {
 // The administrator account LOCAL, locked to this PC while other PCs may connect (network.cjs): as soon as MySQL runs,
 // whoever started it, then looked at again every minute (a database made again has it unlocked).
 const localGuard = { root: '', at: 0, busy: false };
+// The shared page of the dashboard as other PCs reach it: the address given to the players when it is one of this PC,
+// else its first address on the home network (the page answers the home network only).
+async function sharedDashboard(current, lan) {
+  const { port } = await dashboard.shared(serverPath());
+  if (!port || current.mode !== 'open') return { port, url: '' };
+  const host = lan.includes(current.address) ? current.address : lan[0];
+  return { port, url: host ? `http://${host}:${port}/` : '' };
+}
+
 async function protectLocal({ now = false } = {}) {
   const root = serverPath();
   if (smokeDir || previewMode || !config.server || !root || localGuard.busy) return;
@@ -711,19 +720,28 @@ function registerIpc() {
   // ---- who can join: this PC only, or other PCs (LAN / Internet)
   handle('network:get', async () => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
-    return { network: await network.readNetwork(serverPath()), lan: network.lanAddresses(), ports: inspectRepack(serverPath()).ports };
+    const current = await network.readNetwork(serverPath());
+    const lan = network.lanAddresses();
+    return { network: current, lan, ports: inspectRepack(serverPath()).ports, dashboard: await sharedDashboard(current, lan) };
   });
+  // The dashboard follows the mode: its shared page is turned on when the server opens to other PCs, off when it
+  // goes back to « This PC only » (Dashboard.setShared says when it is left as it is).
   handle('network:save', async value => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
+    const before = (await network.readNetwork(serverPath())).mode;
     const result = await network.saveNetwork(serverPath(), { mode: text(value?.mode, 10), address: text(value?.address, 253), name: text(value?.name, 32) });
     await protectLocal({ now: true });
-    return { ...result, running: (await serverControl().status()).some(service => service.state === 'running') };
+    const open = result.network.mode === 'open';
+    const shared = before === result.network.mode ? 'same' : await dashboard.setShared(serverPath(), open).catch(() => 'kept');
+    return { ...result, shared, dashboard: await sharedDashboard(result.network, network.lanAddresses()), running: (await serverControl().status()).some(service => service.state === 'running') };
   });
   handle('network:firewall', async () => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
     const ports = inspectRepack(serverPath()).ports;
     const extra = (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.map(realm => realm.worldPort).filter(Boolean);
-    return network.openFirewall(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra });
+    const open = (await network.readNetwork(serverPath())).mode === 'open';
+    const dashboardPort = open ? (await dashboard.shared(serverPath())).port : 0;
+    return network.openFirewall(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort });
   });
   handle('updates:peek', () => (config.server ? peekUpdates({ folder: serverPath(), repack: repackUpdater, bots }) : { core: null, bots: null }));
   handle('repack:choose', async () => {

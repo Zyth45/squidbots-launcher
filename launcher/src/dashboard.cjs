@@ -15,6 +15,12 @@ const portOpen = port => new Promise(resolve => {
   socket.once('error', () => resolve(false));
 });
 
+// The shared page of the dashboard (3.4.2 and later): its key, the port the launcher gives it, and the mark that says
+// the launcher turned it on.
+const LAN_KEY = 'lanPort';
+const LAN_DEFAULT_PORT = 8089;
+const LAN_MARK = '.state/dashboard-lan-by-launcher';
+
 class Dashboard {
   constructor({ botsFolder = 'CoA-Bots' } = {}) {
     this.botsFolder = botsFolder;
@@ -31,6 +37,44 @@ class Dashboard {
 
   async port(root) {
     try { return Number(JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')).port) || 8088; } catch { return 8088; }
+  }
+
+  // The page shared on the home network (lanPort in dashboard.json, 0 = off; the dashboard asks an account there).
+  async shared(root) {
+    let value = {};
+    try { value = JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')); } catch {}
+    const port = Number(value[LAN_KEY]) || 0;
+    return { port: port > 0 && port < 65536 ? port : 0, ours: fs.existsSync(path.join(root, LAN_MARK)) };
+  }
+
+  // Turned on when the server opens to other PCs, off when it goes back to « This PC only », but only if the launcher
+  // turned it on (the mark): a page the player turned on stays on, and a player who turns it off is never overruled
+  // (this runs at the change of mode only, never at a start). Only lanPort changes: every other key of the file stays
+  // as it is. A dashboard the launcher runs is restarted to take it; returns 'on', 'off', 'kept' or 'none'.
+  async setShared(root, on) {
+    const file = this.paths(root).settings;
+    if (!fs.existsSync(this.paths(root).script)) return 'none';
+    let text = '';
+    try { text = await fsp.readFile(file, 'utf8'); } catch {}
+    let value = {};
+    try { value = text.trim() ? JSON.parse(text) : {}; } catch { return 'kept'; }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return 'kept';
+    const current = Number(value[LAN_KEY]) || 0;
+    const mark = path.join(root, LAN_MARK);
+    if (on) {
+      if (current > 0) return 'kept';
+      value[LAN_KEY] = LAN_DEFAULT_PORT;
+    } else {
+      if (!current || !fs.existsSync(mark)) return 'kept';
+      value[LAN_KEY] = 0;
+    }
+    const temp = `${file}.tmp-${process.pid}`;
+    await fsp.writeFile(temp, `${JSON.stringify(value, null, 2)}\n`);
+    await fsp.rename(temp, file);
+    if (on) await fsp.mkdir(path.dirname(mark), { recursive: true }).then(() => fsp.writeFile(mark, ''));
+    else await fsp.rm(mark, { force: true });
+    if (this.child && this.root === root) { await this.stop(); await this.start(root).catch(() => {}); }
+    return on ? 'on' : 'off';
   }
 
   async status(root) {
@@ -93,4 +137,4 @@ class Dashboard {
   }
 }
 
-module.exports = { Dashboard, portOpen };
+module.exports = { Dashboard, portOpen, LAN_DEFAULT_PORT };

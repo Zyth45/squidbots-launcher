@@ -84,7 +84,9 @@ const portList = values => [...new Set(values.map(Number).filter(port => port > 
 // programs are removed only when the player asked for it (blocks, from firewallBlocks): Windows makes them when its
 // "allow access" window is cancelled, and a block rule wins over every allow rule. Needs the administrator: Windows
 // asks the player (UAC); nothing is done without that consent.
-function openFirewall(root, ports, { blocks = [] } = {}) {
+// The shared page of the dashboard (dashboardPort, 0 = off) gets its own rule, for the home network only
+// (remoteip=LocalSubnet): its account page is not for the Internet. Off, its rule is removed.
+function firewallScript(root, ports, { blocks = [], dashboardPort = 0 } = {}) {
   const name = `SquidBots ${path.basename(root)}`.replace(/[^\w .-]/g, '');
   const list = portList([ports.auth, ports.world, ...(ports.extra || [])]);
   const worlds = portList([ports.world, ...(ports.extra || [])]);
@@ -100,7 +102,14 @@ function openFirewall(root, ports, { blocks = [] } = {}) {
     ...PROGRAMS.world.flatMap((exe, index) => program(`world ${index}`, exe, worlds)),
     ...PROGRAMS.auth.flatMap((exe, index) => program(`auth ${index}`, exe, portList([ports.auth]))),
     ...blocks.filter(rule => /^[\w{}-]{1,80}$/.test(rule.name)).map(rule => `Remove-NetFirewallRule -Name '${rule.name}' -ErrorAction SilentlyContinue`),
+    `netsh advfirewall firewall delete rule name="${name} dashboard" | Out-Null`,
+    ...portList([dashboardPort]).map(port => `netsh advfirewall firewall add rule name="${name} dashboard" dir=in action=allow protocol=TCP localport=${port} remoteip=LocalSubnet`),
   ];
+  return lines;
+}
+
+function openFirewall(root, ports, options = {}) {
+  const lines = firewallScript(root, ports, options);
   // The commands go in a script file run elevated: no quoting through two shells.
   const script = path.join(os.tmpdir(), `squidbots-firewall-${process.pid}.ps1`);
   return fs.writeFile(script, lines.join('\r\n') + '\r\n').then(() => new Promise((resolve, reject) => {
@@ -176,4 +185,4 @@ async function protectLocal(root, backup) {
   return 'done';
 }
 
-module.exports = { localAccount, protectLocal, readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallBlocks, parseBlocks };
+module.exports = { localAccount, protectLocal, readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallScript, firewallBlocks, parseBlocks };
