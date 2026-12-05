@@ -4634,10 +4634,10 @@
     "zh": "机器人完成区域触发类任务目标"
    },
    "help": {
-    "en": "A random bot that walks into the area trigger of a quest it has fires it, as a player's client does (exploration objectives and scripted credits such as « The Carrion Road »). Once per trigger while the quest is open; never a teleporter; bots grouped with a real player are unchanged.",
-    "fr": "Un bot aléatoire qui entre dans la zone déclencheuse d'une de ses quêtes la valide, comme le fait le client d'un joueur (objectifs d'exploration et crédits scriptés comme « The Carrion Road »). Une fois par zone tant que la quête est ouverte ; jamais un téléporteur ; rien ne change pour les bots groupés avec un vrai joueur.",
-    "ru": "Случайный бот, входящий в зону-триггер своего задания, срабатывает её, как клиент игрока (цели исследования и скриптовые зачёты, например «The Carrion Road»). Один раз на зону, пока задание открыто; никогда не телепорт; боты в группе с живым игроком работают как раньше.",
-    "zh": "随机机器人走进其任务的区域触发点时会像玩家客户端一样触发它（探索目标和脚本化的完成条件，例如“The Carrion Road”）。任务未完成时每个触发点只触发一次；从不触发传送点；与真人玩家组队的机器人不受影响。"
+    "en": "A random bot that walks into the area trigger of a quest it has fires it, as a player's client does (exploration objectives and scripted credits such as « The Carrion Road »). Once per trigger while the quest is open; never a teleporter; bots grouped with a real player are unchanged. Takes effect with the next server update.",
+    "fr": "Un bot aléatoire qui entre dans la zone déclencheuse d'une de ses quêtes la valide, comme le fait le client d'un joueur (objectifs d'exploration et crédits scriptés comme « The Carrion Road »). Une fois par zone tant que la quête est ouverte ; jamais un téléporteur ; rien ne change pour les bots groupés avec un vrai joueur. Prend effet avec la prochaine mise à jour du serveur.",
+    "ru": "Случайный бот, входящий в зону-триггер своего задания, срабатывает её, как клиент игрока (цели исследования и скриптовые зачёты, например «The Carrion Road»). Один раз на зону, пока задание открыто; никогда не телепорт; боты в группе с живым игроком работают как раньше. Вступит в силу со следующим обновлением сервера.",
+    "zh": "随机机器人走进其任务的区域触发点时会像玩家客户端一样触发它（探索目标和脚本化的完成条件，例如“The Carrion Road”）。任务未完成时每个触发点只触发一次；从不触发传送点；与真人玩家组队的机器人不受影响。下次服务器更新后生效。"
    }
   },
   {
