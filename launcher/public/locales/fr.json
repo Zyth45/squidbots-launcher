@@ -582,6 +582,7 @@
   "net.firewall": "Pare-feu Windows : ouvrir les ports {auth} et {world} (administrateur).",
   "net.firewallButton": "Ouvrir le pare-feu",
   "net.dashboard": "Tableau de bord des bots pour le réseau local (avec un compte) :",
+  "net.dashboardOld": "Le tableau de bord des bots s’ouvre aux autres PC à partir de sa version 3.4.3 : mettez les bots à jour.",
   "net.openDone": "Pare-feu ouvert. Tableau de bord des bots sur le réseau local : {url}",
   "net.firewallLater": "Le pare-feu n'a pas été modifié : utilisez « Ouvrir le pare-feu » dans « Qui peut rejoindre ».",
   "net.firewallDone": "Règles du pare-feu ajoutées.",

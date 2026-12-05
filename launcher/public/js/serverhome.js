@@ -1220,7 +1220,8 @@ Object.assign(App.actions, {
     if (mode === 'open' && result.shared !== 'same') {
       try {
         await App.api.openFirewall();
-        toast(`${saved} ${result.dashboard?.url ? t('net.openDone', 'Firewall opened. Bots dashboard on the home network: {url}', { url: result.dashboard.url }) : t('net.firewallDone', 'Firewall rules added.')}`, 'success');
+        const old = result.shared === 'old' ? ` ${t('net.dashboardOld', 'The bots dashboard opens to other PCs from its version 3.4.3: update the bots.')}` : '';
+        toast(`${saved} ${result.dashboard?.url ? t('net.openDone', 'Firewall opened. Bots dashboard on the home network: {url}', { url: result.dashboard.url }) : t('net.firewallDone', 'Firewall rules added.')}${old}`, 'success');
       } catch { toast(`${saved} ${t('net.firewallLater', 'The firewall was not changed: use « Open the firewall » in « Who can join ».')}`, 'info'); }
     } else toast(saved, 'success');
     App.render();

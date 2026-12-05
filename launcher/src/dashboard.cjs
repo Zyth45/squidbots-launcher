@@ -15,11 +15,17 @@ const portOpen = port => new Promise(resolve => {
   socket.once('error', () => resolve(false));
 });
 
-// The shared page of the dashboard (3.4.2 and later): its key, the port the launcher gives it, and the mark that says
-// the launcher turned it on.
-const LAN_KEY = 'lanPort';
-const LAN_DEFAULT_PORT = 8089;
+// The shared page of the dashboard (3.4.3 and later, with a login): the port the launcher gives it (8088 is the private
+// page, 8089 the read-only lanPort one), and the mark that says the launcher turned it on (with what it added).
+const ACCESS_SINCE = '3.4.3';
+const ACCESS_PORT = 8090;
 const LAN_MARK = '.state/dashboard-lan-by-launcher';
+const atLeast = (version, wanted) => {
+  if (!version) return false;
+  const a = version.split('.').map(Number), b = wanted.split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  return true;
+};
 
 class Dashboard {
   constructor({ botsFolder = 'CoA-Bots' } = {}) {
@@ -39,18 +45,21 @@ class Dashboard {
     try { return Number(JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')).port) || 8088; } catch { return 8088; }
   }
 
-  // The page shared on the home network (lanPort in dashboard.json, 0 = off; the dashboard asks an account there).
+  // The page shared on the home network (3.4.3 and later): "access": { port, listen } in dashboard.json, off without
+  // a port. It asks a game account (level 1 or more). lanPort is another page (public, read-only, no login): not used.
   async shared(root) {
     let value = {};
     try { value = JSON.parse(await fsp.readFile(this.paths(root).settings, 'utf8')); } catch {}
-    const port = Number(value[LAN_KEY]) || 0;
+    const port = Number(value?.access?.port) || 0;
     return { port: port > 0 && port < 65536 ? port : 0, ours: fs.existsSync(path.join(root, LAN_MARK)) };
   }
 
   // Turned on when the server opens to other PCs, off when it goes back to « This PC only », but only if the launcher
   // turned it on (the mark): a page the player turned on stays on, and a player who turns it off is never overruled
-  // (this runs at the change of mode only, never at a start). Only lanPort changes: every other key of the file stays
-  // as it is. A dashboard the launcher runs is restarted to take it; returns 'on', 'off', 'kept' or 'none'.
+  // (this runs at the change of mode only, never at a start). Only access.port and access.listen change (listen only
+  // when absent or this PC's own 127.0.0.1): every other key stays as it is, the private page (port, 8088 on
+  // 127.0.0.1, full admin without login) above all. The dashboard reads the file at its start only: one the launcher
+  // runs is restarted. Returns 'on', 'off', 'kept', 'old' (a dashboard before 3.4.3) or 'none'.
   async setShared(root, on) {
     const file = this.paths(root).settings;
     if (!fs.existsSync(this.paths(root).script)) return 'none';
@@ -59,22 +68,47 @@ class Dashboard {
     let value = {};
     try { value = text.trim() ? JSON.parse(text) : {}; } catch { return 'kept'; }
     if (!value || typeof value !== 'object' || Array.isArray(value)) return 'kept';
-    const current = Number(value[LAN_KEY]) || 0;
+    const access = value.access && typeof value.access === 'object' && !Array.isArray(value.access) ? value.access : null;
+    if (value.access !== undefined && !access) return 'kept';
+    const current = Number(access?.port) || 0;
     const mark = path.join(root, LAN_MARK);
+    let added = {};
     if (on) {
       if (current > 0) return 'kept';
-      value[LAN_KEY] = LAN_DEFAULT_PORT;
+      if (!atLeast(this.version(root), ACCESS_SINCE)) return 'old';
+      // A port of its own: never the private page's, nor the read-only page's (lanPort).
+      const taken = new Set([Number(value.port) || 8088, Number(value.lanPort) || 0]);
+      let port = ACCESS_PORT;
+      while (taken.has(port)) port++;
+      const next = { ...(access || {}), port };
+      added = { listen: !next.listen || /^(127\.0\.0\.1|localhost)$/i.test(String(next.listen)) };
+      if (added.listen) next.listen = '0.0.0.0';
+      value.access = next;
     } else {
       if (!current || !fs.existsSync(mark)) return 'kept';
-      value[LAN_KEY] = 0;
+      try { added = JSON.parse(fs.readFileSync(mark, 'utf8') || '{}'); } catch {}
+      const next = { ...access };
+      delete next.port;
+      if (added.listen) delete next.listen;
+      if (Object.keys(next).length) value.access = next; else delete value.access;
     }
     const temp = `${file}.tmp-${process.pid}`;
     await fsp.writeFile(temp, `${JSON.stringify(value, null, 2)}\n`);
     await fsp.rename(temp, file);
-    if (on) await fsp.mkdir(path.dirname(mark), { recursive: true }).then(() => fsp.writeFile(mark, ''));
+    if (on) await fsp.mkdir(path.dirname(mark), { recursive: true }).then(() => fsp.writeFile(mark, JSON.stringify(added)));
     else await fsp.rm(mark, { force: true });
     if (this.child && this.root === root) { await this.stop(); await this.start(root).catch(() => {}); }
     return on ? 'on' : 'off';
+  }
+
+  // Its VERSION file (2.2.2 and later, what the components update writes), else the first entry of its CHANGELOG: the
+  // 3.2.2 zip's CHANGELOG still starts at 3.1.0 (bench 24/11).
+  version(root) {
+    let version = '';
+    try { version = fs.readFileSync(path.join(this.paths(root).folder, 'VERSION'), 'utf8').trim(); } catch {}
+    if (!/^\d+(\.\d+){0,3}$/.test(version)) version = '';
+    if (!version) try { version = /^##\s*([\d.]+)/m.exec(fs.readFileSync(path.join(this.paths(root).folder, 'CHANGELOG.md'), 'utf8'))?.[1] || ''; } catch {}
+    return version;
   }
 
   async status(root) {
@@ -83,12 +117,7 @@ class Dashboard {
     const available = fs.existsSync(script) && fs.existsSync(python);
     const port = await this.port(root);
     const running = available && await portOpen(port);
-    let version = '';
-    // Its VERSION file (2.2.2 and later, what the components update writes), else the first entry of its CHANGELOG: the
-    // 3.2.2 zip's CHANGELOG still starts at 3.1.0 (bench 24/11).
-    try { version = fs.readFileSync(path.join(this.paths(root).folder, 'VERSION'), 'utf8').trim(); } catch {}
-    if (!/^\d+(\.\d+){0,3}$/.test(version)) version = '';
-    if (!version) try { version = /^##\s*([\d.]+)/m.exec(fs.readFileSync(path.join(this.paths(root).folder, 'CHANGELOG.md'), 'utf8'))?.[1] || ''; } catch {}
+    const version = this.version(root);
     return { available, running, managed: !!this.child && this.root === root, port, url: `http://localhost:${port}/`, version };
   }
 
@@ -137,4 +166,4 @@ class Dashboard {
   }
 }
 
-module.exports = { Dashboard, portOpen, LAN_DEFAULT_PORT };
+module.exports = { Dashboard, portOpen, ACCESS_PORT };
