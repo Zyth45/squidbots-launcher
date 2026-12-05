@@ -696,7 +696,7 @@ function registerIpc() {
   // ---- the SquidBots dashboard of the bots package
   handle('dashboard:status', () => dashboard.status(serverPath()));
   handle('dashboard:start', async () => { if (!serverPath()) throw new Error('Choose the server folder first.'); return dashboard.start(serverPath()); });
-  handle('dashboard:stop', async () => { dashboard.stop(); return dashboard.status(serverPath()); });
+  handle('dashboard:stop', async () => { await dashboard.stop(); return dashboard.status(serverPath()); });
   handle('dashboard:open', async realm => {
     const status = await dashboard.status(serverPath());
     if (!status.running) throw new Error('Start the dashboard first.');
@@ -1027,7 +1027,7 @@ function registerIpc() {
     componentsBusy = true;
     let restart = false;
     try {
-      if (id === 'dashboard') { restart = (await dashboard.status(serverPath())).running; if (restart) dashboard.stop(); }
+      if (id === 'dashboard') { restart = (await dashboard.status(serverPath())).running; if (restart) await dashboard.stop(); }
       const dirs = { cacheDir: path.join(app.getPath('userData'), 'updates'), backupDir: path.join(app.getPath('userData'), 'component-backups'), fetchImpl: netFetch };
       const version = await components.install(serverPath(), offer, dirs);
       let game = '';
@@ -1087,7 +1087,7 @@ function registerIpc() {
     const wasRunning = await serverControl()?.status().then(services => services.some(service => /world/i.test(service.id) && service.state === 'running')).catch(() => false);
     let mmapsPaused = false;
     try {
-      dashboard.stop();
+      await dashboard.stop();
       // The extra realms use the same worldserver and MySQL: stopped before the update, started again after it.
       // A realm still saving stops the update before anything is changed (MySQL must stay up for it).
       await realms.stopAll(serverPath()).catch(error => { throw Object.assign(new Error(error.message), { launcherCode: 'realm' }); });

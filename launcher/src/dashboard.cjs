@@ -54,7 +54,7 @@ class Dashboard {
     if (!fs.existsSync(python)) throw new Error('This repack has no Python (Runtime/python).');
     const port = await this.port(root);
     if (await portOpen(port)) return this.status(root);
-    if (this.child) this.stop();
+    if (this.child) await this.stop();
     await fsp.mkdir(path.join(root, 'logs'), { recursive: true });
     const log = fs.createWriteStream(path.join(root, 'logs', 'launcher-dashboard.log'), { flags: 'a' });
     log.write(`\n==== ${new Date().toISOString()} squidbots.py ====\n`);
@@ -74,13 +74,22 @@ class Dashboard {
     throw new Error('The dashboard did not answer in 30 seconds. See logs/launcher-dashboard.log.');
   }
 
-  stop() {
+  // Ends the dashboard the launcher started. The kill starts at once (the quit does not wait); the promise settles
+  // once it has exited and its port is free, at most 10 s: a new dashboard (3.4.3 and later) refuses a port still
+  // taken and stops with code 1, so a restart waits for it.
+  async stop() {
     const child = this.child;
+    const root = this.root;
     this.child = null;
     if (!child || child.exitCode !== null) return;
+    const gone = new Promise(resolve => child.once('exit', resolve));
     // The dashboard runs a few threads: end the whole process tree.
     if (process.platform === 'win32') spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
     else child.kill();
+    const deadline = Date.now() + 10000;
+    await Promise.race([gone, new Promise(resolve => setTimeout(resolve, 10000))]);
+    const port = root ? await this.port(root) : 0;
+    while (port && Date.now() < deadline && await portOpen(port)) await new Promise(resolve => setTimeout(resolve, 250));
   }
 }
 
