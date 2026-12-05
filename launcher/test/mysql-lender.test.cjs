@@ -38,6 +38,13 @@ test('MySQL already running, or something else running: it is never stopped', as
   assert.ok(!realm.calls.includes('stopAll'));
 });
 
+test('a task after which MySQL is not running: no stop at all (« Who can join » took 8 s)', async () => {
+  const none = server();
+  const lender = mysqlLender({ status: async () => ['mysql', 'auth', 'world'].map(id => ({ id, state: 'stopped' })), start: async () => {}, stopAll: async () => none.calls.push('stopAll'), realmRunning: async () => false });
+  assert.strictEqual(await lender(async () => 'saved'), 'saved');
+  assert.deepStrictEqual(none.calls, []);
+});
+
 test('two realms switched on together: MySQL stops once, after the last one', async () => {
   const both = server();
   let finishFirst;

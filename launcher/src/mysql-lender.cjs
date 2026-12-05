@@ -14,8 +14,12 @@ function mysqlLender({ status, start, stopAll, realmRunning }) {
     } finally {
       tasks--;
       if (tasks === 0 && stopAfter) {
-        const others = (await status()).some(service => service.id !== 'mysql' && ['running', 'starting', 'stopping'].includes(service.state));
-        if (!others && !(await realmRunning().catch(() => false))) await stopAll().catch(() => {});
+        const now = await status();
+        // MySQL never started (a task that did not need it, as « Who can join » in « This PC only »): nothing to stop
+        // (the full stop took 8 s for nothing, bench 05/12).
+        const mysql = now.some(service => service.id === 'mysql' && ['running', 'starting'].includes(service.state));
+        const others = now.some(service => service.id !== 'mysql' && ['running', 'starting', 'stopping'].includes(service.state));
+        if (mysql && !others && !(await realmRunning().catch(() => false))) await stopAll().catch(() => {});
       }
     }
   };
