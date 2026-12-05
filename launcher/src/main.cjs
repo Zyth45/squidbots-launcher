@@ -741,6 +741,11 @@ function registerIpc() {
     const extra = (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.map(realm => realm.worldPort).filter(Boolean);
     const open = (await network.readNetwork(serverPath())).mode === 'open';
     const dashboardPort = open ? (await dashboard.shared(serverPath())).port : 0;
+    // Tests from the sources only: the script is written to this file instead of run as the administrator.
+    if (!app.isPackaged && process.env.COA_TEST_FIREWALL_SCRIPT) {
+      await fs.writeFile(process.env.COA_TEST_FIREWALL_SCRIPT, network.firewallScript(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort }).join('\r\n'));
+      return true;
+    }
     return network.openFirewall(serverPath(), { auth: ports.auth || 3724, world: ports.world || 8085, extra }, { dashboardPort });
   });
   handle('updates:peek', () => (config.server ? peekUpdates({ folder: serverPath(), repack: repackUpdater, bots }) : { core: null, bots: null }));
