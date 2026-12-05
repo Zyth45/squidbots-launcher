@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
- "next": "0.5.6",
- "catalog": "682989798d250458",
+ "next": "0.5.8",
+ "catalog": "e61ef2fa0ea7454c",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1140,6 +1140,9 @@
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.RepShopPerDay": {
    "added": "0.5.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.QuestAreaTriggers": {
+   "added": "0.5.8"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
    "defaults": [
