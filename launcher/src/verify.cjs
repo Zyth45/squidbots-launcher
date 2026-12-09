@@ -33,6 +33,14 @@ async function tail(file, bytes = 4 * 1024 * 1024) {
   } finally { await handle.close(); }
 }
 
+// A failure line of the DBUpdater. The quoted names are taken out first: a normal « >> Applying update
+// "rev_…_failed_parachute_ground.sql" '382BE0E'... » is not a failure because the file is called so (3.4.6, 09/12).
+// Real failures: « Applying of file "…" to database "…" failed! », a MySQL « ERROR 1064 (42000) … », « could not be applied ».
+function updateFailed(line) {
+  const text = line.replace(/"[^"]*"|'[0-9A-F]{4,}'/gi, '""');
+  return /\bERROR \d{4}\b/.test(text) || /(failed|error).*(update|apply)|(update|apply).*(failed|error)|could not be applied/i.test(text);
+}
+
 // What the last start of the worldserver did with the database updates.
 async function databaseUpdates(root) {
   for (const file of ['Core/Logs/Server.log', 'CoA-Bots/Core/Logs/Server.log']) {
@@ -46,7 +54,7 @@ async function databaseUpdates(root) {
     // Never further back than this start's own banner: a failure of an earlier start is not this one's.
     const banner = lines.slice(0, from + 1).findLastIndex(line => /AzerothCore rev\./.test(line));
     const block = lines.slice(Math.max(0, from - 200, banner), start + 400);
-    const failed = block.filter(line => /(failed|error).*(update|apply)|(update|apply).*(failed|error)|could not be applied/i.test(line)).slice(0, 5);
+    const failed = block.filter(updateFailed).slice(0, 5);
     const applied = block.map(line => line.match(/Applied (\d+) quer/i)).filter(Boolean).reduce((sum, match) => sum + Number(match[1]), 0);
     return { failed, applied, at: log.mtime };
   }
@@ -214,4 +222,4 @@ async function lastCrash(root, minutes = 15) {
   return { file: newest.file, at: new Date(newest.at).toISOString(), line: [pick, message].map(part => part.replace(/^#\s*/, '')).filter(Boolean).join(' ').slice(0, 400) };
 }
 
-module.exports = { runChecks, summary, databaseUpdates, crashes, archiveCrashes, lastCrash };
+module.exports = { runChecks, summary, databaseUpdates, updateFailed, crashes, archiveCrashes, lastCrash };
