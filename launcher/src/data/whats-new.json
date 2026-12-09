@@ -1,5 +1,28 @@
 [
     {
+        "version": "0.5.9",
+        "title": {
+            "en": "Database check fixed",
+            "fr": "Vérification de la base corrigée",
+            "ru": "Исправлена проверка базы данных",
+            "zh": "数据库检查已修复"
+        },
+        "items": {
+            "en": [
+                "The « Database updates » card no longer turns red when an update file only has « failed » in its name (server 3.4.6): it is green again by itself."
+            ],
+            "fr": [
+                "La carte « Mises à jour de la base » ne passe plus au rouge quand un fichier de mise à jour a seulement « failed » dans son nom (serveur 3.4.6) : elle repasse au vert d'elle-même."
+            ],
+            "ru": [
+                "Карточка « Обновления базы данных » больше не становится красной, когда в имени файла обновления просто есть « failed » (сервер 3.4.6): она снова зелёная сама по себе."
+            ],
+            "zh": [
+                "当更新文件名中仅含有 « failed » 时（服务器 3.4.6），« 数据库更新 » 卡片不再变红：它会自行恢复为绿色。"
+            ]
+        }
+    },
+    {
         "version": "0.5.8",
         "title": {
             "en": "The rights of the accounts",
