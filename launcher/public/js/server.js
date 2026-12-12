@@ -55,7 +55,7 @@ function servicesView(info) {
   const numa = nodes.length > 1 ? `<label class="field page-option"><span>${esc(t('settings.numaNode', 'Processor node (NUMA) of the world and MySQL'))}</span><select data-setting="numaNode" data-page-setting="1" data-numeric="1"><option value="auto" ${App.state.settings.numaNode === 'auto' ? 'selected' : ''}>${esc(t('settings.numaAuto', 'Automatic (the node with the most free memory)'))}</option>${nodes.map(node => `<option value="${node.node}" ${App.state.settings.numaNode === node.node ? 'selected' : ''}>${esc(t('settings.numaNodeN', 'Node {n} ({free} free)', { n: node.node, free: formatBytes(node.free) }))}</option>`).join('')}</select><small class="muted">${esc(t('settings.numaHint', 'Applied at the next start of the world.'))}</small></label>` : '';
   return `${restart}${numa}<div class="grid-2">
     <section class="panel" id="srv-services"><header><h2>${icon('layers')}${esc(t('server.services', 'Services'))}</h2><div class="button-row"><button class="button primary small" data-action="service-start-all" ${info.installed ? '' : 'disabled'}>${icon('play')}${esc(t('server.startAll', 'Start all'))}</button><button class="button ghost small" data-action="service-stop-all" ${any ? '' : 'disabled'}>${icon('pause')}${esc(t('server.stopAll', 'Stop all'))}</button></div></header>
-      ${summary}<div class="service-list">${list}</div>${portsView()}</section>
+      ${summary}<div class="service-list">${list}</div>${consoleView()}${portsView()}</section>
     <section class="panel"><header><h2>${icon('user')}${esc(t('server.account', 'Game account'))}</h2></header>
       <p class="muted">${esc(t('server.accountHint', 'Create the account you log in with on your own server. The worldserver must be running.'))}</p>
       <form id="game-account" class="form-grid"><input id="ga-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ga-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password">${accountRights()}<button class="button primary small" type="submit" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.create', 'Create'))}</button><button class="button ghost small" type="button" data-action="account-password" title="${esc(t('server.passwordHint', 'Give this existing account the password typed here'))}" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.newPassword', 'New password'))}</button><button class="button ghost small" type="button" data-action="accounts-open" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('accounts.open', 'Rights of the accounts'))}</button></form>
@@ -67,6 +67,19 @@ function servicesView(info) {
 // The repack comes from Jealous: the player downloads the zip, the launcher checks it and unpacks it.
 // Who holds the ports of the server and of its realms, read on demand. A program of another folder can be ended,
 // after a confirmation that names it; a program of this server is stopped with its own Stop button.
+// The world console account of Settings\repack.json (raUsername / raPassword), used by the launcher, the dashboard and the
+// update: shown only when the server refuses it. Its password is never shown.
+function consoleView() {
+  const account = App.state.consoleAccount;
+  if (!account || account.state === 'ok') return '';
+  const text = account.state === 'absent'
+    ? t('server.console.absent', 'The world console account {name} does not exist: the launcher, the dashboard and the updates cannot use the console. Write an existing administrator account in raUsername and raPassword of Settings\\repack.json, or give the console an account of its own.', { name: account.name })
+    : t('server.console.changed', 'The password of {name} was changed: the launcher, the dashboard and the updates can no longer use the world console. Write the new password in raPassword of Settings\\repack.json, or give the console an account of its own.', { name: account.name });
+  return `<div class="line-action">${icon('warning')}<span>${esc(text)}</span><button class="button ghost small" data-action="console-own">${esc(t('server.console.own', 'Give the console its own account'))}</button></div>`;
+}
+App.api.onConsoleState?.(account => { App.state.consoleAccount = account; App.refresh?.('server'); });
+App.api.consoleAccount?.().then(account => { if (account) { App.state.consoleAccount = account; App.refresh?.('server'); } }).catch(() => {});
+
 function portsView() {
   const scan = App.state.portScan;
   const head = `<div class="line-action">${icon('shield')}<span><strong>${esc(t('server.ports.title', 'Ports in use'))}</strong><br><small class="muted">${esc(t('server.ports.hint', 'See which program holds the ports of this server and its realms.'))}</small></span><button class="button ghost small" data-action="ports-scan">${icon('search')}${esc(scan ? t('server.ports.again', 'Check again') : t('server.ports.check', 'Check the ports'))}</button></div>`;
@@ -1104,6 +1117,16 @@ Object.assign(App.actions, {
   'ports-scan': button => guard(async () => {
     try { App.state.portScan = await App.api.portScan(); }
     catch (error) { App.state.portScan = { ports: [], error: String(error?.message || error) }; }
+    App.refresh('server');
+  }, button),
+  'console-own': button => guard(async () => {
+    if (!await confirmDialog({
+      title: t('server.console.ownTitle', 'Give the console its own account?'),
+      body: esc(t('server.console.ownBody', 'The launcher creates the administrator account {name}, usable from this PC only, with a random password, and writes them in Settings\\repack.json. Your own accounts and LOCAL are not changed.', { name: 'SQUIDCONSOLE' })),
+      confirm: t('server.console.ownConfirm', 'Create it'),
+    })) return;
+    App.state.consoleAccount = await App.api.consoleOwn();
+    toast(t('server.console.done', 'The world console has its own account now.'), 'success');
     App.refresh('server');
   }, button),
   'port-kill': button => guard(async () => {

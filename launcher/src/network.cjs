@@ -148,14 +148,18 @@ function firewallBlocks(root) {
 const LOCK_MARK = '.state/local-account-locked';
 const SRP_N = BigInt('0x894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7');
 const littleEndian = bytes => BigInt(`0x${Buffer.from(bytes).reverse().toString('hex')}`);
-function installPassword(salt, verifier) {
+// The SRP6 verifier of the server (account.verifier, little-endian) for a name and a password, both in capitals.
+function verifierOf(name, password, salt) {
   const sha1 = (...parts) => require('node:crypto').createHash('sha1').update(Buffer.concat(parts)).digest();
-  let exponent = littleEndian(sha1(Buffer.from(salt, 'hex'), sha1(Buffer.from('LOCAL:LOCAL'))));
+  let exponent = littleEndian(sha1(Buffer.from(salt, 'hex'), sha1(Buffer.from(`${String(name).toUpperCase()}:${String(password).toUpperCase()}`))));
   let base = 7n;
   let result = 1n;
   for (; exponent > 0n; exponent >>= 1n) { if (exponent & 1n) result = (result * base) % SRP_N; base = (base * base) % SRP_N; }
-  return result === littleEndian(Buffer.from(verifier, 'hex'));
+  return result;
 }
+const passwordIs = (name, password, salt, verifier) => verifierOf(name, password, salt) === littleEndian(Buffer.from(verifier, 'hex'));
+const installPassword = (salt, verifier) => passwordIs('LOCAL', 'LOCAL', salt, verifier);
+const verifierHex = value => Buffer.from(value.toString(16).padStart(64, '0'), 'hex').reverse().toString('hex').toUpperCase();
 
 // rows: "locked, last_ip, hex salt, hex verifier". 'open' is the only state to act on, 'changed' when the password was
 // changed by the player.
@@ -185,4 +189,39 @@ async function protectLocal(root, backup) {
   return 'done';
 }
 
-module.exports = { localAccount, protectLocal, readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallScript, firewallBlocks, parseBlocks };
+// The account the launcher, the dashboard and the update tool log in to the world console with (Settings\repack.json
+// raUsername / raPassword, LOCAL / local at the install). A player who changes the password of LOCAL in the game breaks
+// that console everywhere (Pilote 13/12). 'ok', 'absent' (no such account) or 'changed' (its password is no longer the
+// one of repack.json). The password itself is never returned nor written to a log.
+const CONSOLE_NAME = 'SQUIDCONSOLE';
+const readRepack = async root => JSON.parse((await fs.readFile(path.join(root, 'Settings', 'repack.json'), 'utf8')).replace(/^﻿/, ''));
+async function consoleAccount(root, backup) {
+  const settings = await readRepack(root);
+  const name = String(settings.raUsername || 'local').toUpperCase();
+  if (!/^[A-Z0-9]{3,17}$/.test(name)) return { state: 'absent', name };
+  await backup.ready();
+  const rows = await backup.query(`SELECT HEX(salt), HEX(verifier) FROM acore_auth.account WHERE username = '${name}'`);
+  if (!rows.length) return { state: 'absent', name };
+  const [salt, verifier] = String(rows[0]).split('\t');
+  return { state: passwordIs(name, settings.raPassword ?? 'local', salt, verifier) ? 'ok' : 'changed', name };
+}
+
+// On the player's choice only: an administrator account of the console alone (SQUIDCONSOLE, a random password, locked
+// to 127.0.0.1, where the console runs), written to raUsername / raPassword; the other keys of repack.json are kept.
+async function ownConsoleAccount(root, backup) {
+  const crypto = require('node:crypto');
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const password = [...crypto.randomBytes(16)].map(byte => letters[byte % letters.length]).join('');
+  const salt = crypto.randomBytes(32).toString('hex').toUpperCase();
+  const verifier = verifierHex(verifierOf(CONSOLE_NAME, password, salt));
+  await backup.ready();
+  await backup.query(`INSERT INTO acore_auth.account (username, salt, verifier, locked, last_ip, expansion) VALUES ('${CONSOLE_NAME}', UNHEX('${salt}'), UNHEX('${verifier}'), 1, '127.0.0.1', 2) ON DUPLICATE KEY UPDATE salt = VALUES(salt), verifier = VALUES(verifier), locked = 1, last_ip = '127.0.0.1'`);
+  await backup.query(`INSERT INTO acore_auth.account_access (id, gmlevel, RealmID) SELECT id, 3, -1 FROM acore_auth.account WHERE username = '${CONSOLE_NAME}' ON DUPLICATE KEY UPDATE gmlevel = 3`);
+  const file = path.join(root, 'Settings', 'repack.json');
+  const settings = await readRepack(root);
+  await fs.writeFile(`${file}.tmp`, JSON.stringify({ ...settings, raUsername: CONSOLE_NAME.toLowerCase(), raPassword: password }, null, 4));
+  await fs.rename(`${file}.tmp`, file);
+  return { state: 'ok', name: CONSOLE_NAME };
+}
+
+module.exports = { CONSOLE_NAME, verifierOf, verifierHex, passwordIs, consoleAccount, ownConsoleAccount, localAccount, protectLocal, readNetwork, saveNetwork, applyNetwork, lanAddresses, openFirewall, firewallScript, firewallBlocks, parseBlocks };

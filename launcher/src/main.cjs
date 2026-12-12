@@ -445,7 +445,7 @@ function publicConfig() {
 // the authserver or a realm runs.
 // The administrator account LOCAL, locked to this PC while other PCs may connect (network.cjs): as soon as MySQL runs,
 // whoever started it, then looked at again every minute (a database made again has it unlocked).
-const localGuard = { root: '', at: 0, busy: false };
+const localGuard = { root: '', at: 0, busy: false, console: '' };
 // The shared page of the dashboard as other PCs reach it: the address given to the players when it is one of this PC,
 // else its first address on the home network (the page answers the home network only).
 async function sharedDashboard(current, lan) {
@@ -464,6 +464,9 @@ async function protectLocal({ now = false } = {}) {
     const done = await network.protectLocal(root, serverTools().backup);
     Object.assign(localGuard, { root, at: done === 'closed' ? 0 : Date.now() });
     if (done === 'done') send('local:locked', {});
+    // The console account of repack.json, checked on the same round: told to the window when its state changes.
+    const account = await network.consoleAccount(root, serverTools().backup).catch(() => null);
+    if (account && account.state !== localGuard.console) { localGuard.console = account.state; send('console:state', account); }
   } catch { localGuard.at = 0; /* MySQL stopped, or still starting: tried again */ }
   finally { localGuard.busy = false; }
 }
@@ -1687,6 +1690,9 @@ function registerIpc() {
   // Ports panel: who holds the ports of the server and of its realms (read only); ending one is asked in the page first.
   const realmPorts = async () => (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms
     .map(realm => ({ port: Number(realm.worldPort) || 0, label: String(realm.name || realm.key || '') })).filter(item => item.port);
+  handle('repack:console', async () => (serverPath() ? network.consoleAccount(serverPath(), serverTools().backup) : null));
+  // The player's choice only (a button): never done by the launcher alone.
+  handle('repack:console-own', async () => { if (serverBusy()) throw new Error(`Wait for the end of ${serverBusy()}.`); const done = await network.ownConsoleAccount(serverPath(), serverTools().backup); localGuard.console = done.state; return done; });
   handle('repack:ports', async () => { const control = requireControl(); return control.portScan(await realmPorts()); });
   // Only a port of this server or of its realms: the page never ends what holds any other port of the PC.
   handle('repack:port-kill', async (port, pid) => {
