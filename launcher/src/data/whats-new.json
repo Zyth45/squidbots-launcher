@@ -1,5 +1,36 @@
 [
     {
+        "version": "0.6.0",
+        "title": {
+            "en": "Who holds the server's ports",
+            "fr": "Qui tient les ports du serveur",
+            "ru": "Кто занимает порты сервера",
+            "zh": "谁占用了服务器端口"
+        },
+        "items": {
+            "en": [
+                "Server, Services: a « Ports in use » panel shows, for MySQL, the login, the world and each realm, whether its port is free, held by this server or by another program (its path and process number).",
+                "A program of another folder that blocks a start can be closed from there, after a confirmation that names it. Only that process is closed: never a program of this server (use Stop, which saves), never the launcher or Windows.",
+                "Living world, Group combat: « Healers drink with the group » (on by default): in a dungeon, a healer below 90% mana drinks while the group drinks or eats, instead of stopping everyone afterwards."
+            ],
+            "fr": [
+                "Serveur, Services : un panneau « Ports utilisés » indique, pour MySQL, la connexion, le monde et chaque royaume, si son port est libre, tenu par ce serveur ou par un autre programme (son chemin et son numéro de processus).",
+                "Un programme d'un autre dossier qui bloque un démarrage peut être fermé depuis ce panneau, après une confirmation qui le nomme. Seul ce processus est fermé : jamais un programme de ce serveur (utilisez Arrêter, qui enregistre), ni le launcher, ni Windows.",
+                "Monde vivant, Combat en groupe : « Les soigneurs boivent avec le groupe » (activé par défaut) : en donjon, un soigneur sous 90 % de mana boit pendant que le groupe boit ou mange, au lieu d'arrêter tout le monde ensuite."
+            ],
+            "ru": [
+                "Сервер, Службы: панель « Занятые порты » показывает для MySQL, входа, мира и каждого мира-реалма, свободен ли порт, занят этим сервером или другой программой (её путь и номер процесса).",
+                "Программу из другой папки, которая мешает запуску, можно закрыть оттуда после подтверждения с её названием. Закрывается только этот процесс: никогда программа этого сервера (используйте Остановить, оно сохраняет), никогда лаунчер или Windows.",
+                "Живой мир, Групповой бой: « Лекари пьют вместе с группой » (включено по умолчанию): в подземелье лекарь с маной ниже 90% пьёт, пока группа пьёт или ест, а не останавливает всех потом."
+            ],
+            "zh": [
+                "服务器 › 服务：« 端口占用 » 面板显示 MySQL、登录、世界和每个国度的端口是空闲、被本服务器占用，还是被其他程序占用（显示其路径和进程号）。",
+                "阻止启动的其他文件夹中的程序可以在此处结束，但需先确认并显示其名称。只会结束该进程：绝不会结束本服务器的程序（请用“停止”，它会保存）、启动器或 Windows 进程。",
+                "鲜活世界 › 团队战斗：« 治疗与队伍一起喝水 »（默认开启）：在副本中，法力低于 90% 的治疗会在队伍喝水或进食时一起喝水，而不是之后让所有人停下等待。"
+            ]
+        }
+    },
+    {
         "version": "0.5.9",
         "title": {
             "en": "Database check fixed",
