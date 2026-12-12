@@ -94,7 +94,8 @@
   "AiPlayerbot.CoaLive.LootNeedRecipe",
   "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
   "AiPlayerbot.CoaEconomy.ItemTrail.Enable",
-  "AiPlayerbot.CoaLive.QuestAreaTriggers"
+  "AiPlayerbot.CoaLive.QuestAreaTriggers",
+  "AiPlayerbot.CoaLive.HealerDrinksWithGroup"
  ],
  "groups": [
   {
@@ -1221,6 +1222,26 @@
     "fr": "Quand tu mènes des bots sans Dungeon Clear : le joueur qui a la barre Tank principal ouverte est le tank principal pour toutes les stratégies de raid, et les bots s'arrêtent sur les boss selon leurs marqueurs de boss.",
     "ru": "Когда вы ведёте ботов без Dungeon Clear: игрок с открытой панелью главного танка считается главным танком во всех рейдовых стратегиях, а боты отступают на боссах по их флагам боссов.",
     "zh": "在没有 Dungeon Clear 的情况下由你带领机器人时：打开主坦克栏的玩家在所有团队策略中都是主坦克，机器人会根据首领标记在首领战中待命。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaLive.HealerDrinksWithGroup",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "label": {
+    "en": "Healers drink with the group",
+    "fr": "Les soigneurs boivent avec le groupe",
+    "ru": "Лекари пьют вместе с группой",
+    "zh": "治疗与队伍一起喝水"
+   },
+   "help": {
+    "en": "In a dungeon, out of combat, a healer bot below 90% mana drinks while a nearby group member drinks or eats, instead of stopping the group alone afterwards.",
+    "fr": "En donjon, hors combat, un bot soigneur sous 90 % de mana boit pendant qu'un membre proche du groupe boit ou mange, au lieu d'arrêter le groupe seul ensuite.",
+    "ru": "В подземелье вне боя бот-лекарь с маной ниже 90% пьёт, пока рядом кто-то из группы пьёт или ест, а не останавливает группу позже в одиночку.",
+    "zh": "在副本中脱战时，法力低于 90% 的治疗机器人会在附近队友喝水或进食时一起喝水，而不是之后单独让队伍停下等待。"
    }
   },
   {
@@ -7271,7 +7292,8 @@
     "AiPlayerbot.CoaEconomy.HighRiskReward.Enable": 1,
     "AiPlayerbot.CoaEconomy.HighRiskReward.Item": 1,
     "AiPlayerbot.CoaEconomy.ItemTrail.Enable": 1,
-    "AiPlayerbot.CoaLive.QuestAreaTriggers": "1"
+    "AiPlayerbot.CoaLive.QuestAreaTriggers": "1",
+    "AiPlayerbot.CoaLive.HealerDrinksWithGroup": "1"
    }
   }
  ]

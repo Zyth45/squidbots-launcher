@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
- "next": "0.5.9",
- "catalog": "4ab279ce1b82ec23",
+ "next": "0.6.0",
+ "catalog": "40103b9c3a766ae8",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1143,6 +1143,9 @@
   },
   "playerbots.conf|AiPlayerbot.CoaLive.QuestAreaTriggers": {
    "added": "0.5.8"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.HealerDrinksWithGroup": {
+   "added": "0.6.0"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
    "defaults": [
