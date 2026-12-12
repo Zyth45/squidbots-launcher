@@ -137,7 +137,11 @@ class ServerControl {
     if (process.platform !== 'win32') return null;
     const stdout = await listening();
     const line = stdout.split(/\r?\n/).find(row => new RegExp(`:${port}\\s+\\S+\\s+LISTENING\\s+\\d+`).test(row));
-    const pid = Number(line?.trim().split(/\s+/).pop());
+    let pid = Number(line?.trim().split(/\s+/).pop());
+    // Some sandboxed or virtualised Windows list no listener in netstat (or give it process 0); Get-NetTCPConnection
+    // still has the socket, sometimes without a state: a socket with no remote end (port 0) is a listener.
+    // Fallback taken from xpoo1xp's squidbots-launcher (MIT).
+    if (!pid) pid = (await listeningSockets()).find(row => row.port === Number(port))?.pid || 0;
     if (!pid) return null;
     this.paths ||= new Map();
     if (!this.paths.has(pid)) {
@@ -183,7 +187,7 @@ class ServerControl {
     const wanted = Number(port);
     const expected = Number(pid);
     if (!Number.isInteger(wanted) || wanted < 1 || wanted > 65535) throw new Error('Invalid port.');
-    netstatCache = { at: 0, job: null };
+    netstatCache = { at: 0, job: null }; socketsCache = { at: 0, job: null };
     const owner = await this.portOwner(wanted);
     if (!owner?.pid) throw new Error(`Port ${wanted} is free already.`);
     if (owner.pid !== expected) throw new Error(`Port ${wanted} is held by another process now (${owner.pid}). Check the ports again.`);
@@ -194,7 +198,7 @@ class ServerControl {
       throw new Error(`Could not end process ${owner.pid}${detail ? `: ${detail}` : ''}`);
     });
     for (let i = 0; i < 50 && await portOpen(wanted).catch(() => false); i++) await pause(100);
-    netstatCache = { at: 0, job: null };
+    netstatCache = { at: 0, job: null }; socketsCache = { at: 0, job: null };
     this.paths?.delete(owner.pid);
     return { port: wanted, pid: owner.pid, file: owner.file || '' };
   }
@@ -618,6 +622,18 @@ class ServerControl {
     } finally { await handle.close(); }
   }
 
+}
+
+// The listening sockets seen by Get-NetTCPConnection, [{ port, pid }], read once for every question of the same tick.
+let socketsCache = { at: 0, job: null };
+function listeningSockets() {
+  if (process.platform !== 'win32') return Promise.resolve([]);
+  if (socketsCache.job && Date.now() - socketsCache.at < 3000) return socketsCache.job;
+  const script = "Get-NetTCPConnection -ErrorAction SilentlyContinue | Where-Object { $_.RemotePort -eq 0 -and $_.OwningProcess -gt 0 } | ForEach-Object { '{0}|{1}' -f $_.LocalPort, $_.OwningProcess }";
+  socketsCache = { at: Date.now(), job: exec('powershell.exe', ['-NoProfile', '-Command', script], { windowsHide: true, timeout: 15000 })
+    .then(result => String(result.stdout).split(/\r?\n/).map(line => line.trim().split('|').map(Number)).filter(([port, pid]) => port > 0 && pid > 0).map(([port, pid]) => ({ port, pid })))
+    .catch(() => []) };
+  return socketsCache.job;
 }
 
 // netstat once for every question of the same tick (status() asks it for each running service).
