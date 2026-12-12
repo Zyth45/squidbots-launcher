@@ -2028,7 +2028,7 @@ function registerIpc() {
     return { ...(await sqlConsole.run(serverPath(), String(query).slice(0, 20000), { allowChanges: allowChanges === true })), backup };
   });
   const verify = require('./verify.cjs');
-  const watch = { world: null, crashes: null, restarts: [], backupDay: '', ecoAt: 0, realms: {}, realmRestarts: {}, runningSince: 0, realmSince: {} };
+  const watch = { world: null, crashes: null, restarts: [], backupDay: '', ecoAt: 0, realms: {}, realmRestarts: {}, runningSince: 0, realmSince: {}, busyAt: 0 };
   // A world that stops within this time of reaching « running » failed at start: it is not started again by itself.
   const EARLY_STOP_MS = 3 * 60 * 1000;
   // A realm started again after a crash: its world alone (MySQL and the authserver if they are not up), never CoA.
@@ -2048,6 +2048,7 @@ function registerIpc() {
     // The states are always followed (a start by the launcher is seen as starting, then running); the actions wait.
     if (!root || !found) return;
     const quiet = !serverBusy() && !found.states.size;
+    if (serverBusy()) watch.busyAt = Date.now();
     const services = await found.status().catch(() => null);
     if (!services) return;
     // Eco mode of the worlds (eco.cjs): a look every minute, never during an update or another server task.
@@ -2065,7 +2066,7 @@ function registerIpc() {
     // The CoA world ended without the launcher (it was running, no task of the launcher): a crash file, or no clean
     // end in its console log, is a crash; "Halting process" is a GM's .server shutdown (it stays stopped). The repack's
     // supervisor keeps no exit code, so a .server restart reads as a shutdown here.
-    const stoppedByUs = Date.now() - (found.lastStop || 0) < 5 * 60 * 1000;
+    const stoppedByUs = realms.endedOnPurpose(Date.now(), found.lastStop, watch.busyAt);
     const coaEnd = stoppedByUs ? '' : before === 'running' && world === 'stopped' && quiet ? (crashed ? 'crash' : realms.endKind({ code: realms.lastWorldExit(await realms.logTail(path.join(root, 'Core', 'Logs', 'supervisor.log'))), log: await realms.logTail(path.join(root, 'Core', 'Logs', 'world-console.log')) })) : before === 'running' && world !== 'running' && crashed ? 'crash' : '';
     // A GM's .server restart (exit 2, read from the 3.0 supervisor): started again once, not counted.
     if (coaEnd === 'restart') restartCoa().catch(() => {});
@@ -2083,7 +2084,7 @@ function registerIpc() {
       realm.state = realms.followed(was, realm.state);
       watch.realms[realm.key] = realm.state;
       if (realm.state === 'running' && was !== 'running') watch.realmSince[realm.key] = Date.now();
-      if (was !== 'running' || realm.state !== 'stopped' || realms.stoppedOnPurpose(realm.key)) continue;
+      if (was !== 'running' || realm.state !== 'stopped' || realms.stoppedOnPurpose(realm.key) || realms.endedOnPurpose(Date.now(), watch.busyAt)) continue;
       // A GM's .server shutdown stays stopped; a .server restart is started again once, not counted.
       const end = await realms.realmEnd(root, realm.key).catch(() => 'crash');
       if (end === 'shutdown') continue;
