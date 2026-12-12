@@ -193,7 +193,7 @@ class ServerControl {
     if (owner.pid !== expected) throw new Error(`Port ${wanted} is held by another process now (${owner.pid}). Check the ports again.`);
     if (owner.inside) throw new Error(`Port ${wanted} is held by a program of this server: stop it with Stop.`);
     if (owner.pid === process.pid || owner.pid <= 4) throw new Error(`Process ${owner.pid} cannot be ended from here.`);
-    await this.endProcess(owner.pid).catch(error => {
+    await this.endPortProcess(owner.pid).catch(error => {
       const detail = String(error?.stderr || error?.stdout || error?.message || '').trim();
       throw new Error(`Could not end process ${owner.pid}${detail ? `: ${detail}` : ''}`);
     });
@@ -203,7 +203,7 @@ class ServerControl {
     return { port: wanted, pid: owner.pid, file: owner.file || '' };
   }
 
-  endProcess(pid) { return exec('taskkill.exe', ['/PID', String(Number(pid)), '/F'], { windowsHide: true, timeout: 15000 }); }
+  endPortProcess(pid) { return exec('taskkill.exe', ['/PID', String(Number(pid)), '/F'], { windowsHide: true, timeout: 15000 }); }
 
   // The ports of this server held by a program of another folder (the original beside its copy, another repack with
   // the same ports): [{ name, port, file }]. Its scripts would take that program for their own MySQL or world.

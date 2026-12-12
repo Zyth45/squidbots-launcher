@@ -16,7 +16,7 @@ function control(owners) {
   ], commands: {} });
   item.portOwner = async port => owners[port] || null;
   item.ended = [];
-  item.endProcess = async pid => { item.ended.push(pid); delete owners[Object.keys(owners).find(port => owners[port]?.pid === pid)]; };
+  item.endPortProcess = async pid => { item.ended.push(pid); delete owners[Object.keys(owners).find(port => owners[port]?.pid === pid)]; };
   return item;
 }
 
@@ -57,4 +57,12 @@ test('killPort never ends a program of this server, the launcher, a Windows proc
   await assert.rejects(item.killPort(8085, 20), /free already/);
   await assert.rejects(item.killPort(0, 1), /Invalid port/);
   assert.deepStrictEqual(item.ended, []);
+});
+
+test('End it closes by process number with /F and never the children: its own method, not the stop-all one', () => {
+  // The class has another endProcess (stop-all: /T, no /F, errors swallowed); a method of the same name was replaced by it.
+  const source = String(ServerControl.prototype.endPortProcess);
+  assert.match(source, /'\/F'/);
+  assert.doesNotMatch(source, /\/T/);
+  assert.doesNotMatch(source, /catch/);
 });
