@@ -55,7 +55,7 @@ function servicesView(info) {
   const numa = nodes.length > 1 ? `<label class="field page-option"><span>${esc(t('settings.numaNode', 'Processor node (NUMA) of the world and MySQL'))}</span><select data-setting="numaNode" data-page-setting="1" data-numeric="1"><option value="auto" ${App.state.settings.numaNode === 'auto' ? 'selected' : ''}>${esc(t('settings.numaAuto', 'Automatic (the node with the most free memory)'))}</option>${nodes.map(node => `<option value="${node.node}" ${App.state.settings.numaNode === node.node ? 'selected' : ''}>${esc(t('settings.numaNodeN', 'Node {n} ({free} free)', { n: node.node, free: formatBytes(node.free) }))}</option>`).join('')}</select><small class="muted">${esc(t('settings.numaHint', 'Applied at the next start of the world.'))}</small></label>` : '';
   return `${restart}${numa}<div class="grid-2">
     <section class="panel" id="srv-services"><header><h2>${icon('layers')}${esc(t('server.services', 'Services'))}</h2><div class="button-row"><button class="button primary small" data-action="service-start-all" ${info.installed ? '' : 'disabled'}>${icon('play')}${esc(t('server.startAll', 'Start all'))}</button><button class="button ghost small" data-action="service-stop-all" ${any ? '' : 'disabled'}>${icon('pause')}${esc(t('server.stopAll', 'Stop all'))}</button></div></header>
-      ${summary}<div class="service-list">${list}</div></section>
+      ${summary}<div class="service-list">${list}</div>${portsView()}</section>
     <section class="panel"><header><h2>${icon('user')}${esc(t('server.account', 'Game account'))}</h2></header>
       <p class="muted">${esc(t('server.accountHint', 'Create the account you log in with on your own server. The worldserver must be running.'))}</p>
       <form id="game-account" class="form-grid"><input id="ga-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ga-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password">${accountRights()}<button class="button primary small" type="submit" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.create', 'Create'))}</button><button class="button ghost small" type="button" data-action="account-password" title="${esc(t('server.passwordHint', 'Give this existing account the password typed here'))}" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.newPassword', 'New password'))}</button><button class="button ghost small" type="button" data-action="accounts-open" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('accounts.open', 'Rights of the accounts'))}</button></form>
@@ -65,6 +65,25 @@ function servicesView(info) {
 
 // ---------------------------------------------------------------- installation
 // The repack comes from Jealous: the player downloads the zip, the launcher checks it and unpacks it.
+// Who holds the ports of the server and of its realms, read on demand. A program of another folder can be ended,
+// after a confirmation that names it; a program of this server is stopped with its own Stop button.
+function portsView() {
+  const scan = App.state.portScan;
+  const head = `<div class="line-action">${icon('shield')}<span><strong>${esc(t('server.ports.title', 'Ports in use'))}</strong><br><small class="muted">${esc(t('server.ports.hint', 'See which program holds the ports of this server and its realms.'))}</small></span><button class="button ghost small" data-action="ports-scan">${icon('search')}${esc(scan ? t('server.ports.again', 'Check again') : t('server.ports.check', 'Check the ports'))}</button></div>`;
+  if (!scan) return head;
+  if (scan.error) return `${head}<p class="status-line warn">${icon('warning')}${esc(scan.error)}</p>`;
+  const rows = (scan.ports || []).map(row => {
+    const state = !row.busy ? 'free' : row.inside ? 'inside' : 'other';
+    const note = state === 'free' ? t('server.ports.free', 'Free')
+      : state === 'inside' ? t('server.ports.inside', 'A program of this server')
+        : `${row.file ? String(row.file).replace(/^.*[\\/]/, '') : t('server.ports.unknown', 'A program the launcher cannot read')} · ${t('server.ports.pid', 'process {pid}', { pid: row.pid })}`;
+    const end = state === 'other' ? `<button class="button ghost small" data-action="port-kill" data-port="${row.port}" data-pid="${row.pid}">${esc(t('server.ports.end', 'End it'))}</button>` : '';
+    return `<div class="service"><span class="light ${state === 'free' ? 'off' : state === 'inside' ? 'on' : 'busy'}"></span><div class="service-text"><strong>${esc(row.label)}</strong><small>${esc(t('server.port', 'port {port}', { port: row.port }))} · ${esc(note)}</small></div>${end}</div>`;
+  }).join('');
+  const clear = (scan.ports || []).some(row => row.busy && !row.inside) ? '' : `<p class="muted small">${esc(t('server.ports.clear', 'No other program holds these ports.'))}</p>`;
+  return `${head}${clear}<div class="service-list">${rows}</div>`;
+}
+
 function importView(info) {
   const server = App.state.config.server || {};
   const p = App.state.importProgress;
@@ -1081,6 +1100,27 @@ Object.assign(App.actions, {
     App.render();
     try { App.state.server = await App.api.stopService('all'); }
     finally { App.state.stoppingAll = false; App.render(); if (typeof loadRealms === 'function') loadRealms(); }
+  }, button),
+  'ports-scan': button => guard(async () => {
+    try { App.state.portScan = await App.api.portScan(); }
+    catch (error) { App.state.portScan = { ports: [], error: String(error?.message || error) }; }
+    App.refresh('server');
+  }, button),
+  'port-kill': button => guard(async () => {
+    const port = Number(button.dataset.port);
+    const row = (App.state.portScan?.ports || []).find(item => item.port === port);
+    const name = row?.file || t('server.ports.pid', 'process {pid}', { pid: button.dataset.pid });
+    if (!await confirmDialog({
+      title: t('server.ports.endTitle', 'End the program on port {port}?', { port }),
+      body: esc(t('server.ports.endBody', '{name} is closed at once: what it has not saved is lost.', { name })),
+      confirm: t('server.ports.end', 'End it'),
+      danger: true,
+    })) return;
+    await App.api.portKill(port, Number(button.dataset.pid));
+    toast(t('server.ports.ended', 'Port {port} is free again.', { port }), 'success');
+    App.state.portScan = await App.api.portScan().catch(error => ({ ports: [], error: String(error?.message || error) }));
+    App.state.server = await App.api.serverInfo().catch(() => App.state.server);
+    App.refresh('server');
   }, button),
   'service-log': button => guard(async () => {
     const text = await App.api.serviceLog(button.dataset.id);

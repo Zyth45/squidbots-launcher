@@ -157,6 +157,50 @@ class ServerControl {
 
   inside(file) { return !!file && path.resolve(file).toLowerCase().startsWith(this.root.toLowerCase() + path.sep); }
 
+  // Who holds each port of this server (its services, plus the extra ones given: the realms' worlds), for the Ports
+  // panel: [{ port, label, busy, pid, file, inside }]. inside: true = a program of this server, false = another one,
+  // null = listening but its path could not be read (another user's or a system process).
+  // Idea taken from the port check of xpoo1xp's squidbots-launcher (MIT), with the end of a process asked for below.
+  async portScan(extra = []) {
+    const wanted = this.services.map(service => ({ port: service.port, label: service.name }));
+    for (const item of extra) {
+      const port = Number(item?.port);
+      if (!Number.isInteger(port) || port < 1 || port > 65535 || wanted.some(row => row.port === port)) continue;
+      wanted.push({ port, label: String(item.label || `Port ${port}`).slice(0, 40) });
+    }
+    const rows = [];
+    for (const item of wanted) {
+      const owner = await this.portOwner(item.port).catch(() => null);
+      rows.push({ port: item.port, label: item.label, busy: !!owner?.pid, pid: owner?.pid || 0, file: owner?.file || '', inside: owner?.pid ? owner.inside : false });
+    }
+    return { ports: rows };
+  }
+
+  // Ends the program that holds a port, asked from the Ports panel after its confirmation. Only the very process the
+  // panel showed: the port is read again and nothing is ended if another process holds it now, if it is a program of
+  // this server (those stop with Stop, which saves), the launcher itself or a Windows process. Never by name, never /T.
+  async killPort(port, pid) {
+    const wanted = Number(port);
+    const expected = Number(pid);
+    if (!Number.isInteger(wanted) || wanted < 1 || wanted > 65535) throw new Error('Invalid port.');
+    netstatCache = { at: 0, job: null };
+    const owner = await this.portOwner(wanted);
+    if (!owner?.pid) throw new Error(`Port ${wanted} is free already.`);
+    if (owner.pid !== expected) throw new Error(`Port ${wanted} is held by another process now (${owner.pid}). Check the ports again.`);
+    if (owner.inside) throw new Error(`Port ${wanted} is held by a program of this server: stop it with Stop.`);
+    if (owner.pid === process.pid || owner.pid <= 4) throw new Error(`Process ${owner.pid} cannot be ended from here.`);
+    await this.endProcess(owner.pid).catch(error => {
+      const detail = String(error?.stderr || error?.stdout || error?.message || '').trim();
+      throw new Error(`Could not end process ${owner.pid}${detail ? `: ${detail}` : ''}`);
+    });
+    for (let i = 0; i < 50 && await portOpen(wanted).catch(() => false); i++) await pause(100);
+    netstatCache = { at: 0, job: null };
+    this.paths?.delete(owner.pid);
+    return { port: wanted, pid: owner.pid, file: owner.file || '' };
+  }
+
+  endProcess(pid) { return exec('taskkill.exe', ['/PID', String(Number(pid)), '/F'], { windowsHide: true, timeout: 15000 }); }
+
   // The ports of this server held by a program of another folder (the original beside its copy, another repack with
   // the same ports): [{ name, port, file }]. Its scripts would take that program for their own MySQL or world.
   async foreignListeners() {

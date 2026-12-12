@@ -1684,6 +1684,17 @@ function registerIpc() {
   };
   handle('repack:stop', async id => { if (id === 'all') { baseByRealm = false; await stopEverything(); } else await stopOne(text(id, 30)); return serverInfo(); });
   handle('repack:tail', id => requireControl().tail(text(id, 30)));
+  // Ports panel: who holds the ports of the server and of its realms (read only); ending one is asked in the page first.
+  const realmPorts = async () => (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms
+    .map(realm => ({ port: Number(realm.worldPort) || 0, label: String(realm.name || realm.key || '') })).filter(item => item.port);
+  handle('repack:ports', async () => { const control = requireControl(); return control.portScan(await realmPorts()); });
+  // Only a port of this server or of its realms: the page never ends what holds any other port of the PC.
+  handle('repack:port-kill', async (port, pid) => {
+    const control = requireControl();
+    const ours = [...control.services.map(service => service.port), ...(await realmPorts()).map(item => item.port)];
+    if (!ours.includes(Number(port))) throw new Error(`Port ${Number(port)} is not a port of this server.`);
+    return control.killPort(Number(port), Number(pid));
+  });
   // ---- extra realms (Wildcard, Warcraft Reborn, Free Pick) beside the CoA realm: same MySQL, authserver and bot worldserver
   // The CoA realm (the repack's own world) beside the extra ones, for the Realms page.
   const coaRealm = async () => {

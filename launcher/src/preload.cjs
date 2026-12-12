@@ -170,6 +170,8 @@ contextBridge.exposeInMainWorld('launcher', Object.freeze({
   onRealmsFailed: on('realms:failed'),
   onLocalLocked: on('local:locked'),
   serviceLog: id => call('repack:tail', id),
+  portScan: () => call('repack:ports'),
+  portKill: (port, pid) => call('repack:port-kill', Number(port), Number(pid)),
   createGameAccount: (name, password, level) => call('repack:account', name, password, Number(level)),
   gameAccounts: () => call('repack:accounts'),
   setAccountLevel: (name, level) => call('repack:accountLevel', name, Number(level)),
