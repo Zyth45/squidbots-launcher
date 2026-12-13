@@ -145,7 +145,8 @@ p { margin: 0; }
 .light { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--faint); }
 .light.on { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 .light.off { background: var(--bad); }
-.light.busy { background: var(--warn); animation: blink 1s infinite; }
+.light.busy { background: var(--warn); }
+.summary.busy .light.busy { animation: blink 1s infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 input:not([type=checkbox]), select { background: var(--input); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 11px; outline: none; min-width: 0; }
 input:focus, select:focus { border-color: var(--accent); }
@@ -284,6 +285,9 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
   .play { grid-template-columns: 1fr; }
   .addons-panel { max-height: none; }
 }
+/* Every animation stops while the window is not in front: a pulsing dot under a blurred panel kept half a core
+   busy on a small PC (13/12). Dots and lights that can stay for hours are still; only the start/stop summary blinks. */
+html.asleep *, html.asleep *::before, html.asleep *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -291,7 +295,7 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
 
 /* ---------- update badges ---------- */
 .tab, .subtab { position: relative; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--badge); box-shadow: 0 0 0 2px var(--bg0), 0 0 10px var(--badge); flex: none; animation: pulse 2.4s ease-in-out infinite; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--badge); box-shadow: 0 0 0 2px var(--bg0), 0 0 10px var(--badge); flex: none; }
 .tab .dot { position: absolute; top: 3px; right: 4px; }
 .subtab .dot { position: absolute; top: 2px; right: 2px; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 2px var(--bg0), 0 0 2px var(--badge); } }

@@ -230,3 +230,10 @@ App.actions['whats-new-discord'] = () => { App.api.openDiscord().catch(() => {})
   document.body.classList.add('ready');
   $('#view').innerHTML = emptyState('warning', t('boot.failed', 'The launcher could not start'), error.message);
 });
+
+// Animations pause while the window is hidden or not in front (see html.asleep in lite.css).
+function motionAsleep() { document.documentElement.classList.toggle('asleep', document.hidden || !document.hasFocus()); }
+window.addEventListener('focus', motionAsleep);
+window.addEventListener('blur', motionAsleep);
+document.addEventListener('visibilitychange', motionAsleep);
+motionAsleep();
