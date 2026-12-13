@@ -201,7 +201,8 @@ async function consoleAccount(root, backup) {
   if (!/^[A-Z0-9]{3,17}$/.test(name)) return { state: 'absent', name };
   await backup.ready();
   const rows = await backup.query(`SELECT HEX(salt), HEX(verifier) FROM acore_auth.account WHERE username = '${name}'`);
-  if (!rows.length) return { state: 'absent', name };
+  // No account at all: the database is still being made (first start), nothing to tell yet.
+  if (!rows.length) return Number((await backup.query('SELECT COUNT(*) FROM acore_auth.account'))[0]) > 0 ? { state: 'absent', name } : null;
   const [salt, verifier] = String(rows[0]).split('\t');
   return { state: passwordIs(name, settings.raPassword ?? 'local', salt, verifier) ? 'ok' : 'changed', name };
 }

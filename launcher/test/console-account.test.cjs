@@ -16,6 +16,7 @@ function server(settings) {
     ready: async () => {},
     query: async text => {
       sql.push(text);
+      if (text.includes('COUNT(*)')) return [String(Object.keys(accounts).length)];
       let m = text.match(/WHERE username = '([A-Z0-9]+)'$/);
       if (m && text.startsWith('SELECT')) return accounts[m[1]] ? [`${accounts[m[1]].salt}\t${accounts[m[1]].verifier}`] : [];
       m = text.match(/VALUES \('([A-Z0-9]+)', UNHEX\('([0-9A-F]+)'\), UNHEX\('([0-9A-F]+)'\)/);
@@ -32,6 +33,8 @@ function server(settings) {
 
 test('the console account of repack.json: ok, changed or absent, never its password', async () => {
   const s = server({ raPort: 3443, raUsername: 'local', raPassword: 'local' });
+  assert.equal(await network.consoleAccount(s.root, s.backup), null, 'no account yet: the database is being made');
+  s.add('PLAYER', 'secret');
   assert.deepEqual(await network.consoleAccount(s.root, s.backup), { state: 'absent', name: 'LOCAL' });
   s.add('LOCAL', 'LOCAL');
   assert.deepEqual(await network.consoleAccount(s.root, s.backup), { state: 'ok', name: 'LOCAL' });

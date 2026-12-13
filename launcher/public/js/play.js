@@ -36,7 +36,7 @@ function realmBadge() {
 }
 
 // In the settings: the realmlist written into the game before it starts.
-function realmPicker() {
+function realmlistPicker() {
   const { config } = App.state;
   const current = currentRealm();
   const known = config.game.realmlists.some(item => item.address === current);
@@ -270,7 +270,7 @@ function showSettings() {
   const check = (id, key, label) => `<label class="check"><input type="checkbox" id="${id}" data-setting="${key}" ${settings[key] ? 'checked' : ''}><span>${esc(label)}</span></label>`;
   const game = config.edition !== 'server';
   dialog.open(`${dialog.header(game ? t('settings.title', 'Settings') : t('settings.launcherTitle', 'Launcher settings'))}<div class="dialog-content settings">
-    ${game ? realmPicker() : ''}
+    ${game ? realmlistPicker() : ''}
     <div class="field"><span>${esc(t('settings.theme', 'Look'))}</span><select id="theme" data-setting="theme">${[['abyss', t('settings.themeAbyss', 'Abyss (deep water)')], ['classic', t('settings.themeClassic', 'Amber')]].map(([id, label]) => `<option value="${id}" ${settings.theme === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select></div>
     ${config.hasTestChannel ? `<div class="field"><span>${esc(t('settings.channel', 'Versions'))}</span><select id="channel" data-setting="channel">${[['stable', t('settings.channelStable', 'Stable (recommended)')], ['test', t('settings.channelTest', 'Test (newest, may have bugs)')]].map(([id, label]) => `<option value="${id}" ${settings.channel === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select><small>${esc(t('settings.channelHint', 'Test gets new server, bot and game versions first. Going back to Stable never installs an older version: you stay on the test one until Stable catches up.'))}</small></div>` : ''}
     <div class="field"><span>${esc(t('settings.language', 'Language'))}</span><select id="language" data-setting="language">${['fr', 'en', 'ru', 'zh'].map(lang).join('')}</select></div>
