@@ -27,7 +27,14 @@ const ALE_CONF = 'CoA-Bots/Core/configs/modules/mod_ale.conf';
 const CLIENT_MPQS = ['patch-ZZZT.MPQ', 'patch-ZZZW.MPQ'];
 // A quest the install adds (its range is Dawnrise's own): tells whether the world database has the island.
 const MARK_QUEST = 1650201;
-const tar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+// CoA Bots 3.5.1 (Pilote, 14/12): the core has the island and the Faire itself (mod-azzar-faire, its own SQL, spawns
+// renumbered from 13000000). On such a server the component is never switched any more, and its SQL never runs.
+const CORE_FROM = '3.5.1';
+const CORE_DONE = 'CoA-Bots/Modules/dawnrise-core.json';
+// What the component placed (guid, entry, map), from its own install SQL 1.0.0 and 1.0.1, checked against the core's
+// SQL (no guid in common); and the 15 CoA creatures whose guids its install took (12101022...): put back afterwards.
+const SPAWNS = require('./data/dawnrise-spawns.json');
+const tar =path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
 
 const confValue = (text, key) => new RegExp(`^[ \\t]*${key.replace(/\./g, '\\.')}[ \\t]*=[ \\t]*"?([^"\\r\\n#]*)"?`, 'm').exec(text || '')?.[1]?.trim();
 function setKey(text, key, value) {
@@ -51,8 +58,19 @@ function clientState(client, root = '') {
   return CLIENT_MPQS.some(name => exists(path.join(client, 'Data', `${name}.disabled`))) ? 'disabled' : 'no';
 }
 
+// The server's CoA Bots (CoA-Bots/release.json) has the island in its core.
+function botsVersion(root) {
+  try { return String(JSON.parse(fs.readFileSync(path.join(root, 'CoA-Bots', 'release.json'), 'utf8').replace(/^﻿/, '')).version || ''); } catch { return ''; }
+}
+function coreProvides(root) {
+  const version = botsVersion(root).replace(/[^\d.].*$/, '');
+  return !!version && compareVersions(version, CORE_FROM) >= 0;
+}
+const refuseOnCore = root => { if (coreProvides(root)) throw new Error(`Dawnrise Island is part of this server since CoA Bots ${CORE_FROM}: nothing to switch, the launcher no longer installs or removes it.`); };
+
 // offer: the signed dawnrise.json (cleaned), or the last one seen when offline (size only), or null.
 async function status(root, { client = '', offer = null, offline = false } = {}) {
+  if (coreProvides(root)) return { core: true, coreFrom: CORE_FROM, coreDone: exists(path.join(root, CORE_DONE)), available: false, enabled: false, download: null, offline: false, size: 0 };
   const dir = path.join(root, MODULE_DIR);
   const available = complete(dir);
   const version = available ? versionOf(dir) : '';
@@ -72,6 +90,13 @@ async function status(root, { client = '', offer = null, offline = false } = {})
 // Runs one SQL file through the repack's mysql.exe; `database` replaces the file's own USE line (the characters
 // file says acore_characters: the extra realms have acore_characters_<key>).
 function runFile(backup, file, database) {
+  // Never an uninstall of the island on a server whose core has it, whatever asks (it would delete the core's rows).
+  if (file.endsWith(FILES.uninstall.split('/').pop()) && coreProvides(backup.root)) return Promise.reject(new Error("The island is part of this server's core: its uninstall is refused."));
+  let sql = fs.readFileSync(file, 'utf8');
+  if (database) sql = sql.replace(/^USE\s+`?acore_[a-z_]+`?\s*;/im, `USE \`${database}\`;`);
+  return runSql(backup, sql, `${path.basename(file)} on ${database}`);
+}
+function runSql(backup, sql, what) {
   const [exe, args] = backup.client('mysql.exe', ['--default-character-set=utf8mb4']);
   return new Promise((resolve, reject) => {
     const child = spawn(exe, args, { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -80,11 +105,59 @@ function runFile(backup, file, database) {
     child.stdout.on('data', chunk => { out += chunk; });
     child.stderr.on('data', chunk => { err += chunk; });
     child.once('error', reject);
-    child.once('exit', code => (code === 0 ? resolve(out) : reject(new Error(`${path.basename(file)} on ${database}: ${err.trim().split(/\r?\n/).pop() || 'MySQL refused it.'}`))));
-    let sql = fs.readFileSync(file, 'utf8');
-    if (database) sql = sql.replace(/^USE\s+`?acore_[a-z_]+`?\s*;/im, `USE \`${database}\`;`);
+    child.once('exit', code => (code === 0 ? resolve(out) : reject(new Error(`${what}: ${err.trim().split(/\r?\n/).pop() || 'MySQL refused it.'}`))));
     child.stdin.end(sql);
   });
+}
+
+const sqlValue = value => (value === null || value === undefined ? 'NULL' : typeof value === 'number' ? String(value) : `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`);
+// The 15 CoA creatures the component's install had taken the guids of: back, unless something is there already.
+function coaRestoreSql() {
+  const columns = Object.keys(SPAWNS.coaCreatures[0]);
+  const rows = SPAWNS.coaCreatures.map(row => `(${columns.map(column => sqlValue(row[column])).join(',')})`);
+  return `INSERT IGNORE INTO \`creature\` (${columns.map(column => `\`${column}\``).join(',')}) VALUES\n${rows.join(',\n')};`;
+}
+// The component's spawns, only those still as it placed them (guid, entry and map), with their per-spawn rows; then
+// the 15 CoA creatures. One transaction: mysql.exe stops at the first error and the connection's end rolls it back.
+function coreMigrationSql() {
+  const tuples = list => list.map(([guid, entry, map]) => `(${guid},${entry},${map})`).join(',');
+  const creatures = `(c.\`guid\`,c.\`id\`,c.\`map\`) IN (${tuples(SPAWNS.creature)})`;
+  const objects = `(g.\`guid\`,g.\`id\`,g.\`map\`) IN (${tuples(SPAWNS.gameobject)})`;
+  return ['USE `acore_world`;', 'START TRANSACTION;',
+    `DELETE a FROM \`creature_addon\` a JOIN \`creature\` c ON c.\`guid\` = a.\`guid\` WHERE ${creatures};`,
+    `DELETE s FROM \`smart_scripts\` s JOIN \`creature\` c ON s.\`source_type\` = 0 AND s.\`entryorguid\` = -CAST(c.\`guid\` AS SIGNED) WHERE ${creatures};`,
+    `DELETE c FROM \`creature\` c WHERE ${creatures};`,
+    `DELETE a FROM \`gameobject_addon\` a JOIN \`gameobject\` g ON g.\`guid\` = a.\`guid\` WHERE ${objects};`,
+    `DELETE s FROM \`smart_scripts\` s JOIN \`gameobject\` g ON s.\`source_type\` = 1 AND s.\`entryorguid\` = -CAST(g.\`guid\` AS SIGNED) WHERE ${objects};`,
+    `DELETE g FROM \`gameobject\` g WHERE ${objects};`,
+    coaRestoreSql(), 'COMMIT;', ''].join('\n');
+}
+const MIGRATION_TABLES = ['creature', 'creature_addon', 'gameobject', 'gameobject_addon', 'smart_scripts'];
+
+// Once, on a server whose core has the island (3.5.1 or newer), world stopped and MySQL running: the component's
+// spawns out (else every NPC and object of the island twice), the 15 CoA creatures back, its Lua copy out (else the
+// mini-games twice), ALE off when no other Lua is left, the repack mmaps it kept dropped (the core's own are there now).
+// The game files (MPQ) stay. A dump of the tables it touches first. Done once: CoA-Bots/Modules/dawnrise-core.json.
+async function migrateToCore(root, backup) {
+  if (!coreProvides(root) || exists(path.join(root, CORE_DONE))) return null;
+  await backup.ready();
+  const before = async () => Object.fromEntries(await Promise.all(['creature', 'gameobject'].map(async table => [table, Number((await backup.query(`SELECT COUNT(*) FROM acore_world.\`${table}\``))[0])])));
+  const counts = await before();
+  await fsp.mkdir(backup.folder, { recursive: true });
+  const dump = path.join(backup.folder, `before-dawnrise-core-${new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '-')}.sql`);
+  const [exe, args] = backup.client('mysqldump.exe', ['--single-transaction', '--set-gtid-purged=OFF', '--default-character-set=utf8mb4', `--result-file=${dump}`, 'acore_world', ...MIGRATION_TABLES]);
+  await new Promise((resolve, reject) => execFile(exe, args, { windowsHide: true, maxBuffer: 1 << 20 }, error => (error ? reject(new Error(`The backup before the Dawnrise change failed: ${error.message}`)) : resolve())));
+  if (!fs.statSync(dump).size) throw new Error('The backup before the Dawnrise change is empty.');
+  await runSql(backup, coreMigrationSql(), 'Dawnrise (now in the core)');
+  const after = await before();
+  const lua = luaFiles(path.join(root, LUA_TARGET)).length;
+  await fsp.rm(path.join(root, LUA_TARGET), { recursive: true, force: true });
+  if (lua && !luaFiles(path.join(root, 'CoA-Bots', 'Core', 'lua_scripts')).length) await setAle(root, false);
+  await fsp.rm(path.join(root, MMAPS_KEEP), { recursive: true, force: true });
+  const done = { at: new Date().toISOString(), backup: path.basename(dump), creature: counts.creature - after.creature, gameobject: counts.gameobject - after.gameobject, lua };
+  await fsp.mkdir(path.dirname(path.join(root, CORE_DONE)), { recursive: true });
+  await fsp.writeFile(path.join(root, CORE_DONE), JSON.stringify(done, null, 2));
+  return done;
 }
 
 async function worldHasIsland(backup) {
@@ -227,6 +300,7 @@ async function applyOn(root, backup, dir) {
 
 // On (or a newer version while on). options: { offer, cacheDir, fetchImpl, client, gameRunning }.
 async function enable(root, backup, { offer = null, cacheDir = '', fetchImpl, client = '', gameRunning = false } = {}) {
+  refuseOnCore(root);
   const target = path.join(root, MODULE_DIR);
   const before = await status(root, { offer });
   if (!before.available && !before.download) throw new Error(offer ? 'Dawnrise could not be read.' : 'Dawnrise is downloaded when you switch it on: connect to the Internet and try again.');
@@ -264,6 +338,7 @@ async function enable(root, backup, { offer = null, cacheDir = '', fetchImpl, cl
 }
 
 async function disable(root, backup, { client = '', gameRunning = false } = {}) {
+  refuseOnCore(root);
   if (!(await status(root)).available) throw new Error('Dawnrise is not on this server.');
   await backup.ready();
   const safety = await backup.create({ label: 'before-dawnrise-off', reason: 'automatic', includeWorld: true });
@@ -271,6 +346,8 @@ async function disable(root, backup, { client = '', gameRunning = false } = {}) 
   const characters = (await backup.databases(false)).filter(name => /^acore_characters(_[a-z]+)?$/.test(name));
   for (const database of characters) await runFile(backup, path.join(dir, FILES.evacuate), database);
   await runFile(backup, path.join(dir, FILES.uninstall), 'acore_world');
+  // Its uninstall deleted the 15 CoA creatures whose guids its install had taken: back (0.6.1).
+  await runSql(backup, `USE \`acore_world\`;\n${coaRestoreSql()}\n`, 'The CoA creatures under the island');
   if (await worldHasIsland(backup)) throw new Error(`The island is still in the world database after its uninstall. Backup: ${safety.name}.`);
   // Only our own copy goes: the component's folder in CoA-Bots/Modules keeps the scripts (switching back on works offline).
   await fsp.rm(path.join(root, LUA_TARGET), { recursive: true, force: true });
@@ -280,4 +357,4 @@ async function disable(root, backup, { client = '', gameRunning = false } = {}) 
   return { backup: safety.name, evacuated: characters, game };
 }
 
-module.exports = { status, enable, disable, installClient, disableClient, clientState, fetchComponent, runFile, MODULE_DIR, LUA_TARGET, MMAPS_KEEP, ALE_CONF, CLIENT_MPQS, MARK_QUEST };
+module.exports = { status, enable, disable, migrateToCore, coreProvides, coreMigrationSql, coaRestoreSql, CORE_FROM, CORE_DONE, installClient, disableClient, clientState, fetchComponent, runFile, MODULE_DIR, LUA_TARGET, MMAPS_KEEP, ALE_CONF, CLIENT_MPQS, MARK_QUEST };

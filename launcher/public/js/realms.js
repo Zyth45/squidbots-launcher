@@ -750,7 +750,7 @@ function realmModulesView(key) {
   }).join('');
   const note = absent.length ? `<p class="modules-foot">${icon('info')} ${esc(t('realms.modAbsent', 'Not in this game mode: {list}.', { list: absent.join(', ') }))}</p>` : '';
   // Dawnrise is in the world database every realm shares (user's test 27/11: « not switchable on Squidworld »): said here.
-  const dawnrise = `<p class="modules-foot">${icon('info')} ${esc(t('realms.modDawnrise', 'Dawnrise Island is for the whole server: switch it on the Conquest of Azeroth page (pick CoA above). Every realm then has it.'))}</p>`;
+  const dawnrise = App.state.modules?.dawnrise?.core ? `<p class="modules-foot">${icon('info')} ${esc(t('realms.modDawnriseCore', 'Dawnrise Island is part of the server: every realm has it.'))}</p>` : `<p class="modules-foot">${icon('info')} ${esc(t('realms.modDawnrise', 'Dawnrise Island is for the whole server: switch it on the Conquest of Azeroth page (pick CoA above). Every realm then has it.'))}</p>`;
   return `<div class="grid-2 modules realm-mods">${cards}</div>${note}${dawnrise}`;
 }
 

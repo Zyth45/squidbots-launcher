@@ -515,6 +515,12 @@ async function maybeProposeDawnrise() {
   } finally { dawnriseAsking = false; }
 }
 
+// 0.6.1: the island moved into the server's core (3.5.1): the launcher took out what its component had left, once.
+App.api.onDawnriseCore?.(done => {
+  if (done?.error) toast(t('modules.dawnriseCoreFailed', 'Dawnrise Island is now in the server, but the old island could not be taken out: {error} It is tried again at the next start.', { error: translateError(done.error) }), 'error');
+  else if (done) toast(t('modules.dawnriseCoreDone', 'Dawnrise Island is now part of the server: the launcher took out its old copy (backup {backup}).', { backup: done.backup }));
+});
+
 // IA MIND+ (CoA Bots 3.4, user 28/11): the bots' chat written by an Ollama the player runs himself, on this PC or another
 // one of his network. The launcher connects and configures (Enable, Url, Model of playerbots.conf, as the dashboard
 // does); it never blocks a start: off, or with Ollama silent, the bots answer from their message banks.
@@ -596,6 +602,12 @@ document.addEventListener('input', event => {
 });
 
 function dawnriseCard(d, running) {
+  // CoA Bots 3.5.1 or newer: the island is in the server's core, always there; nothing to switch here.
+  if (d?.core) return `<section class="panel module-card">${moduleArt('manastorm')}<header><h2>${icon('map')}${esc(t('modules.dawnrise', 'Dawnrise Island'))}</h2><span class="pill ok">${esc(t('modules.dawnriseCoreTag', 'In the server'))}</span></header>
+      <p class="muted">${esc(t('modules.dawnriseCoreText', 'A new island and the Azzar Faire with its mini-games, reached by portal tents in Stormwind and Orgrimmar.'))}</p>
+      <p class="module-note">${icon('info')}${esc(t('modules.dawnriseCore', 'Part of the server since CoA Bots {version}: always there, nothing to switch or download. The portal tents can be hidden with AzzarFaire.Enable in mod-azzar-faire.conf.', { version: d.coreFrom }))}</p>
+      <p class="module-credit"><span>${esc(t('modules.createdBy', 'Created by {author}', { author: 'Nightlund' }))}</span></p>
+    </section>`;
   const on = !!(d?.available && d.enabled);
   const usable = !!(d?.available || d?.download);
   const mb = size => Math.max(1, Math.round((size || 0) / 1048576));

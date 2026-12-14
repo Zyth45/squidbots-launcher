@@ -1433,6 +1433,7 @@ function registerIpc() {
   // Dawnrise (3.3.1): SQL on the databases, so MySQL runs and the world server is stopped.
   handle('modules:dawnrise', async on => {
     if (!serverPath()) throw new Error('Choose the server folder first.');
+    if (dawnrise.coreProvides(serverPath())) throw new Error(`Dawnrise Island is part of this server since CoA Bots ${dawnrise.CORE_FROM}: nothing to switch.`);
     if (await worldRunning()) throw new Error('Stop the world server first: Dawnrise is read when it starts (MySQL stays on).');
     // The island is in the world database every realm shares, and switching it off moves characters in each realm.
     const realmsUp = await realms.worldsRunning(serverPath());
@@ -1459,6 +1460,7 @@ function registerIpc() {
   // Never asked twice: the answer (Yes or Later) is kept in the profile.
   handle('modules:dawnriseProposal', async () => {
     if (!serverPath() || settings.dawnriseAsked) return { propose: false };
+    if (dawnrise.coreProvides(serverPath())) return { propose: false };
     const offer = componentLists.dawnrise;
     if (!offer || components.blocker(serverPath(), offer)) return { propose: false };
     if (offer.minLauncher && repackUpdate.compareVersions(app.getVersion(), offer.minLauncher) < 0) return { propose: false };
@@ -1619,7 +1621,17 @@ function registerIpc() {
     const coa = (await requireControl().status()).some(service => /world/i.test(service.id) && service.state === 'running');
     await realms.clearOffline(serverPath(), { coa }).catch(() => {});
   };
-  const prepareStart = async () => { await new ServerConfig(serverPath()).removeBoms().catch(() => {}); await new ServerConfig(serverPath()).storeStatisticsOnce().catch(() => {}); await eco.wakeStopped(serverPath()).catch(() => {}); await fixManage(serverPath()).catch(() => {}); await applyCards(serverPath()).catch(() => {}); await network.applyNetwork(serverPath()).catch(() => {}); await modules.keepRotationOff(serverPath()); await quietLogs(serverPath()); };
+  const prepareStart = async () => { await new ServerConfig(serverPath()).removeBoms().catch(() => {}); await new ServerConfig(serverPath()).storeStatisticsOnce().catch(() => {}); await eco.wakeStopped(serverPath()).catch(() => {}); await fixManage(serverPath()).catch(() => {}); await applyCards(serverPath()).catch(() => {}); await network.applyNetwork(serverPath()).catch(() => {}); await modules.keepRotationOff(serverPath()); await quietLogs(serverPath()); await dawnriseCore(); };
+  // 0.6.1: once, on a server whose core has Dawnrise (CoA Bots 3.5.1 or newer), the component's leftovers go before a world
+  // starts (its spawns twice, its Lua mini-games twice). Every world stopped, MySQL started for it; a failure is said and
+  // tried again at the next start, the start itself goes on.
+  const dawnriseCore = async () => {
+    const root = serverPath();
+    if (!root || !dawnrise.coreProvides(root) || fs_exists(path.join(root, dawnrise.CORE_DONE))) return;
+    if (await worldRunning().catch(() => true) || (await realms.worldsRunning(root).catch(() => ['?'])).length) return;
+    try { await ensureMysql(); const done = await dawnrise.migrateToCore(root, serverTools().backup); if (done) send('dawnrise:core', done); }
+    catch (error) { send('dawnrise:core', { error: error.message }); }
+  };
   const startEverything = async () => {
     baseByRealm = false;
     await prepareStart();

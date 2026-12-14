@@ -168,6 +168,7 @@ contextBridge.exposeInMainWorld('launcher', Object.freeze({
   realmsModule: (key, id, state) => call('realms:module', key, id, state),
   onRealmsProgress: on('realms:progress'),
   onRealmsFailed: on('realms:failed'),
+  onDawnriseCore: on('dawnrise:core'),
   onLocalLocked: on('local:locked'),
   onConsoleState: on('console:state'),
   consoleAccount: () => call('repack:console'),

@@ -105,7 +105,8 @@ test('Dawnrise: downloaded at the first « On », then off and on again offline 
 
   const off = await dawnrise.disable(root, backup, { client });
   assert.deepEqual(off.evacuated, ['acore_characters', 'acore_characters_reborn']);
-  assert.deepEqual(backup.runs().slice(1).map(sql => sql.split('\n')[0]), ['USE `acore_characters`;', 'USE `acore_characters_reborn`;', 'USE `acore_world`;']);
+  assert.deepEqual(backup.runs().slice(1).map(sql => sql.split('\n')[0]), ['USE `acore_characters`;', 'USE `acore_characters_reborn`;', 'USE `acore_world`;', 'USE `acore_world`;']);
+  assert.match(backup.runs()[4], /^INSERT IGNORE INTO `creature` .*\n\(12101022,3425,1,/m, 'the 15 CoA creatures under the island come back');
   assert.equal(body(backup.runs()[3]), 'DELETE island 1.0;');
   assert.equal(off.game, 'disabled', 'the game files are renamed, not deleted');
   assert.ok(fs.existsSync(path.join(client, 'Data/patch-ZZZT.MPQ.disabled')));

@@ -1,5 +1,36 @@
 [
     {
+        "version": "0.6.1",
+        "title": {
+            "en": "Dawnrise Island moves into the server",
+            "fr": "L'île de Dawnrise passe dans le serveur",
+            "ru": "Остров Dawnrise переходит в сервер",
+            "zh": "黎明岛并入服务器"
+        },
+        "items": {
+            "en": [
+                "From CoA Bots 3.5.1 the server has Dawnrise Island and the Azzar Faire in its core: Modules shows it as part of the server, with nothing to switch or download.",
+                "If you had switched the island on, the launcher takes out its old copy once, before the next start: its NPCs and objects (else everything would be there twice) and its Lua mini-games, after a backup of the tables it touches. Your settings and the game files stay.",
+                "Fixed: switching the island off on servers before 3.5.1 also took away 15 creatures of the CoA world that shared their numbers with it (the Savannah Prowlers of the Barrens, the Forgotten Avatar and Kire'velai). They come back."
+            ],
+            "fr": [
+                "À partir de CoA Bots 3.5.1, le serveur a l'île de Dawnrise et la Foire d'Azzar dans son cœur : Modules l'indique comme faisant partie du serveur, sans rien à activer ni à télécharger.",
+                "Si vous aviez activé l'île, le launcher retire une fois son ancienne copie, avant le prochain démarrage : ses PNJ et ses objets (sinon tout serait en double) et ses mini-jeux Lua, après une sauvegarde des tables concernées. Vos réglages et les fichiers du jeu restent.",
+                "Corrigé : désactiver l'île sur les serveurs d'avant la 3.5.1 retirait aussi 15 créatures du monde de CoA qui partageaient leurs numéros avec elle (les Rôdeurs de la savane des Tarides, l'Avatar oublié et Kire'velai). Elles reviennent."
+            ],
+            "ru": [
+                "Начиная с CoA Bots 3.5.1 остров Dawnrise и Ярмарка Аззара входят в ядро сервера: в «Модулях» он показан как часть сервера, ничего не нужно включать или скачивать.",
+                "Если вы включали остров, лаунчер один раз убирает его старую копию перед следующим запуском: его NPC и объекты (иначе всё было бы в двух экземплярах) и его мини-игры на Lua, после резервной копии затронутых таблиц. Ваши настройки и файлы игры остаются.",
+                "Исправлено: отключение острова на серверах до 3.5.1 удаляло и 15 существ мира CoA с теми же номерами (саванновые бродяги в Степях, Забытый аватар и Kire'velai). Они возвращаются."
+            ],
+            "zh": [
+                "自 CoA Bots 3.5.1 起，黎明岛和阿扎尔集市已内置于服务器核心：模块页面显示其为服务器的一部分，无需开启或下载。",
+                "如果你曾开启该岛，启动器会在下次启动前一次性移除其旧副本：它的 NPC 和物件（否则所有内容都会重复）以及它的 Lua 小游戏，事先会备份相关数据表。你的设置和游戏文件保持不变。",
+                "已修复：在 3.5.1 之前的服务器上关闭该岛时，也会删除 CoA 世界中与其编号相同的 15 个生物（贫瘠之地的草原徘徊者、被遗忘的化身和 Kire'velai）。它们会回来。"
+            ]
+        }
+    },
+    {
         "version": "0.6.0",
         "title": {
             "en": "Who holds the server's ports",
