@@ -1,5 +1,28 @@
 [
     {
+        "version": "0.6.2",
+        "title": {
+            "en": "Two auction house settings",
+            "fr": "Deux réglages de l'hôtel des ventes",
+            "ru": "Две настройки аукциона",
+            "zh": "两项拍卖行设置"
+        },
+        "items": {
+            "en": [
+                "Living world has two new settings for CoA Bots 3.5.2: how many auctions of one material an auction house may hold before the bots stop adding more, and after how many tries a bot gives up on green gear that does not sell (off by default)."
+            ],
+            "fr": [
+                "Le Monde vivant a deux nouveaux réglages pour CoA Bots 3.5.2 : combien d'enchères d'un même matériau un hôtel des ventes peut compter avant que les bots cessent d'en ajouter, et après combien d'essais un bot abandonne l'équipement vert qui ne se vend pas (coupé par défaut)."
+            ],
+            "ru": [
+                "В «Живом мире» две новые настройки для CoA Bots 3.5.2: сколько лотов одного материала может быть на аукционе, прежде чем боты перестанут добавлять новые, и после скольких попыток бот отказывается от непроданных зелёных вещей (по умолчанию выключено)."
+            ],
+            "zh": [
+                "鲜活世界为 CoA Bots 3.5.2 新增两项设置：拍卖行中同一种材料达到多少个拍卖后机器人不再上架，以及机器人尝试多少次后放弃卖不出去的绿色装备（默认关闭）。"
+            ]
+        }
+    },
+    {
         "version": "0.6.1",
         "title": {
             "en": "Dawnrise Island moves into the server",
