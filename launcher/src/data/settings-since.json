@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
- "next": "0.6.0",
- "catalog": "40103b9c3a766ae8",
+ "next": "0.6.2",
+ "catalog": "daeac4af80d05874",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1146,6 +1146,12 @@
   },
   "playerbots.conf|AiPlayerbot.CoaLive.HealerDrinksWithGroup": {
    "added": "0.6.0"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.BotAuctions.MaxPerMaterial": {
+   "added": "0.6.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaEconomy.BotAuctions.UnsoldGreenTries": {
+   "added": "0.6.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
    "defaults": [

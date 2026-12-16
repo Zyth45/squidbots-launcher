@@ -6009,6 +6009,62 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaEconomy.BotAuctions.MaxPerMaterial",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "int",
+   "default": 30,
+   "when": "reload",
+   "min": 0,
+   "max": 1000,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.BotAuctions.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Auctions per material",
+    "fr": "Enchères par matériau",
+    "ru": "Лотов на один материал",
+    "zh": "每种材料的拍卖数"
+   },
+   "help": {
+    "en": "New in 3.5.2. Most auctions random bots keep at once in an auction house for one trade good (cloth, leather, ore, herbs...). 0 = no limit.",
+    "fr": "Nouveau en 3.5.2. Nombre maximum d'enchères que les bots aléatoires gardent en même temps dans un hôtel des ventes pour un même matériau (tissu, cuir, minerai, herbes...). 0 = sans limite.",
+    "ru": "Новое в 3.5.2. Сколько лотов одного материала (ткань, кожа, руда, травы...) случайные боты держат одновременно на одном аукционе. 0 = без ограничения.",
+    "zh": "3.5.2 新增。随机机器人在一个拍卖行中同时保留的同一种材料（布料、皮革、矿石、草药等）的最多拍卖数。0 = 不限制。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaEconomy.BotAuctions.UnsoldGreenTries",
+   "file": "playerbots.conf",
+   "group": "lw-economy",
+   "type": "int",
+   "default": 0,
+   "when": "reload",
+   "min": 0,
+   "max": 1000,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.BotAuctions.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Give up on unsold green gear",
+    "fr": "Abandonner l'équipement vert invendu",
+    "ru": "Не выставлять непроданные зелёные вещи без конца",
+    "zh": "放弃卖不出的绿色装备"
+   },
+   "help": {
+    "en": "New in 3.5.2. How many times, on average, a random bot lists a green weapon or armor that does not sell before it takes a vendor's price for it. 0 = it keeps listing it. Never a blue or an epic item.",
+    "fr": "Nouveau en 3.5.2. Combien de fois, en moyenne, un bot aléatoire met en vente une arme ou une armure verte qui ne se vend pas avant d'en prendre le prix d'un marchand. 0 = il la remet toujours en vente. Jamais un objet bleu ou épique.",
+    "ru": "Новое в 3.5.2. Сколько раз в среднем случайный бот выставляет зелёное оружие или доспех, которые не продаются, прежде чем взять за них цену торговца. 0 = выставляет снова и снова. Никогда не касается синих и эпических предметов.",
+    "zh": "3.5.2 新增。随机机器人平均把卖不出去的绿色武器或护甲上架多少次后，才按商人价格处理掉。0 = 一直重新上架。绝不涉及蓝色或史诗物品。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaEconomy.DataFile.Enable",
    "file": "playerbots.conf",
    "group": "lw-economy",
