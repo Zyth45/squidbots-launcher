@@ -1245,6 +1245,55 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaLive.NecromancerMinions",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "choice",
+   "default": 1,
+   "when": "reload",
+   "choices": [
+    {
+     "value": 0,
+     "label": {
+      "en": "Off",
+      "fr": "Non",
+      "ru": "Выключено",
+      "zh": "关闭"
+     }
+    },
+    {
+     "value": 1,
+     "label": {
+      "en": "Skeletal Warriors",
+      "fr": "Guerriers squelettes",
+      "ru": "Воины-скелеты",
+      "zh": "骷髅战士"
+     }
+    },
+    {
+     "value": 2,
+     "label": {
+      "en": "Abomination first",
+      "fr": "Abomination d'abord",
+      "ru": "Сначала поганище",
+      "zh": "优先憎恶"
+     }
+    }
+   ],
+   "label": {
+    "en": "Necromancer bots raise their minions between fights",
+    "fr": "Les bots nécromanciens relèvent leurs serviteurs entre les combats",
+    "ru": "Боты-некроманты поднимают прислужников между боями",
+    "zh": "死灵法师机器人在战斗间隙召唤仆从"
+   },
+   "help": {
+    "en": "New in 3.5.2. A Necromancer bot (random bot or alt) raises Skeletal Warriors between fights until its Life Force is full: the first from half its mana, the others from 90%. Not while it moves, drinks, rides or casts. Abomination first: one Abomination before them, when the bot knows it and has 3 Life Force. Off: its rotation still raises one in a fight when none stands.",
+    "fr": "Nouveau en 3.5.2. Un bot nécromancien (bot aléatoire ou alt) relève des Guerriers squelettes entre les combats jusqu'à remplir sa Force vitale : le premier dès la moitié de son mana, les autres à partir de 90 %. Pas quand il se déplace, boit, chevauche ou incante. Abomination d'abord : une Abomination avant eux, quand le bot la connaît et a 3 points de Force vitale. Non : sa rotation en relève toujours un en combat quand il n'en a aucun.",
+    "ru": "Новое в 3.5.2. Бот-некромант (случайный бот или альт) между боями поднимает воинов-скелетов, пока не заполнит Жизненную силу: первого с половины маны, остальных с 90%. Не во время движения, питья, езды верхом или произнесения заклинаний. «Сначала поганище»: перед ними одно поганище, если бот его знает и имеет 3 единицы Жизненной силы. «Выключено»: в бою ротация всё равно поднимает одного, если нет ни одного.",
+    "zh": "3.5.2 新增。死灵法师机器人（随机机器人或小号）在战斗间隙召唤骷髅战士，直到生命之力用满：第一个在法力过半时召唤，其余在法力 90% 以上时召唤。移动、喝水、骑乘或施法时不召唤。优先憎恶：机器人学会憎恶且有 3 点生命之力时，先召唤一个憎恶。关闭：战斗中没有仆从时，其循环仍会召唤一个。"
+   }
+  },
+  {
    "file": "playerbots.conf",
    "group": "lw-population",
    "when": "reload",

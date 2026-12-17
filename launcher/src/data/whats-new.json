@@ -2,23 +2,31 @@
     {
         "version": "0.6.2",
         "title": {
-            "en": "Two auction house settings",
-            "fr": "Deux réglages de l'hôtel des ventes",
-            "ru": "Две настройки аукциона",
-            "zh": "两项拍卖行设置"
+            "en": "The settings of CoA Bots 3.5.2",
+            "fr": "Les réglages de CoA Bots 3.5.2",
+            "ru": "Настройки CoA Bots 3.5.2",
+            "zh": "CoA Bots 3.5.2 的设置"
         },
         "items": {
             "en": [
-                "Living world has two new settings for CoA Bots 3.5.2: how many auctions of one material an auction house may hold before the bots stop adding more, and after how many tries a bot gives up on green gear that does not sell (off by default)."
+                "Living world has two new settings for CoA Bots 3.5.2: how many auctions of one material an auction house may hold before the bots stop adding more, and after how many tries a bot gives up on green gear that does not sell (off by default).",
+                "Necromancer bots: choose what they raise between fights, Skeletal Warriors (default), an Abomination first, or nothing.",
+                "PvP: the server can fill a player's battleground queue with extra bots (off by default). Its help says which two settings to turn off with it."
             ],
             "fr": [
-                "Le Monde vivant a deux nouveaux réglages pour CoA Bots 3.5.2 : combien d'enchères d'un même matériau un hôtel des ventes peut compter avant que les bots cessent d'en ajouter, et après combien d'essais un bot abandonne l'équipement vert qui ne se vend pas (coupé par défaut)."
+                "Le Monde vivant a deux nouveaux réglages pour CoA Bots 3.5.2 : combien d'enchères d'un même matériau un hôtel des ventes peut compter avant que les bots cessent d'en ajouter, et après combien d'essais un bot abandonne l'équipement vert qui ne se vend pas (coupé par défaut).",
+                "Bots nécromanciens : choisissez ce qu'ils relèvent entre les combats, des Guerriers squelettes (par défaut), une Abomination d'abord, ou rien.",
+                "JcJ : le serveur peut remplir la file d'un champ de bataille avec des bots en plus (coupé par défaut). L'aide indique les deux réglages à couper avec lui."
             ],
             "ru": [
-                "В «Живом мире» две новые настройки для CoA Bots 3.5.2: сколько лотов одного материала может быть на аукционе, прежде чем боты перестанут добавлять новые, и после скольких попыток бот отказывается от непроданных зелёных вещей (по умолчанию выключено)."
+                "В «Живом мире» две новые настройки для CoA Bots 3.5.2: сколько лотов одного материала может быть на аукционе, прежде чем боты перестанут добавлять новые, и после скольких попыток бот отказывается от непроданных зелёных вещей (по умолчанию выключено).",
+                "Боты-некроманты: выберите, кого они поднимают между боями: воинов-скелетов (по умолчанию), сначала поганище или никого.",
+                "PvP: сервер может заполнять очередь игрока на поле боя дополнительными ботами (по умолчанию выключено). В подсказке указано, какие две настройки при этом выключить."
             ],
             "zh": [
-                "鲜活世界为 CoA Bots 3.5.2 新增两项设置：拍卖行中同一种材料达到多少个拍卖后机器人不再上架，以及机器人尝试多少次后放弃卖不出去的绿色装备（默认关闭）。"
+                "鲜活世界为 CoA Bots 3.5.2 新增两项设置：拍卖行中同一种材料达到多少个拍卖后机器人不再上架，以及机器人尝试多少次后放弃卖不出去的绿色装备（默认关闭）。",
+                "死灵法师机器人：可选择它们在战斗间隙召唤什么：骷髅战士（默认）、优先憎恶或不召唤。",
+                "PvP：服务器可用额外机器人补满玩家的战场队列（默认关闭）。帮助中说明了需同时关闭的两项设置。"
             ]
         }
     },

@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.2",
- "catalog": "daeac4af80d05874",
+ "catalog": "dce2edef95e5d79a",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1146,6 +1146,12 @@
   },
   "playerbots.conf|AiPlayerbot.CoaLive.HealerDrinksWithGroup": {
    "added": "0.6.0"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BgQueueFill.Enable": {
+   "added": "0.6.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.NecromancerMinions": {
+   "added": "0.6.2"
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.BotAuctions.MaxPerMaterial": {
    "added": "0.6.2"

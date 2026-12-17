@@ -2290,6 +2290,26 @@
    }
   },
   {
+   "key": "DungeonClear.BgQueueFill.Enable",
+   "file": "mod_dungeon_clear.conf",
+   "group": "pvp",
+   "kind": "bool",
+   "when": "restart",
+   "default": "0",
+   "label": {
+    "en": "Fill a player's battleground queue with extra bots",
+    "fr": "Remplir la file d'un champ de bataille avec des bots en plus",
+    "ru": "Заполнять очередь игрока на поле боя дополнительными ботами",
+    "zh": "用额外机器人补满玩家的战场队列"
+   },
+   "help": {
+    "en": "For CoA Bots 3.5.2 or newer. When a player queues, the server logs in extra bots for both sides, then logs them out after the match. Off by default: the world's bots already join players' queues. If you turn it on, turn off \"Bots join battlegrounds\" (AiPlayerbot.RandomBotJoinBG) and AiPlayerbot.RandomBotAutoJoinBG, or matches are filled twice; bots then no longer play battlegrounds and arenas on their own.",
+    "fr": "Pour CoA Bots 3.5.2 ou plus récent. Quand un joueur s'inscrit, le serveur connecte des bots en plus pour les deux camps, puis les déconnecte après la partie. Coupé par défaut : les bots du monde rejoignent déjà les files des joueurs. Si vous l'activez, coupez « Les bots rejoignent les champs de bataille » (AiPlayerbot.RandomBotJoinBG) et AiPlayerbot.RandomBotAutoJoinBG, sinon les parties sont remplies deux fois ; les bots ne jouent alors plus d'eux-mêmes en champ de bataille ni en arène.",
+    "ru": "Для CoA Bots 3.5.2 и новее. Когда игрок встаёт в очередь, сервер подключает дополнительных ботов для обеих сторон, а после матча отключает их. По умолчанию выключено: боты мира и так вступают в очереди игроков. Если включаете, выключите «Боты вступают на поля боя» (AiPlayerbot.RandomBotJoinBG) и AiPlayerbot.RandomBotAutoJoinBG, иначе матчи заполняются дважды; тогда боты больше не играют на полях боя и аренах сами.",
+    "zh": "适用于 CoA Bots 3.5.2 或更新版本。玩家排队时，服务器会为双方登录额外的机器人，比赛结束后再让它们下线。默认关闭：世界中的机器人本来就会加入玩家的队列。如果开启，请关闭“机器人参加战场”（AiPlayerbot.RandomBotJoinBG）和 AiPlayerbot.RandomBotAutoJoinBG，否则比赛会被重复补位；之后机器人不再自行参加战场和竞技场。"
+   }
+  },
+  {
    "key": "AiPlayerbot.LimitTalentsExpansion",
    "file": "playerbots.conf",
    "group": "behaviour",
