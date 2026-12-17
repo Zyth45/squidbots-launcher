@@ -292,3 +292,45 @@ test('CoA.* settings absent from a new template are shown at the core default an
   assert.equal((await config.overview()).settings.find(setting => setting.key === 'CoA.CreatureScaling.Enable').value, '1');
   await assert.rejects(config.save([{ file: 'coa.conf', key: 'CoA.NoSuchKey', value: '1' }]), /Not found/);
 });
+
+// 0.6.2: coa_bots.py copies a module file of the repack over the bot server's only when that one starts with « # Copied
+// from ». Until 0.6.1 the launcher wrote the repack's only: with the bots, the change had no effect.
+test('a module file the bot server keeps as its own is the one read and written, the repack\'s follows', async () => {
+  const root = await copyRepack();
+  const bots = path.join(root, 'CoA-Bots/Core/configs/modules/mod_dungeon_clear.conf');
+  const core = path.join(root, 'Core/configs/modules/mod_dungeon_clear.conf');
+  const text = value => `[worldserver]\r\n# fill\r\nDungeonClear.BgQueueFill.Enable = ${value}\r\n`;
+  await fsp.mkdir(path.dirname(bots), { recursive: true });
+  await fsp.mkdir(path.dirname(core), { recursive: true });
+  await fsp.writeFile(bots, text(1));
+  await fsp.writeFile(core, text(0));
+  const config = new ServerConfig(root);
+  const shown = async () => (await config.overview()).settings.find(setting => setting.key === 'DungeonClear.BgQueueFill.Enable').value;
+  const change = value => config.save([{ file: 'mod_dungeon_clear.conf', key: 'DungeonClear.BgQueueFill.Enable', value }]);
+  assert.equal(await shown(), '1', 'the value the bot server reads');
+  await change('0');
+  const saved = await change('1');
+  assert.deepEqual(saved.written, ['mod_dungeon_clear.conf']);
+  assert.equal(fs.readFileSync(bots, 'utf8'), text(1));
+  assert.equal(fs.readFileSync(core, 'utf8'), text(1));
+  await config.restore(saved.backup);
+  assert.equal(fs.readFileSync(bots, 'utf8'), text(0));
+  assert.equal(fs.readFileSync(core, 'utf8'), text(0));
+  // A setting the file has no line for yet: one line in each.
+  await config.save([{ file: 'mod_dungeon_clear.conf', key: 'DungeonClear.DungeonQueueFill.Enable', value: '1' }]);
+  for (const file of [bots, core]) assert.equal(fs.readFileSync(file, 'utf8').match(/DungeonQueueFill\.Enable = 1/g).length, 1);
+});
+
+test('a module file copied from the repack at every start is edited at its source only', async () => {
+  const root = await copyRepack();
+  const bots = path.join(root, 'CoA-Bots/Core/configs/modules/mod_dungeon_clear.conf');
+  const core = path.join(root, 'Core/configs/modules/mod_dungeon_clear.conf');
+  const copied = '# Copied from the repack\'s Core\\configs\\modules by CoA-Bots\\coa_bots.py at every start.\nDungeonClear.BgQueueFill.Enable = 0\n';
+  await fsp.mkdir(path.dirname(bots), { recursive: true });
+  await fsp.mkdir(path.dirname(core), { recursive: true });
+  await fsp.writeFile(bots, copied);
+  await fsp.writeFile(core, 'DungeonClear.BgQueueFill.Enable = 0\n');
+  await new ServerConfig(root).save([{ file: 'mod_dungeon_clear.conf', key: 'DungeonClear.BgQueueFill.Enable', value: '1' }]);
+  assert.equal(fs.readFileSync(core, 'utf8'), 'DungeonClear.BgQueueFill.Enable = 1\n');
+  assert.equal(fs.readFileSync(bots, 'utf8'), copied);
+});

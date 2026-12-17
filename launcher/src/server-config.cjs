@@ -199,8 +199,16 @@ class ServerConfig {
       const entries = await fsp.readdir(this.resolve(folder)).catch(() => []);
       for (const name of entries.filter(item => /\.conf$/i.test(item)).sort()) {
         if (GENERATED.has(name) || TEMPLATED.has(name)) continue;
-        // The bot server copies the repack's module files over its own at every start: those are edited at the source.
-        if (scope === 'bots' && this.exists(`Core/configs/modules/${name}`) && name !== 'playerbots.conf') continue;
+        // The bot server copies the repack's module file over its own at every start only when its own begins with
+        // « # Copied from » (coa_bots.py): that one is edited at the source. Any other is its own, never replaced: the
+        // bot server reads that one, so it is edited, and the repack's gets the same lines (the server without bots).
+        // Until 0.6.1 only the repack's was written, and the change had no effect with the bots.
+        const twin = scope === 'bots' && name !== 'playerbots.conf' && found.find(file => file.path === `Core/configs/modules/${name}`);
+        if (twin) {
+          if (/^\uFEFF?# Copied from/.test(await this.read(`${folder}/${name}`).catch(() => '# Copied from'))) continue;
+          Object.assign(twin, { path: `${folder}/${name}`, dist: this.exists(`${folder}/${name}.dist`) ? `${folder}/${name}.dist` : twin.dist, scope, mirror: twin.path });
+          continue;
+        }
         add(name, `${folder}/${name}`, `${folder}/${name}.dist`, scope);
       }
     }
@@ -428,8 +436,10 @@ class ServerConfig {
     const when = stamp();
     const written = [];
     const recorded = (await readJson(this.resolve(CHANGES))) || {};
-    for (const { file, pairs } of byFile.values()) {
-      const original = await this.read(file.path);
+    // The file in force, then the repack's twin of a bot server's own file.
+    const targets = [...byFile.values()].flatMap(({ file, pairs }) => [{ file, pairs, relative: file.path }, ...(file.mirror ? [{ file, pairs, relative: file.mirror }] : [])]);
+    for (const { file, pairs, relative } of targets) {
+      const original = await this.read(relative);
       const newline = original.includes('\r\n') ? '\r\n' : '\n';
       const lines = original.split(/\r?\n/);
       const missing = new Set(pairs.keys());
@@ -442,20 +452,20 @@ class ServerConfig {
       // A catalogued setting with a default (see overview) gets its line at the end of the file.
       const added = [...missing].filter(key => add.includes(key) || CATALOG.settings.some(setting => setting.file === file.id && setting.key === key && setting.default !== undefined));
       for (const key of added) missing.delete(key);
-      if (missing.size) throw new Error(`Not found in ${file.name}: ${[...missing].join(', ')}.`);
+      if (missing.size && relative === file.path) throw new Error(`Not found in ${file.name}: ${[...missing].join(', ')}.`);
       if (added.length) {
         while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
         lines.push('', ...added.map(key => `${key} = ${pairs.get(key)}`), '');
       }
       const updated = lines.join(newline);
       if (updated === original) continue;
-      const backup = this.resolve(`${BACKUPS}/${when}/${file.path}`);
+      const backup = this.resolve(`${BACKUPS}/${when}/${relative}`);
       await fsp.mkdir(path.dirname(backup), { recursive: true });
-      await fsp.copyFile(this.resolve(file.path), backup);
-      const target = this.resolve(file.path);
+      await fsp.copyFile(this.resolve(relative), backup);
+      const target = this.resolve(relative);
       await fsp.writeFile(`${target}.coa-tmp`, updated, 'utf8');
       await fsp.rename(`${target}.coa-tmp`, target);
-      written.push(file.name);
+      if (!written.includes(file.name)) written.push(file.name);
       if (record) for (const [key, value] of pairs) recorded[`${file.id}|${key}`] = value;
     }
     if (record && written.length) await atomicJson(this.resolve(CHANGES), recorded);
@@ -485,7 +495,7 @@ class ServerConfig {
     if (!STAMP.test(String(id))) throw new Error('Unknown backup.');
     const backup = (await this.backups()).find(item => item.id === id);
     if (!backup) throw new Error('Unknown backup.');
-    const known = new Set((await this.files()).map(file => file.path));
+    const known = new Set((await this.files()).flatMap(file => [file.path, file.mirror]).filter(Boolean));
     const when = stamp();
     for (const relative of backup.files) {
       if (!known.has(relative)) continue;
