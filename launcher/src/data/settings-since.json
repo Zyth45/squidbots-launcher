@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.2",
- "catalog": "93d08652ab8fc2b7",
+ "catalog": "ba187a6dcfa9efbb",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1156,6 +1156,9 @@
   "playerbots.conf|AiPlayerbot.CoaLive.NecromancerMinionsNeedPlayer": {
    "added": "0.6.2"
   },
+  "playerbots.conf|AiPlayerbot.CoaSummonRecheck": {
+   "added": "0.6.2"
+  },
   "playerbots.conf|AiPlayerbot.CoaLive.GuildLevelUpStep": {
    "added": "0.6.2"
   },
@@ -1166,6 +1169,9 @@
    "added": "0.6.2"
   },
   "worldserver.conf|UnseenBots.AuraTargetInterval": {
+   "added": "0.6.2"
+  },
+  "worldserver.conf|Aura.OwnerFastPath": {
    "added": "0.6.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {

@@ -1320,6 +1320,26 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaSummonRecheck",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "label": {
+    "en": "Tinker bots keep their turret",
+    "fr": "Les bots Tinker gardent leur tourelle",
+    "ru": "Боты-Tinker сохраняют свою турель",
+    "zh": "Tinker 机器人保留自己的炮塔"
+   },
+   "help": {
+    "en": "New in 3.5.2. After a bot casts a summon from its rotation, it looks for the creature again before casting another. A Tinker no longer takes its own Sentry Turret down just after building it. Necromancers are not concerned.",
+    "fr": "Nouveau en 3.5.2. Après une invocation lancée par sa rotation, un bot cherche de nouveau la créature avant d'en lancer une autre. Un Tinker ne démonte plus sa propre tourelle (Sentry Turret) juste après l'avoir construite. Les nécromanciens ne sont pas concernés.",
+    "ru": "Новое в 3.5.2. После призыва из своей ротации бот снова ищет существо, прежде чем призывать другое. Tinker больше не разбирает собственную турель (Sentry Turret) сразу после постройки. Некромантов это не касается.",
+    "zh": "3.5.2 新增。机器人在循环中施放召唤后，会先重新查找该召唤物，再决定是否再次召唤。Tinker 不再刚建好自己的炮塔（Sentry Turret）就把它拆掉。死灵法师不受影响。"
+   }
+  },
+  {
    "file": "playerbots.conf",
    "group": "lw-population",
    "when": "reload",
@@ -6902,6 +6922,26 @@
     "fr": "Nouveau en 3.5.2 (sans effet sur un serveur plus ancien). À quelle fréquence les auras des bots loin de tout joueur cherchent leurs cibles, pour soulager le serveur. Rien ne change près d'un joueur, en donjon, en raid ou en champ de bataille.",
     "ru": "Новое в 3.5.2 (на более старом сервере не действует). Как часто ауры ботов вдали от игроков ищут свои цели, чтобы разгрузить сервер. Рядом с игроком, в подземелье, рейде и на поле боя ничего не меняется.",
     "zh": "3.5.2 新增（在旧版服务器上无效）。远离所有玩家的机器人，其光环多久搜索一次目标，以减轻服务器负担。在玩家附近、副本、团队副本或战场中没有任何变化。"
+   }
+  },
+  {
+   "key": "Aura.OwnerFastPath",
+   "file": "worldserver.conf",
+   "group": "lw-performance",
+   "type": "bool",
+   "default": 1,
+   "when": "restart",
+   "label": {
+    "en": "Faster aura updates",
+    "fr": "Mise à jour des auras plus rapide",
+    "ru": "Ускоренное обновление аур",
+    "zh": "更快的光环更新"
+   },
+   "help": {
+    "en": "New in 3.5.2 (no effect on an older server). An aura that can only be on its owner, and is already there, does not search for its targets again. Same result in game, less work for the server.",
+    "fr": "Nouveau en 3.5.2 (sans effet sur un serveur plus ancien). Une aura qui ne peut être que sur son porteur, et qui y est déjà, ne cherche plus ses cibles. Même résultat en jeu, moins de travail pour le serveur.",
+    "ru": "Новое в 3.5.2 (на более старом сервере не действует). Аура, которая может быть только на своём владельце и уже на нём, больше не ищет цели. В игре результат тот же, а нагрузка на сервер меньше.",
+    "zh": "3.5.2 新增（在旧版服务器上无效）。只能作用于自身且已经生效的光环不再重新搜索目标。游戏中的效果相同，服务器负担更小。"
    }
   },
   {
