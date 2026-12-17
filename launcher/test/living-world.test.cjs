@@ -25,7 +25,8 @@ test('the living world manifest shipped with the launcher is valid and makes its
   // The performance switches are technical, not game features: left out until the A/B bench (Pilote, 09/11). Pursuit stop and
   // Telegraph made the dungeon runs worse on the bench (Pilote, 09/11): the pack turns on only the combat options benched. Off-tank out too (two bot tanks fight over a monster). Real
   // battlegrounds of bots kept, no simulated ones (user, 09/11: "BGs are comfort and keep the world alive without players").
-  const switches = CATALOG.settings.filter(setting => setting.living && setting.kind === 'bool' && !['lw-performance', 'lw-diagnostics'].includes(setting.group) && !['AiPlayerbot.CoaWorld.ServerFirst.Enable', 'AiPlayerbot.CoaCombat.LootNeedEpicOnly', 'AiPlayerbot.CoaCombat.PursuitStop.Enable', 'AiPlayerbot.CoaCombat.Telegraph.Enable', 'AiPlayerbot.CoaCombat.OffTank.Enable', 'AiPlayerbot.CoaWorld.BgSim.Enable', 'AiPlayerbot.CoaWorld.BgSim.ReplaceAutoJoin', 'AiPlayerbot.CoaEconomy.LaunchCurve.Enable', 'AiPlayerbot.CoaWorld.CapitalRaid.Auto', 'AiPlayerbot.CoaWorld.Invasions.Auto', 'AiPlayerbot.CoaFreshStart.Enable', 'AiPlayerbot.CoaLive.LegacyChat', 'AiPlayerbot.CoaWorld.ResourceRush.Auto', 'AiPlayerbot.CoaLive.Sessions.Enable', 'AiPlayerbot.CoaWorld.Guilds.AnswerAsk', 'AiPlayerbot.CoaLive.FarMaps.Allow', 'AiPlayerbot.CoaEconomy.Professions.KeepOnHigherCap'].includes(setting.key));
+  const switches = CATALOG.settings.filter(setting => setting.living && setting.kind === 'bool' && !['lw-performance', 'lw-diagnostics'].includes(setting.group) && !['AiPlayerbot.CoaWorld.ServerFirst.Enable', 'AiPlayerbot.CoaCombat.LootNeedEpicOnly', 'AiPlayerbot.CoaCombat.PursuitStop.Enable', 'AiPlayerbot.CoaCombat.Telegraph.Enable', 'AiPlayerbot.CoaCombat.OffTank.Enable', 'AiPlayerbot.CoaWorld.BgSim.Enable', 'AiPlayerbot.CoaWorld.BgSim.ReplaceAutoJoin', 'AiPlayerbot.CoaEconomy.LaunchCurve.Enable', 'AiPlayerbot.CoaWorld.CapitalRaid.Auto', 'AiPlayerbot.CoaWorld.Invasions.Auto', 'AiPlayerbot.CoaFreshStart.Enable', 'AiPlayerbot.CoaLive.LegacyChat', 'AiPlayerbot.CoaWorld.ResourceRush.Auto', 'AiPlayerbot.CoaLive.Sessions.Enable', 'AiPlayerbot.CoaWorld.Guilds.AnswerAsk', 'AiPlayerbot.CoaLive.FarMaps.Allow', 'AiPlayerbot.CoaEconomy.Professions.KeepOnHigherCap', 'AiPlayerbot.CoaLive.NecromancerMinionsNeedPlayer'].includes(setting.key));
+  // NecromancerMinionsNeedPlayer (3.5.2) spares the server, as the performance switches: the pack leaves it to the player.
   // Far maps (3.3.1, SquidBot 25/11): a switch the user turns on himself, off by default like before; the pack does not open Outland and Northrend.
   // The diagnostics (3.2: .squidbots why, the BotLoot.log lines) are tools for a bench, not game features: never in the pack.
   assert.ok(!Object.keys(livingPack.changes).some(key => CATALOG.settings.find(setting => setting.key === key)?.group === 'lw-diagnostics'));
@@ -302,4 +303,12 @@ test('the Living pack never applies by itself: the player\'s online rotation sta
   assert.equal(overview.settings.find(setting => setting.key === 'AiPlayerbot.EnablePeriodicOnlineOffline').value, '0');
   assert.deepEqual(overview.packUndo, {});
   assert.equal(await fsp.readFile(bots, 'utf8'), before);
+});
+
+test('the aura interval of unseen bots (3.5.2): only values the core accepts, read at the next start', () => {
+  const setting = CATALOG.settings.find(item => item.key === 'UnseenBots.AuraTargetInterval');
+  assert.deepEqual([setting.file, setting.kind, setting.default], ['worldserver.conf', 'choice', '2500']);
+  // worldserver.conf is made again from its template at every start: .reload config would not see the change.
+  assert.equal(setting.when, 'restart');
+  assert.ok(setting.choices.every(({ value }) => value === '0' || (Number(value) >= 500 && Number(value) <= 5000)));
 });

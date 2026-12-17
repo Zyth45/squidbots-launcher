@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.2",
- "catalog": "dce2edef95e5d79a",
+ "catalog": "93d08652ab8fc2b7",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1153,10 +1153,19 @@
   "playerbots.conf|AiPlayerbot.CoaLive.NecromancerMinions": {
    "added": "0.6.2"
   },
+  "playerbots.conf|AiPlayerbot.CoaLive.NecromancerMinionsNeedPlayer": {
+   "added": "0.6.2"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLive.GuildLevelUpStep": {
+   "added": "0.6.2"
+  },
   "playerbots.conf|AiPlayerbot.CoaEconomy.BotAuctions.MaxPerMaterial": {
    "added": "0.6.2"
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.BotAuctions.UnsoldGreenTries": {
+   "added": "0.6.2"
+  },
+  "worldserver.conf|UnseenBots.AuraTargetInterval": {
    "added": "0.6.2"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {

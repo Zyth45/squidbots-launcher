@@ -1774,6 +1774,8 @@ async function saveConf(restart) {
   // a stopped server only saves them.
   const reloadable = changes.some(change => App.state.conf.settings.find(setting => setting.file === change.file && setting.key === change.key)?.when === 'reload');
   const running = realm ? realmList().some(item => item.key === realm && item.state === 'running') : worldRunning(App.state.server);
+  // The page shows the saved values at once: the console or the restart below may take a while.
+  await loadConf();
   if (!restart && reloadable && running && result.written.length) {
     await App.api.consoleRun('reload config', realm)
       .then(() => toast(t('conf.reloaded', 'Applied at once: the server read its settings again.'), 'success'))
@@ -1788,7 +1790,7 @@ async function saveConf(restart) {
     App.state.server = await App.api.startService('all');
     toast(t('conf.restarted', 'The server restarted with the new settings.'), 'success');
   }
-  await loadConf();
+  if (restart) await loadConf();
 }
 
 // Manastorm's client files: install them in the chosen game (zip of the signed feed), download the zip, or cancel.

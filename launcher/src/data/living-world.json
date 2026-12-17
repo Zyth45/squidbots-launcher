@@ -1294,6 +1294,32 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaLive.NecromancerMinionsNeedPlayer",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "bool",
+   "default": 1,
+   "when": "reload",
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaLive.NecromancerMinions",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Necromancer bots raise minions only near players",
+    "fr": "Les bots nécromanciens ne relèvent leurs serviteurs que près des joueurs",
+    "ru": "Боты-некроманты поднимают прислужников только рядом с игроками",
+    "zh": "死灵法师机器人仅在玩家附近召唤仆从"
+   },
+   "help": {
+    "en": "New in 3.5.2. A random Necromancer bot alone in the open world raises no minion between fights until a player is in its group or within 150 yards. Your own bots, dungeons, raids and battlegrounds are not concerned.",
+    "fr": "Nouveau en 3.5.2. Un bot nécromancien aléatoire, seul dans le monde ouvert, ne relève aucun serviteur entre les combats tant qu'aucun joueur n'est dans son groupe ou à moins de 150 mètres. Vos propres bots, les donjons, les raids et les champs de bataille ne sont pas concernés.",
+    "ru": "Новое в 3.5.2. Случайный бот-некромант, один в открытом мире, не поднимает прислужников между боями, пока в его группе или в пределах 150 ярдов нет игрока. Ваших собственных ботов, подземелий, рейдов и полей боя это не касается.",
+    "zh": "3.5.2 新增。独自在野外的随机死灵法师机器人，在队伍中或 150 码内没有玩家时，不会在战斗间隙召唤仆从。你自己的机器人、副本、团队副本和战场不受影响。"
+   }
+  },
+  {
    "file": "playerbots.conf",
    "group": "lw-population",
    "when": "reload",
@@ -3672,6 +3698,28 @@
     "fr": "Plus de messages dans les canaux de zone et monde, de courtes conversations entre bots, et les moments du groupe de donjon : entrée, félicitations, beau butin, wipe, départ, discussions entre bots (EN/FR).",
     "ru": "Больше сообщений в каналах зоны и мира, короткие разговоры между ботами и моменты группы в подземелье: вход, похвала, хорошая добыча, вайп, уход, разговоры ботов (EN/FR).",
     "zh": "区域和世界频道里更多聊天，机器人之间的简短对话，以及地下城队伍的各个时刻：进入、称赞、好战利品、团灭、离开、机器人之间的闲聊（英/法）。"
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaLive.GuildLevelUpStep",
+   "file": "playerbots.conf",
+   "group": "lw-social",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 80,
+   "when": "reload",
+   "label": {
+    "en": "Guild congratulations every N levels",
+    "fr": "Félicitations de la guilde tous les N niveaux",
+    "ru": "Поздравления гильдии каждые N уровней",
+    "zh": "公会每 N 级祝贺一次"
+   },
+   "help": {
+    "en": "New in 3.5.2. The guild congratulates a member only at the multiples of this number: with 10, at levels 10, 20, 30... 1: every level. 0: never. Bots next to you still congratulate every level.",
+    "fr": "Nouveau en 3.5.2. La guilde ne félicite un membre qu'aux multiples de ce nombre : avec 10, aux niveaux 10, 20, 30... 1 : à chaque niveau. 0 : jamais. Les bots à côté de vous félicitent toujours chaque niveau.",
+    "ru": "Новое в 3.5.2. Гильдия поздравляет участника только на уровнях, кратных этому числу: при 10 это уровни 10, 20, 30... 1: каждый уровень. 0: никогда. Боты рядом с вами по-прежнему поздравляют с каждым уровнем.",
+    "zh": "3.5.2 新增。公会只在成员等级为此数值的倍数时祝贺：设为 10 时，即 10、20、30 级……1：每级都祝贺。0：从不祝贺。你身边的机器人仍会祝贺每次升级。"
    }
   },
   {
@@ -6787,6 +6835,73 @@
     "fr": "Une fois ce temps dépensé par les bots d'une carte dans un tick, les suivants réfléchissent au tick d'après (aucun n'attend deux fois de suite). Jamais sautés : un bot en combat, groupé avec un joueur ou à moins de 100 mètres de lui. Écrête les pics d'un continent chargé en bots. 0 : désactivé.",
     "ru": "Когда боты карты израсходовали это время за тик, следующие думают на следующем тике (никто не ждёт два раза подряд). Никогда не пропускаются: бот в бою, в группе с игроком или в пределах 100 м от него. Сглаживает пики на континенте с множеством ботов. 0: выключено.",
     "zh": "某地图的机器人在一个 tick 中用完此时间后，其余机器人改到下一个 tick 思考（不会连续等待两次）。战斗中、与玩家组队或距玩家 100 码内的机器人从不跳过。可削减机器人众多的大陆上的峰值。0：关闭。"
+   }
+  },
+  {
+   "key": "UnseenBots.AuraTargetInterval",
+   "file": "worldserver.conf",
+   "group": "lw-performance",
+   "type": "choice",
+   "default": 2500,
+   "when": "restart",
+   "choices": [
+    {
+     "value": 0,
+     "label": {
+      "en": "Off: every 0.5 s, as before",
+      "fr": "Non : toutes les 0,5 s, comme avant",
+      "ru": "Выключено: каждые 0,5 с, как раньше",
+      "zh": "关闭：每 0.5 秒，与以前相同"
+     }
+    },
+    {
+     "value": 1000,
+     "label": {
+      "en": "Every 1 s",
+      "fr": "Toutes les 1 s",
+      "ru": "Каждые 1 с",
+      "zh": "每 1 秒"
+     }
+    },
+    {
+     "value": 1500,
+     "label": {
+      "en": "Every 1.5 s",
+      "fr": "Toutes les 1,5 s",
+      "ru": "Каждые 1,5 с",
+      "zh": "每 1.5 秒"
+     }
+    },
+    {
+     "value": 2500,
+     "label": {
+      "en": "Every 2.5 s",
+      "fr": "Toutes les 2,5 s",
+      "ru": "Каждые 2,5 с",
+      "zh": "每 2.5 秒"
+     }
+    },
+    {
+     "value": 5000,
+     "label": {
+      "en": "Every 5 s",
+      "fr": "Toutes les 5 s",
+      "ru": "Каждые 5 с",
+      "zh": "每 5 秒"
+     }
+    }
+   ],
+   "label": {
+    "en": "Aura updates around bots nobody sees",
+    "fr": "Mise à jour des auras autour des bots que personne ne voit",
+    "ru": "Обновление аур вокруг ботов, которых никто не видит",
+    "zh": "无人看见的机器人周围的光环更新"
+   },
+   "help": {
+    "en": "New in 3.5.2 (no effect on an older server). How often the auras of bots far from any player look for their targets, to spare the server. Nothing changes near a player, in a dungeon, a raid or a battleground.",
+    "fr": "Nouveau en 3.5.2 (sans effet sur un serveur plus ancien). À quelle fréquence les auras des bots loin de tout joueur cherchent leurs cibles, pour soulager le serveur. Rien ne change près d'un joueur, en donjon, en raid ou en champ de bataille.",
+    "ru": "Новое в 3.5.2 (на более старом сервере не действует). Как часто ауры ботов вдали от игроков ищут свои цели, чтобы разгрузить сервер. Рядом с игроком, в подземелье, рейде и на поле боя ничего не меняется.",
+    "zh": "3.5.2 新增（在旧版服务器上无效）。远离所有玩家的机器人，其光环多久搜索一次目标，以减轻服务器负担。在玩家附近、副本、团队副本或战场中没有任何变化。"
    }
   },
   {
