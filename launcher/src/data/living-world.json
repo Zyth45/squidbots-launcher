@@ -1168,14 +1168,14 @@
     "fr": "Les bots évitent de passer près des groupes au repos",
     "ru": "Боты не бегут мимо спокойных групп врагов",
     "zh": "机器人避免从未交战的怪群旁跑过",
-    "de": "Bots laufen nicht an ruhenden Gegnergruppen vorbei"
+    "de": "Bots meiden Wege dicht an unbeteiligten Gegnergruppen vorbei"
    },
    "help": {
     "en": "In a five-man dungeon, a healer or damage dealer bot on its way to an enemy already in the fight waits when that way comes within the reach and sight of an idle pack, 5 seconds at most. Tanks are not affected.",
     "fr": "Dans un donjon à cinq, un bot soigneur ou de dégâts qui va vers un ennemi déjà en combat attend si son chemin passe à portée et en vue d'un groupe au repos, 5 secondes au plus. Les tanks ne sont pas concernés.",
     "ru": "В подземелье на пятерых бот-лекарь или боец, идущий к врагу, который уже в бою, ждёт, если путь проходит в зоне досягаемости и видимости спокойной группы, не более 5 секунд. Танков это не касается.",
     "zh": "在五人地下城中，治疗或输出机器人前往已交战的敌人时，如果路线进入未交战怪群的范围和视线，会等待，最多 5 秒。坦克不受影响。",
-    "de": "In einem Fünf-Spieler-Dungeon wartet ein Heiler- oder Schadensbot auf dem Weg zu einem bereits kämpfenden Gegner, wenn dieser Weg in Reichweite und Sicht einer ruhenden Gruppe führt, höchstens 5 Sekunden. Tanks sind nicht betroffen."
+    "de": "In einem Fünf-Spieler-Dungeon wartet ein Bot, der heilt oder Schaden macht, bis zu 5 Sekunden, wenn sein Weg zu einem bereits kämpfenden Gegner in Reichweite und Sicht einer unbeteiligten Gegnergruppe führt. Tanks sind nicht betroffen."
    }
   },
   {
@@ -1682,7 +1682,7 @@
     "fr": "Au-dessus, les bots ne font plus de donjons seuls. 0 : pas de limite.",
     "ru": "Выше него боты сами в подземелья не ходят. 0: без предела.",
     "zh": "超过该等级的机器人不再自行进行地下城。0：不限。",
-    "de": "Darüber besuchen Bots keine Dungeons mehr allein. 0: keine Grenze."
+    "de": "Oberhalb dieser Stufe besuchen Bots keine Dungeons mehr allein. 0: kein Limit."
    }
   },
   {
@@ -1998,7 +1998,7 @@
     "fr": "Le soir de la semaine où les bots vont à Zul'Gurub (0 : lundi, 6 : dimanche).",
     "ru": "Вечер недели, когда боты идут в Зул'Гуруб (0: понедельник, 6: воскресенье).",
     "zh": "机器人每周前往祖尔格拉布的晚上（0：周一，6：周日）。",
-    "de": "Der Abend der Woche, an dem die Bots nach Zul'Gurub gehen (0: Montag, 6: Sonntag)."
+    "de": "Der Wochentag, an dem die Bots abends nach Zul'Gurub gehen (0: Montag, 6: Sonntag)."
    }
   },
   {
@@ -2061,7 +2061,7 @@
     "fr": "Les soirs de la semaine (0 : lundi, 6 : dimanche), séparés par des virgules.",
     "ru": "Вечера недели (0: понедельник, 6: воскресенье) через запятую.",
     "zh": "每周的晚上（0：周一，6：周日），用逗号分隔。",
-    "de": "Die Abende der Woche (0: Montag, 6: Sonntag), durch Kommas getrennt."
+    "de": "Die Wochentage (0: Montag, 6: Sonntag), durch Kommas getrennt."
    }
   },
   {
@@ -2091,7 +2091,7 @@
     "fr": "Les soirs de la semaine (0 : lundi, 6 : dimanche), séparés par des virgules. Vide : le jour de Zul'Gurub.",
     "ru": "Вечера недели (0: понедельник, 6: воскресенье) через запятую. Пусто: день Зул'Гуруба.",
     "zh": "每周的晚上（0：周一，6：周日），用逗号分隔。留空：使用祖尔格拉布日。",
-    "de": "Die Abende der Woche (0: Montag, 6: Sonntag), durch Kommas getrennt. Leer: der Tag für Zul'Gurub."
+    "de": "Die Wochentage (0: Montag, 6: Sonntag), durch Kommas getrennt. Leer: der Tag für Zul'Gurub."
    }
   },
   {
@@ -2153,7 +2153,7 @@
     "fr": "Les soirs de la semaine (0 : lundi, 6 : dimanche), séparés par des virgules.",
     "ru": "Вечера недели (0: понедельник, 6: воскресенье) через запятую.",
     "zh": "每周的晚上（0：周一，6：周日），用逗号分隔。",
-    "de": "Die Abende der Woche (0: Montag, 6: Sonntag), durch Kommas getrennt."
+    "de": "Die Wochentage (0: Montag, 6: Sonntag), durch Kommas getrennt."
    }
   },
   {
@@ -2215,7 +2215,7 @@
     "fr": "Les soirs de la semaine (0 : lundi, 6 : dimanche), séparés par des virgules.",
     "ru": "Вечера недели (0: понедельник, 6: воскресенье) через запятую.",
     "zh": "每周的晚上（0：周一，6：周日），用逗号分隔。",
-    "de": "Die Abende der Woche (0: Montag, 6: Sonntag), durch Kommas getrennt."
+    "de": "Die Wochentage (0: Montag, 6: Sonntag), durch Kommas getrennt."
    }
   },
   {
@@ -2234,18 +2234,18 @@
    "needsDist": true,
    "classic": false,
    "label": {
-    "en": "Bots announce their raids",
-    "fr": "Les bots annoncent leurs raids",
-    "ru": "Боты объявляют о рейдах",
-    "zh": "机器人宣布团队副本",
-    "de": "Bots kündigen ihre Schlachtzüge an"
+    "en": "Bots tell their guild about their raid",
+    "fr": "Les bots racontent leur raid à la guilde",
+    "de": "Bots erzählen in der Gilde von ihrem Schlachtzug",
+    "ru": "Боты рассказывают гильдии о рейде",
+    "zh": "机器人向公会讲述团队副本"
    },
    "help": {
-    "en": "A word when they leave, then when they come back with their loot.",
-    "fr": "Un mot au départ, puis au retour avec leur butin.",
-    "ru": "Слово при выходе и при возвращении с добычей.",
-    "zh": "出发时和带着战利品返回时各说一句。",
-    "de": "Ein Wort beim Aufbruch, dann bei der Rückkehr mit ihrer Beute."
+    "en": "Three or four lines in guild chat when a player of the guild is online: departure, bosses, end or loot.",
+    "fr": "Trois ou quatre lignes dans le canal de guilde quand un joueur de la guilde est en ligne : départ, boss, fin ou butin.",
+    "de": "Drei oder vier Zeilen im Gildenchat, wenn ein Spieler der Gilde online ist: Aufbruch, Bosse, Ende oder Beute.",
+    "ru": "Три-четыре строки в чате гильдии, когда в сети есть игрок гильдии: выход, боссы, конец или добыча.",
+    "zh": "公会有玩家在线时，在公会频道发送三四句话：出发、首领、结束或战利品。"
    }
   },
   {
@@ -2976,7 +2976,7 @@
     "fr": "Sa part dans le tirage. 0 : jamais.",
     "ru": "Доля в жеребьёвке. 0: никогда.",
     "zh": "抽取时的份额。0：从不。",
-    "de": "Sein Anteil an der Auslosung. 0: nie."
+    "de": "Anteil an der Auslosung. 0: nie."
    }
   },
   {
@@ -3008,7 +3008,7 @@
     "fr": "Sa part dans le tirage. 0 : jamais.",
     "ru": "Доля в жеребьёвке. 0: никогда.",
     "zh": "抽取时的份额。0：从不。",
-    "de": "Sein Anteil an der Auslosung. 0: nie."
+    "de": "Anteil an der Auslosung. 0: nie."
    }
   },
   {
@@ -3040,7 +3040,7 @@
     "fr": "Sa part dans le tirage. 0 : jamais. Bots de niveau 60 seulement.",
     "ru": "Доля в жеребьёвке. 0: никогда. Только боты 60 уровня.",
     "zh": "抽取时的份额。0：从不。仅限 60 级机器人。",
-    "de": "Sein Anteil an der Auslosung. 0: nie. Nur Bots der Stufe 60."
+    "de": "Anteil an der Auslosung. 0: nie. Nur Bots der Stufe 60."
    }
   },
   {
@@ -3072,7 +3072,7 @@
     "fr": "Sa part dans le tirage. 0 : jamais.",
     "ru": "Доля в жеребьёвке. 0: никогда.",
     "zh": "抽取时的份额。0：从不。",
-    "de": "Sein Anteil an der Auslosung. 0: nie."
+    "de": "Anteil an der Auslosung. 0: nie."
    }
   },
   {
@@ -3104,7 +3104,7 @@
     "fr": "Sa part dans le tirage. 0 : jamais.",
     "ru": "Доля в жеребьёвке. 0: никогда.",
     "zh": "抽取时的份额。0：从不。",
-    "de": "Sein Anteil an der Auslosung. 0: nie."
+    "de": "Anteil an der Auslosung. 0: nie."
    }
   },
   {
@@ -3136,7 +3136,7 @@
     "fr": "0 : pas de limite.",
     "ru": "0: без предела.",
     "zh": "0：不限。",
-    "de": "0: keine Grenze."
+    "de": "0: kein Limit."
    }
   },
   {
@@ -3481,7 +3481,7 @@
     "fr": "Un mot quand ils partent",
     "ru": "Сообщение, когда они уходят",
     "zh": "出发时说一句",
-    "de": "Ein Wort zum Abschied"
+    "de": "Bots sagen Bescheid, wenn sie losziehen"
    }
   },
   {
@@ -7532,7 +7532,7 @@
     "fr": "Un objet coûte au plus ceci × front² po (0 = pas de plafond).",
     "ru": "Один предмет стоит не больше этого × фронт² золота (0 = без потолка).",
     "zh": "单件物品最多卖 此值 × 前沿等级² 金币（0 = 不设上限）。",
-    "de": "Ein Gegenstand kostet höchstens diesen Wert × Spitzenstufe² Gold (0 = keine Grenze)."
+    "de": "Ein Gegenstand kostet höchstens diesen Wert × Spitzenstufe² Gold (0 = kein Limit)."
    }
   },
   {
@@ -7689,7 +7689,7 @@
     "fr": "Nouveau en 3.5.2. Un bot aléatoire ne met en vente un matériau (tissu, cuir, minerai, herbes...) que si l'hôtel des ventes contient moins d'enchères de ce matériau que ce nombre, celles des joueurs comprises. 0 = sans limite.",
     "ru": "Новое в 3.5.2. Случайный бот выставляет материал (ткань, кожа, руда, травы...), только пока на аукционе меньше лотов этого материала, чем указано, включая лоты игроков. 0 = без ограничения.",
     "zh": "3.5.2 新增。只有当拍卖行中某种材料（布料、皮革、矿石、草药等）的拍卖数（包括玩家的）少于此数时，随机机器人才会上架该材料。0 = 不限制。",
-    "de": "Neu in 3.5.2. Ein Zufallsbot stellt eine Handelsware (Stoff, Leder, Erz, Kräuter...) nur ein, solange ein Auktionshaus weniger Auktionen davon enthält als hier angegeben, die der Spieler eingeschlossen. 0 = keine Grenze."
+    "de": "Neu in 3.5.2. Ein Zufallsbot stellt eine Handelsware (Stoff, Leder, Erz, Kräuter...) nur ein, solange ein Auktionshaus weniger Auktionen davon enthält als hier angegeben, die der Spieler eingeschlossen. 0 = kein Limit."
    }
   },
   {
@@ -8339,7 +8339,7 @@
     "fr": "Au plus ce nombre de reconstructions de bots par tick du serveur ; les autres attendent les ticks suivants. 0 = sans limite. 1 est conseillé.",
     "ru": "Не больше стольких перестроек ботов за тик сервера; остальные ждут следующих тиков. 0 = без ограничений. Рекомендуется 1.",
     "zh": "每个服务器 tick 最多重建这么多机器人；其余的等待后续 tick。0 = 不限制。建议值为 1。",
-    "de": "Höchstens so viele Neuaufbauten von Bots pro Server-Tick; die anderen warten auf die nächsten Ticks. 0 = keine Grenze. Empfohlen: 1."
+    "de": "Höchstens so viele Neuaufbauten von Bots pro Server-Tick; die anderen warten auf die nächsten Ticks. 0 = kein Limit. Empfohlen: 1."
    }
   },
   {
@@ -8741,7 +8741,7 @@
     "fr": "Taux d'expérience total maximal des bots (×, 0 = sans plafond)",
     "ru": "Максимальный общий множитель опыта ботов (×, 0 = без предела)",
     "zh": "机器人总经验倍率上限（×，0 = 不限）",
-    "de": "Höchste gesamte Erfahrungsrate der Bots (×, 0 = keine Grenze)"
+    "de": "Höchste gesamte Erfahrungsrate der Bots (×, 0 = kein Limit)"
    }
   },
   {
