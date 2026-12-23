@@ -65,6 +65,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const UPDATING_MAX = 20 * 60;
 const LOGS_QUIET = 3 * 60 * 1000;
 
+const SERVER_PROGRAMS = new Set(['mysqld.exe', 'authserver.exe', 'worldserver.exe']);
+
 class ServerControl {
   constructor({ root, services, commands = {}, notify = () => {}, onAuthStarted = null, pin = null, shutdownWorld = null, realmPids = null }) {
     this.onAuthStarted = onAuthStarted;
@@ -149,7 +151,13 @@ class ServerControl {
       this.paths.set(pid, await this.exePath(pid));
     }
     const file = this.paths.get(pid);
-    if (!file) return { pid, file: '', inside: null };
+    if (!file) {
+      // Another user's or a system process hides its path, not its name.
+      this.names ||= new Map();
+      if (this.names.size > 64) this.names.clear();
+      if (!this.names.has(pid)) this.names.set(pid, await this.exeName(pid));
+      return { pid, file: '', name: this.names.get(pid), inside: null };
+    }
     return { pid, file, inside: this.inside(file) };
   }
 
@@ -157,6 +165,18 @@ class ServerControl {
   async exePath(pid) {
     const { stdout } = await exec('powershell.exe', ['-NoProfile', '-Command', `(Get-Process -Id ${Number(pid)}).Path`], { windowsHide: true, timeout: 10000 }).catch(() => ({ stdout: '' }));
     return String(stdout).trim();
+  }
+
+  async exeName(pid) {
+    const { stdout } = await exec('tasklist.exe', ['/FI', `PID eq ${Number(pid)}`, '/FO', 'CSV', '/NH'], { windowsHide: true, timeout: 8000 }).catch(() => ({ stdout: '' }));
+    return /^"([^"]+)"/m.exec(String(stdout))?.[1] || '';
+  }
+
+  // A port held by a program that is not this server's: outside its folder, or with a hidden path and a name none of its
+  // programs has (a system service on 8085 was shown as the world running). An unknown name stays « this server ».
+  foreignOwner(owner) {
+    if (owner?.inside === false) return owner.file;
+    return owner?.inside === null && owner.name && !SERVER_PROGRAMS.has(owner.name.toLowerCase()) ? owner.name : '';
   }
 
   inside(file) { return !!file && path.resolve(file).toLowerCase().startsWith(this.root.toLowerCase() + path.sep); }
@@ -211,7 +231,8 @@ class ServerControl {
     const found = [];
     for (const service of this.services) {
       const owner = await this.portOwner(service.port).catch(() => null);
-      if (owner?.inside === false) found.push({ name: service.name, port: service.port, file: owner.file });
+      const file = this.foreignOwner(owner);
+      if (file) found.push({ name: service.name, port: service.port, file });
     }
     return found;
   }
@@ -267,8 +288,8 @@ class ServerControl {
       } else this.loadingSince.delete(service.id);
       let other = '';
       if (state === 'running') {
-        const owner = await this.portOwner(service.port);
-        if (owner?.inside === false) { state = 'foreign'; other = owner.file; }
+        other = this.foreignOwner(await this.portOwner(service.port));
+        if (other) state = 'foreign';
       }
       result.push({ id: service.id, name: service.name, port: service.port, state, other, variant: this.variant(service), updating: state === 'starting' && this.late.has(service.id), stuck, managed: this.children.has(service.id), console: service.console && this.children.has(service.id) });
     }
@@ -278,7 +299,8 @@ class ServerControl {
   async assertPortFree(service) {
     if (!(await portOpen(service.port))) return false;
     const owner = await this.portOwner(service.port);
-    if (owner?.inside === false) throw new Error(`${service.name}: port ${service.port} is used by another program (${owner.file}). Stop it first.`);
+    const file = this.foreignOwner(owner);
+    if (file) throw new Error(`${service.name}: port ${service.port} is used by another program (${file}). Stop it first.`);
     return true;
   }
 

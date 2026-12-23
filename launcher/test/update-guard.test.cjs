@@ -29,4 +29,8 @@ test('the ports of a server held by another folder\'s programs are named, its ow
   assert.deepEqual(await control.foreignListeners(), [{ name: 'MySQL', port: 3307, file: 'C:\\CoAserver\\mysql\\bin\\mysqld.exe' }]);
   delete owners[3307];
   assert.deepEqual(await control.foreignListeners(), []);
+  // A path Windows hides: the name decides, and an unknown name is not accused.
+  assert.equal(control.foreignOwner({ pid: 4, file: '', name: 'svchost.exe', inside: null }), 'svchost.exe');
+  assert.equal(control.foreignOwner({ pid: 4, file: '', name: 'WorldServer.exe', inside: null }), '');
+  assert.equal(control.foreignOwner({ pid: 4, file: '', name: '', inside: null }), ''); assert.equal(control.foreignOwner(null), '');
 });
