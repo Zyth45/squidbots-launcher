@@ -13,7 +13,7 @@ const of = key => catalog.settings.find(setting => setting.key === key);
 
 function page(values = {}, { realm = '', dist = {} } = {}) {
   const calls = [];
-  const settings = [...catalog.settings.filter(item => item.key.startsWith(`${W}RaidSim.`) || item.key.startsWith(`${W}DungeonSim.`)), of('Ascension.CallboardCache.ReleaseStage'), of('AiPlayerbot.MaxRandomBots')]
+  const settings = [...catalog.settings.filter(item => item.key.startsWith(`${W}RaidSim.`) || item.key.startsWith(`${W}DungeonSim.`) || item.key.startsWith(`${W}BgSim.`) || /RandomBot(Auto)?JoinBG|BgQueueFill/.test(item.key)), of('Ascension.CallboardCache.ReleaseStage'), of('AiPlayerbot.MaxRandomBots')]
     .map(item => ({ ...item, value: String(values[item.key] ?? ({ 'Ascension.CallboardCache.ReleaseStage': '8', 'AiPlayerbot.MaxRandomBots': '500' })[item.key] ?? item.default), ...(dist[item.key] ? { dist: dist[item.key] } : {}), ...(realm ? { origin: Object.hasOwn(values, item.key) ? 'own' : 'coa', coaValue: String(item.default) } : {}) }));
   const store = {};
   const App = { state: { conf: { settings, upcoming: [], realm: realm ? { key: realm } : null }, pending: {}, settings: {} }, actions: {}, refresh() {}, api: { saveServerSettings: async (...args) => { calls.push(JSON.parse(JSON.stringify(args))); } } };
@@ -21,21 +21,21 @@ function page(values = {}, { realm = '', dist = {} } = {}) {
     t: (key, text, vars) => (vars ? text.replace(/\{(\w+)\}/g, (_m, name) => vars[name]) : text), esc: String, loc: text => text?.en ?? '', icon: () => '', pendingKey: (file, key) => `${file}|${key}`, settingRow: (setting, own = {}) => `[${setting.key}]${own.control || ''}`, control: () => '<number>', upcomingRow: item => `<later ${item.key}>`, guard: run => run(), toast() {}, loadConf: async () => {}, confRealm: () => realm });
   // The helpers of server.js the page uses, as they are.
   const helpers = [/function confValue\([\s\S]*?\n\}/, /const settingOf = .*/, /const pendingOr = .*/, /function prepareValue\([\s\S]*?\n\}/].map(pattern => pattern.exec(server)[0]).join('\n');
-  vm.runInContext(`${helpers}\n${code}\nthis.plan = botRaidsPlan; this.moved = botRaidsMoved; this.view = VIRTUAL_TABS['bot-raids'].view; this.shown = PAGE_KEYS['bot-raids'].shown;`, context);
+  vm.runInContext(`${helpers}\n${code}\nthis.plan = botRaidsPlan; this.moved = botRaidsMoved; this.view = VIRTUAL_TABS['bot-raids'].view; this.shown = PAGE_KEYS['bot-raids'].shown; this.battles = botBattlesPlan; this.battlesView = VIRTUAL_TABS['bot-battlegrounds'].view;`, context);
   const pending = () => Object.fromEntries(Object.values(App.state.pending).map(item => [item.key.replace(W, ''), item.value]));
   return { App, context, calls, pending, says: () => context.plan().lines.join(' '), closed: () => [...context.plan().closed] };
 }
 
 test('the defaults, said in sentences', () => {
   const p = page();
-  assert.equal(p.says(), "Every evening from 21:00, up to 10 bots of each side raid Molten Core. On Saturdays from 21:00, up to 10 bots of each side go to Zul'Gurub. All day, groups of bots run dungeons, up to mythic at level 60. A level 60 bot does 3 a day at most.");
+  assert.equal(p.says(), "Every evening from 21:00, up to 10 bots of each side raid Molten Core. On Saturdays from 21:00, up to 10 bots of each side raid Zul'Gurub. All day, groups of bots run dungeons, up to mythic at level 60. A level 60 bot does 3 a day at most.");
   assert.deepEqual(p.closed(), []);
   assert.equal(p.context.moved().length, 0);
 });
 
 test('the released content closes raids and difficulties as the module does: 3 Zul\'Gurub, 4 Molten Core', () => {
   const at = stage => page({ 'Ascension.CallboardCache.ReleaseStage': stage });
-  assert.doesNotMatch(at(3).says(), /Molten/); assert.match(at(3).says(), /Gurub/); assert.deepEqual(at(3).closed(), ['Molten Core']);
+  assert.doesNotMatch(at(3).says(), /Molten/); assert.match(at(3).says(), /Gurub/); assert.deepEqual(at(3).closed(), ['MoltenCore']);
   assert.match(at(4).says(), /Molten/); assert.deepEqual(at(4).closed(), []);
   assert.match(at(2).says(), /No evening raids/);
   assert.match(at(1).says(), /up to heroic/); assert.match(at(0).says(), /normal dungeons/);
@@ -61,10 +61,10 @@ test('the highest difficulty writes the two item levels and gives the player\'s 
 
 test('back to the defaults: the installed module\'s, prepared only; a realm drops its own values of this page', async () => {
   const p = page({ [`${W}RaidSim.Hour`]: 19 }, { dist: { [`${W}DungeonSim.MythicMinItemLevel`]: '61' } });
-  await p.App.actions['raids-reset']({});
+  await p.App.actions['raids-reset']({ dataset: { page: 'bot-raids' } });
   assert.deepEqual(p.pending(), { 'RaidSim.Hour': '21', 'DungeonSim.MythicMinItemLevel': '61' }); assert.equal(p.calls.length, 0);
   const r = page({ [`${W}RaidSim.Hour`]: 19 }, { realm: 'living' });
-  await r.App.actions['raids-reset']({});
+  await r.App.actions['raids-reset']({ dataset: { page: 'bot-raids' } });
   assert.deepEqual(r.calls, [[[{ file: 'playerbots.conf', key: `${W}RaidSim.Hour`, reset: true }], 'living']]);
 });
 
@@ -72,18 +72,43 @@ test('a value written by hand off the bar stays a number field; the day is a but
   const p = page({ [`${W}RaidSim.MinItemLevel`]: 70 });
   const html = p.context.view();
   assert.match(html, /\[AiPlayerbot\.CoaWorld\.RaidSim\.MinItemLevel\]<number>/);
-  assert.match(html, /aria-pressed="true" class="on" data-action="raids-day" data-value="5"/);
-  p.App.actions['raids-day']({ dataset: { value: '2' } });
+  assert.match(html, /aria-pressed="true" class="on" data-action="raids-day" data-raid="ZulGurub" data-value="5"/);
+  const { conf } = p.App.state, all = conf.settings;
+  // A CoA Bots with the Zul'Gurub day only: one day.
+  conf.settings = all.filter(item => !/Days$/.test(item.key));
+  p.App.actions['raids-day']({ dataset: { raid: 'ZulGurub', value: '2' } });
   assert.deepEqual(p.pending(), { 'RaidSim.ZulGurubWeekday': '2' }); assert.match(p.says(), /On Wednesdays/);
+  p.App.state.pending = {}; conf.settings = all;
+  const day = (raid, value) => p.App.actions['raids-day']({ dataset: { raid, value } });
+  day('ZulGurub', '2'); assert.deepEqual(p.pending(), { 'RaidSim.ZulGurubDays': '2,5' }); assert.match(p.says(), /Wed, Sat from 21:00/);
+  day('ZulGurub', '2'); day('ZulGurub', '5'); assert.deepEqual(p.pending(), { 'RaidSim.ZulGurubDays': '5' }, 'the last evening stays');
 });
 
 test('an older CoA Bots: raids greyed with their version, dungeons still there', () => {
   const p = page();
   const { conf } = p.App.state;
-  conf.upcoming = conf.settings.filter(item => item.needsDist); conf.settings = conf.settings.filter(item => !item.needsDist);
+  conf.upcoming = conf.settings.filter(item => item.needsDist && item.since); conf.settings = conf.settings.filter(item => !item.needsDist);
   assert.ok(p.context.shown(conf));
   assert.match(p.context.view(), /<later AiPlayerbot\.CoaWorld\.RaidSim\.Hour>/);
   assert.doesNotMatch(p.says(), /raid/i);
+});
+
+test('battlegrounds: the sentences follow the module (join, real, simulated), old and new CoA Bots', () => {
+  const JOIN = 'AiPlayerbot.RandomBotJoinBG', AUTO = 'AiPlayerbot.RandomBotAutoJoinBG', SIM = `${W}BgSim.`;
+  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0 };
+  const says = values => [...page({ ...base, ...values }).context.battles()].join(' ');
+  assert.equal(says({}), 'When you queue, bots of your level join both sides. At level 60, bots keep real battles going for you to join: 1 × Warsong Gulch, 1 × 2v2 arena. No simulated battlegrounds.');
+  assert.doesNotMatch(says({ [`${SIM}ReplaceAutoJoin`]: 1 }), /real battles/);
+  assert.match(says({ [JOIN]: 0 }), /you wait for other players/); assert.doesNotMatch(says({ [JOIN]: 0 }), /real battles/);
+  assert.match(says({ [JOIN]: 0, 'DungeonClear.BgQueueFill.Enable': 1 }), /logs in extra bots/);
+  assert.match(says({ [`${SIM}Enable`]: 1, [`${SIM}AlteracWeight`]: 3, [`${SIM}MatchesPerDay`]: 20, [`${SIM}MinLevel`]: 20 }), /Warsong Gulch, Arathi Basin, Alterac Valley\. Up to 2 at the same time\. At most 20 a day\. Levels 20 to 60\./);
+  assert.match(says({ 'AiPlayerbot.MaxRandomBots': 0 }), /no bots/);
+  const p = page({ ...base, [`${SIM}Enable`]: 1 }), type = name => p.App.actions['battle-type']({ dataset: { key: `${SIM}${name}Weight` } });
+  assert.doesNotMatch(p.context.battlesView(), /not in your/i);
+  type('Warsong'); type('Arathi'); assert.deepEqual(p.pending(), { 'BgSim.WarsongWeight': '0' }, 'one type stays');
+  type('Akhen'); type('Warsong'); assert.deepEqual(p.pending(), { 'BgSim.AkhenWeight': '1' });
+  const old = page({ ...base, [`${SIM}Enable`]: 1 }); old.App.state.conf.settings = old.App.state.conf.settings.filter(item => !item.needsDist);
+  assert.match(old.context.battles()[2], /Warsong Gulch, Arathi Basin\. Up to 2/); assert.match(old.context.battlesView(), /Not in your CoA Bots version yet/);
 });
 
 test('the catalog has the module\'s defaults and never resets them with Classic', () => {
@@ -93,7 +118,7 @@ test('the catalog has the module\'s defaults and never resets them with Classic'
   for (const [name, value] of Object.entries(expected)) {
     const setting = of(W + name);
     assert.equal(String(setting?.default), value, name); assert.equal(setting.when, 'reload'); assert.equal(Object.hasOwn(classic, W + name), false, name);
-    for (const lang of ['en', 'fr', 'ru', 'zh']) assert.ok(setting.label[lang] && setting.help[lang], `${name} ${lang}`);
+    for (const lang of ['en', 'fr', 'de', 'ru', 'zh']) assert.ok(setting.label[lang] && setting.help[lang], `${name} ${lang}`);
   }
 });
 

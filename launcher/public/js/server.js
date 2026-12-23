@@ -683,7 +683,7 @@ function settingsView() {
   const logs = `<button class="button ghost small" data-action="open-logs" title="${esc(t('conf.logsHint', 'The server logs (Server.log, errors, bots): the console scrolls too fast, these files keep everything.'))}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>`;
   const bar = `<div class="conf-bar${count ? ' dirty' : ''}" id="conf-bar"><span>${esc(count ? t('conf.pending', '{n} unsaved change(s)', { n: count }) : t('conf.savedShort', 'All saved.'))}</span><span class="spacer"></span>${count ? `<button class="button ghost small" data-action="conf-discard">${esc(t('conf.discard', 'Discard'))}</button><button class="button primary small" data-action="conf-save">${esc(t('common.save', 'Save'))}</button>${(realmKey ? realmOn : worldRunning(App.state.server)) ? `<button class="button primary small" data-action="conf-save-restart">${esc(t('conf.saveRestart', 'Save and restart'))}</button>` : ''}` : realmKey ? `<button class="button ghost small" data-action="realm-logs" data-key="${realmKey}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>${purge}` : `${logs}${purge}<button class="button ghost small" data-action="conf-history" title="${esc(t('conf.saved', 'Saved. A copy of each file is kept before any change.'))}">${icon('refresh')}${esc(t('conf.history', 'History'))}</button>`}</div>`;
   const advanced = !!App.state.settings?.advancedSettings;
-  const allTabs = [...groups.map(group => ({ id: group.id, icon: group.icon, label: loc(group.label) })), ...['my-guild', 'bot-raids'].filter(id => PAGE_KEYS[id].shown(conf)).map(id => ({ id, icon: VIRTUAL_TABS[id].icon, label: VIRTUAL_TABS[id].label() }))];
+  const allTabs = [...groups.map(group => ({ id: group.id, icon: group.icon, label: loc(group.label) })), ...['my-guild', 'bot-raids', 'bot-battlegrounds'].filter(id => PAGE_KEYS[id].shown(conf)).map(id => ({ id, icon: VIRTUAL_TABS[id].icon, label: VIRTUAL_TABS[id].label() }))];
   // Essentials (default): a few entries a player understands; Advanced shows every tab as before. A tab opened from
   // the Living world page stays open even when its entry is not in the column.
   const fresh = sinceList();
@@ -694,8 +694,8 @@ function settingsView() {
   const changedIn = id => conf.settings.filter(setting => (PAGE_KEYS[id] ? PAGE_KEYS[id].keys.includes(setting.key) : setting.group === id) && App.state.pending[pendingKey(setting.file, setting.key)] !== undefined).length;
   const tabButton = tab => `<button class="conf-tab${App.state.confGroup === tab.id && !confSearching() ? ' active' : ''}" data-action="conf-group" data-id="${esc(tab.id)}">${icon(tab.icon)}<span>${esc(tab.label)}</span>${changedIn(tab.id) ? `<em>${changedIn(tab.id)}</em>` : tab.count ? `<em class="muted-count">${tab.count}</em>` : ''}${(tab.id === 'presets' && isNew('wizard')) || (tab.id === 'damage' && isNew('damage')) || (tab.id === 'progression' && isNew('progression')) ? newDot() : ''}</button>`;
   // The tabs in sections (Start, Bots, World, Tools); a tab of no section goes at the end of the list.
-  // « Play with your guild » and « Bot raids and dungeons » go right after the bot population.
-  const confSections = (conf.sections || []).map(section => ({ ...section, groups: section.groups.flatMap(id => (id === 'population' ? [id, 'my-guild', 'bot-raids'] : [id])) }));
+  // « Play with your guild », « Bot raids and dungeons » and « Bot battlegrounds » go right after the bot population.
+  const confSections = (conf.sections || []).map(section => ({ ...section, groups: section.groups.flatMap(id => (id === 'population' ? [id, 'my-guild', 'bot-raids', 'bot-battlegrounds'] : [id])) }));
   const placed = new Set(confSections.flatMap(section => section.groups));
   const sections = advanced ? [...(front.length ? [{ label: '', tabs: front }] : []), ...confSections.map(section => ({ label: loc(section.label), tabs: section.groups.map(id => tabs.find(tab => tab.id === id)).filter(Boolean) })), { label: '', tabs: tabs.filter(tab => !placed.has(tab.id) && !front.includes(tab)) }].filter(section => section.tabs.length) : [{ label: '', tabs }];
   const switchAdvanced = `<label class="check conf-advanced"><input type="checkbox" data-setting="advancedSettings" data-page-setting="1" ${advanced ? 'checked' : ''}><span>${esc(t('conf.advanced', 'Advanced settings'))}</span></label>`;
@@ -1641,7 +1641,7 @@ function livingOfferDialog() {
 // ---------------------------------------------------------------- Essentials
 // The entries of the left column without "Advanced settings": the wizard and profile, the bots, their gear, the living
 // world, the realm and its rates, the dashboard. Two of them are pages of the launcher (VIRTUAL_TABS), not .conf groups.
-const ESSENTIALS = ['presets', 'population', 'my-guild', 'bot-raids', 'lw-home', 'realm', 'rates', 'dashboard'];
+const ESSENTIALS = ['presets', 'population', 'my-guild', 'bot-raids', 'bot-battlegrounds', 'lw-home', 'realm', 'rates', 'dashboard'];
 function essentialTabs(all) {
   const conf = App.state.conf;
   const living = conf.sections?.find(section => section.id === 'living')?.groups || [];

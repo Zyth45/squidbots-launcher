@@ -15,7 +15,7 @@ test('the guild settings of 3.6.1 have the default of its .conf.dist, and are as
     const setting = of(key);
     assert.ok(setting, key);
     assert.deepEqual([setting.default, setting.needsDist, setting.since], [value, true, '3.6.1'], key);
-    for (const lang of ['en', 'fr', 'ru', 'zh']) assert.ok(setting.label[lang] && setting.help[lang], `${key} ${lang}`);
+    for (const lang of ['en', 'fr', 'de', 'ru', 'zh']) assert.ok(setting.label[lang] && setting.help[lang], `${key} ${lang}`);
   }
   assert.equal(of('AiPlayerbot.CoaBgGuildFirstSeconds'), undefined);
 });

@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "7094a6489dda8320",
+ "catalog": "5baddd8da74d0004",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1211,7 +1211,13 @@
   "playerbots.conf|AiPlayerbot.CoaWorld.LfgBotLevelWindow": {
    "added": "0.6.4"
   },
+  "playerbots.conf|AiPlayerbot.CoaReachPathGuard.Enable": {
+   "added": "0.6.5"
+  },
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.MaxLevel": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60AwayPercent": {
@@ -1245,6 +1251,51 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.MinItemLevel": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.MoltenCoreDays": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.ZulGurubDays": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.OnyxiaBots": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.OnyxiaDays": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.BlackwingLairBots": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.BlackwingLairDays": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.Announce": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.WarsongWeight": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.ArathiWeight": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.AlteracWeight": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.EyeOfTheStormWeight": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.AkhenWeight": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.MatchesPerDay": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.MinLevel": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.MaxLevel": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaStatWeights.Enable": {

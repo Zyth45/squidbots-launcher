@@ -14,7 +14,7 @@ for (const file of fs.readdirSync(path.join(root, 'js')).filter(name => name.end
   for (const [, key, text] of source.matchAll(/\bt\('([\w.-]+)', '((?:[^'\\]|\\.)*)'/g)) defaults.set(key, text);
 }
 
-for (const lang of ['fr', 'ru', 'zh']) {
+for (const lang of ['fr', 'de', 'ru', 'zh']) {
   test(`${lang}: the translations use the placeholders of the English text`, () => {
     const strings = JSON.parse(fs.readFileSync(path.join(root, 'locales', `${lang}.json`), 'utf8'));
     const wrong = Object.entries(strings).filter(([key, text]) => defaults.has(key) && [...holes(text)].some(hole => !holes(defaults.get(key)).has(hole))).map(([key]) => key);
@@ -24,7 +24,7 @@ for (const lang of ['fr', 'ru', 'zh']) {
 
 test('the launcher and server update labels are translated in every language', () => {
   const keys = ['settings.launcherLineReady', 'settings.launcherLineChecking', 'settings.launcherLineDownloading', 'settings.launcherLineDownloaded', 'settings.launcherLine', 'settings.launcherUpToDateServer', 'update.serverTitle'];
-  for (const lang of ['fr', 'ru', 'zh']) {
+  for (const lang of ['fr', 'de', 'ru', 'zh']) {
     const strings = JSON.parse(fs.readFileSync(path.join(root, 'locales', `${lang}.json`), 'utf8'));
     assert.deepEqual(keys.filter(key => !strings[key]), [], lang);
     assert.ok(defaults.has('update.serverTitle'));

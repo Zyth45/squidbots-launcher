@@ -2780,7 +2780,7 @@ async function patchNotes() {
 }
 // The part of a release text in the player's language (after <!-- fr -->), the English part (before any marker) otherwise.
 function localNote(body) {
-  const parts = String(body || '').split(/^<!--\s*(en|fr|ru|zh)\s*-->\s*$/m);
+  const parts = String(body || '').split(/^<!--\s*(en|fr|de|ru|zh)\s*-->\s*$/m);
   if (parts.length < 3) return {};
   const byLang = { en: parts[0].trim() };
   for (let i = 1; i < parts.length; i += 2) byLang[parts[i]] = parts[i + 1].trim();
@@ -2811,6 +2811,7 @@ let balloonIcon = null;
 const NOTE_TEXT = {
   en: { backup: ['Daily backup failed', '{reason} It is tried again in an hour.'], update: ['New version {version}', 'An update of the server is ready to install in the launcher.'], ready: ['Server ready', 'The world is up: you can play.'], crash: ['The world stopped', 'The worldserver crashed. A crash report was written (Verification).'], restarted: ['The world is starting again', 'The worldserver crashed and is being started again.'], open: 'Open the launcher', quit: 'Close the launcher (the server keeps running)' },
   fr: { backup: ['Sauvegarde du jour échouée', '{reason} Nouvel essai dans une heure.'], update: ['Nouvelle version {version}', 'Une mise à jour du serveur est prête à installer dans le launcher.'], ready: ['Serveur prêt', 'Le monde est lancé : vous pouvez jouer.'], crash: ['Le monde s\'est arrêté', 'Le worldserver a planté. Un rapport de crash a été écrit (Vérification).'], restarted: ['Le monde redémarre', 'Le worldserver a planté et redémarre.'], open: 'Ouvrir le launcher', quit: 'Fermer le launcher (le serveur continue)' },
+  de: { backup: ['Tägliche Sicherung fehlgeschlagen', '{reason} Neuer Versuch in einer Stunde.'], update: ['Neue Version {version}', 'Ein Update des Servers kann im Launcher installiert werden.'], ready: ['Server bereit', 'Die Welt läuft: Sie können spielen.'], crash: ['Die Welt wurde beendet', 'Der Worldserver ist abgestürzt. Ein Absturzbericht wurde geschrieben (Überprüfung).'], restarted: ['Die Welt startet neu', 'Der Worldserver ist abgestürzt und wird neu gestartet.'], open: 'Launcher öffnen', quit: 'Launcher schließen (der Server läuft weiter)' },
   ru: { backup: ['Ежедневная копия не создана', '{reason} Новая попытка через час.'], update: ['Новая версия {version}', 'Обновление сервера готово к установке в лаунчере.'], ready: ['Сервер готов', 'Мир запущен: можно играть.'], crash: ['Мир остановился', 'Worldserver упал. Записан отчёт о сбое (Проверка).'], restarted: ['Мир перезапускается', 'Worldserver упал и запускается снова.'], open: 'Открыть лаунчер', quit: 'Закрыть лаунчер (сервер продолжает работать)' },
   zh: { backup: ['每日备份失败', '{reason} 一小时后重试。'], update: ['新版本 {version}', '服务器更新已就绪，可在启动器中安装。'], ready: ['服务器就绪', '世界已启动：可以开始游戏了。'], crash: ['世界已停止', 'worldserver 崩溃了。已写入崩溃报告（检查）。'], restarted: ['世界正在重新启动', 'worldserver 崩溃了，正在重新启动。'], open: '打开启动器', quit: '关闭启动器（服务器继续运行）' },
 };
@@ -2849,6 +2850,7 @@ async function createTray() {
 const CLOSE_TEXT = {
   en: { title: 'The server keeps running', message: 'Warning: this closes only the launcher, the server keeps running.', detail: 'Open the launcher again to stop it (Stop all on the home page).', close: 'Close the launcher', cancel: 'Cancel', again: 'Do not show this again' },
   fr: { title: 'Le serveur continue de tourner', message: 'Attention : ceci ferme seulement le launcher, le serveur continue de tourner.', detail: "Rouvrez le launcher pour l'arrêter (Tout arrêter sur l'accueil).", close: 'Fermer le launcher', cancel: 'Annuler', again: 'Ne plus afficher' },
+  de: { title: 'Der Server läuft weiter', message: 'Achtung: Dies schließt nur den Launcher, der Server läuft weiter.', detail: 'Öffnen Sie den Launcher erneut, um ihn zu stoppen („Alles stoppen“ auf der Startseite).', close: 'Launcher schließen', cancel: 'Abbrechen', again: 'Nicht mehr anzeigen' },
   ru: { title: 'Сервер продолжает работать', message: 'Внимание: закрывается только лаунчер, сервер продолжает работать.', detail: 'Откройте лаунчер снова, чтобы остановить его (Остановить всё на главной).', close: 'Закрыть лаунчер', cancel: 'Отмена', again: 'Больше не показывать' },
   zh: { title: '服务器继续运行', message: '注意：这只会关闭启动器，服务器会继续运行。', detail: '重新打开启动器即可停止它（主页上的“全部停止”）。', close: '关闭启动器', cancel: '取消', again: '不再显示' },
 };
@@ -2901,7 +2903,7 @@ async function main() {
   if (previous) { settings = previous; await writeSettings(settingsFile, settings).catch(() => {}); }
   if (firstRun) {
     const locale = app.getLocale().toLowerCase();
-    settings.language = locale.startsWith('fr') ? 'fr' : locale.startsWith('ru') ? 'ru' : locale.startsWith('zh') ? 'zh' : 'en';
+    settings.language = locale.startsWith('fr') ? 'fr' : locale.startsWith('de') ? 'de' : locale.startsWith('ru') ? 'ru' : locale.startsWith('zh') ? 'zh' : 'en';
     await writeSettings(settingsFile, settings).catch(() => {});
   }
   // Windows shows notifications only for an app with its own id (the installer's appId; the exe itself when run from the sources).

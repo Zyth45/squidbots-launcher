@@ -86,6 +86,7 @@ async function probe(value, model, { fetchImpl = fetch, timeout = 4000 } = {}) {
 const PROMPTS = {
   en: 'You are a friendly World of Warcraft player. A player whispers to you: "Hi! Want to run a dungeon with me?" Answer in one short sentence, in English.',
   fr: 'Tu es un joueur sympathique de World of Warcraft. Un joueur te chuchote : « Salut ! Tu veux faire un donjon avec moi ? » Réponds en une phrase courte, en français.',
+  de: 'Du bist ein freundlicher Spieler von World of Warcraft. Ein Spieler flüstert dir zu: „Hallo! Willst du einen Dungeon mit mir machen?“ Antworte in einem kurzen Satz auf Deutsch.',
   ru: 'Ты дружелюбный игрок World of Warcraft. Игрок шепчет тебе: «Привет! Пойдёшь со мной в подземелье?» Ответь одной короткой фразой по-русски.',
   zh: '你是一个友好的魔兽世界玩家。一位玩家悄悄对你说：“你好！想和我一起下副本吗？”请用一句简短的中文回答。',
 };

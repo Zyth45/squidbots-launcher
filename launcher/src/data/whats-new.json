@@ -2,14 +2,17 @@
     {
         "version": "0.6.5",
         "title": {
-            "en": "Bot raids and dungeons, on one page",
-            "fr": "Raids et donjons des bots, sur une page",
-            "ru": "Рейды и подземелья ботов на одной странице",
-            "zh": "机器人团队副本与地下城，集中在一页"
+            "en": "Bot raids and dungeons on one page, the launcher in German",
+            "fr": "Raids et donjons des bots sur une page, le launcher en allemand",
+            "ru": "Рейды и подземелья ботов на одной странице, лаунчер на немецком",
+            "zh": "机器人团队副本与地下城集中在一页，启动器支持德语",
+            "de": "Schlachtzüge und Dungeons der Bots auf einer Seite, Launcher auf Deutsch"
         },
         "items": {
             "en": [
                 "A new page in the server settings, Bot raids and dungeons: the raid time, how many bots go to Molten Core and Zul'Gurub, on which day, how hard and how often they run dungeons. The top of the page says in plain words what the realm will do. Each realm can have its own. The raid settings need CoA Bots 3.6.0.",
+                "Another new page, Bot battlegrounds: who fills your battlegrounds, which battles the bots keep going, and the ones they simulate while you are elsewhere.",
+                "The launcher is now in German too: Settings, Language, Deutsch.",
                 "Released content: stage 3 is Zul'Gurub and stage 4 is Molten Core. The launcher had the two names swapped; your value has not changed.",
                 "The Bot chat and Bot gear buttons of the settings save again.",
                 "A server update downloads everything before it stops your realms, and starts again the ones that were running.",
@@ -19,6 +22,8 @@
             ],
             "fr": [
                 "Une nouvelle page dans les réglages du serveur, Raids et donjons des bots : l'heure des raids, combien de bots vont au Cœur du Magma et à Zul'Gurub, quel jour, à quelle difficulté et combien de fois ils font des donjons. Le haut de la page dit en clair ce que fera le royaume. Chaque royaume peut avoir la sienne. Les réglages de raid demandent CoA Bots 3.6.0.",
+                "Une autre page, Champs de bataille des bots : qui remplit vos champs de bataille, quels combats les bots gardent en cours, et ceux qu'ils simulent quand vous êtes ailleurs.",
+                "Le launcher est aussi en allemand : Réglages, Langue, Deutsch.",
                 "Contenu sorti : l'étape 3 est Zul'Gurub et l'étape 4 le Cœur du Magma. Le launcher avait inversé les deux noms ; votre valeur n'a pas changé.",
                 "Les boutons Bavardage des bots et Équipement des bots des réglages s'enregistrent de nouveau.",
                 "Une mise à jour du serveur télécharge tout avant d'arrêter vos royaumes, et relance ceux qui tournaient.",
@@ -28,6 +33,8 @@
             ],
             "ru": [
                 "Новая страница в настройках сервера, Рейды и подземелья ботов: время рейдов, сколько ботов идёт в Огненные Недра и Зул'Гуруб, в какой день, на какой сложности и как часто они ходят в подземелья. Вверху страницы простыми словами сказано, что будет в мире. У каждого мира может быть своя. Настройкам рейдов нужен CoA Bots 3.6.0.",
+                "Ещё одна страница, Поля боя ботов: кто заполняет ваши поля боя, какие бои боты ведут постоянно и какие симулируют, пока вас нет.",
+                "Лаунчер теперь и на немецком: Настройки, Язык, Deutsch.",
                 "Открытый контент: этап 3 — Зул'Гуруб, этап 4 — Огненные Недра. В лаунчере эти названия были перепутаны; ваше значение не изменилось.",
                 "Кнопки болтовни и экипировки ботов в настройках снова сохраняются.",
                 "Обновление сервера сначала всё скачивает и только потом останавливает миры, а затем снова запускает те, что работали.",
@@ -37,12 +44,25 @@
             ],
             "zh": [
                 "服务器设置中的新页面“机器人团队副本与地下城”：团队副本时间、前往熔火之心和祖尔格拉布的机器人数量、日期、地下城难度和次数。页面顶部用简单的话说明服务器上会发生什么。每个服务器都可以单独设置。团队副本设置需要 CoA Bots 3.6.0。",
+                "另一个新页面“机器人战场”：谁来填满您的战场，机器人维持哪些战斗，以及您不在时它们模拟哪些战斗。",
+                "启动器现在也有德语版：设置 → 语言 → Deutsch。",
                 "已开放内容：阶段 3 是祖尔格拉布，阶段 4 是熔火之心。启动器之前把两个名称弄反了；您的设置值没有改变。",
                 "设置中的机器人聊天和机器人装备按钮可以重新保存了。",
                 "服务器更新会先下载全部内容再停止您的世界，之后重新启动原本运行的世界。",
                 "恢复备份时会自动停止服务器。",
                 "每日备份失败后会在一小时后重试，并通知您。",
                 "保存设置时要么写入全部文件，要么都不写入，并保留旧编辑器文件中的特殊字符。"
+            ],
+            "de": [
+                "Eine neue Seite in den Servereinstellungen, Schlachtzüge und Dungeons der Bots: die Uhrzeit der Schlachtzüge, wie viele Bots in den Geschmolzenen Kern und nach Zul'Gurub gehen, an welchem Tag, wie schwer und wie oft sie Dungeons besuchen. Oben auf der Seite steht in klaren Worten, was der Realm tun wird. Jeder Realm kann eigene Werte haben. Die Einstellungen der Schlachtzüge brauchen CoA Bots 3.6.0.",
+                "Noch eine neue Seite, Schlachtfelder der Bots: wer Ihre Schlachtfelder füllt, welche Kämpfe die Bots am Laufen halten und welche sie simulieren, während Sie woanders sind.",
+                "Der Launcher ist jetzt auch auf Deutsch: Einstellungen, Sprache, Deutsch.",
+                "Veröffentlichte Inhalte: Stufe 3 ist Zul'Gurub und Stufe 4 der Geschmolzene Kern. Der Launcher hatte die beiden Namen vertauscht; Ihr Wert ist unverändert.",
+                "Die Schaltflächen Bot-Chat und Ausrüstung der Bots in den Einstellungen speichern wieder.",
+                "Ein Server-Update lädt erst alles herunter, bevor es Ihre Realms stoppt, und startet die laufenden danach wieder.",
+                "Das Wiederherstellen einer Sicherung stoppt den Server für Sie.",
+                "Eine fehlgeschlagene tägliche Sicherung wird nach einer Stunde erneut versucht, und Sie werden benachrichtigt.",
+                "Das Speichern der Einstellungen schreibt alle Dateien oder keine und behält die Umlaute von Dateien aus alten Editoren."
             ]
         }
     },

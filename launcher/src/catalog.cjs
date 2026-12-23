@@ -11,7 +11,7 @@ const LIVING = require('./data/living-world.json');
 
 const TYPES = { bool: 'bool', int: 'int', float: 'float', choice: 'choice', text: 'quoted', ids: 'ids' };
 const WHEN = new Set(Object.keys(BASE.when || {}));
-const SECTION = { id: 'living', label: { en: 'Living world', fr: 'Monde vivant', ru: 'Живой мир', zh: '鲜活世界' } };
+const SECTION = { id: 'living', label: { en: 'Living world', fr: 'Monde vivant', de: 'Lebendige Welt', ru: 'Живой мир', zh: '鲜活世界' } };
 
 const text = value => (typeof value === 'string' ? { en: value } : value && typeof value === 'object' && typeof value.en === 'string' ? value : null);
 
@@ -166,8 +166,8 @@ function valueProblem(setting, value) {
 // in the manifest).
 const CLASSIC = {
   id: 'classic',
-  title: { en: 'Classic', fr: 'Classique', ru: 'Классика', zh: '经典' },
-  summary: { en: 'The bots as you know them: every living world feature off (the defaults).', fr: 'Les bots comme tu les connais : toutes les fonctions du monde vivant coupées (les valeurs par défaut).', ru: 'Боты как прежде: все функции «Живого мира» выключены (значения по умолчанию).', zh: '你熟悉的机器人：所有鲜活世界功能关闭（默认值）。' },
+  title: { en: 'Classic', fr: 'Classique', de: 'Klassisch', ru: 'Классика', zh: '经典' },
+  summary: { en: 'The bots as you know them: every living world feature off (the defaults).', fr: 'Les bots comme vous les connaissez : toutes les fonctions du monde vivant coupées (les valeurs par défaut).', de: 'Die Bots, wie Sie sie kennen: alle Funktionen der lebendigen Welt aus (Standardwerte).', ru: 'Боты как прежде: все функции «Живого мира» выключены (значения по умолчанию).', zh: '你熟悉的机器人：所有鲜活世界功能关闭（默认值）。' },
 };
 
 function packsOf(living, settings, refused, baseSettings = []) {
