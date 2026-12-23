@@ -1116,15 +1116,11 @@ function registerIpc() {
     if (update.manifest?.minLauncher && repackUpdate.compareVersions(app.getVersion(), update.manifest.minLauncher) < 0) throw new Error(`This update needs launcher ${update.manifest.minLauncher} or newer: update the launcher first (Settings > About).`);
     update.busy = true;
     const phase = (name, extra = {}) => { update.phase = name; send('update:event', { event: 'phase', phase: name, ...extra }); };
-    // A server that was running is started again once the update ended well (the tool stops it for the update).
-    const wasRunning = await serverControl()?.status().then(services => services.some(service => /world/i.test(service.id) && service.state === 'running')).catch(() => false);
+    // What ran is noted just before it is stopped, and started again: the server once the update ended well (the tool
+    // stops it), the realms then too, or as soon as the update stops without having changed anything.
+    let wasRunning = false, ranRealms = [], untouched = true;
     let mmapsPaused = false;
     try {
-      await dashboard.stop();
-      // The extra realms use the same worldserver and MySQL: stopped before the update, started again after it.
-      // A realm still saving stops the update before anything is changed (MySQL must stay up for it).
-      await realms.stopAll(serverPath()).catch(error => { throw Object.assign(new Error(error.message), { launcherCode: 'realm' }); });
-      await assertWorldsDown();
       // The older update backups go first (user's rule, 20/11): the newest stays for Undo, so two remain after this one.
       const freed = await updateBackups.removeOlder(folder).catch(() => []);
       if (freed.length) send('update:event', { event: 'info', text: `${freed.length} older update backup(s) deleted (${Math.round(freed.reduce((sum, item) => sum + item.bytes, 0) / 1073741824 * 10) / 10} GB): ${freed.map(item => item.name).join(', ')}` });
@@ -1139,11 +1135,21 @@ function registerIpc() {
       await repackUpdate.unpack(zip, folder, update.manifest.package.folder, (done, total) => send('update:event', { event: 'unpack', done, total })).catch(error => { throw Object.assign(new Error(error.message), { launcherCode: 'unpack' }); });
       // A package without game data: the core's public SQL are fetched now, checked by coa_update.py right after.
       await repackUpdate.fillSql(folder, update.manifest.package.folder, event => send('update:event', event), { fetchImpl: netFetch }).catch(error => { throw Object.assign(new Error(error.message), { launcherCode: 'unpack' }); });
+      // Everything is downloaded and unpacked: only now does the server stop being played (until 0.6.4 the realms were
+      // stopped before a download that can take an hour, and stayed stopped when it failed).
+      await dashboard.stop();
+      wasRunning = await serverControl()?.status().then(services => services.some(service => /world/i.test(service.id) && service.state === 'running')).catch(() => false);
+      ranRealms = await realms.status(folder, { live: false }).then(found => found.realms.filter(realm => ['running', 'starting'].includes(realm.state)).map(realm => realm.key)).catch(() => []);
+      // The extra realms use the same worldserver and MySQL: stopped before the update, started again after it.
+      // A realm still saving stops the update before anything is changed (MySQL must stay up for it).
+      await realms.stopAll(serverPath()).catch(error => { throw Object.assign(new Error(error.message), { launcherCode: 'realm' }); });
+      await assertWorldsDown();
       // The navigation maps being built are programs of the repack (code 13): paused, they go on after the update.
       mmapsPaused = assembler.state(folder).applies && assembler.pauseForUpdate(folder);
       phase('check');
       let result = await runUpdateTool(folder, update.manifest.package.folder, 'check', []);
       if (!result.code) {
+        untouched = false;
         phase('apply');
         const client = settings.installPaths.addon && fs_exists(settings.installPaths.addon) ? ["--client", settings.installPaths.addon] : ['--no-addon'];
         result = await runUpdateTool(folder, update.manifest.package.folder, 'apply', client);
@@ -1153,14 +1159,17 @@ function registerIpc() {
     } catch (error) {
       // Cancelled by the player: nothing was changed, the update is offered again (and its download goes on where it stopped).
       update.last = error.launcherCode === 'cancelled' ? null : { code: 1, error: { code: error.launcherCode || 'launcher', text: error.message }, details: [], log: [], command: 'run' };
-      if (error.launcherCode === 'cancelled') realms.startMarked(folder).catch(() => {});
     } finally {
       updateAbort = null;
       update.busy = false;
       update.phase = null;
       if (mmapsPaused) Promise.resolve(assembler.startMmaps(folder)).catch(() => {});
     }
-    if (wasRunning && update.last && !update.last.code && !update.last.error) {
+    const done = !!update.last && !update.last.code && !update.last.error;
+    // A realm that ran without being marked to start with the server comes back too. One already up is left alone.
+    const realmsAgain = async () => { for (const key of ranRealms) await restartRealm(key).catch(error => send('realms:failed', [{ key, error: error.message }])); };
+    if (ranRealms.length && (untouched || (done && !wasRunning))) realmsAgain().catch(() => {});
+    if (wasRunning && done) {
       // The tool's own test start has just stopped: the manager refuses a start while that shutdown is still finishing,
       // so the start is tried again for up to a minute. Any other failure is shown instead of being dropped.
       const startAgain = async (tries = 12) => {
@@ -1171,7 +1180,7 @@ function registerIpc() {
           }
         }
       };
-      network.applyNetwork(folder).catch(() => {}).then(() => modules.keepRotationOff(folder)).then(() => quietLogs(folder)).then(() => startAgain()).then(() => realms.startMarked(folder))
+      network.applyNetwork(folder).catch(() => {}).then(() => modules.keepRotationOff(folder)).then(() => quietLogs(folder)).then(() => startAgain()).then(() => realms.startMarked(folder)).then(() => realmsAgain())
         .catch(error => {
           const text = `The server was not started again after the update: ${error.message}`;
           send('update:event', { event: 'warn', text });
