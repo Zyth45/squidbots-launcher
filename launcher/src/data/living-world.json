@@ -96,7 +96,8 @@
   "AiPlayerbot.CoaEconomy.ItemTrail.Enable",
   "AiPlayerbot.CoaLive.QuestAreaTriggers",
   "AiPlayerbot.CoaLive.HealerDrinksWithGroup",
-  "AiPlayerbot.CoaWorld.RaidSim.Enable"
+  "AiPlayerbot.CoaWorld.RaidSim.Enable",
+  "AiPlayerbot.CoaStatWeights.Enable"
  ],
  "groups": [
   {
@@ -3968,6 +3969,28 @@
     "fr": "L’addon SquidBots peut comparer un objet avec ce que porte ton alt, et vendre ou détruire ses objets gris, blancs ou verts des sacs après un aperçu.",
     "ru": "Аддон SquidBots может сравнить предмет с тем, что надето на альте, и продать или уничтожить серые, белые или зелёные предметы из его сумок после предпросмотра.",
     "zh": "SquidBots 插件可将物品与小号身上的装备比较，并在预览后出售或摧毁其背包中的灰色、白色或绿色物品。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-loot",
+   "key": "AiPlayerbot.CoaStatWeights.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Stat weights for each alt",
+    "fr": "Poids des statistiques pour chaque personnage",
+    "ru": "Веса характеристик для каждого вашего персонажа",
+    "zh": "每个小号的属性权重"
+   },
+   "help": {
+    "en": "Whisper \"weights ?\" to one of your alts to see how it values each stat, \"weights int 1.4 hit 0.9\" to change some, \"weights reset\" to go back. Kept for each alt and each specialization. Random bots never use them.",
+    "fr": "Chuchotez « weights ? » à un de vos personnages pour voir comment il note chaque statistique, « weights int 1.4 hit 0.9 » pour en changer, « weights reset » pour revenir. Gardé pour chaque personnage et chaque spécialisation. Les bots aléatoires ne s'en servent jamais.",
+    "ru": "Шепните «weights ?» своему персонажу, чтобы увидеть, как он оценивает каждую характеристику, «weights int 1.4 hit 0.9», чтобы изменить, «weights reset», чтобы вернуть. Хранится для каждого персонажа и каждой специализации. Случайные боты их не используют.",
+    "zh": "向您的小号密语“weights ?”查看它对各属性的评价，“weights int 1.4 hit 0.9”进行修改，“weights reset”恢复。按小号和专精分别保存。随机机器人从不使用。"
    }
   },
   {
@@ -8044,7 +8067,8 @@
     "AiPlayerbot.CoaEconomy.HighRiskReward.Item": 1,
     "AiPlayerbot.CoaEconomy.ItemTrail.Enable": 1,
     "AiPlayerbot.CoaLive.QuestAreaTriggers": "1",
-    "AiPlayerbot.CoaLive.HealerDrinksWithGroup": "1"
+    "AiPlayerbot.CoaLive.HealerDrinksWithGroup": "1",
+    "AiPlayerbot.CoaStatWeights.Enable": 1
    }
   }
  ]

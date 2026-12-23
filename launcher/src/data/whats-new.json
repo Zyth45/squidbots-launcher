@@ -1,5 +1,52 @@
 [
     {
+        "version": "0.6.5",
+        "title": {
+            "en": "Bot raids and dungeons, on one page",
+            "fr": "Raids et donjons des bots, sur une page",
+            "ru": "Рейды и подземелья ботов на одной странице",
+            "zh": "机器人团队副本与地下城，集中在一页"
+        },
+        "items": {
+            "en": [
+                "A new page in the server settings, Bot raids and dungeons: the raid time, how many bots go to Molten Core and Zul'Gurub, on which day, how hard and how often they run dungeons. The top of the page says in plain words what the realm will do. Each realm can have its own. The raid settings need CoA Bots 3.6.0.",
+                "Released content: stage 3 is Zul'Gurub and stage 4 is Molten Core. The launcher had the two names swapped; your value has not changed.",
+                "The Bot chat and Bot gear buttons of the settings save again.",
+                "A server update downloads everything before it stops your realms, and starts again the ones that were running.",
+                "Restoring a backup stops the server for you.",
+                "A daily backup that fails is tried again an hour later, and you are told.",
+                "Saving settings writes every file or none, and keeps the accents of files saved by an old editor."
+            ],
+            "fr": [
+                "Une nouvelle page dans les réglages du serveur, Raids et donjons des bots : l'heure des raids, combien de bots vont au Cœur du Magma et à Zul'Gurub, quel jour, à quelle difficulté et combien de fois ils font des donjons. Le haut de la page dit en clair ce que fera le royaume. Chaque royaume peut avoir la sienne. Les réglages de raid demandent CoA Bots 3.6.0.",
+                "Contenu sorti : l'étape 3 est Zul'Gurub et l'étape 4 le Cœur du Magma. Le launcher avait inversé les deux noms ; votre valeur n'a pas changé.",
+                "Les boutons Bavardage des bots et Équipement des bots des réglages s'enregistrent de nouveau.",
+                "Une mise à jour du serveur télécharge tout avant d'arrêter vos royaumes, et relance ceux qui tournaient.",
+                "Restaurer une sauvegarde arrête le serveur pour vous.",
+                "Une sauvegarde du jour qui échoue est retentée une heure plus tard, et vous êtes prévenu.",
+                "Enregistrer les réglages écrit tous les fichiers ou aucun, et garde les accents des fichiers d'un ancien éditeur."
+            ],
+            "ru": [
+                "Новая страница в настройках сервера, Рейды и подземелья ботов: время рейдов, сколько ботов идёт в Огненные Недра и Зул'Гуруб, в какой день, на какой сложности и как часто они ходят в подземелья. Вверху страницы простыми словами сказано, что будет в мире. У каждого мира может быть своя. Настройкам рейдов нужен CoA Bots 3.6.0.",
+                "Открытый контент: этап 3 — Зул'Гуруб, этап 4 — Огненные Недра. В лаунчере эти названия были перепутаны; ваше значение не изменилось.",
+                "Кнопки болтовни и экипировки ботов в настройках снова сохраняются.",
+                "Обновление сервера сначала всё скачивает и только потом останавливает миры, а затем снова запускает те, что работали.",
+                "Восстановление копии само останавливает сервер.",
+                "Неудавшаяся ежедневная копия повторяется через час, и вы получаете уведомление.",
+                "Настройки сохраняются во все файлы или ни в один, а буквы файлов старых редакторов не портятся."
+            ],
+            "zh": [
+                "服务器设置中的新页面“机器人团队副本与地下城”：团队副本时间、前往熔火之心和祖尔格拉布的机器人数量、日期、地下城难度和次数。页面顶部用简单的话说明服务器上会发生什么。每个服务器都可以单独设置。团队副本设置需要 CoA Bots 3.6.0。",
+                "已开放内容：阶段 3 是祖尔格拉布，阶段 4 是熔火之心。启动器之前把两个名称弄反了；您的设置值没有改变。",
+                "设置中的机器人聊天和机器人装备按钮可以重新保存了。",
+                "服务器更新会先下载全部内容再停止您的世界，之后重新启动原本运行的世界。",
+                "恢复备份时会自动停止服务器。",
+                "每日备份失败后会在一小时后重试，并通知您。",
+                "保存设置时要么写入全部文件，要么都不写入，并保留旧编辑器文件中的特殊字符。"
+            ]
+        }
+    },
+    {
         "version": "0.6.4",
         "title": {
             "en": "Play with your guild, German bots, simpler realm settings",

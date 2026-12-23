@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "37020e60139822d8",
+ "catalog": "7094a6489dda8320",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1245,6 +1245,9 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.MinItemLevel": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaStatWeights.Enable": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
