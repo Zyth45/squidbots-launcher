@@ -2054,6 +2054,7 @@ function registerIpc() {
     return { ...(await sqlConsole.run(serverPath(), String(query).slice(0, 20000), { allowChanges: allowChanges === true })), backup };
   });
   const verify = require('./verify.cjs');
+  const dailyBackup = require('./daily-backup.cjs');
   const watch = { world: null, crashes: null, restarts: [], backupDay: '', ecoAt: 0, realms: {}, realmRestarts: {}, runningSince: 0, realmSince: {}, busyAt: 0 };
   // A world that stops within this time of reaching « running » failed at start: it is not started again by itself.
   const EARLY_STOP_MS = 3 * 60 * 1000;
@@ -2120,14 +2121,8 @@ function registerIpc() {
       else notifyUser('crash');
     }
     // One automatic backup a day while MySQL runs (characters, accounts, bots), the last 7 kept.
-    const day = new Date().toISOString().slice(0, 10);
-    if (quiet && settings.dailyBackup !== false && watch.backupDay !== day && services.some(service => service.id === 'mysql' && service.state === 'running')) {
-      watch.backupDay = day;
-      const list = await serverTools().backup.list();
-      const daily = list.filter(item => item.label === 'daily').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      if (daily.some(item => item.createdAt.slice(0, 10) === day)) return;
-      await oneServerJob('the daily backup', () => serverTools().backup.create({ label: 'daily', reason: 'automatic' }));
-      for (const old of daily.slice(6)) await serverTools().backup.remove(old.name).catch(() => {});
+    if (quiet && settings.dailyBackup !== false && dailyBackup.due(watch) && services.some(service => service.id === 'mysql' && service.state === 'running')) {
+      await dailyBackup.run(watch, serverTools().backup, { job: work => oneServerJob('the daily backup', work), failed: error => notifyUser('backup', { reason: error.message }) });
     }
   };
   // ---- the achievements of the random bots (see bot-achievements.cjs): once after the update to 2.8, then on demand
@@ -2154,11 +2149,18 @@ function registerIpc() {
   handle('maintenance:achievements', () => oneServerJob('the cleaning of the bots achievements', () => cleanAchievements(serverPath())));
   handle('backup:list', () => serverTools().backup.list());
   handle('backup:create', async options => { await ensureMysql(); return serverTools().backup.create({ label: text(options?.label, 40), includeWorld: options?.includeWorld === true }); });
-  handle('backup:restore', name => oneServerJob('the restore of a backup', async () => {
+  // stop: the player agreed to stop the worlds. Without it nothing is stopped: a refusal used to come after the realms
+  // were already down.
+  handle('backup:restore', (name, stop) => oneServerJob('the restore of a backup', async () => {
+    serverTools().backup.file(text(name, 80));
     await ensureMysql();
     // The port of this repack's world (its Settings\repack.json, read by the control), not the default of the launcher's
     // config: another server on 8085 made the restore refuse (e2e bench 24/11, world on 8095).
     const world = serverControl()?.services.find(service => /world/i.test(service.id)) || config.server.services.find(service => service.id === 'world');
+    if (stop !== true && ((world?.port && await portOpen(world.port)) || (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.some(realm => ['running', 'starting', 'stopping'].includes(realm.state)))) throw new Error('Stop the worldserver before restoring a backup.');
+    if (world?.port && await portOpen(world.port)) await stopCoaWorld();
+    // A world still starting has no port yet: nothing else is stopped, nothing is restored under it.
+    if ((await requireControl().status()).some(item => /world/i.test(item.id) && item.state !== 'stopped')) throw new Error('Stop the worldserver before restoring a backup.');
     await realms.stopAll(serverPath());
     const done = await serverTools().backup.restore(text(name, 80), { worldPort: world?.port });
     // The backup a CoA reset made: SquidBot's state of that world comes back with it.
@@ -2798,10 +2800,10 @@ let tray = null;
 let balloonIcon = null;
 // Windows notifications (update, server ready, crash) in the player's language; a click brings the launcher back.
 const NOTE_TEXT = {
-  en: { update: ['New version {version}', 'An update of the server is ready to install in the launcher.'], ready: ['Server ready', 'The world is up: you can play.'], crash: ['The world stopped', 'The worldserver crashed. A crash report was written (Verification).'], restarted: ['The world is starting again', 'The worldserver crashed and is being started again.'], open: 'Open the launcher', quit: 'Close the launcher (the server keeps running)' },
-  fr: { update: ['Nouvelle version {version}', 'Une mise à jour du serveur est prête à installer dans le launcher.'], ready: ['Serveur prêt', 'Le monde est lancé : vous pouvez jouer.'], crash: ['Le monde s\'est arrêté', 'Le worldserver a planté. Un rapport de crash a été écrit (Vérification).'], restarted: ['Le monde redémarre', 'Le worldserver a planté et redémarre.'], open: 'Ouvrir le launcher', quit: 'Fermer le launcher (le serveur continue)' },
-  ru: { update: ['Новая версия {version}', 'Обновление сервера готово к установке в лаунчере.'], ready: ['Сервер готов', 'Мир запущен: можно играть.'], crash: ['Мир остановился', 'Worldserver упал. Записан отчёт о сбое (Проверка).'], restarted: ['Мир перезапускается', 'Worldserver упал и запускается снова.'], open: 'Открыть лаунчер', quit: 'Закрыть лаунчер (сервер продолжает работать)' },
-  zh: { update: ['新版本 {version}', '服务器更新已就绪，可在启动器中安装。'], ready: ['服务器就绪', '世界已启动：可以开始游戏了。'], crash: ['世界已停止', 'worldserver 崩溃了。已写入崩溃报告（检查）。'], restarted: ['世界正在重新启动', 'worldserver 崩溃了，正在重新启动。'], open: '打开启动器', quit: '关闭启动器（服务器继续运行）' },
+  en: { backup: ['Daily backup failed', '{reason} It is tried again in an hour.'], update: ['New version {version}', 'An update of the server is ready to install in the launcher.'], ready: ['Server ready', 'The world is up: you can play.'], crash: ['The world stopped', 'The worldserver crashed. A crash report was written (Verification).'], restarted: ['The world is starting again', 'The worldserver crashed and is being started again.'], open: 'Open the launcher', quit: 'Close the launcher (the server keeps running)' },
+  fr: { backup: ['Sauvegarde du jour échouée', '{reason} Nouvel essai dans une heure.'], update: ['Nouvelle version {version}', 'Une mise à jour du serveur est prête à installer dans le launcher.'], ready: ['Serveur prêt', 'Le monde est lancé : vous pouvez jouer.'], crash: ['Le monde s\'est arrêté', 'Le worldserver a planté. Un rapport de crash a été écrit (Vérification).'], restarted: ['Le monde redémarre', 'Le worldserver a planté et redémarre.'], open: 'Ouvrir le launcher', quit: 'Fermer le launcher (le serveur continue)' },
+  ru: { backup: ['Ежедневная копия не создана', '{reason} Новая попытка через час.'], update: ['Новая версия {version}', 'Обновление сервера готово к установке в лаунчере.'], ready: ['Сервер готов', 'Мир запущен: можно играть.'], crash: ['Мир остановился', 'Worldserver упал. Записан отчёт о сбое (Проверка).'], restarted: ['Мир перезапускается', 'Worldserver упал и запускается снова.'], open: 'Открыть лаунчер', quit: 'Закрыть лаунчер (сервер продолжает работать)' },
+  zh: { backup: ['每日备份失败', '{reason} 一小时后重试。'], update: ['新版本 {version}', '服务器更新已就绪，可在启动器中安装。'], ready: ['服务器就绪', '世界已启动：可以开始游戏了。'], crash: ['世界已停止', 'worldserver 崩溃了。已写入崩溃报告（检查）。'], restarted: ['世界正在重新启动', 'worldserver 崩溃了，正在重新启动。'], open: '打开启动器', quit: '关闭启动器（服务器继续运行）' },
 };
 const noteWords = () => NOTE_TEXT[settings?.language] || NOTE_TEXT.en;
 function showWindow() { if (!window) return; if (window.isMinimized()) window.restore(); window.show(); window.focus(); }

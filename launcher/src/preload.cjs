@@ -203,7 +203,7 @@ contextBridge.exposeInMainWorld('launcher', Object.freeze({
   restoreServerSettings: id => call('srvconf:restore', id),
   backups: () => call('backup:list'),
   createBackup: options => call('backup:create', options),
-  restoreBackup: name => call('backup:restore', name),
+  restoreBackup: (name, stop) => call('backup:restore', name, stop === true),
   removeBackup: name => call('backup:remove', name),
   openBackupsFolder: () => call('backup:openFolder'),
   upgradeState: () => call('upgrade:state'),

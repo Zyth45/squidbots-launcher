@@ -81,9 +81,10 @@ function status(folder, manifest) {
   if (here.cut) return { state: 'cut', here, manifest };
   if (!manifest) return { state: 'none', here, manifest };
   if (here.release === manifest.release) return { state: 'current', here, manifest };
-  if (manifest.from.includes(here.release)) return { state: 'available', here, manifest: forRelease(manifest, here.release) };
-  // A tester on a beta newer than the stable version offered: nothing to do until a newer one comes.
+  // A tester on a beta newer than the stable version offered: nothing to do until a newer one comes,
+  // even when the list names their release (it would take them back).
   if (here.bots && compareVersions(here.bots, manifest.version) > 0) return { state: 'current', ahead: true, here, manifest };
+  if (manifest.from.includes(here.release)) return { state: 'available', here, manifest: forRelease(manifest, here.release) };
   return { state: 'unsupported', here, manifest };
 }
 

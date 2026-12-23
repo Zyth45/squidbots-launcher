@@ -50,7 +50,6 @@
   "playSaved.removeTitle": "Supprimer cette partie gardée ?",
   "playSaved.removeBody": "Ce qui a été joué après la mise à jour annulée ({size}) est supprimé pour de bon : on ne peut pas le récupérer.",
   "playSaved.removed": "Supprimé : {size} libérés.",
-  "backup.restoreBody": "Comptes, personnages et bots reviennent à cette date. Arrêtez d'abord le worldserver. L'état actuel est sauvegardé juste avant.",
   "backup.restoreTitle": "Restaurer cette sauvegarde ?",
   "backup.restored": "Sauvegarde restaurée. L'état d'avant est dans {name}.",
   "backup.restoring": "Restauration de la sauvegarde…",
@@ -2178,5 +2177,8 @@
   "raids.on4": "Le vendredi",
   "raids.on5": "Le samedi",
   "raids.on6": "Le dimanche",
-  "raids.dayHelp": "Le soir de la semaine où les bots vont à Zul'Gurub."
+  "raids.dayHelp": "Le soir de la semaine où les bots vont à Zul'Gurub.",
+  "backup.restoreStops": "Les comptes, les personnages et les bots reviennent à cette date. Le serveur et ses royaumes sont arrêtés d'abord, et restent arrêtés. L'état actuel est sauvegardé juste avant.",
+  "backup.restoreBody2": "Les comptes, les personnages et les bots reviennent à cette date. L'état actuel est sauvegardé juste avant.",
+  "backup.stopRestore": "Arrêter et restaurer"
 }

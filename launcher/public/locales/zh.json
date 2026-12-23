@@ -130,7 +130,6 @@
   "playSaved.removeTitle": "删除这份保留的游戏进度？",
   "playSaved.removeBody": "撤销更新后游玩的内容（{size}）将被永久删除，无法恢复。",
   "playSaved.removed": "已删除：释放了 {size}。",
-  "backup.restoreBody": "账号、角色和机器人将回到该日期的状态。请先停止 worldserver。当前状态会在恢复前保存。",
   "backup.restoreTitle": "恢复此备份？",
   "backup.restored": "备份已恢复。恢复前的状态保存在 {name}。",
   "backup.restoring": "正在恢复备份…",
@@ -2178,5 +2177,8 @@
   "raids.on4": "每周五",
   "raids.on5": "每周六",
   "raids.on6": "每周日",
-  "raids.dayHelp": "机器人每周前往祖尔格拉布的晚上。"
+  "raids.dayHelp": "机器人每周前往祖尔格拉布的晚上。",
+  "backup.restoreStops": "账号、角色和机器人将回到此日期。服务器及其所有世界会先停止，并保持停止状态。当前状态会在恢复前保存。",
+  "backup.restoreBody2": "账号、角色和机器人将回到此日期。当前状态会在恢复前保存。",
+  "backup.stopRestore": "停止并恢复"
 }

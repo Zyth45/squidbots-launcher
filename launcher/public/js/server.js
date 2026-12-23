@@ -1316,8 +1316,13 @@ Object.assign(App.actions, {
   }, button),
   'backup-create': button => guard(async () => { const meta = await App.api.createBackup({ includeWorld: $('#backup-world')?.checked === true }); App.state.task = null; toast(t('backup.done', 'Backup saved ({size}).', { size: formatBytes(meta.size) }), 'success'); await loadBackups(); }, button),
   'backup-restore': button => guard(async () => {
-    if (!await confirmDialog({ title: t('backup.restoreTitle', 'Restore this backup?'), body: esc(t('backup.restoreBody', 'Accounts, characters and bots go back to this date. Stop the worldserver first. The current state is saved just before.')), confirm: t('common.restore', 'Restore'), danger: true })) return;
-    const result = await App.api.restoreBackup(button.dataset.name);
+    const [server, realms] = await Promise.all([App.api.serverInfo().catch(() => App.state.server), App.api.realmsStatus().catch(() => null)]);
+    const alive = item => ['running', 'starting', 'stopping'].includes(item?.state);
+    const running = (server?.services || []).some(service => /world/i.test(service.id) && alive(service)) || (realms?.realms || []).some(alive);
+    const body = running ? t('backup.restoreStops', 'Accounts, characters and bots go back to this date. The server and its realms are stopped first, and stay stopped. The current state is saved just before.')
+      : t('backup.restoreBody2', 'Accounts, characters and bots go back to this date. The current state is saved just before.');
+    if (!await confirmDialog({ title: t('backup.restoreTitle', 'Restore this backup?'), body: esc(body), confirm: running ? t('backup.stopRestore', 'Stop and restore') : t('common.restore', 'Restore'), danger: true })) return;
+    const result = await App.api.restoreBackup(button.dataset.name, running);
     App.state.task = null;
     toast(t('backup.restored', 'Backup restored. The state before is in {name}.', { name: result.safety }), 'success');
     await loadBackups();

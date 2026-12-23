@@ -35,6 +35,14 @@ test('the state of a repack: available, current, unsupported, cut', () => {
   assert.equal(status(repack('main-20261011-a543922b'), null).state, 'none');
 });
 
+test('a server newer than the version offered is never taken back, even when the list names its release', () => {
+  const root = repack('main-20261011-a543922b'), clean = cleanManifest(manifest);
+  const at = version => { fs.mkdirSync(path.join(root, 'CoA-Bots'), { recursive: true }); fs.writeFileSync(path.join(root, 'CoA-Bots/release.json'), JSON.stringify({ version })); return status(root, clean); };
+  assert.equal(at('99.0').state, 'current'); assert.equal(at('99.0').ahead, true);
+  assert.equal(at(clean.version).state, 'available', 'the same version published again');
+  assert.equal(at('1.0').state, 'available');
+});
+
 test('a part listed for older releases is left out for a server that already has it', () => {
   const maps = { url: 'https://github.com/x/y/releases/download/v2.6/maps-1.zip', sha256: 'b'.repeat(64), size: 1000, from: ['main-20261011-a543922b'] };
   const always = { url: 'https://github.com/x/y/releases/download/v2.6/more.zip', sha256: 'c'.repeat(64), size: 5 };
