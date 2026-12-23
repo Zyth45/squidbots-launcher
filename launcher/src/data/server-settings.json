@@ -3518,19 +3518,19 @@
     {
      "value": "3",
      "label": {
-      "en": "3 - Molten Core",
-      "fr": "3 - Cœur du Magma",
-      "ru": "3 - Огненные Недра",
-      "zh": "3 - 熔火之心"
+      "en": "3 - Zul'Gurub",
+      "fr": "3 - Zul'Gurub",
+      "ru": "3 - Зул'Гуруб",
+      "zh": "3 - 祖尔格拉布"
      }
     },
     {
      "value": "4",
      "label": {
-      "en": "4 - Zul'Gurub",
-      "fr": "4 - Zul'Gurub",
-      "ru": "4 - Зул'Гуруб",
-      "zh": "4 - 祖尔格拉布"
+      "en": "4 - Molten Core",
+      "fr": "4 - Cœur du Magma",
+      "ru": "4 - Огненные Недра",
+      "zh": "4 - 熔火之心"
      }
     },
     {

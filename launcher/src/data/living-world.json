@@ -1441,7 +1441,7 @@
    "group": "lw-population",
    "key": "AiPlayerbot.CoaWorld.DungeonSim.MythicMinItemLevel",
    "type": "int",
-   "default": 61,
+   "default": 58,
    "min": 0,
    "max": 300,
    "onlyWhen": {
