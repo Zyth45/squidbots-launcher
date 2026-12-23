@@ -113,7 +113,7 @@ function botRaidRow(key) {
     const changed = [setting, mythic].some(item => App.state.pending[pendingKey(item.file, item.key)] !== undefined);
     return settingRow(setting, { changed, label: t('raids.tier', 'Highest difficulty'), help: t('raids.tierHelp', 'Only for level 60 groups with the gear for it, and once the realm has released it.'), control: raidPick('raids-tier', TIERS.map(name => name()), botTier(), setting) });
   }
-  if (key === RAID('ZulGurubWeekday')) return settingRow(setting, { control: raidPick('raids-day', DAYS.map(([name]) => name()), botRaidNumber(key), setting) });
+  if (key === RAID('ZulGurubWeekday')) return settingRow(setting, { help: t('raids.dayHelp', "The evening of the week the bots go to Zul'Gurub."), control: raidPick('raids-day', DAYS.map(([name]) => name()), botRaidNumber(key), setting) });
   if (key === DUNGEON('GroupsPerFaction')) return settingRow(setting, { label: t('raids.groups', 'Groups at the same time, per side'), help: t('raids.groupsHelp', 'Automatic: one group for 250 bots online.'), control: raidBar(setting, 0, 10, RAID_SAYS[key]) });
   const bar = RAID_BARS[key];
   return settingRow(setting, bar ? { control: raidBar(setting, ...bar, RAID_SAYS[key]) } : {});

@@ -2177,5 +2177,6 @@
   "raids.on3": "Le jeudi",
   "raids.on4": "Le vendredi",
   "raids.on5": "Le samedi",
-  "raids.on6": "Le dimanche"
+  "raids.on6": "Le dimanche",
+  "raids.dayHelp": "Le soir de la semaine où les bots vont à Zul'Gurub."
 }
