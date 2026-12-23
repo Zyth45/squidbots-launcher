@@ -12,6 +12,7 @@
 //   CoA-Bots/Core/configs/modules/  the bot server's own module settings (playerbots.conf...).
 // Values that hold database passwords are never sent to the page and cannot be edited here.
 const fs = require('node:fs');
+const { readConf, encode } = require('./conf-text.cjs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const { atomicJson, readJson } = require('./release-format.cjs');
@@ -229,7 +230,7 @@ class ServerConfig {
     const target = this.resolve(relative);
     const stat = await fsp.stat(target);
     if (stat.size > MAX_FILE) throw new Error('This settings file is too large to edit here.');
-    return fsp.readFile(target, 'utf8');
+    return readConf(target);
   }
 
   // Keys another part of the repack writes at every start: shown, but changing them would be lost.
@@ -448,7 +449,7 @@ class ServerConfig {
       throw error;
     }
     const when = stamp();
-    const written = [];
+    const written = [], writes = [];
     const recorded = (await readJson(this.resolve(CHANGES))) || {};
     // The file in force, then the repack's twin of a bot server's own file.
     const targets = [...byFile.values()].flatMap(({ file, pairs }) => [{ file, pairs, relative: file.path }, ...(file.mirror ? [{ file, pairs, relative: file.mirror }] : [])]);
@@ -473,12 +474,31 @@ class ServerConfig {
       }
       const updated = lines.join(newline);
       if (updated === original) continue;
-      const backup = this.resolve(`${BACKUPS}/${when}/${relative}`);
-      await fsp.mkdir(path.dirname(backup), { recursive: true });
-      await fsp.copyFile(this.resolve(relative), backup);
       const target = this.resolve(relative);
-      await fsp.writeFile(`${target}.coa-tmp`, updated, 'utf8');
-      await fsp.rename(`${target}.coa-tmp`, target);
+      const before = await fsp.readFile(target);
+      writes.push({ file, pairs, relative, target, before, after: encode(updated, before) });
+    }
+    // All the files or none: every new text and every copy is on the disk before the first file changes, and a file that
+    // cannot be replaced (open in an editor, read-only) puts the ones before it back.
+    const replaced = [];
+    try {
+      for (const { relative, target, before, after } of writes) {
+        const backup = this.resolve(`${BACKUPS}/${when}/${relative}`);
+        await fsp.mkdir(path.dirname(backup), { recursive: true });
+        await fsp.writeFile(backup, before);
+        await fsp.writeFile(`${target}.coa-tmp`, after);
+      }
+      for (const item of writes) { await fsp.rename(`${item.target}.coa-tmp`, item.target); replaced.push(item); }
+    } catch (error) {
+      // The copies stay when a file could not be put back.
+      let back = true;
+      for (const { target, before } of replaced) await fsp.writeFile(target, before).catch(() => { back = false; });
+      for (const { target } of writes) await fsp.rm(`${target}.coa-tmp`, { force: true }).catch(() => {});
+      if (!back) throw new Error(`The settings were saved in part: ${error.message} The files as they were are in ${BACKUPS}/${when}.`);
+      await fsp.rm(this.resolve(`${BACKUPS}/${when}`), { recursive: true, force: true }).catch(() => {});
+      throw new Error(`Nothing was saved: ${error.message}`);
+    }
+    for (const { file, pairs } of writes) {
       if (!written.includes(file.name)) written.push(file.name);
       if (record) for (const [key, value] of pairs) recorded[`${file.id}|${key}`] = value;
     }

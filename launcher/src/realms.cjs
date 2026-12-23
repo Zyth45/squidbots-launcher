@@ -12,6 +12,7 @@
 //   3. what the mode and the realm impose (classes of the mode, ports, databases, bot account prefix).
 // A realm never writes a file or a database of the CoA realm.
 const { spawn, execFile } = require('node:child_process');
+const { readConf, writeConf } = require('./conf-text.cjs');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
@@ -474,16 +475,16 @@ async function writeConfigs(root, key, saved) {
   }
   // CoA in its eco time: the realm copies the player's value of CoA, not the eco one.
   const coaEco = await eco.activeRecord(root, 'coa');
-  if (coaEco) { const file = path.join(target, 'modules', 'playerbots.conf'); const text = await fsp.readFile(file, 'utf8').catch(() => null); if (text !== null) await fsp.writeFile(file, eco.restoreText(text, coaEco.original)); }
+  if (coaEco) { const file = path.join(target, 'modules', 'playerbots.conf'); const text = await readConf(file).catch(() => null); if (text !== null) await writeConf(file, eco.restoreText(text, coaEco.original)); }
   for (const [fileId, keys] of edits) {
     if (!FILE_ID.test(fileId)) continue;
     const file = path.join(target, relOf(fileId));
-    let text = await fsp.readFile(file, 'utf8').catch(() => null);
-    if (text === null) text = await fsp.readFile(`${file}.dist`, 'utf8').catch(() => null);
+    let text = await readConf(file).catch(() => null);
+    if (text === null) text = await readConf(`${file}.dist`).catch(() => null);
     // A module without its .conf runs with its defaults (Manastorm: on): the realm's keys are written in a new one.
     if (text === null) { await fsp.mkdir(path.dirname(file), { recursive: true }); text = ''; }
     for (const [k, v] of Object.entries(keys)) if (CONF_KEY.test(k)) text = setKey(text, k, v);
-    await fsp.writeFile(file, text);
+    await writeConf(file, text);
   }
   // What was written, and which keys the launcher sets itself (not the realm's own values): the next start compares.
   const own = await ownSettings(root, key);
@@ -625,7 +626,7 @@ async function moduleKeysOf(root) {
 
 async function coaModuleText(root, fileId) {
   const file = path.join(BOTS_CONFIGS(root), relOf(fileId));
-  return (await fsp.readFile(file, 'utf8').catch(() => null)) ?? fsp.readFile(`${file}.dist`, 'utf8').catch(() => null);
+  return (await readConf(file).catch(() => null)) ?? readConf(`${file}.dist`).catch(() => null);
 }
 
 async function modulesOf(root, key) {

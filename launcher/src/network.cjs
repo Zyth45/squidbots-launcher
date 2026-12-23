@@ -5,6 +5,7 @@
 // every start) and the BindIP of both config templates. The launcher applies it again after every update and
 // before every start, so the edits are never lost.
 const fs = require('node:fs/promises');
+const { readConf, writeConf } = require('./conf-text.cjs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
@@ -47,13 +48,13 @@ async function applyNetwork(root, wanted) {
   const changed = [];
   const edit = async (relative, change) => {
     const file = path.join(root, relative);
-    const text = await fs.readFile(file, 'utf8').catch(() => null);
+    const text = await readConf(file).catch(() => null);
     if (text === null) return;
     const next = change(text);
     if (next === text) return;
     // Written beside, then renamed: a power cut never leaves half a manage.py or template.
     const temp = `${file}.tmp-${process.pid}`;
-    await fs.writeFile(temp, next);
+    await writeConf(temp, next, file);
     await fs.rename(temp, file);
     changed.push(relative);
   };

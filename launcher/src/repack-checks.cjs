@@ -8,6 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
+const { readConf, writeConf } = require('./conf-text.cjs');
 
 const exec = promisify(execFile);
 const read = file => fsp.readFile(file, 'utf8').catch(() => null);
@@ -240,11 +241,11 @@ async function repackChecks({ root, add, mysqlQuery, services }) {
 // ---------------------------------------------------------------- safe fixes
 // Changes one value in place in a text file, keeping a copy of the file first.
 async function setConf(file, key, value) {
-  const text = await fsp.readFile(file, 'utf8');
+  const text = await readConf(file);
   const pattern = new RegExp(`^([ \\t]*${key.replace(/\./g, '\\.')}[ \\t]*=[ \\t]*).*$`, 'm');
   if (!pattern.test(text)) throw new Error(`${key} is not in ${path.basename(file)}.`);
   await fsp.copyFile(file, `${file}.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`);
-  await fsp.writeFile(file, text.replace(pattern, (_, head) => `${head}${value}`));
+  await writeConf(file, text.replace(pattern, (_, head) => `${head}${value}`));
 }
 
 const FIXES = {

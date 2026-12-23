@@ -5,6 +5,7 @@
 // The value of the player is kept in Royaumes\eco-state.json before anything is written, so a crash of the launcher
 // or a PC switched off during the eco time never leaves it: it is put back before the world starts again.
 const fs = require('node:fs');
+const { readConf, writeConf } = require('./conf-text.cjs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
@@ -95,7 +96,7 @@ const ra = (root, key, p, command, timeout) => live.raCommand(root, command, tim
 // Eco time: the player's value recorded first, then the eco value written and read again by the world.
 async function sleep(root, key, p) {
   const file = confOf(root, key);
-  const text = await fsp.readFile(file, 'utf8').catch(() => null);
+  const text = await readConf(file).catch(() => null);
   if (text === null) return false;
   const original = valueOf(text);
   // A player who already keeps (almost) every bot asleep: nothing to save.
@@ -103,7 +104,7 @@ async function sleep(root, key, p) {
   const all = await records(root);
   all[key] = { original, at: new Date().toISOString() };
   await saveRecords(root, all);
-  await fsp.writeFile(file, ecoText(text));
+  await writeConf(file, ecoText(text));
   await ra(root, key, p, 'reload config', 30000).catch(() => {});
   return true;
 }
@@ -114,8 +115,8 @@ async function wake(root, key, { reload = false, p = null } = {}) {
   const record = all[key];
   if (!record) return false;
   const file = confOf(root, key);
-  const text = await fsp.readFile(file, 'utf8').catch(() => null);
-  if (text !== null && valueOf(text) === ECO_VALUE) await fsp.writeFile(file, restoreText(text, record.original));
+  const text = await readConf(file).catch(() => null);
+  if (text !== null && valueOf(text) === ECO_VALUE) await writeConf(file, restoreText(text, record.original));
   delete all[key];
   await saveRecords(root, all);
   if (reload) await ra(root, key, p || await ports(root, key), 'reload config', 30000).catch(() => {});

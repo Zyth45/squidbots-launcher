@@ -4,6 +4,7 @@
 // follow (purge of the random bots); the server must be stopped. The game client is only looked at, except on an
 // explicit click that renames its race patch files to .disabled (and back).
 const fs = require('node:fs');
+const { readConf, writeConf } = require('./conf-text.cjs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const ahSettings = require('./ahbot-settings.cjs');
@@ -93,16 +94,16 @@ async function setMultirace(root, on, { bots = true } = {}) {
     if (blockers.length) throw Object.assign(new Error(`Multirace cannot be switched on: ${blockers.join(', ')}.`), { blockers });
   }
   const file = path.join(root, RACES_CONF);
-  let text = await fsp.readFile(file, 'utf8').catch(() => null);
+  let text = await readConf(file).catch(() => null);
   if (text === null) {
-    text = await fsp.readFile(`${file}.dist`, 'utf8').catch(() => DEFAULT_CONF);
+    text = await readConf(`${file}.dist`).catch(() => DEFAULT_CONF);
   } else {
     await fsp.copyFile(file, `${file}.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`);
   }
   text = await setKey(text, 'CoACustomRaces.Enable', on ? '1' : '0');
   text = await setKey(text, 'CoACustomRaces.BotsEnable', on && bots ? '1' : '0');
   await fsp.mkdir(path.dirname(file), { recursive: true });
-  await fsp.writeFile(file, text);
+  await writeConf(file, text);
   return (await status(root)).multirace;
 }
 
@@ -124,9 +125,9 @@ const MODULE_DIRS = ['CoA-Bots/Core/configs/modules', 'Core/configs/modules'];
 async function moduleConf(root, name) {
   for (const dir of MODULE_DIRS) {
     const file = path.join(root, dir, name);
-    const conf = await fsp.readFile(file, 'utf8').catch(() => null);
+    const conf = await readConf(file).catch(() => null);
     if (conf !== null) return conf;
-    const dist = await fsp.readFile(`${file}.dist`, 'utf8').catch(() => null);
+    const dist = await readConf(`${file}.dist`).catch(() => null);
     if (dist !== null) return dist;
   }
   return null;
@@ -135,13 +136,13 @@ async function setModuleKeys(root, name, keys, missing) {
   let written = 0;
   for (const dir of MODULE_DIRS) {
     const file = path.join(root, dir, name);
-    let text = await fsp.readFile(file, 'utf8').catch(() => null);
+    let text = await readConf(file).catch(() => null);
     if (text === null) {
-      text = await fsp.readFile(`${file}.dist`, 'utf8').catch(() => null);
+      text = await readConf(`${file}.dist`).catch(() => null);
       if (text === null) continue;
     } else await fsp.copyFile(file, `${file}.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`);
     for (const [key, value] of Object.entries(keys)) text = await setKey(text, key, value);
-    await fsp.writeFile(file, text);
+    await writeConf(file, text);
     written++;
   }
   if (!written) throw new Error(missing);
@@ -296,9 +297,9 @@ async function writeRotation(root, value, onlyWhenMissing) {
   let written = 0;
   for (const rel of ROTATION_FILES) {
     const file = path.join(root, rel);
-    const text = await fsp.readFile(file, 'utf8').catch(() => null);
+    const text = await readConf(file).catch(() => null);
     if (text === null || (onlyWhenMissing && confValue(text, ROTATION_KEY) !== undefined)) continue;
-    await fsp.writeFile(file, await setKey(text, ROTATION_KEY, value));
+    await writeConf(file, await setKey(text, ROTATION_KEY, value));
     written++;
   }
   return written;
