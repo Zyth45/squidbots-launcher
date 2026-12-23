@@ -2160,13 +2160,22 @@ function registerIpc() {
   handle('backup:create', async options => { await ensureMysql(); return serverTools().backup.create({ label: text(options?.label, 40), includeWorld: options?.includeWorld === true }); });
   // stop: the player agreed to stop the worlds. Without it nothing is stopped: a refusal used to come after the realms
   // were already down.
+  const coaWorld = () => serverControl()?.services.find(service => /world/i.test(service.id)) || config.server.services.find(service => service.id === 'world');
+  // A world or a realm is up or on its way: without the players' counts, which take seconds on a loaded server.
+  const worldsUp = async () => {
+    const alive = item => ['running', 'starting', 'stopping'].includes(item.state), control = serverControl(), world = coaWorld();
+    if (!control && world?.port && await portOpen(world.port)) return true;
+    const [services, found] = await Promise.all([control ? control.status() : [], realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))]);
+    return services.some(service => /world/i.test(service.id) && alive(service)) || found.realms.some(alive);
+  };
+  handle('backup:worldsUp', worldsUp);
   handle('backup:restore', (name, stop) => oneServerJob('the restore of a backup', async () => {
     serverTools().backup.file(text(name, 80));
     await ensureMysql();
     // The port of this repack's world (its Settings\repack.json, read by the control), not the default of the launcher's
     // config: another server on 8085 made the restore refuse (e2e bench 24/11, world on 8095).
-    const world = serverControl()?.services.find(service => /world/i.test(service.id)) || config.server.services.find(service => service.id === 'world');
-    if (stop !== true && ((world?.port && await portOpen(world.port)) || (await realms.status(serverPath(), { live: false }).catch(() => ({ realms: [] }))).realms.some(realm => ['running', 'starting', 'stopping'].includes(realm.state)))) throw new Error('Stop the worldserver before restoring a backup.');
+    const world = coaWorld();
+    if (stop !== true && await worldsUp()) throw new Error('Stop the worldserver before restoring a backup.');
     if (world?.port && await portOpen(world.port)) await stopCoaWorld();
     // A world still starting has no port yet: nothing else is stopped, nothing is restored under it.
     if ((await requireControl().status()).some(item => /world/i.test(item.id) && item.state !== 'stopped')) throw new Error('Stop the worldserver before restoring a backup.');
