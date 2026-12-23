@@ -2218,5 +2218,6 @@
   "battles.real": "真实战场",
   "battles.sim": "模拟战场",
   "battles.loot": "机器人如何使用收益",
-  "battles.fine": "细节设置"
+  "battles.fine": "细节设置",
+  "battles.simHelp": "没有真实玩家排队时，同一等级段的机器人会前往战场，联盟对阵部落，10 至 25 分钟后带着胜利或失败以及相应的荣誉返回。"
 }

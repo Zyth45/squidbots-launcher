@@ -2106,5 +2106,6 @@
   "battles.real": "Echte Schlachtfelder",
   "battles.sim": "Simulierte Schlachtfelder",
   "battles.loot": "Was Bots mit ihrem Gewinn machen",
-  "battles.fine": "Feineinstellung"
+  "battles.fine": "Feineinstellung",
+  "battles.simHelp": "Solange kein echter Spieler in der Warteschlange ist, ziehen Bots eines Stufenbereichs in ein Schlachtfeld, Allianz gegen Horde, und kommen 10 bis 25 Minuten später mit Sieg oder Niederlage und der Ehre dafür zurück."
 }

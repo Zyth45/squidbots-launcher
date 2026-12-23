@@ -250,7 +250,7 @@ function botBattlesPlan() {
   // The module: real battles of bots need « Bots join battlegrounds », and stop with « No battlegrounds of bots only ».
   if (joins && botRaidNumber(AUTO) === 1 && botRaidNumber(SIM('ReplaceAutoJoin')) !== 1) {
     const kept = [['WSCount', BATTLES[0][1]()], ['ABCount', BATTLES[1][1]()], ['RatedArena2v2Count', t('battles.arena2', '2v2 arena')], ['RatedArena3v3Count', t('battles.arena3', '3v3 arena')]].map(([end, name]) => [botRaidNumber(AUTO + end) || 0, name]).filter(([n]) => n > 0);
-    if (kept.length) lines.push(t('battles.sayReal', 'At level 60, bots keep real battles going for you to join: {list}.', { list: kept.map(([n, name]) => `${n} × ${name}`).join(', ') }));
+    if (kept.length) lines.push(t('battles.sayReal', 'At level 60, bots keep real battles going for you to join: {list}.', { list: kept.map(([n, name]) => `${n}\u00a0×\u00a0${name}`).join(', ') }));
   }
   const names = drawnBattles(), matches = botRaidNumber(SIM('Matches')) ?? 2;
   if (botRaidNumber(SIM('Enable')) === 1 && names.length && matches) {
@@ -273,6 +273,8 @@ function battleRow(key) {
     const boxes = BATTLES.filter(([name]) => settingOf(name)).map(([name, say]) => `<button type="button" class="${botRaidNumber(name) > 0 ? 'on' : ''}" aria-pressed="${botRaidNumber(name) > 0}" data-action="battle-type" data-key="${esc(name)}"${raidLocked(settingOf(name))}>${esc(say())}</button>`).join('');
     return settingRow(setting, { changed, label: t('battles.types', 'Battlegrounds they simulate'), help: t('battles.typesHelp', 'Pick one or more. Alterac Valley: level 60 bots only.'), control: `<span class="raid-pick battle-pick" role="group">${boxes}</span>` });
   }
+  // The catalog's help names two battlegrounds: with the types below, they are said there.
+  if (key === SIM('Enable') && hasBattleTypes()) return settingRow(setting, { help: t('battles.simHelp', 'While no real player is queued, bots of one level bracket leave for a battleground, Alliance against Horde, and come back 10 to 25 minutes later with a win or a loss and the honor it gives.') });
   if (key === SIM('MatchesPerDay')) return settingRow(setting);
   const bar = BATTLE_BARS[key];
   if (key === SIM('IntervalSeconds')) return settingRow(setting, { label: t('battles.every', 'A new one every'), help: t('battles.everyHelp', 'Time between two starts.'), control: raidBar(setting, bar[0], bar[1], BATTLE_SAYS[key], bar[2]) });

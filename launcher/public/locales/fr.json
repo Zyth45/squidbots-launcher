@@ -2218,5 +2218,6 @@
   "battles.real": "Vrais champs de bataille",
   "battles.sim": "Champs de bataille simulés",
   "battles.loot": "Ce que les bots font de leurs gains",
-  "battles.fine": "Réglage fin"
+  "battles.fine": "Réglage fin",
+  "battles.simHelp": "Tant qu'aucun vrai joueur n'est en file, des bots d'une même tranche de niveaux partent en champ de bataille, Alliance contre Horde, et reviennent 10 à 25 minutes plus tard avec une victoire ou une défaite et l'honneur gagné."
 }

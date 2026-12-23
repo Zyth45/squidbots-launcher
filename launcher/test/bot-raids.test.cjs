@@ -97,7 +97,7 @@ test('battlegrounds: the sentences follow the module (join, real, simulated), ol
   const JOIN = 'AiPlayerbot.RandomBotJoinBG', AUTO = 'AiPlayerbot.RandomBotAutoJoinBG', SIM = `${W}BgSim.`;
   const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0 };
   const says = values => [...page({ ...base, ...values }).context.battles()].join(' ');
-  assert.equal(says({}), 'When you queue, bots of your level join both sides. At level 60, bots keep real battles going for you to join: 1 × Warsong Gulch, 1 × 2v2 arena. No simulated battlegrounds.');
+  assert.equal(says({}), 'When you queue, bots of your level join both sides. At level 60, bots keep real battles going for you to join: 1\u00a0×\u00a0Warsong Gulch, 1\u00a0×\u00a02v2 arena. No simulated battlegrounds.');
   assert.doesNotMatch(says({ [`${SIM}ReplaceAutoJoin`]: 1 }), /real battles/);
   assert.match(says({ [JOIN]: 0 }), /you wait for other players/); assert.doesNotMatch(says({ [JOIN]: 0 }), /real battles/);
   assert.match(says({ [JOIN]: 0, 'DungeonClear.BgQueueFill.Enable': 1 }), /logs in extra bots/);
