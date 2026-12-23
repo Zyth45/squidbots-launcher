@@ -822,3 +822,19 @@ dialog.wizard-dialog .dialog-head p { font-size: 12px; margin-top: 2px; }
 /* The line the preparation tool is on (a map, a model, a table). */
 .assemble-detail { margin-top: 2px; max-width: 640px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: ui-monospace, Consolas, monospace; opacity: .75; }
 .home-restart { margin: 14px 0 10px; max-width: 460px; padding: 0; border: 0; background: none; font-size: 13px; }
+
+/* Bot raids and dungeons (0.6.5). */
+.raids-said { border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 12px; padding: 14px 18px; margin: 12px 0 6px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.raids-said h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+.raids-said p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+.raids-said .raids-closed { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; font-size: 14px; }
+.raids-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; font-size: 13px; }
+.raid-bar { display: inline-flex; align-items: center; gap: 14px; }
+.raid-bar input { width: 210px; accent-color: var(--accent); }
+.raid-bar b { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+.raid-pick { display: inline-flex; border: 1px solid var(--line, rgba(255, 255, 255, .16)); border-radius: 9px; overflow: hidden; }
+.raid-pick button { min-height: 36px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.raid-pick button + button { border-left: 1px solid var(--line, rgba(255, 255, 255, .12)); }
+.raid-pick button:hover:not(:disabled):not(.on) { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.raid-pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.raid-pick .on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }

@@ -95,7 +95,8 @@
   "AiPlayerbot.CoaEconomy.HighRiskReward.Enable",
   "AiPlayerbot.CoaEconomy.ItemTrail.Enable",
   "AiPlayerbot.CoaLive.QuestAreaTriggers",
-  "AiPlayerbot.CoaLive.HealerDrinksWithGroup"
+  "AiPlayerbot.CoaLive.HealerDrinksWithGroup",
+  "AiPlayerbot.CoaWorld.RaidSim.Enable"
  ],
  "groups": [
   {
@@ -1487,6 +1488,364 @@
     "fr": "Les bots d'une sortie reçoivent la réputation que ses boss donnent à leur mort, comme un joueur : l'Aube d'argent de Stratholme et de Scholomance, sur le chemin des épiques des vendeurs de réputation. Les boss seulement.",
     "ru": "Боты в походе получают репутацию, которую дают его боссы при убийстве, как игрок: Серебряный Рассвет в Стратхольме и Некроситете, на пути к эпическим предметам торговцев репутации. Только боссы.",
     "zh": "副本中的机器人像玩家一样获得首领击杀给予的声望：斯坦索姆和通灵学院的银色黎明，为声望商人的史诗装备做准备。仅限首领。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 6,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Dungeons a day for each level 60 bot",
+    "fr": "Donjons par jour pour chaque bot de niveau 60",
+    "ru": "Подземелий в день для каждого бота 60 уровня",
+    "zh": "每个 60 级机器人每天的副本次数"
+   },
+   "help": {
+    "en": "More: bots gear up faster and sell more at the auction house. 0: only the groups below.",
+    "fr": "Plus : les bots s'équipent plus vite et vendent plus à l'hôtel des ventes. 0 : seulement les groupes ci-dessous.",
+    "ru": "Больше: боты быстрее одеваются и больше продают на аукционе. 0: только группы ниже.",
+    "zh": "越多：机器人装备提升越快，在拍卖行出售越多。0：仅限下方的队伍。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.Level60AwayPercent",
+   "type": "int",
+   "default": 12,
+   "min": 0,
+   "max": 25,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Level 60 bots away in dungeons at once (%)",
+    "fr": "Bots de niveau 60 en donjon en même temps (%)",
+    "ru": "Ботов 60 уровня в подземельях одновременно (%)",
+    "zh": "同时在副本中的 60 级机器人（%）"
+   },
+   "help": {
+    "en": "At most this share of a side's level 60 bots, so the world keeps the others.",
+    "fr": "Au plus cette part des bots de niveau 60 d'un camp : le monde garde les autres.",
+    "ru": "Не больше этой доли ботов 60 уровня стороны: остальные остаются в мире.",
+    "zh": "每个阵营 60 级机器人的最高占比，其余留在世界中。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.MaxBossesPerRun",
+   "type": "int",
+   "default": 12,
+   "min": 0,
+   "max": 30,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Bosses killed in a big dungeon, at most",
+    "fr": "Boss tués dans un grand donjon, au plus",
+    "ru": "Боссов за поход в большое подземелье, не более",
+    "zh": "大型副本每次最多击杀首领数"
+   },
+   "help": {
+    "en": "A small dungeon is always cleared. 0: all of them; a number under 4 counts as 4.",
+    "fr": "Un petit donjon est toujours fini. 0 : tous ; un nombre sous 4 compte pour 4.",
+    "ru": "Маленькое подземелье проходится целиком. 0: все; число меньше 4 считается за 4.",
+    "zh": "小型副本总会通关。0：全部；小于 4 按 4 计。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.XpPct",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 1000,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "classic": false,
+   "label": {
+    "en": "Experience of a bot dungeon (%)",
+    "fr": "Expérience d'un donjon de bots (%)",
+    "ru": "Опыт за подземелье ботов (%)",
+    "zh": "机器人副本经验（%）"
+   },
+   "help": {
+    "en": "100: what its kills would give.",
+    "fr": "100 : ce que donneraient ses combats.",
+    "ru": "100: столько, сколько дали бы убийства.",
+    "zh": "100：等同实际击杀所得。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.FactionIntervalSeconds",
+   "type": "int",
+   "default": 600,
+   "min": 60,
+   "max": 86400,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "classic": false,
+   "label": {
+    "en": "Seconds between two bot dungeon starts, per side",
+    "fr": "Secondes entre deux départs en donjon, par camp",
+    "ru": "Секунд между двумя походами ботов, на сторону",
+    "zh": "每个阵营两次出发的间隔（秒）"
+   },
+   "help": {
+    "en": "The level 60 bots start more often while they are short of their dungeons of the day.",
+    "fr": "Les bots de niveau 60 partent plus souvent tant qu'il leur manque des donjons du jour.",
+    "ru": "Боты 60 уровня выходят чаще, пока не набрали свои подземелья за день.",
+    "zh": "60 级机器人在当天次数不足时会更频繁出发。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.DungeonSim.BotCooldownMinutes",
+   "type": "int",
+   "default": 120,
+   "min": 0,
+   "max": 10080,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "classic": false,
+   "label": {
+    "en": "Rest of a bot between two dungeons (minutes)",
+    "fr": "Repos d'un bot entre deux donjons (minutes)",
+    "ru": "Отдых бота между подземельями (минуты)",
+    "zh": "机器人两次副本之间的休息（分钟）"
+   },
+   "help": {
+    "en": "Before a bot back from a dungeon goes again.",
+    "fr": "Avant qu'un bot revenu d'un donjon reparte.",
+    "ru": "Прежде чем вернувшийся бот пойдёт снова.",
+    "zh": "机器人返回后再次出发前的时间。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Bots raid in the evening",
+    "fr": "Les bots font des raids le soir",
+    "ru": "Боты ходят в рейды по вечерам",
+    "zh": "机器人晚上进行团队副本"
+   },
+   "help": {
+    "en": "The raid is simulated: the level 60 bots stay in the world and receive loot from the bosses' own loot tables.",
+    "fr": "Le raid est simulé : les bots de niveau 60 restent dans le monde et reçoivent du butin tiré des vraies tables des boss.",
+    "ru": "Рейд симулируется: боты 60 уровня остаются в мире и получают добычу из настоящих таблиц боссов.",
+    "zh": "团队副本为模拟进行：60 级机器人留在世界中，并从首领的真实掉落表获得战利品。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.Hour",
+   "type": "int",
+   "default": 21,
+   "min": 0,
+   "max": 23,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Raid time",
+    "fr": "Heure des raids",
+    "ru": "Время рейдов",
+    "zh": "团队副本时间"
+   },
+   "help": {
+    "en": "This computer's time. The server must be running between this time and midnight.",
+    "fr": "L'heure de cet ordinateur. Le serveur doit tourner entre cette heure et minuit.",
+    "ru": "Время этого компьютера. Сервер должен работать между этим часом и полуночью.",
+    "zh": "以本机时间为准。服务器须在此时间到午夜之间运行。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.MoltenCoreBots",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 20,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Molten Core, every evening",
+    "fr": "Cœur du Magma, chaque soir",
+    "ru": "Огненные Недра, каждый вечер",
+    "zh": "熔火之心，每晚"
+   },
+   "help": {
+    "en": "Bots of each side. A bot goes once a week. 0: no raid.",
+    "fr": "Bots de chaque camp. Un bot y va une fois par semaine. 0 : pas de raid.",
+    "ru": "Ботов с каждой стороны. Бот ходит раз в неделю. 0: без рейда.",
+    "zh": "每个阵营的机器人数。每个机器人每周一次。0：不进行。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.ZulGurubBots",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 10,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Zul'Gurub, once a week",
+    "fr": "Zul'Gurub, une fois par semaine",
+    "ru": "Зул'Гуруб, раз в неделю",
+    "zh": "祖尔格拉布，每周一次"
+   },
+   "help": {
+    "en": "Bots of each side, the best geared first. 0: no raid.",
+    "fr": "Bots de chaque camp, les mieux équipés d'abord. 0 : pas de raid.",
+    "ru": "Ботов с каждой стороны, сначала лучше всех одетые. 0: без рейда.",
+    "zh": "每个阵营的机器人数，装备最好的优先。0：不进行。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.ZulGurubWeekday",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 6,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Zul'Gurub day",
+    "fr": "Jour de Zul'Gurub",
+    "ru": "День Зул'Гуруба",
+    "zh": "祖尔格拉布日"
+   },
+   "help": {
+    "en": "The evening of the week the bots go to Zul'Gurub (0: Monday, 6: Sunday).",
+    "fr": "Le soir de la semaine où les bots vont à Zul'Gurub (0 : lundi, 6 : dimanche).",
+    "ru": "Вечер недели, когда боты идут в Зул'Гуруб (0: понедельник, 6: воскресенье).",
+    "zh": "机器人每周前往祖尔格拉布的晚上（0：周一，6：周日）。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.MinItemLevel",
+   "type": "int",
+   "default": 58,
+   "min": 50,
+   "max": 300,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "since": "3.6.0",
+   "classic": false,
+   "label": {
+    "en": "Gear needed to raid",
+    "fr": "Équipement requis en raid",
+    "ru": "Экипировка для рейда",
+    "zh": "团队副本所需装备"
+   },
+   "help": {
+    "en": "Average item level a bot must wear. Lower: more bots raid, and gear up sooner.",
+    "fr": "Niveau d'objet moyen que le bot doit porter. Plus bas : plus de bots en raid, équipés plus tôt.",
+    "ru": "Средний уровень предметов бота. Ниже: больше ботов в рейдах, и они быстрее одеваются.",
+    "zh": "机器人须达到的平均物品等级。越低：参加的机器人越多，装备提升越快。"
    }
   },
   {
@@ -7570,6 +7929,7 @@
     "AiPlayerbot.CoaCombat.PullGuardSight.Enable": 1,
     "AiPlayerbot.CoaLive.Sessions.Enable": 0,
     "AiPlayerbot.CoaWorld.DungeonSim.Enable": 1,
+    "AiPlayerbot.CoaWorld.RaidSim.Enable": 1,
     "AiPlayerbot.CoaWorld.DungeonSim.Reputation": 1,
     "AiPlayerbot.CoaWorld.Recovery.Enable": 1,
     "AiPlayerbot.CoaWorld.Travel.Enable": 1,

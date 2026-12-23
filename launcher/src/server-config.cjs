@@ -275,6 +275,11 @@ class ServerConfig {
       if (!current) continue;
       settings.push({ ...setting, value: setting.kind === 'quoted' ? current.value.replace(/^"|"$/g, '') : current.value });
     }
+    // The default of the installed version, for the pages that go back to it (the bot raids).
+    for (const setting of settings) {
+      const dist = setting.living && distCache.get(setting.file)?.get(setting.key);
+      if (dist) setting.dist = setting.kind === 'quoted' ? dist.value.replace(/^"|"$/g, '') : dist.value;
+    }
     // A master switch that is not shown here (hidden in the manifest, as AiPlayerbot.CoaMind.Enable, set on the IA MIND+
     // card of Modules) still greys the settings it rules: its value comes from the file, else from the file's .dist.
     const masters = {};

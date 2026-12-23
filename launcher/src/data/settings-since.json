@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "da6370afd3e2de9b",
+ "catalog": "37020e60139822d8",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1210,6 +1210,42 @@
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.LfgBotLevelWindow": {
    "added": "0.6.4"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60AwayPercent": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.MaxBossesPerRun": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.XpPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.FactionIntervalSeconds": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.BotCooldownMinutes": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.Hour": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.MoltenCoreBots": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.ZulGurubBots": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.ZulGurubWeekday": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.MinItemLevel": {
+   "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.UseGroundMountAtMinLevel": {
    "defaults": [
