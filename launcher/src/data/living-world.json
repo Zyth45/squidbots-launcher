@@ -102,7 +102,9 @@
   "AiPlayerbot.CoaLongAbsentFirst.Enable",
   "AiPlayerbot.CoaBusyBotsKeepPlace.Enable",
   "AiPlayerbot.CoaAvoidLava.Enable",
-  "AiPlayerbot.CoaUpkeepInTurn.Enable"
+  "AiPlayerbot.CoaUpkeepInTurn.Enable",
+  "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere",
+  "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables"
  ],
  "groups": [
   {
@@ -8073,6 +8075,36 @@
    }
   },
   {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-economy",
+   "key": "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.AHBot.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Auction house bot keeps potions and bandages in stock",
+    "fr": "Le bot de l'hôtel des ventes garde potions et bandages en stock",
+    "de": "Auktionshaus-Bot hält Tränke und Verbände vorrätig",
+    "ru": "Бот аукциона держит в продаже зелья и бинты",
+    "zh": "拍卖行机器人保持药水和绷带有货"
+   },
+   "help": {
+    "en": "When few are on sale, the auction house bot lists healing and mana potions and bandages of levels 1 to 60, as it does for materials. Off: materials only.",
+    "fr": "Quand il y en a peu en vente, le bot de l'hôtel des ventes propose des potions de soins et de mana et des bandages des niveaux 1 à 60, comme il le fait pour les matériaux. Désactivé : les matériaux seulement.",
+    "de": "Sind nur wenige im Angebot, stellt der Auktionshaus-Bot Heil- und Manatränke sowie Verbände der Stufen 1 bis 60 ein, wie er es bei Materialien tut. Aus: nur Materialien.",
+    "ru": "Когда в продаже их мало, бот аукциона выставляет зелья лечения и маны и бинты для 1–60 уровней, как и материалы. Выключено: только материалы.",
+    "zh": "在售数量较少时，拍卖行机器人会像上架材料一样，上架 1 至 60 级的治疗药水、法力药水和绷带。关闭时：仅材料。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaEconomy.Filter.Enable",
    "file": "playerbots.conf",
    "group": "lw-economy",
@@ -8427,6 +8459,36 @@
    }
   },
   {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-economy",
+   "key": "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaEconomy.BotAuctions.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Bots look anywhere in the auction house",
+    "fr": "Les bots cherchent partout dans l'hôtel des ventes",
+    "de": "Bots sehen sich im ganzen Auktionshaus um",
+    "ru": "Боты просматривают аукцион с любого места",
+    "zh": "机器人从拍卖行任意位置开始浏览"
+   },
+   "help": {
+    "en": "A bot looking for gear starts from a random place in the auction house, so a fresh listing has the same chance as an old one. Off: the oldest listings first.",
+    "fr": "Un bot qui cherche de l'équipement commence à un endroit au hasard de l'hôtel des ventes : une nouvelle enchère a donc autant de chances qu'une ancienne. Désactivé : les plus anciennes d'abord.",
+    "de": "Ein Bot, der Ausrüstung sucht, beginnt an einer zufälligen Stelle im Auktionshaus. So hat eine neue Auktion dieselbe Chance wie eine alte. Aus: die ältesten Auktionen zuerst.",
+    "ru": "Бот, который ищет снаряжение, начинает со случайного места аукциона, поэтому у нового лота столько же шансов, сколько у старого. Выключено: сначала самые старые лоты.",
+    "zh": "寻找装备的机器人会从拍卖行的随机位置开始浏览，因此新上架的物品与旧的机会相同。关闭时：先看最早上架的物品。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaEconomy.BotAuctions.MaxPerMaterial",
    "file": "playerbots.conf",
    "group": "lw-economy",
@@ -8588,6 +8650,30 @@
     "ru": "След предметов: самое низкое отслеживаемое качество",
     "zh": "物品追踪：跟踪的最低品质",
     "de": "Gegenstandsverfolgung: niedrigste verfolgte Qualität"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-economy",
+   "key": "AiPlayerbot.CoaEconomy.BotItemRecovery",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Keep random bots' sold items for item recovery",
+    "fr": "Garder les objets vendus par les bots aléatoires pour la récupération",
+    "de": "Verkaufte Gegenstände der Zufallsbots für die Wiederherstellung aufbewahren",
+    "ru": "Хранить проданные случайными ботами предметы для восстановления",
+    "zh": "保留随机机器人售出的物品以供找回"
+   },
+   "help": {
+    "en": "Off: items sold or destroyed by random bots are not recorded, which keeps the database small. Players, your alts and addclass bots always keep item recovery.",
+    "fr": "Désactivé : les objets vendus ou détruits par les bots aléatoires ne sont pas enregistrés, ce qui garde la base de données légère. Les joueurs, vos personnages et les bots addclass gardent toujours la récupération d'objets.",
+    "de": "Aus: Gegenstände, die Zufallsbots verkaufen oder zerstören, werden nicht gespeichert; so bleibt die Datenbank klein. Spieler, Ihre Twinks und addclass-Bots behalten die Wiederherstellung immer.",
+    "ru": "Выключено: предметы, проданные или уничтоженные случайными ботами, не записываются, и база данных остаётся небольшой. У игроков, ваших альтов и ботов addclass восстановление предметов есть всегда.",
+    "zh": "关闭时：随机机器人售出或摧毁的物品不会被记录，数据库可保持较小。玩家、你的小号和 addclass 机器人始终可以找回物品。"
    }
   },
   {
@@ -9971,7 +10057,9 @@
     "AiPlayerbot.CoaLongAbsentFirst.Enable": 1,
     "AiPlayerbot.CoaBusyBotsKeepPlace.Enable": 1,
     "AiPlayerbot.CoaAvoidLava.Enable": 1,
-    "AiPlayerbot.CoaUpkeepInTurn.Enable": 1
+    "AiPlayerbot.CoaUpkeepInTurn.Enable": 1,
+    "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere": 1,
+    "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1
    }
   }
  ]
