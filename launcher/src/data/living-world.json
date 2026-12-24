@@ -101,7 +101,8 @@
   "AiPlayerbot.CoaReachPathGuard.Enable",
   "AiPlayerbot.CoaLongAbsentFirst.Enable",
   "AiPlayerbot.CoaBusyBotsKeepPlace.Enable",
-  "AiPlayerbot.CoaAvoidLava.Enable"
+  "AiPlayerbot.CoaAvoidLava.Enable",
+  "AiPlayerbot.CoaUpkeepInTurn.Enable"
  ],
  "groups": [
   {
@@ -2259,6 +2260,30 @@
     "de": "Zufallsbots, die questen, reisen oder auf einem Schiff oder Zeppelin sind, werden nicht in ein anderes Gebiet teleportiert, höchstens 45 Minuten bei derselben Tätigkeit.",
     "ru": "Случайных ботов, которые выполняют задание, путешествуют или плывут на корабле либо летят на дирижабле, не переносят в другую зону, не дольше 45 минут за одним занятием.",
     "zh": "正在做任务、旅行或乘坐船只、飞艇的随机机器人不会被传送到其他区域，同一活动最多持续 45 分钟。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaUpkeepInTurn.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Look after every bot in turn",
+    "fr": "S'occuper de chaque bot à tour de rôle",
+    "de": "Alle Bots reihum betreuen",
+    "ru": "Обслуживать всех ботов по очереди",
+    "zh": "轮流照看每个机器人"
+   },
+   "help": {
+    "en": "Large servers: the upkeep that repairs bots and frees stuck ones now reaches every bot. Off: past about 400 bots online, many are almost never reached.",
+    "fr": "Grands serveurs : l'entretien qui répare les bots et débloque ceux qui sont coincés atteint maintenant chaque bot. Désactivé : au-delà d'environ 400 bots en ligne, beaucoup ne sont presque jamais atteints.",
+    "de": "Große Server: Die Betreuung, die Bots repariert und festsitzende befreit, erreicht jetzt jeden Bot. Aus: Ab etwa 400 Bots online werden viele fast nie erreicht.",
+    "ru": "Для больших серверов: обслуживание, которое чинит снаряжение ботов и освобождает застрявших, теперь доходит до каждого бота. Выключено: когда в сети больше примерно 400 ботов, до многих оно почти никогда не доходит.",
+    "zh": "大型服务器：负责修理机器人装备并解救卡住机器人的维护，现在会轮到每个机器人。关闭时：在线机器人超过约 400 个后，许多机器人几乎永远轮不到。"
    }
   },
   {
@@ -9945,7 +9970,8 @@
     "AiPlayerbot.CoaReachPathGuard.Enable": 1,
     "AiPlayerbot.CoaLongAbsentFirst.Enable": 1,
     "AiPlayerbot.CoaBusyBotsKeepPlace.Enable": 1,
-    "AiPlayerbot.CoaAvoidLava.Enable": 1
+    "AiPlayerbot.CoaAvoidLava.Enable": 1,
+    "AiPlayerbot.CoaUpkeepInTurn.Enable": 1
    }
   }
  ]
