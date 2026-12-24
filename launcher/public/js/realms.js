@@ -250,7 +250,8 @@ const SELFLOOT_KEY = 'AiPlayerbot.CoaSelfFound';
 // Bots catch up with the players (SquidBot 5576aa9f): only on the Squid World realm, where CoaFreshStart is on.
 const CATCHUP_KEY = 'AiPlayerbot.CoaFreshStart.CatchUp.Enable';
 // The rerolls of the bots (user, 23/12: in the card of every self-gear realm). -1, as shipped, is automatic: off in the
-// CoA Bots of today, on for a self-gear realm once CoA Monde says so (REROLL_AUTO). Only a click writes 0 or 1.
+// CoA Bots of today, on for a self-gear realm once CoA Monde says so (REROLL_AUTO). Squid World gets 1 of its own
+// (realms.cjs, rerolls-3.7). Only a click writes 0 or 1.
 const REROLL_KEY = 'AiPlayerbot.CoaWorld.Population.Rerolls', REROLL_AUTO = false;
 const POP_KEYS = ['AiPlayerbot.MinRandomBots', 'AiPlayerbot.MaxRandomBots'];
 const LEVEL_KEYS = { fixed: 'AiPlayerbot.DisableRandomLevels', start: 'AiPlayerbot.RandombotStartingLevel', brackets: 'AiPlayerbot.LevelBrackets.Enabled', dynamic: 'AiPlayerbot.LevelBrackets.Dynamic.UseDynamicDistribution', min: 'AiPlayerbot.RandomBotMinLevel', max: 'AiPlayerbot.RandomBotMaxLevel' };
@@ -376,7 +377,7 @@ function realmGlance(realm, c = false) {
     + `<div class="realm-quick-row"><button class="link-button" data-action="squidchat-settings" data-key="${esc(target)}">${icon('settings')}${esc(t('modules.squidchatSettings', 'Chat settings'))}</button>${realm.main && typeof mindLink === 'function' ? mindLink() : ''}</div>` : '';
   const catchup = locked && q.hasCatchup ? toggle('realm-catchup', q.catchup === '1', t('realms.catchup', 'Bots catch up with players'), t('realms.catchupHint', 'Random bots behind the human players earn more experience.')) : '';
   const born = q.rerolls === '1' || (q.rerolls === '-1' && REROLL_AUTO);
-  const rerolls = q.hasLoot && (locked || q.selfloot === '1') ? `<div class="realm-rerolls${q.hasRerolls ? '' : ' off'}">${toggle('realm-rerolls', q.hasRerolls && born, t('glance.rerolls', 'Recycle rerolls'), t('glance.rerollsHelp', "Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never a bot's first character, nor one linked to a real player (guild, friend, group, trade or mail). The number of bots online does not change."), !q.hasRerolls)}${note(q.hasRerolls ? t('glance.rerollsNote', 'Bots start again at level 1; their old rerolls at 60 are deleted.') : t('raids.later', 'Not in your CoA Bots version yet'))}</div>` : '';
+  const rerolls = q.hasLoot && (locked || q.selfloot === '1') ? `<div class="realm-rerolls${q.hasRerolls ? '' : ' off'}">${toggle('realm-rerolls', q.hasRerolls && born, t('glance.rerolls', 'Recycle rerolls'), t('glance.rerollsHelp', "Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never deleted: a bot's first character, or one with a tie to a real player (same guild, group, friends list, trade, mail) or in an arena team. The number of bots online does not change."), !q.hasRerolls)}${note(q.hasRerolls ? t('glance.rerollsNote', 'Bots reroll: a level 60 alt nobody plays with is retired (deleted) and its owner starts a new level 1. Bots in a guild with a player, in your group or on your friends list are never touched.') : t('glance.with37', 'Available with CoA Bots 3.7.'))}</div>` : '';
   const switches = chat || catchup || rerolls ? `<div class="realm-quick glance-switches">${rerolls}${chat}${catchup}</div>` : '';
   if (!rows.length && !switches) return '';
   const on = ['running', 'starting'].includes(realm.state);

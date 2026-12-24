@@ -174,3 +174,20 @@ test('server firsts go off once on an existing Squid World; the choice of the pl
     assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'))['playerbots.conf'][SF], '1', 'a 1 set afterwards stays');
   }
 });
+
+// User, 24/12: rerolls on on Squid World. Only with a CoA Bots that has the key, once, and never over a player's 0.
+test('rerolls: Squid World gets 1 once its CoA Bots knows the key; a 0 of the player stays; other realms get nothing', async () => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
+  const read = dir => JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'))['playerbots.conf'][REROLLS];
+  const dist = root => { const dir = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'playerbots.conf.dist'), `${REROLLS} = -1\n`); };
+  const { root, dir } = realm('0');
+  await realms.status(root, { live: false }).catch(() => null);
+  assert.equal(read(dir), undefined);
+  dist(root);
+  await realms.status(root, { live: false }).catch(() => null);
+  assert.equal(read(dir), '1');
+  const own = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8')); own['playerbots.conf'][REROLLS] = '0';
+  fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(own));
+  await realms.status(root, { live: false }).catch(() => null);
+  assert.equal(read(dir), '0');
+});

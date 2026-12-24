@@ -27,7 +27,7 @@ const CHECK_TEXT = {
   },
   'bots.installed': {
     ok: ['CoA Bots installed', 'Version {version}, built for {builtFor}.'],
-    info: ['CoA Bots not installed', 'The server runs without bots. Install them from Management.'],
+    info: ['CoA Bots not installed', 'The server runs without bots. Install them from Settings > Installation.'],
   },
   'bots.update': {
     ok: ['Bots up to date', 'Release {installed}.'],
@@ -603,7 +603,7 @@ const SQL_QUICK = [
 function sqlView() {
   const q = App.state.sql;
   const table = result => `<div class="sql-result"><code class="console-cmd">${esc(result.statement.slice(0, 160))}</code>${result.columns.length ? `<div class="sql-table-wrap"><table class="sql-table"><thead><tr>${result.columns.map(col => `<th>${esc(col)}</th>`).join('')}</tr></thead><tbody>${result.rows.map(row => `<tr>${row.map(cell => `<td class="${cell === null ? 'null' : ''}">${esc(cell === null ? 'NULL' : cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><small class="muted">${esc(t('console.sqlRows', '{n} row(s)', { n: result.total }))}${result.total > result.rows.length ? ` · ${esc(t('console.sqlFirst', 'first {n} shown', { n: result.rows.length }))}` : ''}</small>` : `<small class="muted">${esc(result.changed === null || result.changed === undefined ? t('console.sqlDone', 'Done (no rows returned).') : t('console.sqlChanged', 'Done: {n} row(s) changed.', { n: result.changed }))}</small>`}</div>`;
-  const results = q.error ? `<pre class="bad">${esc(q.error)}</pre>` : q.results ? `${q.results.backup ? `<p class="muted small">${icon('database')}${esc(t('console.sqlBackup', 'A backup was made first: {name} (Management > Backups).', { name: q.results.backup }))}</p>` : ''}${q.results.results.map(table).join('')}<div class="button-row"><button class="button ghost small" data-action="sql-copy">${icon('copy')}${esc(t('console.sqlCopy', 'Copy the result'))}</button></div>` : `<p class="muted">${esc(t('console.sqlEmpty', 'Type a query, for example one the support sent you, then Run.'))}</p>`;
+  const results = q.error ? `<pre class="bad">${esc(q.error)}</pre>` : q.results ? `${q.results.backup ? `<p class="muted small">${icon('database')}${esc(t('console.sqlBackup', 'A backup was made first: {name} (Settings > Backups).', { name: q.results.backup }))}</p>` : ''}${q.results.results.map(table).join('')}<div class="button-row"><button class="button ghost small" data-action="sql-copy">${icon('copy')}${esc(t('console.sqlCopy', 'Copy the result'))}</button></div>` : `<p class="muted">${esc(t('console.sqlEmpty', 'Type a query, for example one the support sent you, then Run.'))}</p>`;
   return `<section class="panel console-panel sql-panel"><header><h2>${icon('database')}${esc(t('console.sqlTitle', 'SQL'))}</h2><div class="button-row">${SQL_QUICK.map(([key, label], index) => `<button class="button ghost small" data-action="sql-quick" data-index="${index}">${esc(t(key, label))}</button>`).join('')}</div></header>
     <p class="muted small">${esc(t('console.sqlHint', 'Queries on the databases of this server (acore_auth, acore_characters, acore_world, acore_playerbots). Reading only (SELECT, SHOW, DESCRIBE) unless you allow changes below. MySQL is started if needed.'))}</p>
     <textarea id="sql-input" class="sql-input" spellcheck="false" rows="5" placeholder="SELECT * FROM acore_auth.realmlist;">${esc(q.query)}</textarea>
@@ -647,7 +647,7 @@ Object.assign(App.actions, {
     const q = App.state.sql;
     q.query = $('#sql-input')?.value || q.query;
     q.allow = !!$('#sql-allow')?.checked;
-    if (q.allow && !(await confirmDialog({ title: t('console.sqlConfirmTitle', 'Run with changes allowed?'), body: esc(t('console.sqlConfirmBody', 'A query that changes the databases cannot be undone by itself: a backup of the databases is made first, restore it from Management > Backups if needed.')), confirm: t('console.sqlRun', 'Run') }))) return;
+    if (q.allow && !(await confirmDialog({ title: t('console.sqlConfirmTitle', 'Run with changes allowed?'), body: esc(t('console.sqlConfirmBody', 'A query that changes the databases cannot be undone by itself: a backup of the databases is made first, restore it from Settings > Backups if needed.')), confirm: t('console.sqlRun', 'Run') }))) return;
     q.busy = true; q.error = ''; App.render();
     try { q.results = await App.api.sqlRun(q.query, q.allow); }
     catch (error) { q.results = null; q.error = translateError(error.message); }

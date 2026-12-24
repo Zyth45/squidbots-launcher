@@ -578,7 +578,7 @@
     "fr": "Activé par défaut depuis la 3.0. Activé : de temps en temps, de riches filons et des herbes rares de ton niveau apparaissent dans le monde près d'un joueur, le royaume est prévenu, et les bots des deux camps y courent pour les récolter.",
     "ru": "Включено по умолчанию с 3.0. Включено: время от времени рядом с игроком в открытом мире появляются богатые жилы и редкие травы вашего уровня, мир получает объявление, и боты обеих сторон бегут их собирать.",
     "zh": "自 3.0 起默认开启。开启后：不时会在玩家附近的野外出现与你等级相符的富矿和稀有草药，全服会收到通知，双方阵营的机器人都会赶去采集。",
-    "de": "Seit 3.0 standardmäßig an. An: Ab und zu erscheinen in der offenen Welt nahe einem Spieler reiche Vorkommen und seltene Kräuter Ihrer Stufe, der Realm wird informiert, und Bots beider Seiten eilen herbei, um sie sich zu holen."
+    "de": "Seit 3.0 standardmäßig an. An: Ab und zu erscheinen in der offenen Welt nahe einem Spieler reiche Vorkommen und seltene Kräuter Ihrer Stufe, der Realm wird informiert, und Bots beider Fraktionen eilen herbei, um sie sich zu holen."
    }
   },
   {
@@ -1549,14 +1549,14 @@
     "fr": "Groupes de bots en donjon en même temps, par camp",
     "ru": "Групп ботов в подземельях одновременно, на сторону",
     "zh": "每个阵营同时进行副本的机器人队伍数",
-    "de": "Bot-Dungeongruppen gleichzeitig, pro Seite"
+    "de": "Bot-Dungeongruppen gleichzeitig, pro Fraktion"
    },
    "help": {
     "en": "0 (the default since 3.3): one group per side for every 250 bots online (500 bots = 2, 1,000 = 4, 2,000 = 8). A number: that many groups per side, whatever the bots online. 2 before 3.3.",
     "fr": "0 (le défaut depuis la 3.3) : un groupe par camp pour 250 bots en ligne (500 bots = 2, 1 000 = 4, 2 000 = 8). Un nombre : autant de groupes par camp, quel que soit le nombre de bots en ligne. 2 avant la 3.3.",
     "ru": "0 (по умолчанию с 3.3): одна группа на сторону на каждые 250 ботов онлайн (500 ботов = 2, 1000 = 4, 2000 = 8). Число: столько групп на сторону, сколько бы ботов ни было онлайн. До 3.3 — 2.",
     "zh": "0（3.3 起的默认值）：每 250 个在线机器人每个阵营一队（500 个 = 2 队，1000 个 = 4 队，2000 个 = 8 队）。填数字：每个阵营固定这么多队，与在线机器人数无关。3.3 之前为 2。",
-    "de": "0 (Standard seit 3.3): eine Gruppe pro Seite je 250 Bots online (500 Bots = 2, 1.000 = 4, 2.000 = 8). Eine Zahl: so viele Gruppen pro Seite, unabhängig von den Bots online. 2 vor 3.3."
+    "de": "0 (Standard seit 3.3): eine Gruppe pro Fraktion je 250 Bots online (500 Bots = 2, 1.000 = 4, 2.000 = 8). Eine Zahl: so viele Gruppen pro Fraktion, unabhängig von den Bots online. 2 vor 3.3."
    }
   },
   {
@@ -1922,7 +1922,7 @@
    "help": {
     "en": "Self-gear realms only. Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never a bot's first character, nor one linked to a real player (guild, friend, group, trade or mail). The number of bots online does not change.",
     "fr": "Royaumes en self-gear seulement. Des bots de niveau 60 créent de nouveaux personnages de niveau 1 sur leurs propres comptes : les zones de bas niveau restent vivantes. Quand les comptes sont pleins, un reroll arrivé au niveau 60 est supprimé définitivement pour en commencer un autre. Jamais le premier personnage d'un bot, ni un personnage lié à un vrai joueur (guilde, ami, groupe, échange ou courrier). Le nombre de bots en ligne ne change pas.",
-    "de": "Nur auf Self-Gear-Realms. Bots der Stufe 60 beginnen auf ihren eigenen Accounts neue Charaktere der Stufe 1, damit die Gebiete niedriger Stufen belebt bleiben. Sind die Accounts voll, wird ein Reroll, der Stufe 60 erreicht hat, endgültig gelöscht, um einen neuen zu beginnen. Nie der erste Charakter eines Bots und nie einer mit Bezug zu einem echten Spieler (Gilde, Freund, Gruppe, Handel oder Post). Die Zahl der Bots online ändert sich nicht.",
+    "de": "Nur auf Self-Gear-Realms. Bots der Stufe 60 beginnen auf ihren eigenen Konten neue Charaktere der Stufe 1, damit die Gebiete niedriger Stufen belebt bleiben. Sind die Konten voll, wird ein Reroll, der Stufe 60 erreicht hat, endgültig gelöscht, um einen neuen zu beginnen. Nie der erste Charakter eines Bots und nie einer mit Bezug zu einem echten Spieler (Gilde, Freund, Gruppe, Handel oder Post). Die Zahl der Bots online ändert sich nicht.",
     "ru": "Только для миров с self-gear. Боты 60 уровня заводят на своих учётных записях новых персонажей 1 уровня, и зоны низких уровней остаются живыми. Когда места на записях нет, реролл, достигший 60 уровня, удаляется навсегда, чтобы начать нового. Никогда не удаляется первый персонаж бота и персонаж, связанный с настоящим игроком (гильдия, друг, группа, обмен или почта). Число ботов в сети не меняется.",
     "zh": "仅限自给装备的服务器。60 级机器人会在自己的账号上创建新的 1 级角色，让低等级区域保持活力。账号已满时，会永久删除一个已达 60 级的重练角色，以便开始新的。绝不删除机器人的首个角色，也不删除与真实玩家有关联的角色（公会、好友、队伍、交易或邮件）。在线机器人数量不变。"
    }
@@ -1978,14 +1978,14 @@
    "label": {
     "en": "Delete old rerolls when accounts are full",
     "fr": "Supprimer les anciens rerolls quand les comptes sont pleins",
-    "de": "Alte Rerolls löschen, wenn die Accounts voll sind",
+    "de": "Alte Rerolls löschen, wenn die Konten voll sind",
     "ru": "Удалять старых рероллов, когда места нет",
     "zh": "账号已满时删除旧的重练角色"
    },
    "help": {
     "en": "Only bot characters born from a reroll and now level 60. Never: nothing is deleted, and once the accounts are full no new character starts.",
     "fr": "Seulement des personnages de bots nés d'un reroll et arrivés au niveau 60. Jamais : rien n'est supprimé, et une fois les comptes pleins, aucun nouveau personnage ne commence.",
-    "de": "Nur Bot-Charaktere, die aus einem Reroll stammen und Stufe 60 erreicht haben. Nie: Nichts wird gelöscht, und sind die Accounts voll, beginnt kein neuer Charakter.",
+    "de": "Nur Bot-Charaktere, die aus einem Reroll stammen und Stufe 60 erreicht haben. Nie: Nichts wird gelöscht, und sind die Konten voll, beginnt kein neuer Charakter.",
     "ru": "Только персонажи ботов, появившиеся как рероллы и достигшие 60 уровня. Никогда: ничего не удаляется, а когда места нет, новые персонажи не появляются.",
     "zh": "仅限由重练产生且已达 60 级的机器人角色。从不：不删除任何角色，账号满后不再有新角色。"
    }
@@ -2011,7 +2011,7 @@
    "label": {
     "en": "Rerolls deleted a day at most (%)",
     "fr": "Rerolls supprimés par jour au plus (%)",
-    "de": "Höchstens gelöschte Rerolls pro Tag (%)",
+    "de": "Gelöschte Rerolls pro Tag, höchstens (%)",
     "ru": "Удаляемых рероллов в день, не более (%)",
     "zh": "每天最多删除的重练角色（%）"
    },
@@ -2044,7 +2044,7 @@
    "label": {
     "en": "New rerolls a day at most (%)",
     "fr": "Nouveaux rerolls par jour au plus (%)",
-    "de": "Höchstens neue Rerolls pro Tag (%)",
+    "de": "Neue Rerolls pro Tag, höchstens (%)",
     "ru": "Новых рероллов в день, не более (%)",
     "zh": "每天最多新增的重练角色（%）"
    },
@@ -2110,7 +2110,7 @@
    "label": {
     "en": "Best geared level 60 bots that never leave (%)",
     "fr": "Meilleurs bots de niveau 60 qui ne partent jamais (%)",
-    "de": "Bestausgerüstete Bots der Stufe 60, die nie gehen (%)",
+    "de": "Bestausgerüstete Bots der Stufe 60, die immer online bleiben (%)",
     "ru": "Лучше всех одетых ботов 60 уровня, которые не уходят (%)",
     "zh": "从不离线的最佳装备 60 级机器人（%）"
    },
@@ -2143,7 +2143,7 @@
    "label": {
     "en": "Rerolls for each bot account",
     "fr": "Rerolls par compte de bot",
-    "de": "Rerolls je Bot-Account",
+    "de": "Rerolls je Bot-Konto",
     "ru": "Рероллов на учётную запись бота",
     "zh": "每个机器人账号的重练角色数"
    },
@@ -2240,7 +2240,7 @@
    "help": {
     "en": "Which bots come online is drawn by chance when the server starts. Up to one in four places of that draw goes to a bot away for ten days or more, in the place of another of the same faction and level band, so that its mail does not expire. The number of bots online does not change.",
     "fr": "Les bots qui se connectent sont tirés au sort au démarrage du serveur. Jusqu'à une place sur quatre de ce tirage va à un bot absent depuis dix jours ou plus, à la place d'un autre de même faction et de même tranche de niveaux, pour que son courrier n'expire pas. Le nombre de bots en ligne ne change pas.",
-    "de": "Welche Bots online kommen, wird beim Serverstart ausgelost. Bis zu jeder vierte Platz geht an einen Bot, der seit zehn Tagen oder länger fehlt, anstelle eines anderen derselben Fraktion und Stufenspanne, damit seine Post nicht verfällt. Die Zahl der Bots online ändert sich nicht.",
+    "de": "Welche Bots online kommen, wird beim Serverstart ausgelost. Höchstens jeder vierte Platz geht an einen Bot, der seit zehn Tagen oder länger fehlt, anstelle eines anderen derselben Fraktion und Stufenspanne, damit seine Post nicht verfällt. Die Zahl der Bots online ändert sich nicht.",
     "ru": "Кто из ботов войдёт в игру, решает жребий при запуске сервера. До четверти мест достаётся ботам, которых не было десять дней и дольше, вместо других той же фракции и того же диапазона уровней, чтобы их почта не пропала. Число ботов в сети не меняется.",
     "zh": "服务器启动时随机抽取上线的机器人。其中最多四分之一的名额给予离线十天或更久的机器人，替换同阵营同等级段的其他机器人，以免其邮件过期。在线机器人数量不变。"
    }
@@ -2314,14 +2314,14 @@
    "label": {
     "en": "Raiders away for (minutes)",
     "fr": "Absence des raideurs (minutes)",
-    "de": "Abwesenheit der Schlachtzügler (Minuten)",
+    "de": "Abwesenheit der Bots im Schlachtzug (Minuten)",
     "ru": "Отсутствие рейдеров (минуты)",
     "zh": "团队成员离线时长（分钟）"
    },
    "help": {
     "en": "The bots of a raid log out for that time, then come back with their loot. 0: they stay in the world.",
     "fr": "Les bots d'un raid se déconnectent pendant ce temps, puis reviennent avec leur butin. 0 : ils restent dans le monde.",
-    "de": "Die Bots eines Schlachtzugs loggen sich so lange aus und kommen dann mit ihrer Beute zurück. 0: Sie bleiben in der Welt.",
+    "de": "Die Bots eines Schlachtzugs loggen sich so lange aus und kommen dann mit ihrer Beute zurück. 0: Die Bots bleiben in der Welt.",
     "ru": "Боты рейда выходят из игры на это время, а затем возвращаются с добычей. 0: они остаются в мире.",
     "zh": "参加团队副本的机器人会离线这段时间，然后带着战利品回来。0：留在世界中。"
    }
@@ -2726,7 +2726,7 @@
     "fr": "Noms de guildes séparés par des virgules, par exemple : My Guild, Kel'Thuzad's Own. Leurs bots peuvent toujours faire des raids et des donjons avec vous. Vide : aucune.",
     "ru": "Названия гильдий через запятую, например: My Guild, Kel'Thuzad's Own. Их боты по-прежнему могут ходить в рейды и подземелья с вами. Пусто: ни одной.",
     "zh": "公会名称，用逗号分隔，例如：My Guild, Kel'Thuzad's Own。它们的机器人仍可与您一起进行团队副本和地下城。留空：无。",
-    "de": "Gildennamen, durch Kommas getrennt, zum Beispiel: My Guild, Kel'Thuzad's Own. Ihre Bots können weiterhin mit Ihnen in Schlachtzüge und Dungeons gehen. Leer: keine."
+    "de": "Gildennamen, durch Kommas getrennt, zum Beispiel: My Guild, Kel'Thuzad's Own. Die Bots dieser Gilden können weiterhin mit Ihnen in Schlachtzüge und Dungeons gehen. Leer: keine."
    },
    "since": "3.6.1"
   },
@@ -2911,7 +2911,7 @@
     "fr": "Désactivé par défaut. Activé : le premier personnage de chaque camp à atteindre le niveau maximum, et la première victoire sur chaque boss de raid, sont annoncés une fois à tout le royaume. Pensé pour un royaume neuf.",
     "ru": "Выключено по умолчанию. Включено: первый персонаж каждой стороны, достигший максимального уровня, и первое убийство каждого рейдового босса объявляются всему миру один раз. Для нового мира.",
     "zh": "默认关闭。开启后：每个阵营第一个达到最高等级的角色，以及每个团队首领的首杀，会向整个国度公告一次。适用于新国度。",
-    "de": "Standardmäßig aus. An: Der erste Charakter jeder Seite, der die Höchststufe erreicht, und der erste Sieg über jeden Schlachtzugsboss werden dem ganzen Realm einmal gemeldet. Gedacht für einen neuen Realm."
+    "de": "Standardmäßig aus. An: Der erste Charakter jeder Fraktion, der die Höchststufe erreicht, und der erste Sieg über jeden Schlachtzugsboss werden dem ganzen Realm einmal gemeldet. Gedacht für einen neuen Realm."
    }
   },
   {
@@ -3201,7 +3201,7 @@
     "fr": "Nouveau en 3.3.1. Désactivé par défaut : les bots aléatoires restent hors de l'Outreterre, des îles des Elfes de sang et des Draeneï, et du Norfendre. Activé : ils peuvent y aller par portail, bateau, vol, pierre de foyer ou quête, et y rester. Avec un niveau maximum de 60, aucun bot n'est envoyé monter de niveau en Outreterre ou au Norfendre, ni à l'Exodar ou à Lune-d'Argent ; les zones de départ des Elfes de sang et des Draeneï (bois des Chants éternels, terres Fantômes, île de Brume-Azur, île de Brume-Sang) redeviennent des lieux de progression. Avec un niveau maximum des bots au-dessus de 60, les bots de plus de 60 montent de niveau en Outreterre et au Norfendre, comme sur un serveur WotLK.",
     "ru": "Новое в 3.3.1. По умолчанию выключено: случайные боты не появляются в Запределье, на островах эльфов крови и дренеев и в Нордсколе. Включено: они могут попасть туда порталом, кораблём, полётом, камнем возвращения или по заданию и остаться. При максимальном уровне 60 ни один бот не отправляется качаться в Запределье или Нордскол, а также в Экзодар или Луносвет; стартовые зоны эльфов крови и дренеев (Леса Вечной Песни, Призрачные земли, остров Лазурной Дымки, остров Кровавой Дымки) снова становятся местами прокачки. Если максимальный уровень ботов выше 60, боты старше 60-го уровня качаются в Запределье и Нордсколе, как на сервере WotLK.",
     "zh": "3.3.1 新增。默认关闭：随机机器人不进入外域、血精灵与德莱尼的岛屿以及诺森德。开启：它们可以通过传送门、船、飞行、炉石或任务前往并停留。等级上限为 60 时，不会有机器人被派往外域或诺森德练级，也不会被派往埃索达或银月城；血精灵与德莱尼的新手区域（永歌森林、幽魂之地、秘蓝岛、秘血岛）重新成为练级地点。若机器人的最高等级高于 60，60 级以上的机器人会像在 WotLK 服务器上一样在外域和诺森德练级。",
-    "de": "Neu in 3.3.1. Standardmäßig aus: Zufallsbots bleiben der Scherbenwelt, den Inseln der Blutelfen und Draenei und Nordend fern. An: Sie dürfen per Portal, Schiff, Flug, Ruhestein oder Quest dorthin und bleiben. Bei einer Höchststufe von 60 wird kein Bot zum Leveln in die Scherbenwelt oder nach Nordend geschickt, auch nicht in die Exodar oder nach Silbermond; die Startgebiete der Blutelfen und Draenei (Immersangwald, Geisterlande, Azurmythosinsel, Blutmythosinsel) werden wieder zu Levelgebieten. Liegt die Höchststufe der Bots über 60, leveln Bots über 60 in der Scherbenwelt und in Nordend wie auf einem WotLK-Server."
+    "de": "Neu in 3.3.1. Standardmäßig aus: Zufallsbots bleiben der Scherbenwelt, den Inseln der Blutelfen und Draenei und Nordend fern. An: Die Bots dürfen per Portal, Schiff, Flug, Ruhestein oder Quest dorthin und bleiben. Bei einer Höchststufe von 60 wird kein Bot zum Leveln in die Scherbenwelt oder nach Nordend geschickt, auch nicht in die Exodar oder nach Silbermond; die Startgebiete der Blutelfen und Draenei (Immersangwald, Geisterlande, Azurmythosinsel, Blutmythosinsel) werden wieder zu Levelgebieten. Liegt die Höchststufe der Bots über 60, leveln Bots über 60 in der Scherbenwelt und in Nordend wie auf einem WotLK-Server."
    }
   },
   {
@@ -3223,7 +3223,7 @@
     "fr": "Activé par défaut depuis la 3.0. Activé : escarmouches entre les postes des zones contestées (Austrivage et Moulin-de-Tarren…), et les bots se rassemblent pour défendre une capitale attaquée par des joueurs du camp adverse.",
     "ru": "Включено по умолчанию с 3.0. Включено: стычки между заставами спорных территорий (Южнобережье и Мельница Таррен…), и боты собираются защищать столицу, на которую нападают игроки другой стороны.",
     "zh": "自 3.0 起默认开启。开启后：争夺区域的据点之间会发生冲突（南海镇与塔伦米尔……），当敌对阵营玩家进攻主城时，机器人会集结防守。",
-    "de": "Seit 3.0 standardmäßig an. An: Scharmützel zwischen den Posten umkämpfter Gebiete (Süderstade und Tarrens Mühle...), und Bots eilen zur Verteidigung einer Hauptstadt, die Spieler der anderen Seite angreifen."
+    "de": "Seit 3.0 standardmäßig an. An: Scharmützel zwischen den Posten umkämpfter Gebiete (Süderstade und Tarrens Mühle...), und Bots eilen zur Verteidigung einer Hauptstadt, die Spieler der anderen Fraktion angreifen."
    }
   },
   {
@@ -4081,14 +4081,14 @@
    "label": {
     "en": "Most bots in battlegrounds (%)",
     "fr": "Part maximale de bots en champ de bataille (%)",
-    "de": "Höchstanteil der Bots in Schlachtfeldern (%)",
+    "de": "Höchstanteil der Bots auf Schlachtfeldern (%)",
     "ru": "Наибольшая доля ботов на полях боя (%)",
     "zh": "战场中机器人的最高占比（%）"
    },
    "help": {
     "en": "Akhen City Ruins and the Eye of the Storm start only while bot battlegrounds hold at most this share of the bracket's bots online, counted on the smaller faction. 0: no limit.",
     "fr": "Akhen City Ruins et L'Œil du cyclone ne démarrent que si les champs de bataille des bots occupent au plus cette part des bots en ligne de la tranche, comptée sur la faction la moins nombreuse. 0 : sans limite.",
-    "de": "Akhen City Ruins und Auge des Sturms starten nur, solange die Schlachtfelder der Bots höchstens diesen Anteil der Bots online des Stufenbereichs belegen, gezählt an der kleineren Fraktion. 0: kein Limit.",
+    "de": "Akhen City Ruins und Auge des Sturms starten nur, solange die Schlachtfelder der Bots höchstens diesen Anteil der Online-Bots des Stufenbereichs belegen, gerechnet nach der kleineren Fraktion. 0: kein Limit.",
     "ru": "Akhen City Ruins и Око Бури начинаются, только пока поля боя ботов занимают не больше этой доли ботов диапазона в сети, по меньшей фракции. 0: без предела.",
     "zh": "仅当机器人战场占用该等级段在线机器人的比例不超过此值时（按人数较少的阵营计算），才会开启 Akhen City Ruins 和风暴之眼。0：不限。"
    }
@@ -4310,7 +4310,7 @@
     "fr": "Chuchote à un bot artisan « tu peux me faire [objet] ? » : il annonce un prix, le fabrique et te l'envoie par courrier contre remboursement. Les artisans font aussi leur publicité dans le canal Commerce. Demande « Les bots artisans fabriquent et vendent » et le chat vivant (CoA Live, dans Bots sociaux).",
     "ru": "Шепните боту-ремесленнику «можешь сделать [предмет]?»: он назовёт цену, изготовит и пришлёт почтой с наложенным платежом. Ремесленники также рекламируют себя в канале Торговля. Нужны «Боты-ремесленники создают и продают» и живой чат (CoA Live, в «Общительных ботах»).",
     "zh": "密语工匠机器人“你能做[物品]吗？”：它会报价、制作并以货到付款方式邮寄给你。工匠还会在交易频道打广告。需要开启“工匠机器人制作并出售”和鲜活聊天（CoA Live，位于社交机器人）。",
-    "de": "Flüstern Sie einem Handwerker-Bot „can you make [Gegenstand]?“ zu: Er nennt einen Preis, stellt ihn her und schickt ihn per Nachnahme. Handwerker werben auch im Handelskanal. Benötigt „Handwerker-Bots stellen her und verkaufen“ und den lebendigen Chat (CoA Live, unter „Soziale Bots“)."
+    "de": "Flüstern Sie einem Handwerker-Bot „can you make [Gegenstand]?“ zu: Er nennt einen Preis, stellt den Gegenstand her und schickt ihn per Nachnahme. Handwerker werben auch im Handelskanal. Benötigt „Handwerker-Bots stellen her und verkaufen“ und den lebendigen Chat (CoA Live, unter „Soziale Bots“)."
    }
   },
   {
@@ -4680,7 +4680,7 @@
     "fr": "Les bots sans Enchantement paient un bot enchanteur pour enchanter leur meilleure pièce",
     "ru": "Боты без Наложения чар платят боту-зачарователю за зачарование лучшего предмета",
     "zh": "没有附魔专业的机器人付钱请附魔师机器人为其最好的装备附魔",
-    "de": "Bots ohne Verzauberkunst bezahlen einen Verzauberer-Bot für ihr bestes Teil"
+    "de": "Bots ohne Verzauberkunst lassen ihr bestes Teil gegen Bezahlung von einem Verzauberer-Bot verzaubern"
    },
    "help": {
     "en": "New in 3.3.1. A bot resting in a city or an inn now and then has an enchanter bot online of its faction enchant its best piece with no permanent enchantment. It pays in real gold the reagents plus the enchanter's fee, given to that enchanter. A piece already enchanted is never touched.",
@@ -5556,7 +5556,7 @@
     "fr": "Chuchotez « weights ? » à un de vos personnages pour voir comment il note chaque statistique, « weights int 1.4 hit 0.9 » pour en changer, « weights reset » pour revenir. Gardé pour chaque personnage et chaque spécialisation. Les bots aléatoires ne s'en servent jamais.",
     "ru": "Шепните «weights ?» своему персонажу, чтобы увидеть, как он оценивает каждую характеристику, «weights int 1.4 hit 0.9», чтобы изменить, «weights reset», чтобы вернуть. Хранится для каждого персонажа и каждой специализации. Случайные боты их не используют.",
     "zh": "向您的小号密语“weights ?”查看它对各属性的评价，“weights int 1.4 hit 0.9”进行修改，“weights reset”恢复。按小号和专精分别保存。随机机器人从不使用。",
-    "de": "Flüstern Sie „weights ?“ an einen Ihrer Twinks, um zu sehen, wie er jeden Wert gewichtet, „weights int 1.4 hit 0.9“, um einige zu ändern, „weights reset“, um zurückzugehen. Gilt je Twink und je Spezialisierung. Zufallsbots nutzen sie nie."
+    "de": "Flüstern Sie einem Ihrer Twinks „weights ?“ zu, um zu sehen, wie er jeden Wert gewichtet, „weights int 1.4 hit 0.9“, um einige zu ändern, „weights reset“, um sie zurückzusetzen. Gilt je Twink und je Spezialisierung. Zufallsbots nutzen sie nie."
    }
   },
   {
@@ -5606,7 +5606,7 @@
     "fr": "Coupé : ils se taisent, tout le reste continue.",
     "ru": "Выключено: они молчат, всё остальное продолжается.",
     "zh": "关闭：它们保持沉默，其他一切照常。",
-    "de": "Aus: Sie bleiben stumm, alles andere läuft weiter."
+    "de": "Aus: Die Bots bleiben stumm, alles andere läuft weiter."
    }
   },
   {
@@ -5690,7 +5690,7 @@
     "fr": "Les bots qui passent près de toi peuvent te ressusciter, t'aider dans un combat que tu perds, te donner un buff ou (rarement) te proposer de grouper quand tu es seul ; ils te remercient aussi d'un buff. Demande CoA Live ci-dessus.",
     "ru": "Проходящие мимо боты могут воскресить вас, помочь в проигрываемом бою, наложить бафф или (редко) позвать в группу, когда вы один; они также благодарят за бафф. Нужен CoA Live выше.",
     "zh": "路过的机器人可能会复活你、在你快输的战斗中帮忙、给你加增益，或（偶尔）在你独自一人时邀请你组队；你给它们加增益时也会道谢。需要开启上方的 CoA Live。",
-    "de": "Vorbeikommende Bots können Sie wiederbeleben, Ihnen in einem verlorenen Kampf helfen, Sie stärken oder (selten) nach einer Gruppe fragen, wenn Sie allein sind; sie danken auch für einen Stärkungszauber. Benötigt CoA Live oben."
+    "de": "Vorbeikommende Bots können Sie wiederbeleben, Ihnen in einem Kampf helfen, den Sie zu verlieren drohen, Sie stärken oder (selten) nach einer Gruppe fragen, wenn Sie allein sind; sie danken auch für einen Stärkungszauber. Benötigt CoA Live oben."
    }
   },
   {
@@ -6120,7 +6120,7 @@
     "fr": "Activé par défaut depuis la 3.0. Activé : des guildes de bots équilibrées entre les camps, des messages du jour, les niveaux et les butins annoncés dans le canal de guilde, du recrutement dans Général, et un vrai joueur dans une guilde de bots est accueilli et reçoit de temps en temps des potions.",
     "ru": "Включено по умолчанию с 3.0. Включено: гильдии ботов, сбалансированные между сторонами, сообщения дня, уровни и добыча в чате гильдии, набор в канале «Общий», а живого игрока в гильдии с ботами приветствуют и время от времени дарят зелья.",
     "zh": "自 3.0 起默认开启。开启后：两大阵营均衡的机器人公会、每日公告、公会频道中的升级和掉落消息、在综合频道招人，加入机器人公会的真实玩家会受到欢迎，并不时获赠药水。",
-    "de": "Seit 3.0 standardmäßig an. An: zwischen den Seiten ausgeglichene Bot-Gilden, Nachrichten des Tages, Stufenaufstiege und Beute im Gildenchat, Anwerbung in Allgemein, und ein echter Spieler in einer Gilde mit Bots wird begrüßt und bekommt ab und zu Tränke."
+    "de": "Seit 3.0 standardmäßig an. An: zwischen den Fraktionen ausgeglichene Bot-Gilden, Nachrichten des Tages, Stufenaufstiege und Beute im Gildenchat, Anwerbung in Allgemein, und ein echter Spieler in einer Gilde mit Bots wird begrüßt und bekommt ab und zu Tränke."
    }
   },
   {
@@ -6192,7 +6192,7 @@
     "fr": "Ils le donnent, le fabriquent au prix des matériaux ou l'achètent à l'hôtel des ventes.",
     "ru": "Они делятся им, изготавливают по цене материалов или покупают на аукционе.",
     "zh": "他们会分享、以材料成本制作或在拍卖行购买。",
-    "de": "Sie geben ihn ab, stellen ihn zum Materialpreis her oder kaufen ihn im Auktionshaus."
+    "de": "Die Gildenmitglieder geben den Gegenstand ab, stellen ihn zum Materialpreis her oder kaufen ihn im Auktionshaus."
    }
   },
   {
@@ -6502,7 +6502,7 @@
     "fr": "L'addon SquidBots Lite cherche ce que les bots connectés de la guilde peuvent envoyer (dans leurs sacs, ou fabriqué au prix des matériaux) et le commande en un clic. Demande les demandes d'objets à la guilde et les commandes à la guilde depuis l'addon.",
     "ru": "Аддон SquidBots Lite ищет, что могут прислать боты гильдии в сети (из сумок или изготовив по цене материалов), и заказывает это в один клик. Нужны запросы предметов у гильдии и заказы гильдии из аддона.",
     "zh": "SquidBots Lite 插件会搜索公会在线机器人能寄送的物品（背包中的，或以材料成本制作的），并一键下单。需要开启公会物品请求和从插件发出公会订单。",
-    "de": "Das Addon SquidBots Lite durchsucht, was die Bots der Gilde online schicken können (aus ihren Taschen oder zum Materialpreis hergestellt), und bestellt es mit einem Klick. Benötigt die Gegenstandswünsche an die Gilde und die Gildenaufträge über das Addon."
+    "de": "Das Addon SquidBots Lite durchsucht, was die gerade eingeloggten Bots der Gilde schicken können (aus ihren Taschen oder zum Materialpreis hergestellt), und bestellt es mit einem Klick. Benötigt die Gegenstandswünsche an die Gilde und die Gildenaufträge über das Addon."
    }
   },
   {
@@ -6687,7 +6687,7 @@
     "fr": "Minutes entre deux chartes de bots d'une faction",
     "ru": "Минут между двумя уставами ботов одной стороны",
     "zh": "同一阵营两次机器人章程之间的分钟数",
-    "de": "Minuten zwischen zwei Bot-Satzungen einer Seite"
+    "de": "Minuten zwischen zwei Bot-Satzungen einer Fraktion"
    }
   },
   {
@@ -6715,7 +6715,7 @@
     "fr": "Quand tu dis bonjour dans le canal de guilde, 1 à 3 membres connectés répondent après quelques secondes ; quand tu te connectes, 1 ou 2 te saluent.",
     "ru": "Когда вы здороваетесь в чате гильдии, 1–3 согильдийца онлайн отвечают через несколько секунд; когда вы входите в игру, 1–2 из них вас приветствуют.",
     "zh": "你在公会频道打招呼时，1 到 3 名在线公会成员会在几秒后回应；你上线时，会有 1 到 2 人向你问好。",
-    "de": "Wenn Sie im Gildenchat grüßen, antworten nach einigen Sekunden 1 bis 3 Gildenmitglieder, die online sind; wenn Sie sich einloggen, begrüßen Sie 1 oder 2 von ihnen."
+    "de": "Wenn Sie im Gildenchat grüßen, antworten nach einigen Sekunden 1 bis 3 Gildenmitglieder, die online sind; wenn Sie sich einloggen, werden Sie von 1 oder 2 von ihnen begrüßt."
    }
   },
   {
@@ -6801,7 +6801,7 @@
     "fr": "100 : tous. Ils arrivent quand vous vous connectez et partent en dernier.",
     "ru": "100: все. Они входят вместе с вами и выходят последними.",
     "zh": "100：全部。您上线时他们上线，并最后下线。",
-    "de": "100: alle. Sie kommen, wenn Sie sich einloggen, und gehen zuletzt."
+    "de": "100: alle. Die Bots kommen, wenn Sie sich einloggen, und gehen zuletzt."
    }
   },
   {
@@ -6834,7 +6834,7 @@
     "fr": "Quand vous vous connectez, chacun prend la place d'un autre bot en ligne : le nombre de bots ne change pas. 0 : ils arrivent seulement avec la rotation normale.",
     "ru": "Когда вы входите в игру, каждый занимает место другого бота в сети: общее число ботов не меняется. 0: они входят только при обычной ротации.",
     "zh": "您上线时，每个机器人会顶替另一个在线机器人，机器人总数不变。0：仅随正常轮换上线。",
-    "de": "Wenn Sie sich einloggen, nimmt jeder den Platz eines anderen Bots online ein: Die Zahl der Bots bleibt gleich. 0: Sie kommen nur mit dem normalen Wechsel."
+    "de": "Wenn Sie sich einloggen, nimmt jeder den Platz eines anderen Bots online ein: Die Zahl der Bots bleibt gleich. 0: Die Bots kommen nur mit dem normalen Wechsel."
    }
   },
   {
@@ -8101,7 +8101,7 @@
     "fr": "Hôtel des ventes : acheteur à l'humaine",
     "ru": "Аукцион: покупатель как человек",
     "zh": "拍卖行：拟人化买家",
-    "de": "Auktionshaus: menschlicher Käufer"
+    "de": "Auktionshaus: menschenähnlicher Käufer"
    },
    "help": {
     "en": "The auction house bot buys like people: it takes time to notice new auctions, jumps on bargains, sometimes outbids players, and never pays more than the house's own lowest price. Needs the AH bot buyer.",
@@ -8489,7 +8489,7 @@
     "fr": "Écrit economy.json pour le dashboard SquidBots, seulement pendant que sa page « vivant » est ouverte.",
     "ru": "Записывает economy.json для панели SquidBots, только пока открыта её «живая» страница.",
     "zh": "仅在 SquidBots 仪表盘的鲜活页面打开时写入 economy.json。",
-    "de": "Schreibt economy.json für das SquidBots-Dashboard, nur solange dessen lebendige Seite geöffnet ist."
+    "de": "Schreibt economy.json für das SquidBots-Dashboard, nur solange dessen Living-Seite geöffnet ist."
    }
   },
   {

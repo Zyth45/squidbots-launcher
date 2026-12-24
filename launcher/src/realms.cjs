@@ -149,7 +149,7 @@ function copyDump(root, args, target) {
 // nobody had touched).
 function changedCount(key, own) {
   // Auto-gear at 60 off is written at the creation of every realm (3.2.2): not a change of the player either.
-  const start = key === 'living' ? livingOwn() : { 'playerbots.conf': { [AT60_OFF[0]]: AT60_OFF[1] } };
+  const start = key === 'living' ? livingOwn({ rerolls: true }) : { 'playerbots.conf': { [AT60_OFF[0]]: AT60_OFF[1] } };
   return Object.entries(own).reduce((sum, [file, keys]) => sum + Object.entries(keys).filter(([name, value]) => String(value) !== start[file]?.[name]).length, 0);
 }
 async function realmFile(root, key) { return readJson(path.join(dirOf(root, key), 'realm.json')); }
@@ -179,12 +179,21 @@ async function readOwn(root, key) {
 // quand que le joueur le sélectionne pas »): CoaSelfFoundMaxLevel 80, self-loot at every level.
 const AT60_OFF = ['AiPlayerbot.CoaSelfFoundMaxLevel', '80'];
 const DC_OFF_FIRST = ['wildcard', 'reborn', 'dawnrise'];
+const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
+// Does the installed CoA Bots have this key (its .conf.dist)?
+async function distKnows(root, file, key) {
+  const text = await fsp.readFile(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', `${file}.dist`), 'utf8').catch(() => '');
+  return new RegExp(`^[ \\t]*${key.replaceAll('.', '\\.')}[ \\t]*=`, 'm').test(text);
+}
 const OLD_CREATION_DEFAULTS = [
   // Squid World made before 0.4.3 (livingOwn of 0.4.0 wrote 100, the first betas 150): no launch premium (Economie, 13/11).
   { id: 'launch-premium-0', key: 'living', file: 'playerbots.conf', setting: 'AiPlayerbot.CoaEconomy.LaunchCurve.LaunchPremiumPercent', old: ['100', '150'], now: '0' },
   // 3.2: simulated battlegrounds on Squid World (Pilote 21/11, by the users' rule of 13/11). Before 0.4.7 its creation
   // wrote nothing, so the realm followed CoA (off by default): no value of its own means never edited for it.
   { id: 'bgsim-3.2', key: 'living', file: 'playerbots.conf', setting: 'AiPlayerbot.CoaWorld.BgSim.Enable', old: [], absent: true, now: '1' },
+  // 3.7: the rerolls of the bots are on on Squid World (user, 24/12), off elsewhere. Only once the installed CoA Bots knows
+  // the key: before, nothing is written and the item stays due. A 0 the player chose is a value of its own: it stays.
+  { id: 'rerolls-3.7', key: 'living', file: 'playerbots.conf', setting: REROLLS, old: [], absent: true, now: '1', known: true },
   // 3.2.2: Auto-gear at level 60 off on EVERY realm, once, whatever its value (the user's explicit decision, over the
   // rule that an edited value stays). Marked in realm.json: a player who turns it on again afterwards is never undone.
   // A realm made later gets it at its first read, so off is its creation default too.
@@ -214,7 +223,8 @@ const CLASSIC_316 = [
 const CLASSIC_MOVES = [{ id: 'classic-pack-3.1', items: CLASSIC_042, note: 'Classic pack of 0.4.2' }, { id: 'classic-pack-3.1.6', items: CLASSIC_316, note: 'Classic pack, 3.1.6 defaults' }];
 async function moveOldDefaults(root, key, own, saved) {
   const done = new Set(Array.isArray(saved.moved) ? saved.moved : []);
-  const due = OLD_CREATION_DEFAULTS.filter(item => (item.key === key || item.key === '*') && !done.has(item.id));
+  const due = [];
+  for (const item of OLD_CREATION_DEFAULTS) if ((item.key === key || item.key === '*') && !done.has(item.id) && (!item.known || await distKnows(root, item.file, item.setting))) due.push(item);
   const classicDue = CLASSIC_MOVES.filter(move => !done.has(move.id));
   if (!due.length && !classicDue.length) return false;
   const lines = [];
@@ -807,7 +817,7 @@ async function create(root, key, { bots = key === 'living' ? LIVING_BOTS : DEFAU
   // The new living server: its own values written once (a value the player already set for this realm stays).
   if (key === 'living') {
     const ahMerged = (await require('./modules.cjs').ahbotKind(root)) === 'squidbots';
-    for (const [file, keys] of Object.entries(livingOwn({ ahMerged }))) own[file] = { ...keys, ...own[file] };
+    for (const [file, keys] of Object.entries(livingOwn({ ahMerged, rerolls: await distKnows(root, 'playerbots.conf', REROLLS) }))) own[file] = { ...keys, ...own[file] };
     changed = true;
   }
   if (changed) await writeOwn(root, key, own);
@@ -818,7 +828,7 @@ async function create(root, key, { bots = key === 'living' ? LIVING_BOTS : DEFAU
 // The own values of the new living server (docs/LIVING-WORLDS-3.0.md), written once at its creation; the player changes
 // them later like any realm setting. Solo self-found as it is, the Living pack, and the economy of
 // CoA Economie: an auction house that fills up gradually from the start, never empty, with no epics at first.
-function livingOwn({ ahMerged = true } = {}) {
+function livingOwn({ ahMerged = true, rerolls = false } = {}) {
   const own = {};
   const fileOf = key => CATALOG.settings.find(setting => setting.key === key)?.file;
   const put = (file, key, value) => { if (file) own[file] = { ...own[file], [key]: String(value) }; };
@@ -839,6 +849,7 @@ function livingOwn({ ahMerged = true } = {}) {
   put('playerbots.conf', 'AiPlayerbot.LootNeedRollLevel', 2);
   // Simulated battlegrounds (3.2, PERIMETRE-3.2 B5): self-loot bots earn honor and PvP pieces. At creation only.
   put('playerbots.conf', 'AiPlayerbot.CoaWorld.BgSim.Enable', 1);
+  if (rerolls) put('playerbots.conf', REROLLS, 1);
   for (const part of ['Filter', 'Buyer', 'Market', 'Rarity']) put('playerbots.conf', `${E}${part}.Enable`, 1);
   put('playerbots.conf', `${E}LaunchCurve.LevelMargin`, 5);
   put('playerbots.conf', `${E}LaunchCurve.StartStockPercent`, 15);

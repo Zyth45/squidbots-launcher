@@ -663,7 +663,7 @@
     "fr": "Le nombre de donjons ou raids différents qu'un compte peut ouvrir en une heure. CoA est livré avec 5 ; augmentez-le pour enchaîner les donjons seul ou avec des bots.",
     "ru": "Сколько разных подземелий или рейдов аккаунт может открыть за час. В CoA по умолчанию 5; увеличьте, чтобы проходить подземелья подряд одному или с ботами.",
     "zh": "一个账号每小时可进入的不同副本或团队副本数量。CoA 默认为 5；独自或与机器人连续刷副本时可调高。",
-    "de": "Wie viele verschiedene Dungeons oder Schlachtzüge ein Konto pro Stunde betreten darf. CoA liefert 5; erhöhen Sie den Wert, um Dungeons allein oder mit Bots zu farmen."
+    "de": "Wie viele verschiedene Dungeons oder Schlachtzüge ein Konto pro Stunde betreten darf. Standard in CoA: 5; erhöhen Sie den Wert, um Dungeons allein oder mit Bots zu farmen."
    }
   },
   {
@@ -1394,7 +1394,7 @@
     "fr": "Activé : les bots restent à leur niveau. Désactivé : ils progressent en faisant des quêtes et en tuant comme les joueurs.",
     "ru": "Включено: боты остаются на своём уровне. Выключено: растут, как игроки.",
     "zh": "开启：机器人保持当前等级。关闭：它们像玩家一样通过做任务和击杀升级。",
-    "de": "An: Bots bleiben auf ihrer Stufe. Aus: Sie steigen durch Quests und Töten auf wie Spieler."
+    "de": "An: Bots bleiben auf ihrer Stufe. Aus: Die Bots steigen durch Quests und Töten auf wie Spieler."
    }
   },
   {
@@ -1808,7 +1808,7 @@
     "fr": "Aucun équipement n'est fabriqué pour les bots : ils portent ce qu'ils ramassent, gagnent en quête ou reçoivent de vous, et les nouveaux bots montent en jouant. Au niveau 60 aussi, sauf si « Équipement automatique au niveau 60 » est activé pour le royaume. Désactivé par défaut.",
     "ru": "Ботам никогда не создаётся экипировка: они носят только то, что добыли, получили за задания или от вас, а новые боты растут, играя. На 60-м уровне тоже, если для мира не включена «Автоэкипировка на 60-м уровне». По умолчанию выключено.",
     "zh": "永远不为机器人生成装备：它们只穿戴拾取的、任务获得的或你给的装备，新机器人通过游玩升级。60 级时也是如此，除非该世界开启了“60 级自动配装”。默认关闭。",
-    "de": "Für Bots wird nie Ausrüstung erzeugt: Sie tragen nur, was sie erbeuten, durch Quests verdienen oder von Ihnen bekommen, und neue Bots steigen durch Spielen auf. Auch mit 60, außer „Auto-Gear auf Stufe 60“ ist für den Realm an. Standardmäßig aus."
+    "de": "Für Bots wird nie Ausrüstung erzeugt: Die Bots tragen nur, was sie erbeuten, durch Quests verdienen oder von Ihnen bekommen, und neue Bots steigen durch Spielen auf. Auch mit 60, außer „Auto-Gear auf Stufe 60“ ist für den Realm an. Standardmäßig aus."
    }
   },
   {
@@ -2616,7 +2616,7 @@
     "fr": "Le nom exact d'une guilde dont les bots en ligne sont appelés après la vôtre. Vide : aucune.",
     "ru": "Точное название гильдии, чьих ботов в сети зовут после вашей. Пусто: никакой.",
     "zh": "在您的公会之后询问其在线机器人的公会全名。留空：无。",
-    "de": "Der genaue Name einer Gilde, deren Bots online nach Ihrer gefragt werden. Leer: keine."
+    "de": "Der genaue Name einer Gilde, deren Bots online im Anschluss an Ihre eigene Gilde gefragt werden. Leer: keine."
    }
   },
   {
@@ -2738,7 +2738,7 @@
     "fr": "Pour CoA Bots 3.5.2 ou plus récent. Quand un joueur s'inscrit, le serveur connecte des bots en plus pour les deux camps, puis les déconnecte après la partie. Coupé par défaut : les bots du monde rejoignent déjà les files des joueurs. Si vous l'activez, coupez « Les bots rejoignent les champs de bataille » (AiPlayerbot.RandomBotJoinBG) et AiPlayerbot.RandomBotAutoJoinBG, sinon les parties sont remplies deux fois ; les bots ne jouent alors plus d'eux-mêmes en champ de bataille ni en arène.",
     "ru": "Для CoA Bots 3.5.2 и новее. Когда игрок встаёт в очередь, сервер подключает дополнительных ботов для обеих сторон, а после матча отключает их. По умолчанию выключено: боты мира и так вступают в очереди игроков. Если включаете, выключите «Боты вступают на поля боя» (AiPlayerbot.RandomBotJoinBG) и AiPlayerbot.RandomBotAutoJoinBG, иначе матчи заполняются дважды; тогда боты больше не играют на полях боя и аренах сами.",
     "zh": "适用于 CoA Bots 3.5.2 或更新版本。玩家排队时，服务器会为双方登录额外的机器人，比赛结束后再让它们下线。默认关闭：世界中的机器人本来就会加入玩家的队列。如果开启，请关闭“机器人参加战场”（AiPlayerbot.RandomBotJoinBG）和 AiPlayerbot.RandomBotAutoJoinBG，否则比赛会被重复补位；之后机器人不再自行参加战场和竞技场。",
-    "de": "Für CoA Bots 3.5.2 oder neuer. Meldet sich ein Spieler an, loggt der Server zusätzliche Bots für beide Seiten ein und nach der Partie wieder aus. Standardmäßig aus: Die Bots der Welt treten den Warteschlangen der Spieler bereits bei. Wenn Sie es einschalten, schalten Sie „Bots treten Schlachtfeldern bei“ (AiPlayerbot.RandomBotJoinBG) und AiPlayerbot.RandomBotAutoJoinBG aus, sonst werden Partien doppelt gefüllt; Bots spielen dann nicht mehr von selbst auf Schlachtfeldern und in Arenen."
+    "de": "Für CoA Bots 3.5.2 oder neuer. Meldet sich ein Spieler an, loggt der Server zusätzliche Bots für beide Fraktionen ein und nach der Partie wieder aus. Standardmäßig aus: Die Bots der Welt treten den Warteschlangen der Spieler bereits bei. Wenn Sie es einschalten, schalten Sie „Bots treten Schlachtfeldern bei“ (AiPlayerbot.RandomBotJoinBG) und AiPlayerbot.RandomBotAutoJoinBG aus, sonst werden Partien doppelt gefüllt; Bots spielen dann nicht mehr von selbst auf Schlachtfeldern und in Arenen."
    }
   },
   {
@@ -2977,7 +2977,7 @@
     "fr": "Une part des bots aléatoires joue en High Risk ou en War Mode (toujours les mêmes bots), le reste en PvE. Ils gardent le drapeau JcJ, et seuls ils n'attaquent que les personnages High Risk ou War Mode. Désactivé : tous les bots en PvE.",
     "ru": "Часть случайных ботов играет в High Risk или War Mode (всегда одни и те же), остальные в PvE. Они остаются с флагом PvP и сами нападают только на персонажей High Risk или War Mode. Выключено: все боты в PvE.",
     "zh": "一部分随机机器人在 High Risk 或 War Mode 中游戏（始终是同一批），其余处于 PvE。它们保持 PvP 标记开启，主动攻击时只针对 High Risk 或 War Mode 的角色。关闭：所有机器人都处于 PvE。",
-    "de": "Ein Teil der Zufallsbots spielt in High Risk oder im Kriegsmodus (immer dieselben Bots), der Rest im PvE. Ihre PvP-Markierung bleibt an, und von sich aus greifen sie nur Charaktere in High Risk oder im Kriegsmodus an. Aus: alle Bots im PvE."
+    "de": "Ein Teil der Zufallsbots spielt in High Risk oder im Kriegsmodus (immer dieselben Bots), der Rest im PvE. Die PvP-Markierung dieser Bots bleibt an, und von sich aus greifen sie nur Charaktere in High Risk oder im Kriegsmodus an. Aus: alle Bots im PvE."
    }
   },
   {
@@ -3145,7 +3145,7 @@
     "fr": "Les bots font tourner d'eux-mêmes des champs de bataille et des arènes cotées au niveau 60. Désactivé : ils complètent seulement les files des joueurs.",
     "ru": "Боты сами поддерживают поля боя и рейтинговые арены на 60-м уровне. Выключено: только заполняют очереди игроков.",
     "zh": "机器人在 60 级时自行维持战场和竞技场评级赛的进行。关闭：它们只填补玩家的排队。",
-    "de": "Bots halten auf Stufe 60 von selbst Schlachtfelder und gewertete Arenen am Laufen. Aus: Sie füllen nur die Warteschlangen der Spieler."
+    "de": "Bots halten auf Stufe 60 von selbst Schlachtfelder und gewertete Arenen am Laufen. Aus: Die Bots füllen nur die Warteschlangen der Spieler."
    }
   },
   {
@@ -3279,7 +3279,7 @@
     "fr": "Les bots jouent chaque spécialisation de Conquest of Azeroth avec sa rotation écrite. Désactivé : comportement générique.",
     "ru": "Боты играют каждую специализацию Conquest of Azeroth по своей ротации. Выключено — общее поведение.",
     "zh": "机器人使用为每个 Conquest of Azeroth 专精编写的专属循环。关闭：退回通用行为。",
-    "de": "Bots spielen jede Spezialisierung von Conquest of Azeroth mit einer eigens geschriebenen Rotation. Aus: Sie fallen auf allgemeines Verhalten zurück."
+    "de": "Bots spielen jede Spezialisierung von Conquest of Azeroth mit einer eigens geschriebenen Rotation. Aus: Die Bots fallen auf allgemeines Verhalten zurück."
    }
   },
   {
@@ -4760,7 +4760,7 @@
     "fr": "Les bots portent leur transmog et utilisent les collections de leur compte. Gardez CoA.RandomBotAccountPrefix (coa.conf) égal à AiPlayerbot.RandomBotAccountPrefix (playerbots.conf).",
     "ru": "Боты носят трансмог и используют коллекции своего аккаунта. CoA.RandomBotAccountPrefix (coa.conf) должен совпадать с AiPlayerbot.RandomBotAccountPrefix (playerbots.conf).",
     "zh": "机器人使用幻化及其账号的收藏。请保持 CoA.RandomBotAccountPrefix（coa.conf）与 AiPlayerbot.RandomBotAccountPrefix（playerbots.conf）一致。",
-    "de": "Bots tragen Transmog und nutzen die Sammlungen ihres Kontos. Halten Sie CoA.RandomBotAccountPrefix (coa.conf) gleich mit AiPlayerbot.RandomBotAccountPrefix (playerbots.conf)."
+    "de": "Bots tragen Transmog und nutzen die Sammlungen ihres Kontos. CoA.RandomBotAccountPrefix (coa.conf) muss denselben Wert haben wie AiPlayerbot.RandomBotAccountPrefix (playerbots.conf)."
    }
   },
   {
@@ -4788,7 +4788,7 @@
     "fr": "Les bots aléatoires portent l'apparence d'un set adapté à leur niveau. Purement visuel : leur équipement et leurs stats ne changent pas. Sans effet quand tous les bots utilisent les collections.",
     "ru": "Случайные боты носят облик комплекта под свой уровень. Только внешний вид: снаряжение и характеристики не меняются. Не действует, когда все боты используют коллекции.",
     "zh": "随机机器人穿上符合其等级的套装外观。仅为外观：装备和属性不变。所有机器人都使用收藏时无效。",
-    "de": "Zufallsbots tragen das Aussehen eines Sets, das zu ihrer Stufe passt. Rein optisch: Ihre Ausrüstung und Werte ändern sich nicht. Aus, wenn alle Bots die Sammlungen nutzen."
+    "de": "Zufallsbots tragen das Aussehen eines Sets, das zu ihrer Stufe passt. Rein optisch: Ausrüstung und Werte der Bots ändern sich nicht. Aus, wenn alle Bots die Sammlungen nutzen."
    }
   },
   {
@@ -5317,7 +5317,7 @@
     "fr": "Les bots montent en jouant dès le niveau 1 : leur équipement n'est jamais fabriqué, ils portent ce qu'ils ramassent dans le monde et en donjon, gagnent en quête ou reçoivent de vous. 20 % d'entre eux font les donjons de leur niveau en groupes de cinq (jusqu'à 4 groupes à la fois). Même au niveau 60, ils gardent ce qu'ils ont trouvé ; « Équipement automatique au niveau 60 », sur la carte du royaume, les équipe comme d'habitude pour la fin de jeu. Les bots aléatoires sont recréés au niveau 1 (une seule fois, après une sauvegarde). Vitesse d'expérience des bots ×2. Chaque valeur est dans l'onglet Solo self-found.",
     "ru": "Боты растут, играя, с 1 уровня: экипировка им никогда не создаётся, они носят то, что добыли в мире и в подземельях, получили за задания или от вас. 20 % из них проходят подземелья своего уровня группами по пять (до 4 групп сразу). Даже на 60-м уровне они сохраняют найденное; «Автоэкипировка на 60-м уровне» в карточке мира экипирует их как обычно для эндгейма. Случайные боты создаются заново с 1 уровня (один раз, после резервной копии). Скорость опыта ботов ×2. Все значения — во вкладке Solo self-found.",
     "zh": "机器人从 1 级起通过游玩升级：永远不生成装备，只穿戴在野外和副本中拾取的、任务获得的或你给的装备。其中 20 % 以五人小队刷对应等级的副本（最多同时 4 支小队）。即使到 60 级也保留自己找到的装备；世界卡片上的“60 级自动配装”可照常为其配备终局装备。随机机器人会在 1 级重新创建（仅一次，先备份）。机器人经验速度 ×2。所有数值都在“单人自给自足”标签页中。",
-    "de": "Bots steigen ab Stufe 1 durch Spielen auf: Ihre Ausrüstung wird nie erzeugt, sie tragen, was sie in der Welt und in Dungeons erbeuten, durch Quests verdienen oder von Ihnen bekommen. 20 % von ihnen räumen in Fünfergruppen die Dungeons ihrer Stufe (bis zu 4 Gruppen gleichzeitig). Auch mit 60 behalten sie, was sie gefunden haben; „Auto-Gear auf Stufe 60“ auf der Realmkarte rüstet sie wie üblich für das Endgame aus. Zufallsbots werden auf Stufe 1 neu erstellt (einmalig, nach einer Sicherung). Erfahrungstempo der Bots ×2. Alle Werte stehen im Tab „Solo Self-Found“."
+    "de": "Bots steigen ab Stufe 1 durch Spielen auf: Die Ausrüstung der Bots wird nie erzeugt, sie tragen, was sie in der Welt und in Dungeons erbeuten, durch Quests verdienen oder von Ihnen bekommen. 20 % von ihnen absolvieren in Fünfergruppen die Dungeons ihrer Stufe (bis zu 4 Gruppen gleichzeitig). Auch mit 60 behalten sie, was sie gefunden haben; „Auto-Gear auf Stufe 60“ auf der Realmkarte rüstet sie wie üblich für das Endgame aus. Zufallsbots werden auf Stufe 1 neu erstellt (einmalig, nach einer Sicherung). Erfahrungstempo der Bots ×2. Alle Werte stehen im Tab „Solo Self-Found“."
    },
    "changes": {
     "AiPlayerbot.CoaSelfFound": "1",

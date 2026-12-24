@@ -159,7 +159,7 @@ function laterRows(list) {
   const rows = list.filter(([key]) => !settingOf(key)).map(([, name, help]) => `<div class="conf-row conf-off conf-upcoming"><div class="conf-label"><strong>${esc(name())}</strong><p>${esc(help())}</p></div></div>`).join('');
   return rows ? `<h4 class="preset-head">${esc(t('raids.later', 'Not in your CoA Bots version yet'))}</h4>${rows}` : '';
 }
-const pageBlock = (title, keys, row) => { const rows = keys.map(row).join(''); return rows ? `<h4 class="preset-head">${esc(title)}</h4>${rows}` : ''; };
+const pageBlock = (title, keys, row, note = '') => { const rows = keys.map(row).join(''); return rows ? `<h4 class="preset-head">${esc(title)}</h4>${note ? `<p class="muted small">${esc(note)}</p>` : ''}${rows}` : ''; };
 const plainRow = key => (settingOf(key) ? settingRow(settingOf(key)) : '');
 
 VIRTUAL_TABS['bot-raids'] = {
@@ -267,8 +267,6 @@ function botBattlesPlan() {
     : botRaidNumber(EXTRA) === 1 ? t('battles.sayExtra', 'When you queue, the server logs in extra bots for both sides.')
       : t('battles.sayAlone', 'Bots do not join your battlegrounds: you wait for other players.'));
   if (fields.length || arenas.length) lines.push(t('battles.sayReal2', 'Bots play these among themselves, and you can join: {list}.', { list: said([...arenas, ...fields]) }));
-  // Read in CoA Bots 3.7: below 20 level 60 bots, no arena is started.
-  if (arenas.length && settingOf(`${AUTO}AkhenCount`)) lines.push(t('battles.sayArenaNeeds', 'Arenas need about 20 level 60 bots online.'));
   if (!fields.length && !arenas.length) lines.push(t('battles.sayNoReal', 'Bots play no battleground and no arena among themselves.'));
   const names = drawnBattles(), matches = botRaidNumber(SIM('Matches')) ?? 2;
   if (botRaidNumber(SIM('Enable')) === 1 && names.length && matches) {
@@ -317,7 +315,7 @@ VIRTUAL_TABS['bot-battlegrounds'] = {
     return `<p class="muted">${esc(t('battles.lead2', 'Who you meet in battlegrounds and arenas, and what bots play when you are elsewhere.'))}</p>
       <div class="raids-said each-when" id="raids-said" data-page="bot-battlegrounds" aria-live="polite">${botBattlesSaid()}</div>
       ${pageBlock(t('battles.queues', 'Your queues'), [JOIN, AUTO], plainRow)}
-      ${pageBlock(t('battles.arenas', 'Arenas'), BATTLES_ARENAS, battleRow)}
+      ${pageBlock(t('battles.arenas', 'Arenas'), BATTLES_ARENAS, battleRow, settingOf(`${AUTO}AkhenCount`) ? t('battles.arenaNeeds', 'Arenas need about 20 level 60 bots online; on a small realm matches come with pauses.') : '')}
       ${pageBlock(t('battles.fields', 'Battlegrounds bots play for real'), BATTLES_REAL, battleRow)}
       ${pageBlock(t('battles.sim', 'Simulated battlegrounds'), BATTLES_SIM, battleRow)}
       ${pageBlock(t('battles.loot', 'What bots do with what they win'), BATTLES_LOOT, battleRow)}
