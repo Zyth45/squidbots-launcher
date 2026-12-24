@@ -20,7 +20,7 @@ test('maps new in the game are the only ones without navigation; the hash is the
   put('Data/mmaps/013.mmap', 28);
   put('.state/assemble.json', 0);
   // 13 has its navigation, 173 was built without a file: not missing. 40 could not be built: missing, so that « Add
-  // missing » tries it again (SupportDesk, 19/11: maps in failed were never built again).
+  // missing » tries it again (19/11: maps in failed were never built again).
   fs.writeFileSync(path.join(root, '.state/assemble.json'), JSON.stringify({ mmaps: { maps: { 13: 'old', 173: 'x' }, failed: { 40: 'crash' } } }));
   assert.deepEqual(missingMmaps(root), [33, 40, 937]);
   const expected = crypto.createHash('sha256').update('0133131.map|10\n013.vmtree|4\n013_31_31.vmtile|7\n').digest('hex');
@@ -28,7 +28,7 @@ test('maps new in the game are the only ones without navigation; the hash is the
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-// SupportDesk, 19/11: a work link of Data/.work-mmaps left by a moved or copied repack led to an empty folder and every
+// 19/11: a work link of Data/.work-mmaps left by a moved or copied repack led to an empty folder and every
 // map failed. Before each build the launcher removes a link that leads elsewhere (the link only: its target keeps its
 // files), keeps a good one, and sets a real folder aside instead of deleting it.
 test('work links of the navigation maps: one leading elsewhere is removed, never its target; a good one is kept', () => {

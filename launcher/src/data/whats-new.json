@@ -1018,28 +1018,28 @@
         "version": "0.3.57",
         "items": {
             "en": [
-                "Home: a server update is shown as soon as the launcher has checked its own version (« Server 2.5 → 2.9.1 available »). It could stay on « Looking for a new launcher first… » until a restart. Thanks to LockDudeBro!",
+                "Home: a server update is shown as soon as the launcher has checked its own version (« Server 2.5 → 2.9.1 available »). It could stay on « Looking for a new launcher first… » until a restart.",
                 "Settings, About: the line names the launcher (« Launcher 0.3.57: up to date »), so it is not mistaken for the server, which has its own updates on the home page.",
                 "Create a new server with other ports: the server downloaded into that folder keeps the ports you chose.",
                 "Server settings: the badge of a value set by a realm's rules now says « Locked by the rules of Dungeon Clear », for instance, and the help of the released content says that 8 opens everything, Naxxramas included.",
                 "French and Russian: the messages of the players' copy from an old server show the right text again."
             ],
             "fr": [
-                "Accueil : une mise à jour du serveur s'affiche dès que le launcher a vérifié sa propre version (« Serveur 2.5 → 2.9.1 disponible »). Elle pouvait rester sur « Recherche d'un nouveau launcher d'abord… » jusqu'au redémarrage. Merci à LockDudeBro !",
+                "Accueil : une mise à jour du serveur s'affiche dès que le launcher a vérifié sa propre version (« Serveur 2.5 → 2.9.1 disponible »). Elle pouvait rester sur « Recherche d'un nouveau launcher d'abord… » jusqu'au redémarrage.",
                 "Réglages, À propos : la ligne nomme le launcher (« Launcher 0.3.57 : à jour »), pour ne plus la confondre avec le serveur, qui a ses propres mises à jour sur l'accueil.",
                 "Créer un nouveau serveur avec d'autres ports : le serveur téléchargé dans ce dossier garde les ports choisis.",
                 "Réglages serveur : le badge d'une valeur fixée par les règles d'un royaume dit maintenant « Verrouillé par les règles de Dungeon Clear », par exemple, et l'aide du contenu sorti précise que 8 ouvre tout, Naxxramas compris.",
                 "Français et russe : les messages de la copie des joueurs d'un ancien serveur affichent de nouveau le bon texte."
             ],
             "ru": [
-                "Главная: обновление сервера показывается сразу после того, как лаунчер проверил свою версию («Сервер 2.5 → 2.9.1: доступно обновление»). Раньше оно могло оставаться на «Сначала ищем новый лаунчер…» до перезапуска. Спасибо LockDudeBro!",
+                "Главная: обновление сервера показывается сразу после того, как лаунчер проверил свою версию («Сервер 2.5 → 2.9.1: доступно обновление»). Раньше оно могло оставаться на «Сначала ищем новый лаунчер…» до перезапуска.",
                 "Настройки, О программе: строка называет лаунчер («Лаунчер 0.3.57: актуален»), чтобы его не путали с сервером, у которого свои обновления на главной.",
                 "Новый сервер с другими портами: сервер, загруженный в эту папку, сохраняет выбранные порты.",
                 "Настройки сервера: значок значения, заданного правилами мира, теперь пишет например «Заблокировано правилами Dungeon Clear», а справка по открытому контенту уточняет, что 8 открывает всё, включая Наксрамас.",
                 "Французский и русский: сообщения копирования игроков со старого сервера снова показывают правильный текст."
             ],
             "zh": [
-                "主页：启动器检查完自身版本后，立即显示服务器更新（“服务器 2.5 → 2.9.1 可更新”）。之前它可能一直停在“先查找新启动器…”，直到重启。感谢 LockDudeBro！",
+                "主页：启动器检查完自身版本后，立即显示服务器更新（“服务器 2.5 → 2.9.1 可更新”）。之前它可能一直停在“先查找新启动器…”，直到重启。",
                 "设置，关于：这一行写明是启动器（“启动器 0.3.57：已是最新”），不会再与服务器混淆，服务器的更新在主页上。",
                 "使用其他端口创建新服务器：下载到该文件夹的服务器会保留你选择的端口。",
                 "服务器设置：由某个服务器的规则设定的值，其标记现在显示例如“由 Dungeon Clear 的规则锁定”；已开放内容的说明写明 8 会开放全部内容，包括纳克萨玛斯。",
@@ -1052,7 +1052,7 @@
         "items": {
             "en": [
                 "Bot damage: the class and spec sliders go up to 500 % (some specs, like the Chronomancer, need it).",
-                "Server settings, World: a new Progression group to play like a progressive server: the content released on the realm (dungeon difficulties and raids, Molten Core to Naxxramas), Mythic+ and Manastorm on or off, and the Callboard and Prestigious Caches. Thanks to The Chicken for the idea!",
+                "Server settings, World: a new Progression group to play like a progressive server: the content released on the realm (dungeon difficulties and raids, Molten Core to Naxxramas), Mythic+ and Manastorm on or off, and the Callboard and Prestigious Caches.",
                 "Home: the « start the world again after a crash » option is right under the server button.",
                 "Several realms starting together after an update (CoA, Wildcard, Reborn) no longer stop on « Access denied for user … (using password: NO) »: each world has its own temporary folder.",
                 "Realms: an « Eco mode when nobody plays » switch on each realm card (CoA Bots 2.9.1 and later). With no player for 10 minutes, the bots far from players sleep; your own value comes back as soon as someone logs in.",
@@ -1062,7 +1062,7 @@
             ],
             "fr": [
                 "Dégâts des bots : les curseurs des classes et des spés montent jusqu'à 500 % (certaines spés, comme le Chronomancer, en ont besoin).",
-                "Réglages serveur, Monde : un nouveau groupe Progression pour jouer comme sur un serveur progressif : le contenu sorti sur le royaume (difficultés de donjon et raids, du Cœur du Magma à Naxxramas), Mythique+ et Manastorm activés ou non, et les coffres du Callboard et prestigieux. Merci à The Chicken pour l'idée !",
+                "Réglages serveur, Monde : un nouveau groupe Progression pour jouer comme sur un serveur progressif : le contenu sorti sur le royaume (difficultés de donjon et raids, du Cœur du Magma à Naxxramas), Mythique+ et Manastorm activés ou non, et les coffres du Callboard et prestigieux.",
                 "Accueil : l'option « relancer le monde après un plantage » est juste sous le bouton du serveur.",
                 "Plusieurs royaumes qui démarrent ensemble après une mise à jour (CoA, Wildcard, Reborn) ne s'arrêtent plus sur « Access denied for user … (using password: NO) » : chaque monde a son propre dossier temporaire.",
                 "Royaumes : un interrupteur « Mode éco quand personne ne joue » sur chaque carte de royaume (CoA Bots 2.9.1 et plus). Sans joueur depuis 10 minutes, les bots loin des joueurs dorment ; votre propre valeur revient dès que quelqu'un se connecte.",
@@ -1072,7 +1072,7 @@
             ],
             "ru": [
                 "Урон ботов: ползунки классов и специализаций теперь до 500 % (некоторым специализациям, например Хрономанту, это нужно).",
-                "Настройки сервера, Игровой мир: новая группа «Прогрессия», чтобы играть как на прогрессивном сервере: открытый контент (сложности подземелий и рейды, от Огненных Недр до Наксрамаса), Мифик+ и Manastorm вкл/выкл, сундуки Callboard и престижные сундуки. Спасибо The Chicken за идею!",
+                "Настройки сервера, Игровой мир: новая группа «Прогрессия», чтобы играть как на прогрессивном сервере: открытый контент (сложности подземелий и рейды, от Огненных Недр до Наксрамаса), Мифик+ и Manastorm вкл/выкл, сундуки Callboard и престижные сундуки.",
                 "Главная: опция «перезапускать мир после сбоя» теперь прямо под кнопкой сервера.",
                 "Несколько миров, запускающихся вместе после обновления (CoA, Wildcard, Reborn), больше не останавливаются с ошибкой «Access denied for user … (using password: NO)»: у каждого мира своя временная папка.",
                 "Миры: переключатель «Эко-режим, когда никто не играет» на карточке каждого мира (CoA Bots 2.9.1 и новее). Если 10 минут нет игроков, боты вдали от игроков засыпают; ваше значение возвращается, как только кто-то входит.",
@@ -1082,7 +1082,7 @@
             ],
             "zh": [
                 "机器人伤害：职业和专精滑块最高可达 500 %（部分专精，如时光法师，需要这么高）。",
-                "服务器设置 > 世界：新增“进度”分组，可像渐进式服务器一样游玩：本服务器已开放的内容（地下城难度和团队副本，从熔火之心到纳克萨玛斯）、史诗+ 和 Manastorm 开关，以及 Callboard 宝箱和荣耀宝箱。感谢 The Chicken 的创意！",
+                "服务器设置 > 世界：新增“进度”分组，可像渐进式服务器一样游玩：本服务器已开放的内容（地下城难度和团队副本，从熔火之心到纳克萨玛斯）、史诗+ 和 Manastorm 开关，以及 Callboard 宝箱和荣耀宝箱。",
                 "主页：“崩溃后重新启动世界”选项现在就在服务器按钮下方。",
                 "更新后多个服务器同时启动（CoA、Wildcard、Reborn）时，不再因“Access denied for user … (using password: NO)”而停止：每个世界都有自己的临时文件夹。",
                 "服务器：每张服务器卡片上新增“无人游戏时的节能模式”开关（CoA Bots 2.9.1 及以上）。10 分钟无玩家时，远离玩家的机器人进入休眠；有人登录后立即恢复你自己的数值。",
@@ -1203,28 +1203,28 @@
                 "Verification: the \"Maps and game data present\" line shows its text again.",
                 "Reinstall and map data use the game the Play tab shows, even when no game folder was chosen in the settings.",
                 "Verification: the Troubleshooting panel is open by default.",
-                "Settings files with Windows line endings: a setting is no longer stuck to the comment above it, and Verification repairs the files already affected (thanks Nightlund)."
+                "Settings files with Windows line endings: a setting is no longer stuck to the comment above it, and Verification repairs the files already affected."
             ],
             "fr": [
                 "Vérification : « Mettre à jour les données » apparaît sur tout serveur préparé à partir de votre jeu, anciennes installations comprises : une nouvelle zone (Pale Reach) ne demande plus de réinstallation.",
                 "Vérification : la ligne « Cartes et données du jeu présentes » affiche de nouveau son texte.",
                 "La réinstallation et les données de cartes utilisent le jeu affiché dans l'onglet Jouer, même sans dossier de jeu choisi dans les réglages.",
                 "Vérification : le panneau Dépannage est ouvert par défaut.",
-                "Fichiers de réglages aux fins de ligne Windows : un réglage ne se colle plus au commentaire du dessus, et Vérification répare les fichiers déjà touchés (merci Nightlund)."
+                "Fichiers de réglages aux fins de ligne Windows : un réglage ne se colle plus au commentaire du dessus, et Vérification répare les fichiers déjà touchés."
             ],
             "ru": [
                 "Проверка: «Обновить данные карт» теперь есть на любом сервере, подготовленном из вашей игры, включая старые установки: новая зона (Pale Reach) больше не требует переустановки.",
                 "Проверка: строка «Карты и данные игры на месте» снова показывает свой текст.",
                 "Переустановка и данные карт используют игру, показанную на вкладке «Играть», даже если папка игры не выбрана в настройках.",
                 "Проверка: панель «Устранение неполадок» открыта по умолчанию.",
-                "Файлы настроек с окончаниями строк Windows: настройка больше не прилипает к комментарию выше, а Проверка чинит уже затронутые файлы (спасибо Nightlund)."
+                "Файлы настроек с окончаниями строк Windows: настройка больше не прилипает к комментарию выше, а Проверка чинит уже затронутые файлы."
             ],
             "zh": [
                 "检查：“更新地图数据”现在会出现在所有从你的游戏准备的服务器上，包括旧的安装：新区域（Pale Reach）不再需要重新安装。",
                 "检查：“地图和游戏数据齐全”一行重新显示其说明。",
                 "重新安装和地图数据使用“游戏”页显示的游戏，即使设置中没有选择游戏文件夹。",
                 "检查：“故障排除”面板默认展开。",
-                "使用 Windows 换行符的设置文件：设置不再粘到上方的注释行，检查页会修复已受影响的文件（感谢 Nightlund）。"
+                "使用 Windows 换行符的设置文件：设置不再粘到上方的注释行，检查页会修复已受影响的文件。"
             ]
         }
     },
@@ -1475,34 +1475,34 @@
                 },
                 "items": {
                     "en": [
-                        "Boss mechanics in the classic dungeons (thanks to Brytenwally).",
-                        "Boss strategy for Road to De Other Side (thanks to steviecraycray).",
+                        "Boss mechanics in the classic dungeons.",
+                        "Boss strategy for Road to De Other Side.",
                         "Molten Core is back on Heroic, Mythic and Ascended on older databases.",
-                        "Safety nets against battleground crashes (thanks to nightlund).",
+                        "Safety nets against battleground crashes.",
                         "Bloodmage Eternal tanks play their form properly.",
                         "Gear settings are respected at level up (\"loot only\" bots)."
                     ],
                     "fr": [
-                        "Mécaniques de boss dans les donjons classiques (merci à Brytenwally).",
-                        "Stratégie de boss pour Road to De Other Side (merci à steviecraycray).",
+                        "Mécaniques de boss dans les donjons classiques.",
+                        "Stratégie de boss pour Road to De Other Side.",
                         "Cœur du Magma de retour en héroïque, mythique et Ascended sur les anciennes bases.",
-                        "Filets de sécurité contre les plantages en champ de bataille (merci à nightlund).",
+                        "Filets de sécurité contre les plantages en champ de bataille.",
                         "Les tanks Bloodmage Eternal jouent correctement leur forme.",
                         "Les réglages d'équipement sont respectés à la montée de niveau (bots « butin seulement »)."
                     ],
                     "ru": [
-                        "Механики боссов в классических подземельях (спасибо Brytenwally).",
-                        "Стратегия боссов для Road to De Other Side (спасибо steviecraycray).",
+                        "Механики боссов в классических подземельях.",
+                        "Стратегия боссов для Road to De Other Side.",
                         "Огненные Недра снова в героическом, мифическом и Ascended режимах на старых базах.",
-                        "Защита от падений на полях боя (спасибо nightlund).",
+                        "Защита от падений на полях боя.",
                         "Танки Bloodmage Eternal правильно используют свою форму.",
                         "Настройки экипировки соблюдаются при повышении уровня (боты «только добыча»)."
                     ],
                     "zh": [
-                        "经典副本中的首领机制（感谢 Brytenwally）。",
-                        "Road to De Other Side 的首领策略（感谢 steviecraycray）。",
+                        "经典副本中的首领机制。",
+                        "Road to De Other Side 的首领策略。",
                         "旧数据库上的熔火之心重新提供英雄、史诗和 Ascended 难度。",
-                        "防止战场崩溃的安全措施（感谢 nightlund）。",
+                        "防止战场崩溃的安全措施。",
                         "Bloodmage Eternal 坦克能正确使用其形态。",
                         "升级时遵守装备设置（“仅靠拾取”的机器人）。"
                     ]

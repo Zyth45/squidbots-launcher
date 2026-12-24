@@ -830,7 +830,7 @@
   "modules.squidbotsOff": "已禁用：服务器启动时不带机器人。",
   "modules.squidbotsOn": "已启用：服务器启动时带机器人。",
   "modules.squidbotsText": "随机机器人和队伍 AI。关闭后，服务器启动时不加载它们（你自己的角色不受影响）。",
-  "modules.squidchatText": "你的服务器从此不再冷清：机器人会聊天、为好装备欢呼、嘲笑团灭，对什么都有看法。连 Jealous 都不放过。",
+  "modules.squidchatText": "你的服务器从此不再冷清：机器人会聊天、为好装备欢呼、嘲笑团灭，对什么都有看法。",
   "modules.stopFirst": "请先停止服务器再切换模块：模块在服务器启动时读取。",
   "modules.working": "切换中…正在重新生成随机机器人。",
   "net.address": "提供给玩家的地址",

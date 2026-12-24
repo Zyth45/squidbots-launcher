@@ -120,7 +120,7 @@ const assemble = (folder, client, onEvent, steps) => run(folder, ['run', '--clie
 
 // The generator works in Data/.work-mmaps through two junctions to Data/maps and Data/vmaps. The script of a package
 // (2.8.4 and later, never replaced by the launcher's copy) keeps a junction that exists, wherever it leads: one left by
-// a moved or copied repack leads elsewhere and every map fails (SupportDesk, 19/11). Checked here before each build: a
+// a moved or copied repack leads elsewhere and every map fails (19/11). Checked here before each build: a
 // link that leads elsewhere is removed (the link only, never its target) and the script makes it again; a real folder
 // in its place is set aside, never deleted.
 function checkWorkLinks(folder) {
@@ -332,7 +332,7 @@ function missingMmaps(folder) {
   const mm = readJson(path.join(folder, '.state', 'assemble.json'))?.mmaps || {};
   let have = new Set();
   try { have = new Set(fs.readdirSync(path.join(folder, 'Data', 'mmaps')).map(name => /^(\d{3,})\.mmap$/i.exec(name)).filter(Boolean).map(m => Number(m[1]))); } catch {}
-  // A map that could not be built is missing too: « Add missing » tries it again (SupportDesk, 19/11).
+  // A map that could not be built is missing too: « Add missing » tries it again (19/11).
   return [...mapIds(folder)].filter(id => !have.has(id) && !(String(id) in (mm.maps || {}))).sort((a, b) => a - b);
 }
 
