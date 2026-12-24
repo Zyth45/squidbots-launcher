@@ -105,8 +105,7 @@
   "AiPlayerbot.CoaUpkeepInTurn.Enable",
   "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere",
   "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables",
-  "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable",
-  "AiPlayerbot.CoaCombat.PvpReaction.Enable"
+  "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable"
  ],
  "groups": [
   {
@@ -1286,7 +1285,7 @@
    "group": "lw-combat",
    "key": "AiPlayerbot.CoaCombat.PvpReaction.Enable",
    "type": "bool",
-   "default": 1,
+   "default": 0,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -1297,11 +1296,11 @@
     "zh": "PvP 中的真人反应时间"
    },
    "help": {
-    "en": "Against a player, a bot interrupts a cast a quarter to two thirds of a second after it started, never the instant it starts.",
-    "fr": "Contre un joueur, un bot interrompt une incantation entre un quart et deux tiers de seconde après son début, jamais à l'instant où elle commence.",
-    "de": "Gegen einen Spieler unterbricht ein Bot einen Zauber erst eine viertel bis zwei drittel Sekunde nach dessen Beginn, nie im selben Augenblick.",
-    "ru": "Против игрока бот прерывает заклинание не мгновенно, а спустя от четверти до двух третей секунды после его начала.",
-    "zh": "面对玩家时，机器人会在施法开始后约四分之一秒到三分之二秒打断，绝不会在开始的瞬间打断。"
+    "en": "Against a player, a bot interrupts a cast a quarter to two thirds of a second after it started, never the instant it starts. The bots interrupt players less often with it.",
+    "fr": "Contre un joueur, un bot interrompt une incantation entre un quart et deux tiers de seconde après son début, jamais à l'instant où elle commence. Avec ce réglage, les bots interrompent moins souvent les joueurs.",
+    "de": "Gegen einen Spieler unterbricht ein Bot einen Zauber erst eine viertel bis zwei drittel Sekunde nach dessen Beginn, nie im selben Augenblick. Damit unterbrechen die Bots Spieler seltener.",
+    "ru": "Против игрока бот прерывает заклинание не мгновенно, а спустя от четверти до двух третей секунды после его начала. С этой настройкой боты реже прерывают игроков.",
+    "zh": "面对玩家时，机器人会在施法开始后约四分之一秒到三分之二秒打断，绝不会在开始的瞬间打断。开启后，机器人打断玩家的次数会减少。"
    }
   },
   {
@@ -10234,8 +10233,7 @@
     "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1,
     "AiPlayerbot.CoaRecruit.KeepRealGuildBots": 1,
     "AiPlayerbot.RandomBotArenaPairing": 1,
-    "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": 1,
-    "AiPlayerbot.CoaCombat.PvpReaction.Enable": 1
+    "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": 1
    }
   }
  ]
