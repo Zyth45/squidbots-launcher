@@ -253,7 +253,7 @@ const teamSaid = size => n => (n < 0 ? t('battles.teamAuto', 'Auto (follows the 
 const teamBar = key => [moduleDefault(settingOf(key)) === '-1' || botRaidNumber(key) === -1 ? -1 : 0, 100];
 const BATTLES_REAL = REAL.map(([key]) => key);
 const BATTLES_LOOT = [SIM('Shop'), PVP('ArenaShopPiecesPerWeek'), SIM('RepShop')];
-const BATTLES_FINE = [`${AUTO}MaxSharePct`, 'AiPlayerbot.RandomBotAutoJoinAkhenBrackets', `${TEAM}MinRating`, `${TEAM}MaxRating`, SIM('BotCooldownMinutes'), SIM('Announce'), SIM('ReplaceAutoJoin'), EXTRA, SIM('ShopEveryMinutes'), SIM('ShopPieces')];
+const BATTLES_FINE = [`${AUTO}MaxSharePct`, 'AiPlayerbot.RandomBotAutoJoinAkhenBrackets', 'AiPlayerbot.RandomBotArenaPairing', `${TEAM}MinRating`, `${TEAM}MaxRating`, SIM('BotCooldownMinutes'), SIM('Announce'), SIM('ReplaceAutoJoin'), EXTRA, SIM('ShopEveryMinutes'), SIM('ShopPieces')];
 const BOT_BATTLES_KEYS = [...new Set([...BATTLES_SIM, ...BATTLES.map(([key]) => key), JOIN, AUTO, ...BATTLES_ARENAS, ...BATTLES_REAL, ...BATTLES_LOOT, ...BATTLES_FINE])];
 PAGE_KEYS['bot-battlegrounds'] = { keys: BOT_BATTLES_KEYS, shown: conf => conf.settings.some(setting => setting.key === SIM('Enable') || setting.key === JOIN) };
 const BATTLE_SAYS = {

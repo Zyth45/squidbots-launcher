@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "cd2ea6b4e5f44f55",
+ "catalog": "84dc218fbbdf0c1e",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1362,6 +1362,9 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.RandomBotArenaTeam3v3Count": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaPairing": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.RandomBotArenaTeamMinRating": {

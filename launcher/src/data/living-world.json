@@ -4194,6 +4194,30 @@
    "file": "playerbots.conf",
    "when": "restart",
    "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaPairing",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Server pairs the arena teams of bots",
+    "fr": "Le serveur associe les équipes d'arène de bots",
+    "de": "Server stellt die Arenateams der Bots gegeneinander auf",
+    "ru": "Сервер подбирает пары команд ботов для арены",
+    "zh": "服务器为机器人竞技场队伍配对"
+   },
+   "help": {
+    "en": "The server picks two bot teams that can play each other and queues them together. Off: each captain queues its team on its own, as before 3.7.0.",
+    "fr": "Le serveur choisit deux équipes de bots qui peuvent s'affronter et les inscrit ensemble dans la file. Désactivé : chaque capitaine inscrit son équipe de son côté, comme avant la 3.7.0.",
+    "de": "Der Server wählt zwei Bot-Teams aus, die gegeneinander antreten können, und meldet sie gemeinsam an. Aus: Jeder Kapitän meldet sein Team selbst an, wie vor 3.7.0.",
+    "ru": "Сервер выбирает две команды ботов, которые могут сыграть друг с другом, и ставит их в очередь вместе. Выключено: каждый капитан ставит свою команду в очередь сам, как до 3.7.0.",
+    "zh": "服务器会挑选两支可以相互对战的机器人队伍，并让它们一起排队。关闭时：每位队长各自为队伍排队，与 3.7.0 之前相同。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeamMinRating",
    "type": "int",
    "default": 1000,
@@ -10110,7 +10134,8 @@
     "AiPlayerbot.CoaUpkeepInTurn.Enable": 1,
     "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere": 1,
     "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1,
-    "AiPlayerbot.CoaRecruit.KeepRealGuildBots": 1
+    "AiPlayerbot.CoaRecruit.KeepRealGuildBots": 1,
+    "AiPlayerbot.RandomBotArenaPairing": 1
    }
   }
  ]
