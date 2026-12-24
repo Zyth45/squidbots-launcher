@@ -2154,7 +2154,7 @@
   "modules.dcWing": "Den Flügel zeigen oder wählen (Schwarzfelsspitze: lbrs oder ubrs).",
   "modules.dcGo": "Direkt zu einem Boss gehen. Nur mit dem Punkt.",
   "modules.dcConfig": "Die Einstellungen dieses Laufs zeigen. Nur mit dem Punkt.",
-  "glance.with37": "Verfügbar mit CoA Bots 3.7.",
-  "battles.arenaNeeds": "Arenen brauchen etwa 20 Bots der Stufe 60 online; auf einem kleinen Realm kommen die Kämpfe mit Pausen.",
+  "glance.with37": "Verfügbar ab CoA Bots 3.7.",
+  "battles.arenaNeeds": "Arenen brauchen etwa 20 Bots der Stufe 60 online; auf einem kleinen Realm gibt es zwischen den Kämpfen Pausen.",
   "addon.doneAll": "Addons installiert."
 }
