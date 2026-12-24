@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "84dc218fbbdf0c1e",
+ "catalog": "8e28da1254b29eca",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1215,6 +1215,18 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaAvoidLava.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.CounterHold.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.Manastorm.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.PvpReaction.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay": {
