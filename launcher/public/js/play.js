@@ -239,7 +239,7 @@ async function installAddons(ids) {
     if (!ok) return;
     result = await App.api.installAddons(ids, true);
   }
-  toast(t('addon.done', 'Addons installed.'), 'success');
+  toast(t('addon.doneAll', 'Addons installed.'), 'success');
   await loadAddons();
   return result;
 }

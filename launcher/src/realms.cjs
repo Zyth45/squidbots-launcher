@@ -180,6 +180,16 @@ async function readOwn(root, key) {
 const AT60_OFF = ['AiPlayerbot.CoaSelfFoundMaxLevel', '80'];
 const DC_OFF_FIRST = ['wildcard', 'reborn', 'dawnrise'];
 const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
+// OFF until CoA Monde writes « banc du recyclage vert, accord du Pilote » (24/12): rerolls delete characters of bots for
+// good, so a forgotten message must leave them off. While false, nothing is written and the item stays due.
+const READY = { rerolls: false };
+// May Squid World get its 1? Only over the shipped -1: a 0 or a 1 the player set for every realm (the main conf) stays.
+async function rerollsDue(root) {
+  if (!READY.rerolls || !await distKnows(root, 'playerbots.conf', REROLLS)) return false;
+  const conf = await fsp.readFile(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', 'playerbots.conf'), 'utf8').catch(() => '');
+  const value = new RegExp(`^[ \\t]*${REROLLS.replaceAll('.', '\\.')}[ \\t]*=[ \\t]*"?([^"\\s#]*)`, 'm').exec(conf)?.[1];
+  return value === undefined || value === '-1';
+}
 // Does the installed CoA Bots have this key (its .conf.dist)?
 async function distKnows(root, file, key) {
   const text = await fsp.readFile(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', `${file}.dist`), 'utf8').catch(() => '');
@@ -193,7 +203,7 @@ const OLD_CREATION_DEFAULTS = [
   { id: 'bgsim-3.2', key: 'living', file: 'playerbots.conf', setting: 'AiPlayerbot.CoaWorld.BgSim.Enable', old: [], absent: true, now: '1' },
   // 3.7: the rerolls of the bots are on on Squid World (user, 24/12), off elsewhere. Only once the installed CoA Bots knows
   // the key: before, nothing is written and the item stays due. A 0 the player chose is a value of its own: it stays.
-  { id: 'rerolls-3.7', key: 'living', file: 'playerbots.conf', setting: REROLLS, old: [], absent: true, now: '1', known: true },
+  { id: 'rerolls-3.7', key: 'living', file: 'playerbots.conf', setting: REROLLS, old: ['-1'], absent: true, now: '1', when: rerollsDue },
   // 3.2.2: Auto-gear at level 60 off on EVERY realm, once, whatever its value (the user's explicit decision, over the
   // rule that an edited value stays). Marked in realm.json: a player who turns it on again afterwards is never undone.
   // A realm made later gets it at its first read, so off is its creation default too.
@@ -224,7 +234,7 @@ const CLASSIC_MOVES = [{ id: 'classic-pack-3.1', items: CLASSIC_042, note: 'Clas
 async function moveOldDefaults(root, key, own, saved) {
   const done = new Set(Array.isArray(saved.moved) ? saved.moved : []);
   const due = [];
-  for (const item of OLD_CREATION_DEFAULTS) if ((item.key === key || item.key === '*') && !done.has(item.id) && (!item.known || await distKnows(root, item.file, item.setting))) due.push(item);
+  for (const item of OLD_CREATION_DEFAULTS) if ((item.key === key || item.key === '*') && !done.has(item.id) && (!item.when || await item.when(root))) due.push(item);
   const classicDue = CLASSIC_MOVES.filter(move => !done.has(move.id));
   if (!due.length && !classicDue.length) return false;
   const lines = [];
@@ -817,7 +827,7 @@ async function create(root, key, { bots = key === 'living' ? LIVING_BOTS : DEFAU
   // The new living server: its own values written once (a value the player already set for this realm stays).
   if (key === 'living') {
     const ahMerged = (await require('./modules.cjs').ahbotKind(root)) === 'squidbots';
-    for (const [file, keys] of Object.entries(livingOwn({ ahMerged, rerolls: await distKnows(root, 'playerbots.conf', REROLLS) }))) own[file] = { ...keys, ...own[file] };
+    for (const [file, keys] of Object.entries(livingOwn({ ahMerged, rerolls: await rerollsDue(root) }))) own[file] = { ...keys, ...own[file] };
     changed = true;
   }
   if (changed) await writeOwn(root, key, own);
@@ -1583,4 +1593,4 @@ async function restoreCoaState(root, backupName) {
 const PURPOSE_MS = 5 * 60 * 1000;
 function endedOnPurpose(now, ...times) { return times.some(at => at && now - at < PURPOSE_MS); }
 
-module.exports = { indexOf, ownList, LAUNCHER_KEYS, configsFolder, takeHandEdits, confPairs, CONFIGS_REF, restoreCoaState, endedOnPurpose, followed, RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };
+module.exports = { READY, indexOf, ownList, LAUNCHER_KEYS, configsFolder, takeHandEdits, confPairs, CONFIGS_REF, restoreCoaState, endedOnPurpose, followed, RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };

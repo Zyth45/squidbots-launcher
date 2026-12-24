@@ -1882,11 +1882,11 @@
     {
      "value": -1,
      "label": {
-      "en": "Automatic",
-      "fr": "Automatique",
-      "de": "Automatisch",
-      "ru": "Автоматически",
-      "zh": "自动"
+      "en": "Default (off)",
+      "fr": "Par défaut (non)",
+      "de": "Standard (aus)",
+      "ru": "По умолчанию (выключено)",
+      "zh": "默认（关闭）"
      }
     },
     {
@@ -1920,11 +1920,11 @@
     "zh": "机器人创建新角色（重练）"
    },
    "help": {
-    "en": "Self-gear realms only. Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never a bot's first character, nor one linked to a real player (guild, friend, group, trade or mail). The number of bots online does not change.",
-    "fr": "Royaumes en self-gear seulement. Des bots de niveau 60 créent de nouveaux personnages de niveau 1 sur leurs propres comptes : les zones de bas niveau restent vivantes. Quand les comptes sont pleins, un reroll arrivé au niveau 60 est supprimé définitivement pour en commencer un autre. Jamais le premier personnage d'un bot, ni un personnage lié à un vrai joueur (guilde, ami, groupe, échange ou courrier). Le nombre de bots en ligne ne change pas.",
-    "de": "Nur auf Self-Gear-Realms. Bots der Stufe 60 beginnen auf ihren eigenen Konten neue Charaktere der Stufe 1, damit die Gebiete niedriger Stufen belebt bleiben. Sind die Konten voll, wird ein Reroll, der Stufe 60 erreicht hat, endgültig gelöscht, um einen neuen zu beginnen. Nie der erste Charakter eines Bots und nie einer mit Bezug zu einem echten Spieler (Gilde, Freund, Gruppe, Handel oder Post). Die Zahl der Bots online ändert sich nicht.",
-    "ru": "Только для миров с self-gear. Боты 60 уровня заводят на своих учётных записях новых персонажей 1 уровня, и зоны низких уровней остаются живыми. Когда места на записях нет, реролл, достигший 60 уровня, удаляется навсегда, чтобы начать нового. Никогда не удаляется первый персонаж бота и персонаж, связанный с настоящим игроком (гильдия, друг, группа, обмен или почта). Число ботов в сети не меняется.",
-    "zh": "仅限自给装备的服务器。60 级机器人会在自己的账号上创建新的 1 级角色，让低等级区域保持活力。账号已满时，会永久删除一个已达 60 级的重练角色，以便开始新的。绝不删除机器人的首个角色，也不删除与真实玩家有关联的角色（公会、好友、队伍、交易或邮件）。在线机器人数量不变。"
+    "en": "Self-gear realms only. Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive; the number of bots online does not change. When the accounts are full, a reroll that reached 60 is deleted to start another. Only characters this option created can be deleted, never a bot's main. Never one that is or was in a guild with a real player, on a friend list, in a player's group, or that a player traded, mailed, dueled, whispered to or dealt with at the auction house. Never one in an arena team, leading a guild, in a recent evening raid, among the best geared, or with less than 24 hours played at 60. When in doubt, the bot stays. A deleted bot cannot be restored: back up your database first.",
+    "fr": "Royaumes en self-gear seulement. Des bots de niveau 60 créent de nouveaux personnages de niveau 1 sur leurs propres comptes : les zones de bas niveau restent vivantes, et le nombre de bots en ligne ne change pas. Quand les comptes sont pleins, un reroll arrivé au niveau 60 est supprimé pour en commencer un autre. Seuls les personnages créés par cette option peuvent être supprimés, jamais le personnage principal d'un bot. Jamais un personnage qui est ou a été dans une guilde avec un vrai joueur, dans une liste d'amis, dans le groupe d'un joueur, ou avec qui un joueur a échangé, correspondu par courrier, fait un duel, chuchoté ou commercé à l'hôtel des ventes. Jamais un membre d'une équipe d'arène, un chef de guilde, un participant récent aux raids du soir, un des mieux équipés, ni un personnage avec moins de 24 heures de jeu au niveau 60. Dans le doute, le bot reste. Un bot supprimé ne peut pas être restauré : sauvegardez d'abord votre base de données.",
+    "de": "Nur auf Self-Gear-Realms. Bots der Stufe 60 beginnen auf ihren eigenen Konten neue Charaktere der Stufe 1, damit die Gebiete niedriger Stufen belebt bleiben; die Zahl der Bots online ändert sich nicht. Sind die Konten voll, wird ein Reroll, der Stufe 60 erreicht hat, gelöscht, um einen neuen zu beginnen. Nur Charaktere, die diese Option erstellt hat, können gelöscht werden, nie der Hauptcharakter eines Bots. Nie einer, der in einer Gilde mit einem echten Spieler, auf einer Freundesliste oder in der Gruppe eines Spielers ist oder war oder mit dem ein Spieler gehandelt, Post ausgetauscht, sich duelliert, geflüstert oder im Auktionshaus Geschäfte gemacht hat. Nie einer in einem Arenateam, ein Gildenleiter, ein Teilnehmer der letzten Abendraids, einer der am besten ausgerüsteten oder einer mit weniger als 24 Stunden Spielzeit auf Stufe 60. Im Zweifel bleibt der Bot. Ein gelöschter Bot kann nicht wiederhergestellt werden: Sichern Sie zuerst Ihre Datenbank.",
+    "ru": "Только для миров с self-gear. Боты 60 уровня заводят на своих учётных записях новых персонажей 1 уровня, и зоны низких уровней остаются живыми; число ботов в сети не меняется. Когда места на записях нет, реролл, достигший 60 уровня, удаляется, чтобы начать нового. Удалить можно только персонажей, созданных этой настройкой, и никогда основного персонажа бота. Никогда не удаляется тот, кто состоит или состоял в гильдии с настоящим игроком, в списке друзей или в группе игрока, а также тот, с кем игрок обменивался, переписывался по почте, сражался на дуэли, шептался или вёл дела на аукционе. Никогда не удаляются участники команд арены, главы гильдий, участники недавних вечерних рейдов, лучше всех одетые и те, кто провёл на 60 уровне меньше 24 часов. Если есть сомнения, бот остаётся. Удалённого бота нельзя восстановить: сначала сделайте резервную копию базы данных.",
+    "zh": "仅限自给装备的服务器。60 级机器人会在自己的账号上创建新的 1 级角色，让低等级区域保持活力；在线机器人数量不变。账号已满时，会删除一个已达 60 级的重练角色，以便开始新的。只有由此选项创建的角色才可能被删除，绝不删除机器人的主角色。绝不删除现在或曾经与真实玩家同公会、在好友名单上、在玩家队伍中的角色，也不删除玩家曾与之交易、通信、决斗、密语或在拍卖行往来的角色。绝不删除竞技场队伍成员、公会会长、近期参加晚间团队副本的角色、装备最好的角色，以及 60 级后游戏时间不足 24 小时的角色。如有疑问，机器人会保留。被删除的机器人无法恢复：请先备份您的数据库。"
    }
   },
   {
@@ -1969,7 +1969,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2002,7 +2001,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2035,7 +2033,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2068,7 +2065,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2101,7 +2097,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2134,7 +2129,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2167,7 +2161,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -2200,7 +2193,6 @@
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
     "values": [
-     -1,
      1
     ]
    },
@@ -4218,7 +4210,7 @@
    "help": {
     "en": "Random bots that live for PvP, always the same ones. They take the places first in battlegrounds of bots only, and shop first. A battleground with a real player fills as before. No bot is added. 0: none, and no arena title is put on.",
     "fr": "Des bots aléatoires qui vivent pour le PvP, toujours les mêmes. Ils prennent les places en premier dans les champs de bataille entre bots, et achètent en premier. Un champ de bataille avec un vrai joueur se remplit comme avant. Aucun bot n'est ajouté. 0 : aucun, et aucun titre d'arène n'est porté.",
-    "de": "Zufallsbots, die für PvP leben, immer dieselben. In reinen Bot-Schlachtfeldern bekommen sie die Plätze zuerst, und sie kaufen zuerst ein. Ein Schlachtfeld mit einem echten Spieler füllt sich wie bisher. Es kommt kein Bot hinzu. 0: keine, und kein Arenatitel wird getragen.",
+    "de": "Zufallsbots, die für PvP leben, immer dieselben. In reinen Bot-Schlachtfeldern bekommen sie die Plätze zuerst, und sie kaufen zuerst ein. Ein Schlachtfeld mit einem echten Spieler füllt sich wie bisher. Es kommt kein Bot hinzu. 0: keine, und es wird kein Arenatitel getragen.",
     "ru": "Случайные боты, которые живут ради PvP, всегда одни и те же. Они первыми занимают места на полях боя, где играют только боты, и первыми делают покупки. Поле боя с настоящим игроком заполняется как раньше. Новых ботов не появляется. 0: никого, и звания арены не носят.",
     "zh": "热衷 PvP 的随机机器人，始终是同一批。在只有机器人的战场中它们优先入场，并优先购物。有真实玩家的战场照常补满。不会增加机器人。0：无，也不佩戴竞技场头衔。"
    }

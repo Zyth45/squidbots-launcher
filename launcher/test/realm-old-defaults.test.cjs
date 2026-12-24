@@ -175,19 +175,28 @@ test('server firsts go off once on an existing Squid World; the choice of the pl
   }
 });
 
-// User, 24/12: rerolls on on Squid World. Only with a CoA Bots that has the key, once, and never over a player's 0.
-test('rerolls: Squid World gets 1 once its CoA Bots knows the key; a 0 of the player stays; other realms get nothing', async () => {
+// User, 24/12: rerolls on on Squid World. They delete characters of bots: nothing is written before CoA Monde's bench.
+test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 only, once, never over a 0 or 1 of the player', async t => {
   const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
   const read = dir => JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'))['playerbots.conf'][REROLLS];
-  const dist = root => { const dir = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'playerbots.conf.dist'), `${REROLLS} = -1\n`); };
+  const set = (dir, value) => { const own = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8')); own['playerbots.conf'][REROLLS] = value; fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(own)); };
+  const install = (root, value) => { const dir = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'playerbots.conf.dist'), `${REROLLS} = -1\n`); fs.writeFileSync(path.join(dir, 'playerbots.conf'), `${REROLLS} = ${value}\n`); };
+  const look = root => realms.status(root, { live: false }).catch(() => null);
+  assert.equal(realms.READY.rerolls, false, 'turned on only on the written word of CoA Monde and the Pilote');
   const { root, dir } = realm('0');
-  await realms.status(root, { live: false }).catch(() => null);
+  install(root, '-1'); await look(root);
   assert.equal(read(dir), undefined);
-  dist(root);
-  await realms.status(root, { live: false }).catch(() => null);
+  t.after(() => { realms.READY.rerolls = false; });
+  realms.READY.rerolls = true;
+  await look(root);
   assert.equal(read(dir), '1');
-  const own = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8')); own['playerbots.conf'][REROLLS] = '0';
-  fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(own));
-  await realms.status(root, { live: false }).catch(() => null);
+  set(dir, '0'); await look(root);
   assert.equal(read(dir), '0');
+  for (const [main, own, after] of [['0', undefined, undefined], ['1', undefined, undefined], ['-1', '0', '0'], ['-1', '-1', '1']]) {
+    const other = realm('0'); install(other.root, main); if (own !== undefined) set(other.dir, own);
+    await look(other.root);
+    assert.equal(read(other.dir), after, `main ${main}, own ${own}`);
+  }
+  const old = realm('0'); await look(old.root);
+  assert.equal(read(old.dir), undefined, 'a CoA Bots without the key');
 });
