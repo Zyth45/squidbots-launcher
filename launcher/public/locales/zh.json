@@ -2249,5 +2249,22 @@
   "battles.fieldHelp": "机器人之间同时进行的战斗；您可以加入。",
   "battles.oneTakes": "每场约占用 {n} 个 60 级机器人。0：仅在您排队时。",
   "battles.teamHelp": "每队 {n} 个机器人。队伍越多，对手越多样。",
-  "battles.laterAkhen": "机器人之间的真实战斗，您可以加入。"
+  "battles.laterAkhen": "机器人之间的真实战斗，您可以加入。",
+  "modules.dcTitle": "命令",
+  "modules.dcIntro": "在小队聊天中输入，或在前面加点（.dc on）。它们作用于您队伍的坦克机器人。",
+  "battles.sayArenaNeeds": "竞技场需要约 20 个 60 级机器人在线。",
+  "battles.fieldWaits": "设为 1 时，会等到约有 {n} 个 60 级机器人在线。",
+  "modules.dcOn": "在地下城内开始清理。",
+  "modules.dcOff": "停止，并把机器人交还给您。",
+  "modules.dcPause": "原地等待；再次输入同一命令即可继续。",
+  "modules.dcSkip": "坦克卡住时跳过当前目标。",
+  "modules.dcPullDynamic": "逐群判断：小群直接冲锋，大群拉回。推荐。",
+  "modules.dcPullOn": "把每群敌人拉回安全位置。最慢也最安全。",
+  "modules.dcPullOff": "冲向每群敌人，照常停下恢复法力。",
+  "modules.dcPullFast": "适合装备远超地下城的队伍：坦克直接冲入每群敌人，只为输出职业的法力等待 5 秒。仍会等待坦克和治疗，首领战前等待所有人。选择其他拉怪模式即可停止；本次地下城结束时也会停止。",
+  "modules.dcStatus": "显示当前进展。",
+  "modules.dcBosses": "列出首领及已击败者。",
+  "modules.dcWing": "显示或选择区域（黑石塔：lbrs 或 ubrs）。",
+  "modules.dcGo": "直接前往某个首领。仅限带点的形式。",
+  "modules.dcConfig": "显示本次的设置。仅限带点的形式。"
 }

@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "691e0e1fef9d9014",
+ "catalog": "67cd5b7d5703706c",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1362,6 +1362,12 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.RandomBotArenaTeamMaxRating": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Pvp.RegularsPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Pvp.ArenaShopPiecesPerWeek": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaStatWeights.Enable": {

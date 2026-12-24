@@ -3171,6 +3171,8 @@
   },
   {
    "key": "AiPlayerbot.RandomBotAutoJoinBGWSCount",
+   "min": 0,
+   "max": 20,
    "file": "playerbots.conf",
    "group": "pvp",
    "kind": "int",
@@ -3192,6 +3194,8 @@
   },
   {
    "key": "AiPlayerbot.RandomBotAutoJoinBGABCount",
+   "min": 0,
+   "max": 20,
    "file": "playerbots.conf",
    "group": "pvp",
    "kind": "int",
@@ -3213,6 +3217,8 @@
   },
   {
    "key": "AiPlayerbot.RandomBotAutoJoinBGRatedArena2v2Count",
+   "min": 0,
+   "max": 20,
    "file": "playerbots.conf",
    "group": "pvp",
    "kind": "int",
@@ -3234,6 +3240,8 @@
   },
   {
    "key": "AiPlayerbot.RandomBotAutoJoinBGRatedArena3v3Count",
+   "min": 0,
+   "max": 20,
    "file": "playerbots.conf",
    "group": "pvp",
    "kind": "int",

@@ -856,3 +856,8 @@ dialog.wizard-dialog .dialog-head p { font-size: 12px; margin-top: 2px; }
 .wiz-next li > i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); font-style: normal; font-weight: 700; }
 .wiz-next li > div { flex: 1; display: grid; gap: 2px; }
 .wiz-next small { color: var(--muted); }
+.dc-commands { margin: 4px 0; }
+.dc-commands summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.dc-commands dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 8px 0 0; font-size: 13px; }
+.dc-commands dd { margin: 0; color: var(--muted); }
+.dc-commands code { white-space: nowrap; }

@@ -110,3 +110,15 @@ test('modules setKey keeps the spacing of the line and takes a value with $ as i
   await modules.setEnchanter(root, true);
   assert.equal(fs.readFileSync(file, 'utf8'), '# c\r\n  EnchanterNpc.Enable  =  1\r\n');
 });
+
+test('Dungeon Clear: « dc pull fast » is announced only when the installed .dist names it', async () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coa-dc-')), dir = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules'), file = path.join(dir, 'mod_dungeon_clear.conf');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(file, 'DungeonClear.Enable = 1\n'); fs.writeFileSync(`${file}.dist`, 'DungeonClear.Enable = 1\n');
+  const status = async () => (await require('../src/modules.cjs').status(root)).dungeonclear;
+  assert.equal((await status()).pullFast, false);
+  fs.appendFileSync(`${file}.dist`, '# dc pull fast: run straight into every pack\n');
+  assert.equal((await status()).pullFast, true);
+  fs.rmSync(root, { recursive: true, force: true });
+});

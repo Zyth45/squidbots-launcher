@@ -2137,5 +2137,22 @@
   "battles.fieldHelp": "Partien gleichzeitig, unter Bots; Sie können beitreten.",
   "battles.oneTakes": "Jeder Kampf belegt etwa {n} Bots der Stufe 60. 0: nur wenn Sie sich anmelden.",
   "battles.teamHelp": "{n} Bots je Team. Mehr Teams: mehr verschiedene Gegner.",
-  "battles.laterAkhen": "Echte Partien unter Bots, denen Sie beitreten können."
+  "battles.laterAkhen": "Echte Partien unter Bots, denen Sie beitreten können.",
+  "modules.dcTitle": "Befehle",
+  "modules.dcIntro": "Geben Sie diese im Gruppenchat ein oder mit einem Punkt davor (.dc on). Sie wirken auf den Tank-Bot Ihrer Gruppe.",
+  "battles.sayArenaNeeds": "Arenen brauchen etwa 20 Bots der Stufe 60 online.",
+  "battles.fieldWaits": "Bei 1 wartet es, bis etwa {n} Bots der Stufe 60 online sind.",
+  "modules.dcOn": "Das Räumen starten, in einem Dungeon.",
+  "modules.dcOff": "Anhalten und Ihnen die Bots zurückgeben.",
+  "modules.dcPause": "An Ort und Stelle warten; derselbe Befehl setzt fort.",
+  "modules.dcSkip": "Das aktuelle Ziel überspringen, wenn der Tank feststeckt.",
+  "modules.dcPullDynamic": "Pack für Pack entscheiden: kleine angreifen, große zurückziehen. Empfohlen.",
+  "modules.dcPullOn": "Jeden Pack an eine sichere Stelle zurückziehen. Am langsamsten und am sichersten.",
+  "modules.dcPullOff": "Jeden Pack angreifen, mit den üblichen Manapausen.",
+  "modules.dcPullFast": "Für eine Gruppe, die zu stark für den Dungeon ist: Der Tank stürmt in jeden Pack und wartet nur 5 Sekunden auf das Mana der Schadensklassen. Auf Tank und Heiler wartet er weiterhin, vor einem Boss auf alle. Ein anderer Pull-Modus beendet es, das Ende des Laufs auch.",
+  "modules.dcStatus": "Zeigen, was gerade geschieht.",
+  "modules.dcBosses": "Die Bosse auflisten und welche tot sind.",
+  "modules.dcWing": "Den Flügel zeigen oder wählen (Schwarzfelsspitze: lbrs oder ubrs).",
+  "modules.dcGo": "Direkt zu einem Boss gehen. Nur mit dem Punkt.",
+  "modules.dcConfig": "Die Einstellungen dieses Laufs zeigen. Nur mit dem Punkt."
 }

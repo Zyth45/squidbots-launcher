@@ -3973,7 +3973,7 @@
    "type": "int",
    "default": 0,
    "min": 0,
-   "max": 10,
+   "max": 20,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -3999,7 +3999,7 @@
    "type": "int",
    "default": 0,
    "min": 0,
-   "max": 10,
+   "max": 20,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -4025,7 +4025,7 @@
    "type": "int",
    "default": 1,
    "min": 0,
-   "max": 10,
+   "max": 20,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -4101,7 +4101,7 @@
    "type": "int",
    "default": 10,
    "min": 0,
-   "max": 200,
+   "max": 150,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -4127,7 +4127,7 @@
    "type": "int",
    "default": 10,
    "min": 0,
-   "max": 200,
+   "max": 150,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -4195,6 +4195,64 @@
     "de": "Bestehende Teams behalten ihre Wertung.",
     "ru": "Уже созданные команды сохраняют рейтинг.",
     "zh": "已创建的队伍保留其等级。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.CoaWorld.Pvp.RegularsPct",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "PvP regulars (% of level 60 bots)",
+    "fr": "Habitués du PvP (% des bots de niveau 60)",
+    "de": "PvP-Stammspieler (% der Bots der Stufe 60)",
+    "ru": "Завсегдатаи PvP (% ботов 60 уровня)",
+    "zh": "PvP 常客（占 60 级机器人的 %）"
+   },
+   "help": {
+    "en": "Random bots that live for PvP, always the same ones. They take the places first in battlegrounds of bots only, and shop first. A battleground with a real player fills as before. No bot is added. 0: none, and no arena title is put on.",
+    "fr": "Des bots aléatoires qui vivent pour le PvP, toujours les mêmes. Ils prennent les places en premier dans les champs de bataille entre bots, et achètent en premier. Un champ de bataille avec un vrai joueur se remplit comme avant. Aucun bot n'est ajouté. 0 : aucun, et aucun titre d'arène n'est porté.",
+    "de": "Zufallsbots, die für PvP leben, immer dieselben. In reinen Bot-Schlachtfeldern bekommen sie die Plätze zuerst, und sie kaufen zuerst ein. Ein Schlachtfeld mit einem echten Spieler füllt sich wie bisher. Es kommt kein Bot hinzu. 0: keine, und kein Arenatitel wird getragen.",
+    "ru": "Случайные боты, которые живут ради PvP, всегда одни и те же. Они первыми занимают места на полях боя, где играют только боты, и первыми делают покупки. Поле боя с настоящим игроком заполняется как раньше. Новых ботов не появляется. 0: никого, и звания арены не носят.",
+    "zh": "热衷 PvP 的随机机器人，始终是同一批。在只有机器人的战场中它们优先入场，并优先购物。有真实玩家的战场照常补满。不会增加机器人。0：无，也不佩戴竞技场头衔。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.CoaWorld.Pvp.ArenaShopPiecesPerWeek",
+   "type": "int",
+   "default": 1,
+   "min": 0,
+   "max": 17,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.BgSim.Shop",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "PvP pieces for arena points, per bot and week",
+    "fr": "Pièces JcJ contre points d'arène, par bot et par semaine",
+    "de": "PvP-Teile für Arenapunkte, je Bot und Woche",
+    "ru": "Вещей PvP за очки арены, на бота в неделю",
+    "zh": "每个机器人每周用竞技场点数购买的 PvP 装备"
+   },
+   "help": {
+    "en": "How many pieces a random bot may buy for arena points in seven days; twice that for the PvP regulars. Only upgrades, under a player's conditions. 0: none, honor and gold purchases go on.",
+    "fr": "Combien de pièces un bot aléatoire peut acheter avec des points d'arène en sept jours ; le double pour les habitués du PvP. Seulement des améliorations, aux conditions d'un joueur. 0 : aucune, les achats en honneur et en or continuent.",
+    "de": "Wie viele Teile ein Zufallsbot in sieben Tagen für Arenapunkte kaufen darf; doppelt so viele für die PvP-Stammspieler. Nur Verbesserungen, zu den Bedingungen eines Spielers. 0: keine, Käufe mit Ehre und Gold laufen weiter.",
+    "ru": "Сколько вещей случайный бот может купить за очки арены за семь дней; для завсегдатаев PvP вдвое больше. Только улучшения и на условиях игрока. 0: ни одной, покупки за честь и золото продолжаются.",
+    "zh": "随机机器人七天内可用竞技场点数购买的装备件数；PvP 常客为两倍。仅限提升，且条件与玩家相同。0：不购买，荣誉和金币购物照常。"
    }
   },
   {

@@ -386,6 +386,26 @@ function enchanterCard(e, running, stopFirst) {
     </section>`;
 }
 
+// The chat commands of Dungeon Clear (its session's list, 24/12). « pull fast » only when the installed module names it.
+const DC_COMMANDS = [
+  ['dc on', () => t('modules.dcOn', 'Start the clear, inside a dungeon.')],
+  ['dc off', () => t('modules.dcOff', 'Stop, and give the bots back to you.')],
+  ['dc pause', () => t('modules.dcPause', 'Hold in place; the same command resumes.')],
+  ['dc skip', () => t('modules.dcSkip', 'Skip the current objective when the tank is stuck.')],
+  ['dc pull dynamic', () => t('modules.dcPullDynamic', 'Decide pack by pack: charge the small ones, pull back the big ones. Recommended.')],
+  ['dc pull on', () => t('modules.dcPullOn', 'Pull every pack back to a safe spot. Slowest and safest.')],
+  ['dc pull off', () => t('modules.dcPullOff', 'Charge every pack, with the usual breaks for mana.')],
+  ['dc pull fast', () => t('modules.dcPullFast', 'For a group that outgears the dungeon: the tank runs straight into every pack and waits only 5 seconds for the damage dealers\' mana. It still waits for the tank and the healer, and for everyone before a boss. Pick another pull mode to stop it; it also ends with the run.')],
+  ['dc status', () => t('modules.dcStatus', 'Show what the run is doing.')],
+  ['dc bosses', () => t('modules.dcBosses', 'List the bosses and which are dead.')],
+  ['dc wing', () => t('modules.dcWing', 'Show or choose the wing (Blackrock Spire: lbrs or ubrs).')],
+  ['.dc go <boss>', () => t('modules.dcGo', 'Go straight to a boss. Only with the dot.')],
+  ['.dc config', () => t('modules.dcConfig', 'Show the settings of this run. Only with the dot.')],
+];
+function dungeonCommands(m) {
+  return `<details class="dc-commands"><summary>${icon('chevron')}${esc(t('modules.dcTitle', 'Commands'))}</summary><p class="muted small">${esc(t('modules.dcIntro', "Type these in party chat, or with a dot in front (.dc on). They act on your group's tank bot."))}</p><dl>${DC_COMMANDS.filter(([command]) => command !== 'dc pull fast' || m.pullFast).map(([command, text]) => `<dt><code>${esc(command)}</code></dt><dd>${esc(text())}</dd>`).join('')}</dl></details>`;
+}
+
 function modulesView() {
   const m = App.state.modules;
   if (!m) return skeleton(4);
@@ -425,6 +445,7 @@ function modulesView() {
       <div class="module-extra"><span class="pill warn">${esc(t('modules.experimental', 'Experimental'))}</span><span>${esc(t('modules.raidWithBots', 'Raids too: start it the same way in a raid with your bots. Boss health counts a bot as 0.3 of a player (Settings > Creature difficulty).'))}</span></div>
       <div class="module-extra soon"><span class="soon-tag">${esc(t('conf.soon', 'Coming soon'))}</span><span>${esc(t('modules.raidBotsAlone', 'Raids of bots alone, like the self-found dungeon parties.'))}</span></div>
       ${stopFirst}
+      ${dungeonCommands(m.dungeonclear)}
       <p class="module-credit long"><span>${esc(t('modules.dungeonCredit', 'SquidBots version (AGPL) · original module by Jared Wright'))}</span><span class="credit-links"><button class="link-button" data-action="source-link" data-id="dungeonclear">${icon('external')}${esc(t('modules.source', 'Source code'))}</button><button class="link-button" data-action="source-link" data-id="dungeonclearOriginal">${icon('external')}${esc(t('modules.enchanterOriginal', 'Original module'))}</button></span></p>
     </section>` : ''}
     ${m.ahbot.kind === 'squidbots' ? `<section class="panel module-card ${m.ahbot.available ? '' : 'soon'}">${moduleArt('ahbot')}<header><h2>${icon('coin')}${esc(m.ahbot.kind === 'squidbots' ? 'SquidBots-AH' : t('modules.ahbot', 'Auction house'))}</h2>${moduleSwitch('modules-ahbot', m.ahbot.enabled, m.worldRunning || !m.ahbot.available)}</header>

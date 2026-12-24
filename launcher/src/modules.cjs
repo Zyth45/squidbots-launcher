@@ -194,15 +194,18 @@ const DUNGEON = 'mod_dungeon_clear.conf';
 async function dungeonStatus(root) {
   const conf = await moduleConf(root, DUNGEON);
   const allowed = String(confValue(conf, 'DungeonClear.AllowedDifficulties') || 'normal,heroic,mythic').toLowerCase().split(',').map(item => item.trim()).filter(item => DIFFICULTIES.includes(item));
-  return { available: conf !== null, enabled: isOn(confValue(conf, 'DungeonClear.Enable')), difficulties: allowed.length ? allowed : [...DIFFICULTIES], difficultyKnown: await dungeonDifficultyKnown(root) };
+  return { available: conf !== null, enabled: isOn(confValue(conf, 'DungeonClear.Enable')), difficulties: allowed.length ? allowed : [...DIFFICULTIES], difficultyKnown: await dungeonDifficultyKnown(root), pullFast: await dungeonDistHas(root, /dc pull fast/i) };
 }
 // The difficulties a run may use (DungeonClear.AllowedDifficulties, a quoted list): shown only when the installed .dist
 // knows the key.
 const DIFFICULTIES = ['normal', 'heroic', 'mythic'];
 async function dungeonDifficultyKnown(root) {
+  return dungeonDistHas(root, /^[ \t]*DungeonClear\.AllowedDifficulties[ \t]*=/m);
+}
+async function dungeonDistHas(root, pattern) {
   for (const dir of MODULE_DIRS) {
     const dist = await fsp.readFile(path.join(root, dir, `${DUNGEON}.dist`), 'utf8').catch(() => '');
-    if (/^[ \t]*DungeonClear\.AllowedDifficulties[ \t]*=/m.test(dist)) return true;
+    if (pattern.test(dist)) return true;
   }
   return false;
 }

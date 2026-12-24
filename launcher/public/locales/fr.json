@@ -2249,5 +2249,22 @@
   "battles.fieldHelp": "Parties en même temps, entre bots ; vous pouvez les rejoindre.",
   "battles.oneTakes": "Chacun occupe environ {n} bots de niveau 60. 0 : seulement quand vous vous inscrivez.",
   "battles.teamHelp": "{n} bots par équipe. Plus d'équipes : plus d'adversaires différents.",
-  "battles.laterAkhen": "De vraies parties entre bots, que vous pouvez rejoindre."
+  "battles.laterAkhen": "De vraies parties entre bots, que vous pouvez rejoindre.",
+  "modules.dcTitle": "Commandes",
+  "modules.dcIntro": "Tapez-les dans la discussion de groupe, ou avec un point devant (.dc on). Elles agissent sur le bot tank de votre groupe.",
+  "battles.sayArenaNeeds": "Les arènes demandent environ 20 bots de niveau 60 en ligne.",
+  "battles.fieldWaits": "À 1, il attend qu'environ {n} bots de niveau 60 soient en ligne.",
+  "modules.dcOn": "Lancer le nettoyage, dans un donjon.",
+  "modules.dcOff": "Arrêter, et vous rendre les bots.",
+  "modules.dcPause": "Attendre sur place ; la même commande reprend.",
+  "modules.dcSkip": "Passer l'objectif en cours quand le tank est bloqué.",
+  "modules.dcPullDynamic": "Décider pack par pack : charger les petits, ramener les gros. Recommandé.",
+  "modules.dcPullOn": "Ramener chaque pack à un endroit sûr. Le plus lent et le plus sûr.",
+  "modules.dcPullOff": "Charger chaque pack, avec les pauses habituelles pour le mana.",
+  "modules.dcPullFast": "Pour un groupe trop bien équipé pour le donjon : le tank fonce dans chaque pack et n'attend que 5 secondes le mana des DPS. Il attend toujours le tank et le soigneur, et tout le monde avant un boss. Choisissez un autre mode pour l'arrêter ; il finit aussi avec le donjon.",
+  "modules.dcStatus": "Afficher ce qui est en cours.",
+  "modules.dcBosses": "Lister les boss et ceux qui sont morts.",
+  "modules.dcWing": "Afficher ou choisir l'aile (Pic Rochenoire : lbrs ou ubrs).",
+  "modules.dcGo": "Aller droit à un boss. Seulement avec le point.",
+  "modules.dcConfig": "Afficher les réglages en cours. Seulement avec le point."
 }
