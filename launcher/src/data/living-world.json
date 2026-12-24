@@ -6899,11 +6899,11 @@
     "zh": "公会机器人与玩家一同成长"
    },
    "help": {
-    "en": "Bots of a guild with at least one player keep their level, gear, enchantments and bags, and grow by playing. You can recruit one only within 2 levels of you and in the role it already plays. Off: they are rebuilt and re-geared like the other bots.",
-    "fr": "Les bots d'une guilde qui compte au moins un joueur gardent leur niveau, leur équipement, leurs enchantements et leurs sacs, et progressent en jouant. Vous ne pouvez en recruter un que s'il a au plus 2 niveaux d'écart avec vous, et dans le rôle qu'il joue déjà. Désactivé : ils sont refaits et rééquipés comme les autres bots.",
-    "de": "Bots einer Gilde mit mindestens einem Spieler behalten Stufe, Ausrüstung, Verzauberungen und Taschen und entwickeln sich durch Spielen. Sie können einen davon nur anwerben, wenn er höchstens 2 Stufen von Ihnen entfernt ist, und nur in der Rolle, die er bereits spielt. Aus: Sie werden wie die anderen Bots neu aufgebaut und ausgerüstet.",
-    "ru": "Боты гильдии, в которой есть хотя бы один игрок, сохраняют уровень, снаряжение, чары и сумки и развиваются в игре. Нанять такого бота можно, только если он отличается от вас не более чем на 2 уровня, и только в той роли, которую он уже играет. Выключено: их пересоздают и переодевают, как остальных ботов.",
-    "zh": "公会中只要有一名玩家，其机器人就会保留等级、装备、附魔和背包，并通过游戏成长。只有与你等级相差不超过 2 级时才能招募，且只能担任其现有职责。关闭时：它们会像其他机器人一样被重建并重新配装。"
+    "en": "Bots of a guild with at least one player keep their level, gear, enchantments and bags, and grow by playing. The recruit buttons and \"lfg bot\" pick one only within 2 levels of you and in the role it already plays; you can still invite it by hand. Off: they are rebuilt and re-geared like the other bots.",
+    "fr": "Les bots d'une guilde qui compte au moins un joueur gardent leur niveau, leur équipement, leurs enchantements et leurs sacs, et progressent en jouant. Les boutons de recrutement et « lfg bot » n'en choisissent un que s'il a au plus 2 niveaux d'écart avec vous, et dans le rôle qu'il joue déjà ; vous pouvez toujours l'inviter à la main. Désactivé : ils sont refaits et rééquipés comme les autres bots.",
+    "de": "Bots einer Gilde mit mindestens einem Spieler behalten Stufe, Ausrüstung, Verzauberungen und Taschen und entwickeln sich durch Spielen. Die Anwerbe-Schaltflächen und „lfg bot“ wählen einen davon nur, wenn er höchstens 2 Stufen von Ihnen entfernt ist, und nur in der Rolle, die er bereits spielt; von Hand einladen können Sie ihn weiterhin. Aus: Sie werden wie die anderen Bots neu aufgebaut und ausgerüstet.",
+    "ru": "Боты гильдии, в которой есть хотя бы один игрок, сохраняют уровень, снаряжение, чары и сумки и развиваются в игре. Кнопки найма и «lfg bot» выбирают такого бота, только если он отличается от вас не более чем на 2 уровня, и только в той роли, которую он уже играет; пригласить его вручную можно по-прежнему. Выключено: их пересоздают и переодевают, как остальных ботов.",
+    "zh": "公会中只要有一名玩家，其机器人就会保留等级、装备、附魔和背包，并通过游戏成长。招募按钮和“lfg bot”只会选择与你等级相差不超过 2 级的此类机器人，且只担任其现有职责；你仍可手动邀请它。关闭时：它们会像其他机器人一样被重建并重新配装。"
    }
   },
   {
