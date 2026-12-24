@@ -1203,28 +1203,28 @@
                 "Verification: the \"Maps and game data present\" line shows its text again.",
                 "Reinstall and map data use the game the Play tab shows, even when no game folder was chosen in the settings.",
                 "Verification: the Troubleshooting panel is open by default.",
-                "Settings files with Windows line endings: a setting is no longer stuck to the comment above it, and Verification repairs the files already affected."
+                "Settings files with Windows line endings: a setting is no longer stuck to the comment above it, and Verification repairs the files already affected (contributed by Nightlund)."
             ],
             "fr": [
                 "Vérification : « Mettre à jour les données » apparaît sur tout serveur préparé à partir de votre jeu, anciennes installations comprises : une nouvelle zone (Pale Reach) ne demande plus de réinstallation.",
                 "Vérification : la ligne « Cartes et données du jeu présentes » affiche de nouveau son texte.",
                 "La réinstallation et les données de cartes utilisent le jeu affiché dans l'onglet Jouer, même sans dossier de jeu choisi dans les réglages.",
                 "Vérification : le panneau Dépannage est ouvert par défaut.",
-                "Fichiers de réglages aux fins de ligne Windows : un réglage ne se colle plus au commentaire du dessus, et Vérification répare les fichiers déjà touchés."
+                "Fichiers de réglages aux fins de ligne Windows : un réglage ne se colle plus au commentaire du dessus, et Vérification répare les fichiers déjà touchés (contribution de Nightlund)."
             ],
             "ru": [
                 "Проверка: «Обновить данные карт» теперь есть на любом сервере, подготовленном из вашей игры, включая старые установки: новая зона (Pale Reach) больше не требует переустановки.",
                 "Проверка: строка «Карты и данные игры на месте» снова показывает свой текст.",
                 "Переустановка и данные карт используют игру, показанную на вкладке «Играть», даже если папка игры не выбрана в настройках.",
                 "Проверка: панель «Устранение неполадок» открыта по умолчанию.",
-                "Файлы настроек с окончаниями строк Windows: настройка больше не прилипает к комментарию выше, а Проверка чинит уже затронутые файлы."
+                "Файлы настроек с окончаниями строк Windows: настройка больше не прилипает к комментарию выше, а Проверка чинит уже затронутые файлы (автор кода: Nightlund)."
             ],
             "zh": [
                 "检查：“更新地图数据”现在会出现在所有从你的游戏准备的服务器上，包括旧的安装：新区域（Pale Reach）不再需要重新安装。",
                 "检查：“地图和游戏数据齐全”一行重新显示其说明。",
                 "重新安装和地图数据使用“游戏”页显示的游戏，即使设置中没有选择游戏文件夹。",
                 "检查：“故障排除”面板默认展开。",
-                "使用 Windows 换行符的设置文件：设置不再粘到上方的注释行，检查页会修复已受影响的文件。"
+                "使用 Windows 换行符的设置文件：设置不再粘到上方的注释行，检查页会修复已受影响的文件（代码贡献者：Nightlund）。"
             ]
         }
     },
@@ -1475,34 +1475,34 @@
                 },
                 "items": {
                     "en": [
-                        "Boss mechanics in the classic dungeons.",
-                        "Boss strategy for Road to De Other Side.",
+                        "Boss mechanics in the classic dungeons (contributed by Brytenwally).",
+                        "Boss strategy for Road to De Other Side (contributed by steviecraycray).",
                         "Molten Core is back on Heroic, Mythic and Ascended on older databases.",
-                        "Safety nets against battleground crashes.",
+                        "Safety nets against battleground crashes (contributed by Nightlund).",
                         "Bloodmage Eternal tanks play their form properly.",
                         "Gear settings are respected at level up (\"loot only\" bots)."
                     ],
                     "fr": [
-                        "Mécaniques de boss dans les donjons classiques.",
-                        "Stratégie de boss pour Road to De Other Side.",
+                        "Mécaniques de boss dans les donjons classiques (contribution de Brytenwally).",
+                        "Stratégie de boss pour Road to De Other Side (contribution de steviecraycray).",
                         "Cœur du Magma de retour en héroïque, mythique et Ascended sur les anciennes bases.",
-                        "Filets de sécurité contre les plantages en champ de bataille.",
+                        "Filets de sécurité contre les plantages en champ de bataille (contribution de Nightlund).",
                         "Les tanks Bloodmage Eternal jouent correctement leur forme.",
                         "Les réglages d'équipement sont respectés à la montée de niveau (bots « butin seulement »)."
                     ],
                     "ru": [
-                        "Механики боссов в классических подземельях.",
-                        "Стратегия боссов для Road to De Other Side.",
+                        "Механики боссов в классических подземельях (автор кода: Brytenwally).",
+                        "Стратегия боссов для Road to De Other Side (автор кода: steviecraycray).",
                         "Огненные Недра снова в героическом, мифическом и Ascended режимах на старых базах.",
-                        "Защита от падений на полях боя.",
+                        "Защита от падений на полях боя (автор кода: Nightlund).",
                         "Танки Bloodmage Eternal правильно используют свою форму.",
                         "Настройки экипировки соблюдаются при повышении уровня (боты «только добыча»)."
                     ],
                     "zh": [
-                        "经典副本中的首领机制。",
-                        "Road to De Other Side 的首领策略。",
+                        "经典副本中的首领机制（代码贡献者：Brytenwally）。",
+                        "Road to De Other Side 的首领策略（代码贡献者：steviecraycray）。",
                         "旧数据库上的熔火之心重新提供英雄、史诗和 Ascended 难度。",
-                        "防止战场崩溃的安全措施。",
+                        "防止战场崩溃的安全措施（代码贡献者：Nightlund）。",
                         "Bloodmage Eternal 坦克能正确使用其形态。",
                         "升级时遵守装备设置（“仅靠拾取”的机器人）。"
                     ]
