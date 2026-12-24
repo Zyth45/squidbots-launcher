@@ -270,6 +270,16 @@ function wizardStepView(id) {
     <section>${wizSwitch('start', t('wizard.startTitle', 'Start the server at the end'), t('wizard.startText', 'With every realm switched on.'))}</section>` : ''}</div>`;
 }
 
+// What a player does after the first setup (user's list, 24/12): the three steps to the game, each with its button.
+function wizardNext() {
+  const on = worldRunning(App.state.server);
+  const step = (n, done, title, text, action, label) => `<li class="${done ? 'done' : ''}"><i>${done ? icon('check') : n}</i><div><strong>${esc(title)}</strong><small>${esc(text)}</small></div>${action ? `<button class="button ${done || (n > 1 && !on) ? 'ghost' : 'primary'} small" data-action="wiz-to" data-id="${action}">${esc(label)}</button>` : ''}</li>`;
+  return `<h4 class="preset-head">${esc(t('next.title', 'What next'))}</h4><ol class="wiz-next">
+    ${step(1, on, t('next.start', 'Start the server'), on ? t('next.started', 'It is running.') : t('next.startText', 'The first start takes a few minutes: the bots are made.'), on ? '' : 'start', t('next.startGo', 'Start'))}
+    ${step(2, false, t('next.account', 'Create your game account'), t('next.accountText', 'On the home page, once the server runs: a name and a password.'), 'account', t('next.accountGo', 'Create'))}
+    ${step(3, false, t('next.play', 'Play'), t('next.playText', 'With the Play button of the home page. Then log in with that account.'), 'home', t('next.playGo', 'Home page'))}</ol>`;
+}
+
 function wizardView() {
   const w = App.state.wizard;
   const id = WIZARD_STEPS[w.step];
@@ -278,7 +288,7 @@ function wizardView() {
   if (w.applying || w.done) {
     const lines = w.log.map(line => `<li class="${line.state}"><i>${line.state === 'done' ? icon('check') : line.state === 'error' ? icon('warning') : icon('refresh')}</i>${esc(line.text)}</li>`).join('');
     return `<div class="wiz-shell">${rail}<div class="wiz-main"><h3>${esc(w.failed ? t('wizard.failedTitle', 'The setup stopped before the end') : w.done ? t('wizard.doneTitle', 'Your world is ready') : t('wizard.applyingTitle', 'Setting up your world…'))}</h3><ul class="wiz-log">${lines}</ul>
-      ${w.done ? `<p class="wiz-note">${icon('info')}<span>${esc(w.failed ? t('wizard.failedText', 'The line in red says why. What is ticked above it is done: try again to finish the rest.') : t('wizard.doneText', 'Everything can still be changed in Server settings, and the wizard can be opened again at any time.'))}</span></p><footer class="wiz-foot">${w.failed ? `<button class="button ghost" data-action="wiz-retry">${icon('refresh')}${esc(t('wizard.retry', 'Try again'))}</button>` : '<span></span>'}<button class="button primary" data-action="dialog-close">${esc(t('common.close', 'Close'))}</button></footer>` : ''}</div></div>`;
+      ${w.done ? `<p class="wiz-note">${icon('info')}<span>${esc(w.failed ? t('wizard.failedText', 'The line in red says why. What is ticked above it is done: try again to finish the rest.') : t('wizard.doneText', 'Everything can still be changed in Server settings, and the wizard can be opened again at any time.'))}</span></p>${w.failed ? '' : wizardNext()}<footer class="wiz-foot">${w.failed ? `<button class="button ghost" data-action="wiz-retry">${icon('refresh')}${esc(t('wizard.retry', 'Try again'))}</button>` : '<span></span>'}<button class="button primary" data-action="dialog-close">${esc(t('common.close', 'Close'))}</button></footer>` : ''}</div></div>`;
   }
   const last = w.step === WIZARD_STEPS.length - 1;
   return `<div class="wiz-shell">${rail}<div class="wiz-main">${id === 'welcome' ? '' : `<h3>${esc(titles[id])}</h3>`}${wizardStepView(id)}
@@ -334,6 +344,12 @@ async function wizardApply() {
 }
 
 Object.assign(App.actions, {
+  'wiz-to': button => {
+    dialog.close();
+    App.go('home');
+    if (button.dataset.id === 'start') App.actions['service-start-all'](button);
+    if (button.dataset.id === 'account') setTimeout(() => { const name = $('#ha-name'); if (name) name.focus(); else toast(t('next.accountWait', 'The account form shows here once the server runs.'), 'info'); }, 400);
+  },
   'wiz-retry': button => guard(() => wizardApply(), button),
   'setup-wizard': button => guard(async () => {
     if (!App.state.conf || App.state.conf.error) await loadConf();

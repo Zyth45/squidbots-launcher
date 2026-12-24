@@ -15,6 +15,7 @@ function wizard(values, api = {}) {
     translateError: String, realmTitle: String, realmList: () => [], createdRealms: () => [], loadConf: async () => {}, guard: work => work(),
     dialog: { header: () => '', open() {}, close() { html.closed = true; } }, $: selector => (selector === '#dialog-body' ? html : element), $$: () => [], document: { addEventListener() {} }, REALMS_INFO: {},
   };
+  context.worldRunning ??= () => false;
   vm.createContext(context);
   vm.runInContext(`${read('wizard.js')}\nObject.assign(this, { wizardStart, wizardChanges, wizardApply });`, context);
   const w = context.App.state.wizard = context.wizardStart();

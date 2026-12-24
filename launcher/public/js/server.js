@@ -681,7 +681,7 @@ function settingsView() {
   const purging = realmKey && App.state.realmBusy === realmKey;
   const purge = realmKey ? `<button class="button ghost small" data-action="realm-purge" data-key="${realmKey}" ${realmOn || purging ? 'disabled' : ''}>${icon(purging ? 'refresh' : 'bot')}${esc(purging ? t('realms.purging', 'Recreating its bots…') : t('realms.purge', 'Recreate its bots'))}</button>` : info.bots?.installed && info.canPurgeBots ? `<button class="button ghost small" data-action="purge-bots" ${worldRunning(info) ? `disabled title="${esc(t('server.purgeStop', 'Stop the server first.'))}"` : `title="${esc(t('conf.purgeHint', 'Recreate the random bots (after changing their number, classes or levels): your characters stay. The server must be stopped.'))}"`}>${icon('bot')}${esc(t('server.purge', 'Recreate the bots'))}</button>` : '';
   const logs = `<button class="button ghost small" data-action="open-logs" title="${esc(t('conf.logsHint', 'The server logs (Server.log, errors, bots): the console scrolls too fast, these files keep everything.'))}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>`;
-  const bar = `<div class="conf-bar${count ? ' dirty' : ''}" id="conf-bar"><span>${esc(count ? t('conf.pending', '{n} unsaved change(s)', { n: count }) : t('conf.savedShort', 'All saved.'))}</span><span class="spacer"></span>${count ? `<button class="button ghost small" data-action="conf-discard">${esc(t('conf.discard', 'Discard'))}</button><button class="button primary small" data-action="conf-save">${esc(t('common.save', 'Save'))}</button>${(realmKey ? realmOn : worldRunning(App.state.server)) ? `<button class="button primary small" data-action="conf-save-restart">${esc(t('conf.saveRestart', 'Save and restart'))}</button>` : ''}` : realmKey ? `<button class="button ghost small" data-action="realm-logs" data-key="${realmKey}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>${purge}` : `${logs}${purge}<button class="button ghost small" data-action="conf-history" title="${esc(t('conf.saved', 'Saved. A copy of each file is kept before any change.'))}">${icon('refresh')}${esc(t('conf.history', 'History'))}</button>`}</div>`;
+  const bar = `<div class="conf-bar${count ? ' dirty' : ''}" id="conf-bar"><span>${esc(count ? t('conf.pending', '{n} unsaved change(s)', { n: count }) : t('conf.savedShort', 'All saved.'))}</span><span class="spacer"></span>${count ? `<button class="button ghost small" data-action="conf-discard">${esc(t('conf.discard', 'Discard'))}</button><button class="button primary small" data-action="conf-save">${esc(t('common.save', 'Save'))}</button>${(realmKey ? realmOn : worldRunning(App.state.server)) ? `<button class="button primary small" data-action="conf-save-restart">${esc(t('conf.saveRestart', 'Save and restart'))}</button>` : ''}` : realmKey ? `<button class="button ghost small" data-action="realm-logs" data-key="${realmKey}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>${purge}` : `${logs}${purge}<button class="button ghost small" data-action="conf-history" title="${esc(t('conf.saved', 'Saved. A copy of each file is kept before any change.'))}">${icon('refresh')}${esc(t('conf.history', 'History'))}</button>`}</div>${restartNotice(confRealm())}`;
   const advanced = !!App.state.settings?.advancedSettings;
   const allTabs = [...groups.map(group => ({ id: group.id, icon: group.icon, label: loc(group.label) })), ...['my-guild', 'bot-raids', 'bot-battlegrounds'].filter(id => PAGE_KEYS[id].shown(conf)).map(id => ({ id, icon: VIRTUAL_TABS[id].icon, label: VIRTUAL_TABS[id].label() }))];
   // Essentials (default): a few entries a player understands; Advanced shows every tab as before. A tab opened from
@@ -1829,6 +1829,44 @@ async function packAfterSave(changes, realm) {
   App.state.packUndoPrepared = null;
 }
 
+// Settings saved on a running world that reads them at its start only: one « Restart now » stays until that world stopped
+// or restarted (user's list, 24/12), instead of a message that goes away. '' = the main realm.
+const restartKey = target => target || 'coa';
+const targetRuns = target => (target ? realmList().some(item => item.key === target && ['running', 'starting'].includes(item.state)) : worldRunning(App.state.server));
+function waitsRestart(target, count) {
+  const waits = App.state.restartWaits ||= {};
+  waits[restartKey(target)] = (waits[restartKey(target)] || 0) + count;
+}
+function restartNotice(target) {
+  const waits = App.state.restartWaits || {}, key = restartKey(target);
+  if (waits[key] && !targetRuns(target)) delete waits[key];
+  if (!waits[key]) return '';
+  return `<div class="restart-notice" role="status">${icon('refresh')}<span>${esc(t('conf.waitsRestart', '{n} saved change(s) wait for a restart of this realm.', { n: waits[key] }))}</span><button class="button primary small" data-action="restart-now" data-key="${esc(target)}">${esc(t('conf.restartNow', 'Restart now'))}</button></div>`;
+}
+async function restartRealmNow(target) {
+  if (target) { await App.api.realmsStop(target); await App.api.realmsStart(target); } else {
+    // Stopping the server stops every realm; its start brings back only those marked to start with it: the others that
+    // ran are started again too.
+    const ran = realmList().filter(realm => realm.key !== 'coa' && ['running', 'starting'].includes(realm.state)).map(realm => realm.key);
+    App.state.server = await App.api.stopService('all');
+    App.state.server = await App.api.startService('all');
+    if (ran.length) {
+      const now = (await App.api.realmsStatus().catch(() => null))?.realms || [];
+      for (const key of ran) if (!now.some(realm => realm.key === key && ['running', 'starting'].includes(realm.state))) await App.api.realmsStart(key).catch(error => toast(translateError(error.message), 'error'));
+    }
+  }
+  delete App.state.restartWaits?.[restartKey(target)];
+}
+Object.assign(App.actions, {
+  'restart-now': button => guard(async () => {
+    const target = button.dataset.key || '';
+    if (!await confirmDialog({ title: t('conf.restartTitle', 'Restart this realm now?'), body: esc(target ? t('conf.restartRealmBody', 'Players on this realm are disconnected for the time of the restart.') : t('conf.restartAllBody', 'The server and its extra realms stop, then start again: every player is disconnected meanwhile.')), confirm: t('conf.restartNow', 'Restart now') })) return;
+    await restartRealmNow(target);
+    toast(target ? t('realms.restarted', 'The realm restarted with the new settings.') : t('conf.restarted', 'The server restarted with the new settings.'), 'success');
+    App.refresh('realms'); App.refresh('server');
+  }, button),
+});
+
 async function saveConf(restart) {
   const realm = confRealm();
   const changes = Object.values(App.state.pending);
@@ -1840,6 +1878,8 @@ async function saveConf(restart) {
   // a stopped server only saves them.
   const reloadable = changes.some(change => App.state.conf.settings.find(setting => setting.file === change.file && setting.key === change.key)?.when === 'reload');
   const running = realm ? realmList().some(item => item.key === realm && item.state === 'running') : worldRunning(App.state.server);
+  const atStart = changes.filter(change => App.state.conf.settings.find(setting => setting.file === change.file && setting.key === change.key)?.when === 'restart').length;
+  if (!restart && running && atStart && result.written.length) waitsRestart(realm, atStart);
   // The page shows the saved values at once: the console or the restart below may take a while.
   await loadConf();
   if (!restart && reloadable && running && result.written.length) {
@@ -1847,14 +1887,9 @@ async function saveConf(restart) {
       .then(() => toast(t('conf.reloaded', 'Applied at once: the server read its settings again.'), 'success'))
       .catch(() => toast(t('conf.reloadFailed', 'The server did not answer: these settings apply at its next start.'), 'info'));
   }
-  if (restart && realm) {
-    await App.api.realmsStop(realm);
-    await App.api.realmsStart(realm);
-    toast(t('realms.restarted', 'The realm restarted with the new settings.'), 'success');
-  } else if (restart) {
-    App.state.server = await App.api.stopService('all');
-    App.state.server = await App.api.startService('all');
-    toast(t('conf.restarted', 'The server restarted with the new settings.'), 'success');
+  if (restart) {
+    await restartRealmNow(realm);
+    toast(realm ? t('realms.restarted', 'The realm restarted with the new settings.') : t('conf.restarted', 'The server restarted with the new settings.'), 'success');
   }
   if (restart) await loadConf();
 }

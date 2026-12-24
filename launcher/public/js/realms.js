@@ -249,6 +249,9 @@ const SELFLOOT_KEY = 'AiPlayerbot.CoaSelfFound';
 // MAXLEVEL_KEY of server.js: 80 = self-gear at every level (the .dist default since 3.2.2), 59 = auto-gear at 60.
 // Bots catch up with the players (SquidBot 5576aa9f): only on the Squid World realm, where CoaFreshStart is on.
 const CATCHUP_KEY = 'AiPlayerbot.CoaFreshStart.CatchUp.Enable';
+// The rerolls of the bots (user, 23/12: in the card of every self-gear realm). -1, as shipped, is automatic: off in the
+// CoA Bots of today, on for a self-gear realm once CoA Monde says so (REROLL_AUTO). Only a click writes 0 or 1.
+const REROLL_KEY = 'AiPlayerbot.CoaWorld.Population.Rerolls', REROLL_AUTO = false;
 const POP_KEYS = ['AiPlayerbot.MinRandomBots', 'AiPlayerbot.MaxRandomBots'];
 const LEVEL_KEYS = { fixed: 'AiPlayerbot.DisableRandomLevels', start: 'AiPlayerbot.RandombotStartingLevel', brackets: 'AiPlayerbot.LevelBrackets.Enabled', dynamic: 'AiPlayerbot.LevelBrackets.Dynamic.UseDynamicDistribution', min: 'AiPlayerbot.RandomBotMinLevel', max: 'AiPlayerbot.RandomBotMaxLevel' };
 const POP_CHOICES = [200, 500, 1000];
@@ -275,7 +278,7 @@ function quickOf(target) {
       const value = key => String(find(key)?.value ?? '').trim();
       const has = key => !!find(key);
       cache[target] = {
-        chat: value(CHAT_KEY), selfloot: value(SELFLOOT_KEY), maxLevel: value(MAXLEVEL_KEY), catchup: value(CATCHUP_KEY),
+        chat: value(CHAT_KEY), selfloot: value(SELFLOOT_KEY), maxLevel: value(MAXLEVEL_KEY), catchup: value(CATCHUP_KEY), rerolls: value(REROLL_KEY), hasRerolls: has(REROLL_KEY),
         hasChat: has(CHAT_KEY), hasLoot: has(SELFLOOT_KEY), hasCatchup: has(CATCHUP_KEY),
         min: value(POP_KEYS[0]), max: value(POP_KEYS[1]), hasPop: has(POP_KEYS[1]),
         fixed: value(LEVEL_KEYS.fixed), start: value(LEVEL_KEYS.start), lowest: value(LEVEL_KEYS.min), highest: value(LEVEL_KEYS.max), hasLevels: has(LEVEL_KEYS.fixed),
@@ -367,16 +370,18 @@ function realmGlance(realm, c = false) {
       + (c ? (shorts[current] ? note(shorts[current]) : '') : texts[current] ? `<p class="glance-explain">${esc(texts[current])}${current === 'self59' ? `<small>${esc(share)}</small>` : ''}${locked ? `<small>${esc(t('glance.gearLocked', 'Squid World is always self-gear: its levelling is made for it.'))}</small>` : ''}</p>` : '')
       + custom(!current, t('glance.gearCustom', 'Set another way (self-found up to level {level}). A choice above replaces it.', { level: q.maxLevel || '?' }))));
   }
-  const toggle = (action, on, title, hint) => `<div class="realm-quick-row"><span${c ? '' : ` title="${esc(hint)}"`}>${esc(title)}</span>${c ? help(hint) : ''}${moduleSwitch(action, on, false).replace('<button', `<button data-key="${esc(target)}"`)}</div>`;
+  const toggle = (action, on, title, hint, off = false) => `<div class="realm-quick-row"><span${c ? '' : ` title="${esc(hint)}"`}>${esc(title)}</span>${c ? help(hint) : ''}${moduleSwitch(action, on, off).replace('<button', `<button data-key="${esc(target)}"`)}</div>`;
   // SquidChat (the bot chat, CoaLive.Chat.Enable): its switch lives here since its module card left (user, 26/11), with its settings.
   const chat = q.hasChat && CHAT_READY ? toggle('realm-chat', q.chat === '1', 'SquidChat', t('lw.chatText', 'Bots talk in the chat channels, greet and answer. Off: they stay silent, everything else goes on.'))
     + `<div class="realm-quick-row"><button class="link-button" data-action="squidchat-settings" data-key="${esc(target)}">${icon('settings')}${esc(t('modules.squidchatSettings', 'Chat settings'))}</button>${realm.main && typeof mindLink === 'function' ? mindLink() : ''}</div>` : '';
   const catchup = locked && q.hasCatchup ? toggle('realm-catchup', q.catchup === '1', t('realms.catchup', 'Bots catch up with players'), t('realms.catchupHint', 'Random bots behind the human players earn more experience.')) : '';
-  const switches = chat || catchup ? `<div class="realm-quick glance-switches">${chat}${catchup}</div>` : '';
+  const born = q.rerolls === '1' || (q.rerolls === '-1' && REROLL_AUTO);
+  const rerolls = q.hasLoot && (locked || q.selfloot === '1') ? `<div class="realm-rerolls${q.hasRerolls ? '' : ' off'}">${toggle('realm-rerolls', q.hasRerolls && born, t('glance.rerolls', 'Recycle rerolls'), t('glance.rerollsHelp', "Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never a bot's first character, nor one linked to a real player (guild, friend, group, trade or mail). The number of bots online does not change."), !q.hasRerolls)}${note(q.hasRerolls ? t('glance.rerollsNote', 'Bots start again at level 1; their old rerolls at 60 are deleted.') : t('raids.later', 'Not in your CoA Bots version yet'))}</div>` : '';
+  const switches = chat || catchup || rerolls ? `<div class="realm-quick glance-switches">${rerolls}${chat}${catchup}</div>` : '';
   if (!rows.length && !switches) return '';
   const on = ['running', 'starting'].includes(realm.state);
   const next = on ? t('glance.nextStartOn', 'Saved at once; this realm uses it at its next start (Stop, then Start).') : t('realms.quickNext', 'Applied at the next start of this realm.');
-  return `<div class="glance${c ? ' c' : ''}">${rows.join('')}${switches}${c && !on ? '' : `<small class="muted">${esc(next)}</small>`}</div>`;
+  return `<div class="glance${c ? ' c' : ''}">${rows.join('')}${switches}${restartNotice(target)}${c && !on ? '' : `<small class="muted">${esc(next)}</small>`}</div>`;
 }
 
 // What a player needs to join: the address of the realmlist, the version, the last saved copy.
@@ -414,7 +419,7 @@ function realmFacts(realm, compact = false) {
 }
 // Bot chat and the bots' catch-up are read again by a running world (.reload config): applied at once. Self-loot is read
 // at the start of the world only.
-const QUICK_RELOAD = ['AiPlayerbot.CoaLive.Chat.Enable', 'AiPlayerbot.CoaFreshStart.CatchUp.Enable'];
+const QUICK_RELOAD = ['AiPlayerbot.CoaLive.Chat.Enable', 'AiPlayerbot.CoaFreshStart.CatchUp.Enable', REROLL_KEY];
 // pairs: [[key, value]] of playerbots.conf, written together in this realm's own values (only what the player clicked).
 async function realmQuickSave(target, pairs, { quiet = false } = {}) {
   await App.api.saveServerSettings(pairs.map(([key, value]) => ({ file: 'playerbots.conf', key, value })), target);
@@ -424,8 +429,10 @@ async function realmQuickSave(target, pairs, { quiet = false } = {}) {
     await App.api.consoleRun('reload config', target)
       .then(() => toast(t('conf.reloaded', 'Applied at once: the server read its settings again.'), 'success'))
       .catch(() => toast(t('conf.reloadFailed', 'The server did not answer: these settings apply at its next start.'), 'info'));
-  } else if (running && !quiet) toast(t('realms.quickNextStart', 'Saved: it applies at the next start of this realm.'), 'info');
-  else if (!quiet) toast(t('glance.saved', 'Saved.'), 'success');
+  } else if (running) {
+    waitsRestart(target, pairs.length);
+    if (!quiet) toast(t('realms.quickNextStart', 'Saved: it applies at the next start of this realm.'), 'info');
+  } else if (!quiet) toast(t('glance.saved', 'Saved.'), 'success');
   // Server settings of that realm show the new values too.
   if (App.state.conf && !App.state.conf.error && confRealm() === target) for (const setting of App.state.conf.settings) for (const [key, value] of pairs) if (setting.key === key) setting.value = value;
   App.refresh('realms'); App.refresh('server');
@@ -460,6 +467,7 @@ async function offerRecreate(realm) {
 
 Object.assign(App.actions, {
   'realm-chat': button => guard(() => realmQuickSet(button.dataset.key, CHAT_KEY, button.dataset.on !== '1'), button),
+  'realm-rerolls': button => guard(() => realmQuickSet(button.dataset.key, REROLL_KEY, button.dataset.on !== '1'), button),
   'realm-catchup': button => guard(() => realmQuickSet(button.dataset.key, CATCHUP_KEY, button.dataset.on !== '1'), button),
   'glance-pop': button => guard(async () => {
     const q = App.state.realmQuick?.[button.dataset.key] || {};

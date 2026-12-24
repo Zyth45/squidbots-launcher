@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "5baddd8da74d0004",
+ "catalog": "691e0e1fef9d9014",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1214,6 +1214,9 @@
   "playerbots.conf|AiPlayerbot.CoaReachPathGuard.Enable": {
    "added": "0.6.5"
   },
+  "playerbots.conf|AiPlayerbot.CoaAvoidLava.Enable": {
+   "added": "0.6.5"
+  },
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay": {
    "added": "0.6.5"
   },
@@ -1235,7 +1238,43 @@
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.BotCooldownMinutes": {
    "added": "0.6.5"
   },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.Rerolls": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.RecycleRerolls": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.RecyclePerDayPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.RerollsPerDayPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.LowLevelPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.Top60KeepPct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.RerollsPerAccount": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.MaxRerolls": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.Population.RerollXpRateBelow20": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaLongAbsentFirst.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaBusyBotsKeepPlace.Enable": {
+   "added": "0.6.5"
+  },
   "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.AwayMinutes": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.RaidSim.Hour": {
@@ -1296,6 +1335,33 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.BgSim.MaxLevel": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotAutoJoinBGAVCount": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotAutoJoinBGEYCount": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotAutoJoinBGAkhenCount": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotAutoJoinAkhenBrackets": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotAutoJoinBGMaxSharePct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaTeam2v2Count": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaTeam3v3Count": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaTeamMinRating": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaTeamMaxRating": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaStatWeights.Enable": {

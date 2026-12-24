@@ -98,7 +98,10 @@
   "AiPlayerbot.CoaLive.HealerDrinksWithGroup",
   "AiPlayerbot.CoaWorld.RaidSim.Enable",
   "AiPlayerbot.CoaStatWeights.Enable",
-  "AiPlayerbot.CoaReachPathGuard.Enable"
+  "AiPlayerbot.CoaReachPathGuard.Enable",
+  "AiPlayerbot.CoaLongAbsentFirst.Enable",
+  "AiPlayerbot.CoaBusyBotsKeepPlace.Enable",
+  "AiPlayerbot.CoaAvoidLava.Enable"
  ],
  "groups": [
   {
@@ -1179,6 +1182,30 @@
    }
   },
   {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaAvoidLava.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bots leave lava",
+    "fr": "Les bots sortent de la lave",
+    "de": "Bots verlassen Lava",
+    "ru": "Боты выходят из лавы",
+    "zh": "机器人离开熔岩"
+   },
+   "help": {
+    "en": "A bot standing in lava runs to the nearest bank in a fight, or to its leader's side out of it. Formations no longer place a bot in lava while its leader is on firm ground.",
+    "fr": "Un bot dans la lave court vers la rive la plus proche en combat, ou vers son chef hors combat. Les formations ne placent plus un bot dans la lave quand son chef est sur la terre ferme.",
+    "de": "Ein Bot in Lava läuft im Kampf zum nächsten Ufer, sonst an die Seite seines Anführers. Formationen stellen keinen Bot mehr in Lava, solange der Anführer auf festem Boden steht.",
+    "ru": "Бот в лаве в бою бежит к ближайшему берегу, а вне боя к своему лидеру. Построения больше не ставят бота в лаву, если лидер стоит на твёрдой земле.",
+    "zh": "站在熔岩中的机器人在战斗中会跑向最近的岸边，非战斗时会跑到队长身边。队长在坚实地面上时，队形不再把机器人放在熔岩里。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaCombat.OffTank.Enable",
    "file": "playerbots.conf",
    "group": "lw-combat",
@@ -1510,7 +1537,7 @@
    "type": "int",
    "default": 0,
    "min": 0,
-   "max": 10,
+   "max": 40,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
     "values": [
@@ -1628,7 +1655,7 @@
    "type": "int",
    "default": 3,
    "min": 0,
-   "max": 6,
+   "max": 12,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
     "values": [
@@ -1693,7 +1720,7 @@
    "type": "int",
    "default": 12,
    "min": 0,
-   "max": 25,
+   "max": 50,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.DungeonSim.Enable",
     "values": [
@@ -1848,6 +1875,404 @@
    "file": "playerbots.conf",
    "when": "reload",
    "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+   "type": "choice",
+   "default": -1,
+   "choices": [
+    {
+     "value": -1,
+     "label": {
+      "en": "Automatic",
+      "fr": "Automatique",
+      "de": "Automatisch",
+      "ru": "Автоматически",
+      "zh": "自动"
+     }
+    },
+    {
+     "value": 0,
+     "label": {
+      "en": "Off",
+      "fr": "Non",
+      "de": "Aus",
+      "ru": "Выключено",
+      "zh": "关闭"
+     }
+    },
+    {
+     "value": 1,
+     "label": {
+      "en": "On",
+      "fr": "Oui",
+      "de": "An",
+      "ru": "Включено",
+      "zh": "开启"
+     }
+    }
+   ],
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bots start new characters (rerolls)",
+    "fr": "Les bots créent de nouveaux personnages (rerolls)",
+    "de": "Bots beginnen neue Charaktere (Rerolls)",
+    "ru": "Боты заводят новых персонажей (рероллы)",
+    "zh": "机器人创建新角色（重练）"
+   },
+   "help": {
+    "en": "Self-gear realms only. Level 60 bots start new level 1 characters on their own accounts, so low level zones stay alive. When the accounts are full, a reroll that reached 60 is deleted for good to start another. Never a bot's first character, nor one linked to a real player (guild, friend, group, trade or mail). The number of bots online does not change.",
+    "fr": "Royaumes en self-gear seulement. Des bots de niveau 60 créent de nouveaux personnages de niveau 1 sur leurs propres comptes : les zones de bas niveau restent vivantes. Quand les comptes sont pleins, un reroll arrivé au niveau 60 est supprimé définitivement pour en commencer un autre. Jamais le premier personnage d'un bot, ni un personnage lié à un vrai joueur (guilde, ami, groupe, échange ou courrier). Le nombre de bots en ligne ne change pas.",
+    "de": "Nur auf Self-Gear-Realms. Bots der Stufe 60 beginnen auf ihren eigenen Accounts neue Charaktere der Stufe 1, damit die Gebiete niedriger Stufen belebt bleiben. Sind die Accounts voll, wird ein Reroll, der Stufe 60 erreicht hat, endgültig gelöscht, um einen neuen zu beginnen. Nie der erste Charakter eines Bots und nie einer mit Bezug zu einem echten Spieler (Gilde, Freund, Gruppe, Handel oder Post). Die Zahl der Bots online ändert sich nicht.",
+    "ru": "Только для миров с self-gear. Боты 60 уровня заводят на своих учётных записях новых персонажей 1 уровня, и зоны низких уровней остаются живыми. Когда места на записях нет, реролл, достигший 60 уровня, удаляется навсегда, чтобы начать нового. Никогда не удаляется первый персонаж бота и персонаж, связанный с настоящим игроком (гильдия, друг, группа, обмен или почта). Число ботов в сети не меняется.",
+    "zh": "仅限自给装备的服务器。60 级机器人会在自己的账号上创建新的 1 级角色，让低等级区域保持活力。账号已满时，会永久删除一个已达 60 级的重练角色，以便开始新的。绝不删除机器人的首个角色，也不删除与真实玩家有关联的角色（公会、好友、队伍、交易或邮件）。在线机器人数量不变。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.RecycleRerolls",
+   "type": "choice",
+   "default": -1,
+   "choices": [
+    {
+     "value": -1,
+     "label": {
+      "en": "As rerolls",
+      "fr": "Comme les rerolls",
+      "de": "Wie die Rerolls",
+      "ru": "Как рероллы",
+      "zh": "与重练相同"
+     }
+    },
+    {
+     "value": 0,
+     "label": {
+      "en": "Never",
+      "fr": "Jamais",
+      "de": "Nie",
+      "ru": "Никогда",
+      "zh": "从不"
+     }
+    },
+    {
+     "value": 1,
+     "label": {
+      "en": "Always",
+      "fr": "Toujours",
+      "de": "Immer",
+      "ru": "Всегда",
+      "zh": "始终"
+     }
+    }
+   ],
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Delete old rerolls when accounts are full",
+    "fr": "Supprimer les anciens rerolls quand les comptes sont pleins",
+    "de": "Alte Rerolls löschen, wenn die Accounts voll sind",
+    "ru": "Удалять старых рероллов, когда места нет",
+    "zh": "账号已满时删除旧的重练角色"
+   },
+   "help": {
+    "en": "Only bot characters born from a reroll and now level 60. Never: nothing is deleted, and once the accounts are full no new character starts.",
+    "fr": "Seulement des personnages de bots nés d'un reroll et arrivés au niveau 60. Jamais : rien n'est supprimé, et une fois les comptes pleins, aucun nouveau personnage ne commence.",
+    "de": "Nur Bot-Charaktere, die aus einem Reroll stammen und Stufe 60 erreicht haben. Nie: Nichts wird gelöscht, und sind die Accounts voll, beginnt kein neuer Charakter.",
+    "ru": "Только персонажи ботов, появившиеся как рероллы и достигшие 60 уровня. Никогда: ничего не удаляется, а когда места нет, новые персонажи не появляются.",
+    "zh": "仅限由重练产生且已达 60 级的机器人角色。从不：不删除任何角色，账号满后不再有新角色。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.RecyclePerDayPct",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 1000,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Rerolls deleted a day at most (%)",
+    "fr": "Rerolls supprimés par jour au plus (%)",
+    "de": "Höchstens gelöschte Rerolls pro Tag (%)",
+    "ru": "Удаляемых рероллов в день, не более (%)",
+    "zh": "每天最多删除的重练角色（%）"
+   },
+   "help": {
+    "en": "As a percentage of the realm's number of bots. 0: none.",
+    "fr": "En pourcentage du nombre de bots du royaume. 0 : aucun.",
+    "de": "In Prozent der Bot-Zahl des Realms. 0: keine.",
+    "ru": "В процентах от числа ботов мира. 0: ни одного.",
+    "zh": "占服务器机器人数量的百分比。0：不删除。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.RerollsPerDayPct",
+   "type": "int",
+   "default": 10,
+   "min": 1,
+   "max": 1000,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "New rerolls a day at most (%)",
+    "fr": "Nouveaux rerolls par jour au plus (%)",
+    "de": "Höchstens neue Rerolls pro Tag (%)",
+    "ru": "Новых рероллов в день, не более (%)",
+    "zh": "每天最多新增的重练角色（%）"
+   },
+   "help": {
+    "en": "As a percentage of the realm's number of bots.",
+    "fr": "En pourcentage du nombre de bots du royaume.",
+    "de": "In Prozent der Bot-Zahl des Realms.",
+    "ru": "В процентах от числа ботов мира.",
+    "zh": "占服务器机器人数量的百分比。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.LowLevelPct",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 30,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bots kept at levels 1-19 (%)",
+    "fr": "Bots gardés aux niveaux 1-19 (%)",
+    "de": "Auf Stufe 1-19 gehaltene Bots (%)",
+    "ru": "Ботов на уровнях 1–19 (%)",
+    "zh": "保持在 1-19 级的机器人（%）"
+   },
+   "help": {
+    "en": "The share of the bots online that rerolls aim for.",
+    "fr": "La part des bots en ligne que visent les rerolls.",
+    "de": "Der Anteil der Bots online, den die Rerolls anstreben.",
+    "ru": "Доля ботов в сети, к которой стремятся рероллы.",
+    "zh": "重练所追求的在线机器人占比。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.Top60KeepPct",
+   "type": "int",
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Best geared level 60 bots that never leave (%)",
+    "fr": "Meilleurs bots de niveau 60 qui ne partent jamais (%)",
+    "de": "Bestausgerüstete Bots der Stufe 60, die nie gehen (%)",
+    "ru": "Лучше всех одетых ботов 60 уровня, которые не уходят (%)",
+    "zh": "从不离线的最佳装备 60 级机器人（%）"
+   },
+   "help": {
+    "en": "They stay online instead of making room for a reroll.",
+    "fr": "Ils restent en ligne au lieu de laisser la place à un reroll.",
+    "de": "Sie bleiben online, statt einem Reroll Platz zu machen.",
+    "ru": "Они остаются в сети и не уступают место рероллу.",
+    "zh": "它们保持在线，而不为重练角色让位。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.RerollsPerAccount",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 50,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Rerolls for each bot account",
+    "fr": "Rerolls par compte de bot",
+    "de": "Rerolls je Bot-Account",
+    "ru": "Рероллов на учётную запись бота",
+    "zh": "每个机器人账号的重练角色数"
+   },
+   "help": {
+    "en": "0: no limit.",
+    "fr": "0 : sans limite.",
+    "de": "0: kein Limit.",
+    "ru": "0: без предела.",
+    "zh": "0：不限。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.MaxRerolls",
+   "type": "int",
+   "default": -1,
+   "min": -1,
+   "max": 100000,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Rerolls on the realm at most",
+    "fr": "Rerolls sur le royaume au plus",
+    "de": "Höchstzahl der Rerolls auf dem Realm",
+    "ru": "Рероллов в мире, не более",
+    "zh": "服务器重练角色上限"
+   },
+   "help": {
+    "en": "-1: as many as the realm has bots. 0: no limit (it does not turn them off).",
+    "fr": "-1 : autant que le royaume a de bots. 0 : sans limite (cela ne les coupe pas).",
+    "de": "-1: so viele, wie der Realm Bots hat. 0: kein Limit (schaltet sie nicht ab).",
+    "ru": "-1: столько же, сколько ботов в мире. 0: без предела (это их не выключает).",
+    "zh": "-1：与服务器机器人数量相同。0：不限（并非关闭）。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.Population.RerollXpRateBelow20",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 100,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.Population.Rerolls",
+    "values": [
+     -1,
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Experience of rerolls below level 20 (×)",
+    "fr": "Expérience des rerolls sous le niveau 20 (×)",
+    "de": "Erfahrung der Rerolls unter Stufe 20 (×)",
+    "ru": "Опыт рероллов до 20 уровня (×)",
+    "zh": "20 级以下重练角色的经验（×）"
+   },
+   "help": {
+    "en": "Slow, so that they stay in the low level zones. 0: the experience rate of the bots.",
+    "fr": "Lente, pour qu'ils restent dans les zones de bas niveau. 0 : le taux d'expérience des bots.",
+    "de": "Langsam, damit sie in den Gebieten niedriger Stufen bleiben. 0: die Erfahrungsrate der Bots.",
+    "ru": "Медленно, чтобы они оставались в зонах низких уровней. 0: множитель опыта ботов.",
+    "zh": "较慢，使其留在低等级区域。0：使用机器人的经验倍率。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaLongAbsentFirst.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bring back long-absent bots",
+    "fr": "Faire revenir les bots absents depuis longtemps",
+    "de": "Lange abwesende Bots zurückholen",
+    "ru": "Возвращать давно отсутствующих ботов",
+    "zh": "让久未上线的机器人回归"
+   },
+   "help": {
+    "en": "Which bots come online is drawn by chance when the server starts. Up to one in four places of that draw goes to a bot away for ten days or more, in the place of another of the same faction and level band, so that its mail does not expire. The number of bots online does not change.",
+    "fr": "Les bots qui se connectent sont tirés au sort au démarrage du serveur. Jusqu'à une place sur quatre de ce tirage va à un bot absent depuis dix jours ou plus, à la place d'un autre de même faction et de même tranche de niveaux, pour que son courrier n'expire pas. Le nombre de bots en ligne ne change pas.",
+    "de": "Welche Bots online kommen, wird beim Serverstart ausgelost. Bis zu jeder vierte Platz geht an einen Bot, der seit zehn Tagen oder länger fehlt, anstelle eines anderen derselben Fraktion und Stufenspanne, damit seine Post nicht verfällt. Die Zahl der Bots online ändert sich nicht.",
+    "ru": "Кто из ботов войдёт в игру, решает жребий при запуске сервера. До четверти мест достаётся ботам, которых не было десять дней и дольше, вместо других той же фракции и того же диапазона уровней, чтобы их почта не пропала. Число ботов в сети не меняется.",
+    "zh": "服务器启动时随机抽取上线的机器人。其中最多四分之一的名额给予离线十天或更久的机器人，替换同阵营同等级段的其他机器人，以免其邮件过期。在线机器人数量不变。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaBusyBotsKeepPlace.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Busy bots are not moved away",
+    "fr": "Les bots occupés ne sont pas déplacés",
+    "de": "Beschäftigte Bots werden nicht versetzt",
+    "ru": "Занятых ботов не переносят",
+    "zh": "忙碌的机器人不会被移走"
+   },
+   "help": {
+    "en": "Random bots on a quest, travelling, or aboard a boat or zeppelin are not teleported to another area, for 45 minutes at most in the same activity.",
+    "fr": "Les bots aléatoires en quête, en voyage ou à bord d'un bateau ou d'un zeppelin ne sont pas téléportés dans une autre zone, pendant 45 minutes au plus pour une même activité.",
+    "de": "Zufallsbots, die questen, reisen oder auf einem Schiff oder Zeppelin sind, werden nicht in ein anderes Gebiet teleportiert, höchstens 45 Minuten bei derselben Tätigkeit.",
+    "ru": "Случайных ботов, которые выполняют задание, путешествуют или плывут на корабле либо летят на дирижабле, не переносят в другую зону, не дольше 45 минут за одним занятием.",
+    "zh": "正在做任务、旅行或乘坐船只、飞艇的随机机器人不会被传送到其他区域，同一活动最多持续 45 分钟。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
    "type": "bool",
    "default": 1,
@@ -1867,6 +2292,38 @@
     "ru": "Рейд симулируется: боты 60 уровня остаются в мире и получают добычу из настоящих таблиц боссов.",
     "zh": "团队副本为模拟进行：60 级机器人留在世界中，并从首领的真实掉落表获得战利品。",
     "de": "Der Schlachtzug wird simuliert: Die Bots der Stufe 60 bleiben in der Welt und erhalten Beute aus den echten Beutetabellen der Bosse."
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "reload",
+   "group": "lw-population",
+   "key": "AiPlayerbot.CoaWorld.RaidSim.AwayMinutes",
+   "type": "int",
+   "default": 60,
+   "min": 0,
+   "max": 180,
+   "onlyWhen": {
+    "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
+    "values": [
+     1
+    ]
+   },
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Raiders away for (minutes)",
+    "fr": "Absence des raideurs (minutes)",
+    "de": "Abwesenheit der Schlachtzügler (Minuten)",
+    "ru": "Отсутствие рейдеров (минуты)",
+    "zh": "团队成员离线时长（分钟）"
+   },
+   "help": {
+    "en": "The bots of a raid log out for that time, then come back with their loot. 0: they stay in the world.",
+    "fr": "Les bots d'un raid se déconnectent pendant ce temps, puis reviennent avec leur butin. 0 : ils restent dans le monde.",
+    "de": "Die Bots eines Schlachtzugs loggen sich so lange aus und kommen dann mit ihrer Beute zurück. 0: Sie bleiben in der Welt.",
+    "ru": "Боты рейда выходят из игры на это время, а затем возвращаются с добычей. 0: они остаются в мире.",
+    "zh": "参加团队副本的机器人会离线这段时间，然后带着战利品回来。0：留在世界中。"
    }
   },
   {
@@ -1910,7 +2367,7 @@
    "type": "int",
    "default": 10,
    "min": 0,
-   "max": 20,
+   "max": 80,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
     "values": [
@@ -1943,7 +2400,7 @@
    "type": "int",
    "default": 10,
    "min": 0,
-   "max": 10,
+   "max": 40,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
     "values": [
@@ -2102,7 +2559,7 @@
    "type": "int",
    "default": 0,
    "min": 0,
-   "max": 20,
+   "max": 80,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
     "values": [
@@ -2119,11 +2576,11 @@
     "de": "Onyxias Hort"
    },
    "help": {
-    "en": "Bots of each side. 0: no raid.",
-    "fr": "Bots de chaque camp. 0 : pas de raid.",
-    "ru": "Ботов с каждой стороны. 0: без рейда.",
-    "zh": "每个阵营的机器人数。0：不进行。",
-    "de": "Bots je Fraktion. 0: kein Schlachtzug."
+    "en": "Bots of each side. 0: no raid. For now this raid brings them almost no loot.",
+    "fr": "Bots de chaque camp. 0 : pas de raid. Pour l'instant, ce raid ne leur rapporte presque rien.",
+    "de": "Bots je Fraktion. 0: kein Schlachtzug. Zurzeit bringt dieser Schlachtzug ihnen fast keine Beute.",
+    "ru": "Ботов с каждой стороны. 0: без рейда. Пока этот рейд почти не приносит им добычи.",
+    "zh": "每个阵营的机器人数。0：不进行。目前此团队副本几乎不给它们战利品。"
    }
   },
   {
@@ -2164,7 +2621,7 @@
    "type": "int",
    "default": 0,
    "min": 0,
-   "max": 20,
+   "max": 80,
    "onlyWhen": {
     "key": "AiPlayerbot.CoaWorld.RaidSim.Enable",
     "values": [
@@ -2840,7 +3297,7 @@
    "group": "lw-pvp",
    "type": "bool",
    "default": 0,
-   "when": "restart",
+   "when": "reload",
    "label": {
     "en": "Simulated battlegrounds for bots (honor)",
     "fr": "Champs de bataille simulés pour les bots (honneur)",
@@ -2862,7 +3319,7 @@
    "group": "lw-pvp",
    "type": "bool",
    "default": 0,
-   "when": "restart",
+   "when": "reload",
    "label": {
     "en": "No battlegrounds of bots only (bots fill player queues)",
     "fr": "Pas de champs de bataille entre bots seuls (les bots complètent les files des joueurs)",
@@ -2884,9 +3341,9 @@
    "group": "lw-pvp",
    "type": "int",
    "default": 2,
-   "when": "restart",
-   "min": 1,
-   "max": 10,
+   "when": "reload",
+   "min": 0,
+   "max": 20,
    "idleWhen": {
     "key": "AiPlayerbot.CoaWorld.BgSim.Enable",
     "values": [
@@ -2907,7 +3364,7 @@
    "group": "lw-pvp",
    "type": "int",
    "default": 300,
-   "when": "restart",
+   "when": "reload",
    "min": 60,
    "max": 3600,
    "idleWhen": {
@@ -2930,7 +3387,7 @@
    "group": "lw-pvp",
    "type": "int",
    "default": 60,
-   "when": "restart",
+   "when": "reload",
    "min": 0,
    "max": 1440,
    "idleWhen": {
@@ -3049,7 +3506,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.CoaWorld.BgSim.EyeOfTheStormWeight",
    "type": "int",
-   "default": 0,
+   "default": 1,
    "min": 0,
    "max": 100,
    "idleWhen": {
@@ -3081,7 +3538,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.CoaWorld.BgSim.AkhenWeight",
    "type": "int",
-   "default": 0,
+   "default": 1,
    "min": 0,
    "max": 100,
    "idleWhen": {
@@ -3209,7 +3666,7 @@
    "group": "lw-pvp",
    "type": "bool",
    "default": 1,
-   "when": "restart",
+   "when": "reload",
    "label": {
     "en": "Bots buy PvP pieces with their honor",
     "fr": "Les bots achètent des pièces JcJ avec leur honneur",
@@ -3469,7 +3926,7 @@
    "group": "lw-pvp",
    "type": "bool",
    "default": 1,
-   "when": "restart",
+   "when": "reload",
    "idleWhen": {
     "key": "AiPlayerbot.CoaWorld.BgSim.Enable",
     "values": [
@@ -3506,6 +3963,238 @@
     "ru": "Новое в 3.3. Раз в день поля боя старше этого числа дней удаляются вместе со строками их игроков. 0 = никогда не удалять. Действует, когда включено «Сохранять результаты полей боя» (Живой вид панели).",
     "zh": "3.3 新增。每天一次，删除超过此天数的战场及其玩家记录。0 = 永不删除。在开启“保存战场结果”（仪表盘实时视图）时生效。",
     "de": "Neu in 3.3. Einmal am Tag werden Schlachtfelder, die älter als so viele Tage sind, mit den Zeilen ihrer Spieler gelöscht. 0 = nie gelöscht. Gilt, wenn „Schlachtfeldergebnisse aufbewahren“ an ist (Live-Ansicht des Dashboards)."
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotAutoJoinBGAVCount",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Alterac Valley battles kept going by the bots",
+    "fr": "Parties tenues par les bots : Vallée d'Alterac",
+    "de": "Von Bots betriebene Partien: Alteractal",
+    "ru": "Бои, которые ведут боты: Альтеракская долина",
+    "zh": "机器人维持的战斗：奥特兰克山谷"
+   },
+   "help": {
+    "en": "Per level bracket. 0: only when a player queues.",
+    "fr": "Par tranche de niveaux. 0 : seulement quand un joueur s'inscrit.",
+    "de": "Je Stufenbereich. 0: nur wenn sich ein Spieler anmeldet.",
+    "ru": "На каждый диапазон уровней. 0: только когда в очередь встаёт игрок.",
+    "zh": "按等级段计算。0：仅在玩家排队时。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotAutoJoinBGEYCount",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Eye of the Storm battles kept going by the bots",
+    "fr": "Parties tenues par les bots : L'Œil du cyclone",
+    "de": "Von Bots betriebene Partien: Auge des Sturms",
+    "ru": "Бои, которые ведут боты: Око Бури",
+    "zh": "机器人维持的战斗：风暴之眼"
+   },
+   "help": {
+    "en": "Per level bracket. 0: only when a player queues.",
+    "fr": "Par tranche de niveaux. 0 : seulement quand un joueur s'inscrit.",
+    "de": "Je Stufenbereich. 0: nur wenn sich ein Spieler anmeldet.",
+    "ru": "На каждый диапазон уровней. 0: только когда в очередь встаёт игрок.",
+    "zh": "按等级段计算。0：仅在玩家排队时。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotAutoJoinBGAkhenCount",
+   "type": "int",
+   "default": 1,
+   "min": 0,
+   "max": 10,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Akhen City Ruins battles kept going by the bots",
+    "fr": "Parties tenues par les bots : Akhen City Ruins",
+    "de": "Von Bots betriebene Partien: Akhen City Ruins",
+    "ru": "Бои, которые ведут боты: Akhen City Ruins",
+    "zh": "机器人维持的战斗：Akhen City Ruins"
+   },
+   "help": {
+    "en": "Per level bracket. 0: only when a player queues.",
+    "fr": "Par tranche de niveaux. 0 : seulement quand un joueur s'inscrit.",
+    "de": "Je Stufenbereich. 0: nur wenn sich ein Spieler anmeldet.",
+    "ru": "На каждый диапазон уровней. 0: только когда в очередь встаёт игрок.",
+    "zh": "按等级段计算。0：仅在玩家排队时。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotAutoJoinAkhenBrackets",
+   "type": "ids",
+   "default": "5",
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Akhen City Ruins level brackets",
+    "fr": "Tranches de niveaux d'Akhen City Ruins",
+    "de": "Stufenbereiche der Akhen City Ruins",
+    "ru": "Диапазоны уровней Akhen City Ruins",
+    "zh": "Akhen City Ruins 等级段"
+   },
+   "help": {
+    "en": "Separated by commas: 0 = 10-19, 1 = 20-29, 2 = 30-39, 3 = 40-49, 4 = 50-59, 5 = 60-69.",
+    "fr": "Séparées par des virgules : 0 = 10-19, 1 = 20-29, 2 = 30-39, 3 = 40-49, 4 = 50-59, 5 = 60-69.",
+    "de": "Durch Kommas getrennt: 0 = 10-19, 1 = 20-29, 2 = 30-39, 3 = 40-49, 4 = 50-59, 5 = 60-69.",
+    "ru": "Через запятую: 0 = 10–19, 1 = 20–29, 2 = 30–39, 3 = 40–49, 4 = 50–59, 5 = 60–69.",
+    "zh": "用逗号分隔：0 = 10-19，1 = 20-29，2 = 30-39，3 = 40-49，4 = 50-59，5 = 60-69。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotAutoJoinBGMaxSharePct",
+   "type": "int",
+   "default": 40,
+   "min": 0,
+   "max": 100,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Most bots in battlegrounds (%)",
+    "fr": "Part maximale de bots en champ de bataille (%)",
+    "de": "Höchstanteil der Bots in Schlachtfeldern (%)",
+    "ru": "Наибольшая доля ботов на полях боя (%)",
+    "zh": "战场中机器人的最高占比（%）"
+   },
+   "help": {
+    "en": "Akhen City Ruins and the Eye of the Storm start only while bot battlegrounds hold at most this share of the bracket's bots online, counted on the smaller faction. 0: no limit.",
+    "fr": "Akhen City Ruins et L'Œil du cyclone ne démarrent que si les champs de bataille des bots occupent au plus cette part des bots en ligne de la tranche, comptée sur la faction la moins nombreuse. 0 : sans limite.",
+    "de": "Akhen City Ruins und Auge des Sturms starten nur, solange die Schlachtfelder der Bots höchstens diesen Anteil der Bots online des Stufenbereichs belegen, gezählt an der kleineren Fraktion. 0: kein Limit.",
+    "ru": "Akhen City Ruins и Око Бури начинаются, только пока поля боя ботов занимают не больше этой доли ботов диапазона в сети, по меньшей фракции. 0: без предела.",
+    "zh": "仅当机器人战场占用该等级段在线机器人的比例不超过此值时（按人数较少的阵营计算），才会开启 Akhen City Ruins 和风暴之眼。0：不限。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaTeam2v2Count",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 200,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bot 2v2 arena teams",
+    "fr": "Équipes d'arène 2c2 de bots",
+    "de": "2v2-Arenateams der Bots",
+    "ru": "Команды ботов для арены 2х2",
+    "zh": "机器人 2v2 竞技场队伍"
+   },
+   "help": {
+    "en": "Two bots each. 0: none.",
+    "fr": "Deux bots chacune. 0 : aucune.",
+    "de": "Je zwei Bots. 0: keine.",
+    "ru": "По два бота. 0: нет.",
+    "zh": "每队两个机器人。0：无。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaTeam3v3Count",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 200,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Bot 3v3 arena teams",
+    "fr": "Équipes d'arène 3c3 de bots",
+    "de": "3v3-Arenateams der Bots",
+    "ru": "Команды ботов для арены 3х3",
+    "zh": "机器人 3v3 竞技场队伍"
+   },
+   "help": {
+    "en": "Three bots each. 0: none.",
+    "fr": "Trois bots chacune. 0 : aucune.",
+    "de": "Je drei Bots. 0: keine.",
+    "ru": "По три бота. 0: нет.",
+    "zh": "每队三个机器人。0：无。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaTeamMinRating",
+   "type": "int",
+   "default": 1000,
+   "min": 0,
+   "max": 3000,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Lowest first rating of a new bot team",
+    "fr": "Cote de départ la plus basse d'une équipe de bots",
+    "de": "Niedrigste Startwertung eines neuen Bot-Teams",
+    "ru": "Наименьший начальный рейтинг новой команды ботов",
+    "zh": "新机器人队伍的最低初始等级"
+   },
+   "help": {
+    "en": "Teams already made keep their rating.",
+    "fr": "Les équipes déjà créées gardent leur cote.",
+    "de": "Bestehende Teams behalten ihre Wertung.",
+    "ru": "Уже созданные команды сохраняют рейтинг.",
+    "zh": "已创建的队伍保留其等级。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaTeamMaxRating",
+   "type": "int",
+   "default": 2000,
+   "min": 0,
+   "max": 3000,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Highest first rating of a new bot team",
+    "fr": "Cote de départ la plus haute d'une équipe de bots",
+    "de": "Höchste Startwertung eines neuen Bot-Teams",
+    "ru": "Наибольший начальный рейтинг новой команды ботов",
+    "zh": "新机器人队伍的最高初始等级"
+   },
+   "help": {
+    "en": "Teams already made keep their rating.",
+    "fr": "Les équipes déjà créées gardent leur cote.",
+    "de": "Bestehende Teams behalten ihre Wertung.",
+    "ru": "Уже созданные команды сохраняют рейтинг.",
+    "zh": "已创建的队伍保留其等级。"
    }
   },
   {
@@ -4790,7 +5479,7 @@
   },
   {
    "file": "playerbots.conf",
-   "when": "restart",
+   "when": "reload",
    "group": "lw-loot",
    "key": "AiPlayerbot.CoaStatWeights.Enable",
    "type": "bool",
@@ -9203,7 +9892,10 @@
     "AiPlayerbot.CoaLive.HealerDrinksWithGroup": "1",
     "AiPlayerbot.CoaStatWeights.Enable": 1,
     "AiPlayerbot.CoaWorld.RaidSim.Announce": 1,
-    "AiPlayerbot.CoaReachPathGuard.Enable": 1
+    "AiPlayerbot.CoaReachPathGuard.Enable": 1,
+    "AiPlayerbot.CoaLongAbsentFirst.Enable": 1,
+    "AiPlayerbot.CoaBusyBotsKeepPlace.Enable": 1,
+    "AiPlayerbot.CoaAvoidLava.Enable": 1
    }
   }
  ]

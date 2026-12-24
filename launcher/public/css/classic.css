@@ -843,3 +843,16 @@ dialog.wizard-dialog .dialog-head p { font-size: 12px; margin-top: 2px; }
 .raid-both { display: grid; justify-items: end; gap: 10px; }
 .raid-both .raid-pick button { min-height: 32px; padding: 6px 10px; }
 .battle-pick { flex-wrap: wrap; max-width: 470px; }
+.raid-bar .num-input { width: 78px; text-align: right; }
+.raid-bar b[hidden] { display: none; }
+.realm-rerolls { flex-basis: 100%; }
+.glance .realm-rerolls .realm-quick-row { justify-content: flex-start; }
+.realm-rerolls.off .realm-quick-row { opacity: .55; }
+.realm-rerolls .glance-note { margin: 3px 0 0; }
+.restart-notice { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 9px 14px; border: 1px solid var(--gold, #d9a441); border-radius: 10px; background: rgba(217, 164, 65, .1); }
+.restart-notice span { flex: 1; }
+.wiz-next { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wiz-next li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.wiz-next li > i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); font-style: normal; font-weight: 700; }
+.wiz-next li > div { flex: 1; display: grid; gap: 2px; }
+.wiz-next small { color: var(--muted); }

@@ -11,7 +11,9 @@
         "items": {
             "en": [
                 "A new page in the server settings, Bot raids and dungeons: the raid time, how many bots go to Molten Core and Zul'Gurub, on which day, how hard and how often they run dungeons. The top of the page says in plain words what the realm will do. Each realm can have its own. The raid settings need CoA Bots 3.6.0.",
-                "Another new page, Bot battlegrounds: who fills your battlegrounds, which battles the bots keep going, and the ones they simulate while you are elsewhere.",
+                "Another new page, PvP: the arenas and the battlegrounds bots play among themselves, who fills yours, and the ones they simulate while you are elsewhere.",
+                "On the card of a self-gear realm, a new switch, Recycle rerolls: bots start again at level 1. It needs a later CoA Bots.",
+                "A saved setting that waits for a restart keeps a Restart now button until it is done.",
                 "The launcher is now in German too: Settings, Language, Deutsch.",
                 "Released content: stage 3 is Zul'Gurub and stage 4 is Molten Core. The launcher had the two names swapped; your value has not changed.",
                 "The Bot chat and Bot gear buttons of the settings save again.",
@@ -22,7 +24,9 @@
             ],
             "fr": [
                 "Une nouvelle page dans les réglages du serveur, Raids et donjons des bots : l'heure des raids, combien de bots vont au Cœur du Magma et à Zul'Gurub, quel jour, à quelle difficulté et combien de fois ils font des donjons. Le haut de la page dit en clair ce que fera le royaume. Chaque royaume peut avoir la sienne. Les réglages de raid demandent CoA Bots 3.6.0.",
-                "Une autre page, Champs de bataille des bots : qui remplit vos champs de bataille, quels combats les bots gardent en cours, et ceux qu'ils simulent quand vous êtes ailleurs.",
+                "Une autre page, PvP : les arènes et les champs de bataille que les bots jouent entre eux, qui remplit les vôtres, et ceux qu'ils simulent quand vous êtes ailleurs.",
+                "Sur la carte d'un royaume en self-gear, un nouvel interrupteur, Recycler les rerolls : des bots recommencent au niveau 1. Il demande une prochaine version de CoA Bots.",
+                "Un réglage enregistré qui attend un redémarrage garde un bouton Redémarrer maintenant tant que ce n'est pas fait.",
                 "Le launcher est aussi en allemand : Réglages, Langue, Deutsch.",
                 "Contenu sorti : l'étape 3 est Zul'Gurub et l'étape 4 le Cœur du Magma. Le launcher avait inversé les deux noms ; votre valeur n'a pas changé.",
                 "Les boutons Bavardage des bots et Équipement des bots des réglages s'enregistrent de nouveau.",
@@ -33,7 +37,9 @@
             ],
             "ru": [
                 "Новая страница в настройках сервера, Рейды и подземелья ботов: время рейдов, сколько ботов идёт в Огненные Недра и Зул'Гуруб, в какой день, на какой сложности и как часто они ходят в подземелья. Вверху страницы простыми словами сказано, что будет в мире. У каждого мира может быть своя. Настройкам рейдов нужен CoA Bots 3.6.0.",
-                "Ещё одна страница, Поля боя ботов: кто заполняет ваши поля боя, какие бои боты ведут постоянно и какие симулируют, пока вас нет.",
+                "Ещё одна страница, PvP: арены и поля боя, на которых боты играют между собой, кто заполняет ваши и какие бои они симулируют, пока вас нет.",
+                "На карточке мира с self-gear новый переключатель «Перерабатывать рероллов»: боты начинают заново с 1 уровня. Нужна будущая версия CoA Bots.",
+                "Если сохранённая настройка ждёт перезапуска, кнопка «Перезапустить сейчас» остаётся до него.",
                 "Лаунчер теперь и на немецком: Настройки, Язык, Deutsch.",
                 "Открытый контент: этап 3 — Зул'Гуруб, этап 4 — Огненные Недра. В лаунчере эти названия были перепутаны; ваше значение не изменилось.",
                 "Кнопки болтовни и экипировки ботов в настройках снова сохраняются.",
@@ -44,7 +50,9 @@
             ],
             "zh": [
                 "服务器设置中的新页面“机器人团队副本与地下城”：团队副本时间、前往熔火之心和祖尔格拉布的机器人数量、日期、地下城难度和次数。页面顶部用简单的话说明服务器上会发生什么。每个服务器都可以单独设置。团队副本设置需要 CoA Bots 3.6.0。",
-                "另一个新页面“机器人战场”：谁来填满您的战场，机器人维持哪些战斗，以及您不在时它们模拟哪些战斗。",
+                "另一个新页面“PvP”：机器人之间进行的竞技场和战场、谁来填满您的战场，以及您不在时它们模拟的战场。",
+                "自给装备服务器的卡片上新增开关“回收重练角色”：机器人从 1 级重新开始。需要之后版本的 CoA Bots。",
+                "已保存但需要重启的设置会一直显示“立即重启”按钮，直到完成重启。",
                 "启动器现在也有德语版：设置 → 语言 → Deutsch。",
                 "已开放内容：阶段 3 是祖尔格拉布，阶段 4 是熔火之心。启动器之前把两个名称弄反了；您的设置值没有改变。",
                 "设置中的机器人聊天和机器人装备按钮可以重新保存了。",
@@ -55,7 +63,9 @@
             ],
             "de": [
                 "Eine neue Seite in den Servereinstellungen, Schlachtzüge und Dungeons der Bots: die Uhrzeit der Schlachtzüge, wie viele Bots in den Geschmolzenen Kern und nach Zul'Gurub gehen, an welchem Tag, wie schwer und wie oft sie Dungeons besuchen. Oben auf der Seite steht in klaren Worten, was der Realm tun wird. Jeder Realm kann eigene Werte haben. Die Einstellungen der Schlachtzüge brauchen CoA Bots 3.6.0.",
-                "Noch eine neue Seite, Schlachtfelder der Bots: wer Ihre Schlachtfelder füllt, welche Kämpfe die Bots am Laufen halten und welche sie simulieren, während Sie woanders sind.",
+                "Noch eine neue Seite, PvP: die Arenen und Schlachtfelder, die Bots unter sich spielen, wer Ihre füllt und welche sie simulieren, während Sie woanders sind.",
+                "Auf der Karte eines Self-Gear-Realms ein neuer Schalter, Rerolls recyceln: Bots beginnen wieder auf Stufe 1. Er braucht eine spätere Version von CoA Bots.",
+                "Eine gespeicherte Einstellung, die auf einen Neustart wartet, behält bis dahin die Schaltfläche Jetzt neu starten.",
                 "Der Launcher ist jetzt auch auf Deutsch: Einstellungen, Sprache, Deutsch.",
                 "Veröffentlichte Inhalte: Stufe 3 ist Zul'Gurub und Stufe 4 der Geschmolzene Kern. Der Launcher hatte die beiden Namen vertauscht; Ihr Wert ist unverändert.",
                 "Die Schaltflächen Bot-Chat und Ausrüstung der Bots in den Einstellungen speichern wieder.",

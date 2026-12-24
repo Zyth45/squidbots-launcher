@@ -95,11 +95,12 @@ test('an older CoA Bots: raids greyed with their version, dungeons still there',
 
 test('battlegrounds: the sentences follow the module (join, real, simulated), old and new CoA Bots', () => {
   const JOIN = 'AiPlayerbot.RandomBotJoinBG', AUTO = 'AiPlayerbot.RandomBotAutoJoinBG', SIM = `${W}BgSim.`;
-  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0 };
+  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}AkhenCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0, [`${SIM}EyeOfTheStormWeight`]: 0, [`${SIM}AkhenWeight`]: 0 };
   const says = values => [...page({ ...base, ...values }).context.battles()].join(' ');
-  assert.equal(says({}), 'When you queue, bots of your level join both sides. At level 60, bots keep real battles going for you to join: 1\u00a0×\u00a0Warsong Gulch, 1\u00a0×\u00a02v2 arena. No simulated battlegrounds.');
-  assert.doesNotMatch(says({ [`${SIM}ReplaceAutoJoin`]: 1 }), /real battles/);
-  assert.match(says({ [JOIN]: 0 }), /you wait for other players/); assert.doesNotMatch(says({ [JOIN]: 0 }), /real battles/);
+  assert.equal(says({}), 'About 20 bots in battlegrounds and 4 in arenas at any time, when enough level 60 bots are online. When you queue, bots of your level join both sides. Bots play these among themselves, and you can join: 1\u00a0×\u00a02v2 arena, 1\u00a0×\u00a0Warsong Gulch. No simulated battlegrounds.');
+  assert.match(says({ [`${AUTO}EYCount`]: 2, [`${AUTO}RatedArena3v3Count`]: 3 }), /About 80 bots in battlegrounds and 22 in arenas/);
+  for (const off of [{ [`${SIM}ReplaceAutoJoin`]: 1 }, { [AUTO]: 0 }, { [JOIN]: 0 }]) assert.match(says(off), /no battleground and no arena among themselves/);
+  assert.match(says({ [JOIN]: 0 }), /you wait for other players/);
   assert.match(says({ [JOIN]: 0, 'DungeonClear.BgQueueFill.Enable': 1 }), /logs in extra bots/);
   assert.match(says({ [`${SIM}Enable`]: 1, [`${SIM}AlteracWeight`]: 3, [`${SIM}MatchesPerDay`]: 20, [`${SIM}MinLevel`]: 20 }), /Warsong Gulch, Arathi Basin, Alterac Valley\. Up to 2 at the same time\. At most 20 a day\. Levels 20 to 60\./);
   assert.match(says({ 'AiPlayerbot.MaxRandomBots': 0 }), /no bots/);
@@ -108,7 +109,15 @@ test('battlegrounds: the sentences follow the module (join, real, simulated), ol
   type('Warsong'); type('Arathi'); assert.deepEqual(p.pending(), { 'BgSim.WarsongWeight': '0' }, 'one type stays');
   type('Akhen'); type('Warsong'); assert.deepEqual(p.pending(), { 'BgSim.AkhenWeight': '1' });
   const old = page({ ...base, [`${SIM}Enable`]: 1 }); old.App.state.conf.settings = old.App.state.conf.settings.filter(item => !item.needsDist);
-  assert.match(old.context.battles()[2], /Warsong Gulch, Arathi Basin\. Up to 2/); assert.match(old.context.battlesView(), /Not in your CoA Bots version yet/);
+  assert.match(old.context.battles().at(-1), /Warsong Gulch, Arathi Basin\. Up to 2/); assert.match(old.context.battlesView(), /Not in your CoA Bots version yet/);
+});
+
+test('bounds: those of the installed CoA Bots (40 and more raiders since the raid evenings), typed or slid', () => {
+  const wide = page().context.view(), old = page(); old.App.state.conf.settings = old.App.state.conf.settings.filter(item => !/RaidSim\.\w+Days$/.test(item.key));
+  const bar = (html, key) => Number(new RegExp(`type="range"[^>]*max="(\\d+)"[^>]*data-raid-bar="[^"]*${key}"`).exec(html)[1]);
+  assert.deepEqual(['MoltenCoreBots', 'ZulGurubBots', 'GroupsPerFaction'].map(key => bar(wide, key)), [80, 40, 40]);
+  assert.deepEqual(['MoltenCoreBots', 'ZulGurubBots', 'GroupsPerFaction'].map(key => bar(old.context.view(), key)), [20, 10, 10]);
+  assert.match(wide, /class="num-input" type="number" min="0" max="80"/);
 });
 
 test('the catalog has the module\'s defaults and never resets them with Classic', () => {
