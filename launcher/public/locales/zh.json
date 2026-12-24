@@ -2268,5 +2268,8 @@
   "modules.dcConfig": "显示本次的设置。仅限带点的形式。",
   "glance.with37": "CoA Bots 3.7 起可用。",
   "battles.arenaNeeds": "竞技场需要约 20 个 60 级机器人在线；在小型国度中，比赛之间会有间隔。",
-  "addon.doneAll": "插件已安装。"
+  "addon.doneAll": "插件已安装。",
+  "battles.botsSaid": "{n} 个机器人",
+  "battles.teams": "竞技场队伍",
+  "battles.teamReplaces": "修改此数值后，该赛制将以它取代竞技场机器人比例。"
 }

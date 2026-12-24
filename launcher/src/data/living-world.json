@@ -4116,6 +4116,32 @@
    "file": "playerbots.conf",
    "when": "restart",
    "group": "lw-pvp",
+   "key": "AiPlayerbot.RandomBotArenaPct",
+   "type": "int",
+   "default": 4,
+   "min": 0,
+   "max": 10,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Share of bots playing arenas (%)",
+    "fr": "Part de bots qui jouent en arène (%)",
+    "de": "Anteil der Bots in Arenen (%)",
+    "ru": "Доля ботов, играющих на арене (%)",
+    "zh": "参加竞技场的机器人比例（%）"
+   },
+   "help": {
+    "en": "Arena bots are dedicated PvP players. On a new realm the share also follows the number of level 60 bots, so most fresh 60s still run dungeons.",
+    "fr": "Les bots d'arène sont des joueurs JcJ à part entière. Sur un nouveau royaume, la part suit aussi le nombre de bots de niveau 60 : la plupart des nouveaux 60 continuent donc à faire des donjons.",
+    "de": "Arena-Bots sind reine PvP-Spieler. Auf einem neuen Realm richtet sich der Anteil auch nach der Zahl der Bots auf Stufe 60, sodass die meisten frischen 60er weiter Dungeons spielen.",
+    "ru": "Боты арены — это игроки, посвятившие себя PvP. В новом мире доля зависит ещё и от числа ботов 60 уровня, поэтому большинство новых 60-х по-прежнему ходит в подземелья.",
+    "zh": "竞技场机器人是专注 PvP 的玩家。在新国度中，该比例还取决于 60 级机器人的数量，因此大多数刚满 60 级的机器人仍会去地下城。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeam2v2Count",
    "type": "int",
    "default": 10,

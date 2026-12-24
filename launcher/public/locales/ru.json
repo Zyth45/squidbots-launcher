@@ -2268,5 +2268,8 @@
   "assemble.maps": "Рельеф и камеры",
   "assemble.sql": "Публичные SQL ядра",
   "assemble.vmaps": "Здания и объекты (vmaps)",
-  "assemble.bots": "CoA Bots"
+  "assemble.bots": "CoA Bots",
+  "battles.botsSaid": "ботов: {n}",
+  "battles.teams": "Команды арены",
+  "battles.teamReplaces": "Если изменить это число, оно заменит долю ботов арены для этого формата."
 }

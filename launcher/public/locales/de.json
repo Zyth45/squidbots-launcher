@@ -2156,5 +2156,8 @@
   "modules.dcConfig": "Die Einstellungen dieses Laufs zeigen. Nur mit dem Punkt.",
   "glance.with37": "Verfügbar ab CoA Bots 3.7.",
   "battles.arenaNeeds": "Arenen brauchen etwa 20 Bots der Stufe 60 online; auf einem kleinen Realm gibt es zwischen den Kämpfen Pausen.",
-  "addon.doneAll": "Addons installiert."
+  "addon.doneAll": "Addons installiert.",
+  "battles.botsSaid": "{n} Bots",
+  "battles.teams": "Arenateams",
+  "battles.teamReplaces": "Wird diese Zahl geändert, ersetzt sie für dieses Format den Anteil der Arena-Bots."
 }

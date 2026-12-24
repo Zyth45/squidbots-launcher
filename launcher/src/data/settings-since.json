@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "86c118d31cc5ac77",
+ "catalog": "913f0f8654817356",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1353,6 +1353,9 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.RandomBotAutoJoinBGMaxSharePct": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.RandomBotArenaPct": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.RandomBotArenaTeam2v2Count": {
