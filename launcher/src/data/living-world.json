@@ -4131,11 +4131,11 @@
     "zh": "参加竞技场的机器人比例（%）"
    },
    "help": {
-    "en": "Arena bots are dedicated PvP players. On a new realm the share also follows the number of level 60 bots, so most fresh 60s still run dungeons.",
-    "fr": "Les bots d'arène sont des joueurs JcJ à part entière. Sur un nouveau royaume, la part suit aussi le nombre de bots de niveau 60 : la plupart des nouveaux 60 continuent donc à faire des donjons.",
-    "de": "Arena-Bots sind reine PvP-Spieler. Auf einem neuen Realm richtet sich der Anteil auch nach der Zahl der Bots auf Stufe 60, sodass die meisten frischen 60er weiter Dungeons spielen.",
-    "ru": "Боты арены — это игроки, посвятившие себя PvP. В новом мире доля зависит ещё и от числа ботов 60 уровня, поэтому большинство новых 60-х по-прежнему ходит в подземелья.",
-    "zh": "竞技场机器人是专注 PvP 的玩家。在新国度中，该比例还取决于 60 级机器人的数量，因此大多数刚满 60 级的机器人仍会去地下城。"
+    "en": "Arena bots are dedicated PvP players. On a new realm the share also follows the number of level 60 bots, so most fresh 60s still run dungeons. 0: bots only answer a player's team in the queue.",
+    "fr": "Les bots d'arène sont des joueurs JcJ à part entière. Sur un nouveau royaume, la part suit aussi le nombre de bots de niveau 60 : la plupart des nouveaux 60 continuent donc à faire des donjons. 0 : les bots répondent seulement à une équipe de joueurs dans la file.",
+    "de": "Arena-Bots sind reine PvP-Spieler. Auf einem neuen Realm richtet sich der Anteil auch nach der Zahl der Bots auf Stufe 60, sodass die meisten frischen 60er weiter Dungeons spielen. 0: Bots antworten nur auf ein Spielerteam in der Warteschlange.",
+    "ru": "Боты арены — это игроки, посвятившие себя PvP. В новом мире доля зависит ещё и от числа ботов 60 уровня, поэтому большинство новых 60-х по-прежнему ходит в подземелья. 0: боты отвечают только команде игроков в очереди.",
+    "zh": "竞技场机器人是专注 PvP 的玩家。在新国度中，该比例还取决于 60 级机器人的数量，因此大多数刚满 60 级的机器人仍会去地下城。0：机器人只回应排队中的玩家队伍。"
    }
   },
   {
@@ -4145,7 +4145,7 @@
    "key": "AiPlayerbot.RandomBotArenaTeam2v2Count",
    "type": "int",
    "default": 10,
-   "min": 0,
+   "min": -1,
    "max": 150,
    "needsDist": true,
    "classic": false,
@@ -4171,7 +4171,7 @@
    "key": "AiPlayerbot.RandomBotArenaTeam3v3Count",
    "type": "int",
    "default": 10,
-   "min": 0,
+   "min": -1,
    "max": 150,
    "needsDist": true,
    "classic": false,
@@ -6880,6 +6880,30 @@
     "ru": "Когда вы входите в игру, каждый занимает место другого бота в сети: общее число ботов не меняется. 0: они входят только при обычной ротации.",
     "zh": "你上线时，每个机器人会顶替另一个在线机器人，机器人总数不变。0：仅随正常轮换上线。",
     "de": "Wenn Sie sich einloggen, nimmt jeder den Platz eines anderen Bots online ein: Die Zahl der Bots bleibt gleich. 0: Die Bots kommen nur mit dem normalen Wechsel."
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-social",
+   "key": "AiPlayerbot.CoaRecruit.KeepRealGuildBots",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Guild bots grow with their players",
+    "fr": "Les bots de guilde grandissent avec leurs joueurs",
+    "de": "Gildenbots wachsen mit ihren Spielern",
+    "ru": "Боты гильдии растут вместе с игроками",
+    "zh": "公会机器人与玩家一同成长"
+   },
+   "help": {
+    "en": "Bots of a guild with at least one player keep their level, gear, enchantments and bags, and grow by playing. You can recruit one only within 2 levels of you and in the role it already plays. Off: they are rebuilt and re-geared like the other bots.",
+    "fr": "Les bots d'une guilde qui compte au moins un joueur gardent leur niveau, leur équipement, leurs enchantements et leurs sacs, et progressent en jouant. Vous ne pouvez en recruter un que s'il a au plus 2 niveaux d'écart avec vous, et dans le rôle qu'il joue déjà. Désactivé : ils sont refaits et rééquipés comme les autres bots.",
+    "de": "Bots einer Gilde mit mindestens einem Spieler behalten Stufe, Ausrüstung, Verzauberungen und Taschen und entwickeln sich durch Spielen. Sie können einen davon nur anwerben, wenn er höchstens 2 Stufen von Ihnen entfernt ist, und nur in der Rolle, die er bereits spielt. Aus: Sie werden wie die anderen Bots neu aufgebaut und ausgerüstet.",
+    "ru": "Боты гильдии, в которой есть хотя бы один игрок, сохраняют уровень, снаряжение, чары и сумки и развиваются в игре. Нанять такого бота можно, только если он отличается от вас не более чем на 2 уровня, и только в той роли, которую он уже играет. Выключено: их пересоздают и переодевают, как остальных ботов.",
+    "zh": "公会中只要有一名玩家，其机器人就会保留等级、装备、附魔和背包，并通过游戏成长。只有与你等级相差不超过 2 级时才能招募，且只能担任其现有职责。关闭时：它们会像其他机器人一样被重建并重新配装。"
    }
   },
   {
@@ -10085,7 +10109,8 @@
     "AiPlayerbot.CoaAvoidLava.Enable": 1,
     "AiPlayerbot.CoaUpkeepInTurn.Enable": 1,
     "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere": 1,
-    "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1
+    "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1,
+    "AiPlayerbot.CoaRecruit.KeepRealGuildBots": 1
    }
   }
  ]

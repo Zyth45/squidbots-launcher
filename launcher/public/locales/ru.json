@@ -2271,5 +2271,7 @@
   "assemble.bots": "CoA Bots",
   "battles.botsSaid": "ботов: {n}",
   "battles.teams": "Команды арены",
-  "battles.teamReplaces": "Если изменить это число, оно заменит долю ботов арены для этого формата."
+  "battles.teamReplaces": "Число здесь заменяет долю ботов арены для этого формата. 0: ни одной команды.",
+  "battles.teamAuto": "Авто (по доле)",
+  "battles.upToBots": "до {n} ботов"
 }

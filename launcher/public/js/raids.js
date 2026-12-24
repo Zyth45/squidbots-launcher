@@ -248,6 +248,9 @@ const BATTLES_ARENAS = [ARENA_PCT, ...ARENAS.map(([key]) => key), ...TEAMS, PVP(
 const arenaKeys = () => (settingOf(ARENA_PCT) ? BATTLES_ARENAS.filter(key => !TEAMS.includes(key)) : BATTLES_ARENAS);
 const teamsApart = () => !!settingOf(ARENA_PCT) && (App.state.settings?.advancedSettings || movedOf(TEAMS).length > 0);
 const botsSaid = n => t('battles.botsSaid', '{n} bots', { n });
+// -1: the team count follows the share (Squidbot, 24/12), offered only by a module that ships it as its default.
+const teamSaid = size => n => (n < 0 ? t('battles.teamAuto', 'Auto (follows the share)') : botsSaid(n * size));
+const teamBar = key => [moduleDefault(settingOf(key)) === '-1' || botRaidNumber(key) === -1 ? -1 : 0, 100];
 const BATTLES_REAL = REAL.map(([key]) => key);
 const BATTLES_LOOT = [SIM('Shop'), PVP('ArenaShopPiecesPerWeek'), SIM('RepShop')];
 const BATTLES_FINE = [`${AUTO}MaxSharePct`, 'AiPlayerbot.RandomBotAutoJoinAkhenBrackets', `${TEAM}MinRating`, `${TEAM}MaxRating`, SIM('BotCooldownMinutes'), SIM('Announce'), SIM('ReplaceAutoJoin'), EXTRA, SIM('ShopEveryMinutes'), SIM('ShopPieces')];
@@ -256,10 +259,11 @@ PAGE_KEYS['bot-battlegrounds'] = { keys: BOT_BATTLES_KEYS, shown: conf => conf.s
 const BATTLE_SAYS = {
   [SIM('IntervalSeconds')]: n => t('battles.minutes', '{n} min', { n: n / 60 }),
   [SIM('MatchesPerDay')]: n => (n ? String(n) : t('raids.noLimit', 'No limit')),
-  [ARENA_PCT]: n => botsSaid(Math.round((botRaidNumber('AiPlayerbot.MaxRandomBots') || 0) * n / 100)),
-  [TEAMS[0]]: n => botsSaid(n * 2), [TEAMS[1]]: n => botsSaid(n * 3),
+  // « up to »: the module also holds them to a part of the level 60 bots online.
+  [ARENA_PCT]: n => t('battles.upToBots', 'up to {n} bots', { n: Math.round((botRaidNumber('AiPlayerbot.MaxRandomBots') || 0) * n / 100) }),
+  [TEAMS[0]]: teamSaid(2), [TEAMS[1]]: teamSaid(3),
 };
-const BATTLE_BARS = { [SIM('Matches')]: () => (hasBattleTypes() ? [0, 20] : [1, 10]), [SIM('IntervalSeconds')]: [60, 3600, 60], [SIM('MinLevel')]: [10, 60], [SIM('MaxLevel')]: [10, 60], [ARENA_PCT]: [0, 10], [TEAMS[0]]: [0, 100], [TEAMS[1]]: [0, 100], [PVP('RegularsPct')]: [0, 100], [PVP('ArenaShopPiecesPerWeek')]: [0, 17], ...Object.fromEntries([...REAL.map(([key]) => [key, [0, 5]]), ...ARENAS.map(([key]) => [key, [0, 10]])]) };
+const BATTLE_BARS = { [SIM('Matches')]: () => (hasBattleTypes() ? [0, 20] : [1, 10]), [SIM('IntervalSeconds')]: [60, 3600, 60], [SIM('MinLevel')]: [10, 60], [SIM('MaxLevel')]: [10, 60], [ARENA_PCT]: [0, 10], [TEAMS[0]]: () => teamBar(TEAMS[0]), [TEAMS[1]]: () => teamBar(TEAMS[1]), [PVP('RegularsPct')]: [0, 100], [PVP('ArenaShopPiecesPerWeek')]: [0, 17], ...Object.fromEntries([...REAL.map(([key]) => [key, [0, 5]]), ...ARENAS.map(([key]) => [key, [0, 10]])]) };
 const hasBattleTypes = () => !!settingOf(SIM('WarsongWeight'));
 const drawnBattles = () => (hasBattleTypes() ? BATTLES.filter(([key]) => botRaidNumber(key) > 0) : BATTLES.slice(0, 2)).map(([, name]) => name());
 
@@ -308,7 +312,7 @@ function battleRow(key) {
     const waits = settingOf(`${AUTO}AkhenCount`) && botRaidNumber(`${AUTO}MaxSharePct`) === 40 ? { [`${AUTO}AkhenCount`]: 430, [`${AUTO}EYCount`]: 650 }[key] : 0;
     return settingRow(setting, { label: one[1](), help: `${arena ? t('battles.arenaHelp', 'Rated matches at the same time, among bots; you can queue against them.') : t('battles.fieldHelp', 'Battles at the same time, among bots; you can join them.')} ${t('battles.oneTakes', 'Each takes about {n} level 60 bots. 0: only when you queue.', { n: one[2] })}${waits ? ` ${t('battles.fieldWaits', 'At 1, it waits until about {n} level 60 bots are online.', { n: waits })}` : ''}`, control: raidBar(setting, ...bar) });
   }
-  if (team) return settingRow(setting, { help: `${t('battles.teamHelp', '{n} bots in each team. More teams: more different opponents.', { n: team })}${settingOf(ARENA_PCT) ? ` ${t('battles.teamReplaces', 'Changing this number replaces the share of arena bots for this format.')}` : ''}`, control: raidBar(setting, ...bar, BATTLE_SAYS[key]) });
+  if (team) return settingRow(setting, { help: `${t('battles.teamHelp', '{n} bots in each team. More teams: more different opponents.', { n: team })}${settingOf(ARENA_PCT) ? ` ${t('battles.teamReplaces', 'A number here replaces the share of arena bots for this format. 0: no team.')}` : ''}`, control: raidBar(setting, ...bar, BATTLE_SAYS[key]) });
   if (key === SIM('IntervalSeconds')) return settingRow(setting, { label: t('battles.every', 'A new one every'), help: t('battles.everyHelp', 'Time between two starts.'), control: raidBar(setting, bar[0], bar[1], BATTLE_SAYS[key], bar[2]) });
   return settingRow(setting, bar ? { control: raidBar(setting, bar[0], bar[1], BATTLE_SAYS[key]) } : {});
 }

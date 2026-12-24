@@ -23,7 +23,7 @@ test('the guild settings of 3.6.1 have the default of its .conf.dist, and are as
 test('every setting of the guild page is in the catalog', () => {
   const block = /const GUILD_BLOCKS = \[([\s\S]*?)\n\];/.exec(page)[1];
   const keys = [...block.matchAll(/'((?:AiPlayerbot|DungeonClear|AllowTwoSide)[\w.]+)'/g)].map(match => match[1]);
-  assert.equal(keys.length, 13);
+  assert.equal(keys.length, 14);
   for (const key of keys) assert.ok(of(key), key);
   for (const key of Object.keys(NEW)) assert.ok(keys.includes(key), key);
 });

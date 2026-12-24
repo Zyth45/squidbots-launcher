@@ -2159,5 +2159,7 @@
   "addon.doneAll": "Addons installiert.",
   "battles.botsSaid": "{n} Bots",
   "battles.teams": "Arenateams",
-  "battles.teamReplaces": "Wird diese Zahl geändert, ersetzt sie für dieses Format den Anteil der Arena-Bots."
+  "battles.teamReplaces": "Eine Zahl hier ersetzt für dieses Format den Anteil der Arena-Bots. 0: kein Team.",
+  "battles.teamAuto": "Auto (folgt dem Anteil)",
+  "battles.upToBots": "bis zu {n} Bots"
 }

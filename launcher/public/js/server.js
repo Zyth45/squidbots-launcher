@@ -1757,7 +1757,7 @@ VIRTUAL_TABS['realm-own'] = {
 // Play with your guild (0.6.4, user 23/12: « la gestion des bots "guild" sur les setting »): the settings of a guild
 // played with bots, in one page. They keep their own groups in the full list; nothing here is a new value.
 const GUILD_BLOCKS = [
-  [() => t('guild.online', 'Your guild online'), ['AiPlayerbot.CoaWorld.Guilds.PlayerGuildOnline', 'AiPlayerbot.CoaWorld.Guilds.PlayerGuildOnlinePercent', 'AiPlayerbot.CoaWorld.Guilds.PlayerGuildSwapPerMinute']],
+  [() => t('guild.online', 'Your guild online'), ['AiPlayerbot.CoaRecruit.KeepRealGuildBots', 'AiPlayerbot.CoaWorld.Guilds.PlayerGuildOnline', 'AiPlayerbot.CoaWorld.Guilds.PlayerGuildOnlinePercent', 'AiPlayerbot.CoaWorld.Guilds.PlayerGuildSwapPerMinute']],
   [() => t('guild.dungeons', 'Dungeons with your guild'), ['DungeonClear.DungeonQueueFill.WorldBots', 'DungeonClear.DungeonQueueFill.PreferGuild', 'DungeonClear.DungeonQueueFill.WorldBotCooldown', 'AiPlayerbot.CoaWorld.LfgBotLevelWindow', 'AiPlayerbot.CoaLfgRoleMinGear']],
   [() => t('guild.alone', 'What guilds do on their own'), ['AiPlayerbot.CoaWorld.SimGuildGroups', 'AiPlayerbot.CoaWorld.SimExcludeGuilds', 'AiPlayerbot.CoaWorld.SimExcludeBots']],
   [() => t('guild.factions', 'Alliance and Horde together'), ['AllowTwoSide.Interaction.Guild', 'AllowTwoSide.Interaction.Group']],

@@ -2271,5 +2271,7 @@
   "addon.doneAll": "插件已安装。",
   "battles.botsSaid": "{n} 个机器人",
   "battles.teams": "竞技场队伍",
-  "battles.teamReplaces": "修改此数值后，该赛制将以它取代竞技场机器人比例。"
+  "battles.teamReplaces": "在此填写数值后，该赛制将以它取代竞技场机器人比例。0：没有队伍。",
+  "battles.teamAuto": "自动（跟随比例）",
+  "battles.upToBots": "最多 {n} 个机器人"
 }
