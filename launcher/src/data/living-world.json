@@ -5282,7 +5282,7 @@
    "file": "playerbots.conf",
    "group": "lw-crafting",
    "type": "int",
-   "default": 50,
+   "default": 80,
    "when": "restart",
    "min": 0,
    "max": 100000,
@@ -5300,11 +5300,11 @@
     "de": "Mindesthonorar, in Kupfer pro Stufe"
    },
    "help": {
-    "en": "New in 3.3.1. 50 by default.",
-    "fr": "Nouveau en 3.3.1. 50 par défaut.",
-    "ru": "Новое в 3.3.1. По умолчанию 50.",
-    "zh": "3.3.1 新增。默认 50。",
-    "de": "Neu in 3.3.1. Standard: 50."
+    "en": "New in 3.3.1. 80 by default.",
+    "fr": "Nouveau en 3.3.1. 80 par défaut.",
+    "ru": "Новое в 3.3.1. По умолчанию 80.",
+    "zh": "3.3.1 新增。默认 80。",
+    "de": "Neu in 3.3.1. Standard: 80."
    }
   },
   {
@@ -6831,7 +6831,7 @@
    "file": "playerbots.conf",
    "group": "lw-social",
    "type": "int",
-   "default": 40,
+   "default": 120,
    "min": 0,
    "max": 600,
    "when": "reload",
@@ -9016,7 +9016,7 @@
    "file": "playerbots.conf",
    "group": "lw-economy",
    "type": "choice",
-   "default": 4,
+   "default": 3,
    "when": "reload",
    "idleWhen": {
     "key": "AiPlayerbot.CoaEconomy.ItemTrail.Enable",

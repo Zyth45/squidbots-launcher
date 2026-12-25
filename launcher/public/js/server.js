@@ -930,11 +930,26 @@ function originTag(setting) {
   return `<span class="origin coa">${esc(t('realms.fromCoa', 'As CoA'))}</span>`;
 }
 
+// The list of tabs scrolls by itself: every redraw makes a new one, put back where it was. A tab opened from elsewhere
+// (a link, the wizard) is brought into view.
+const navAt = { top: 0, group: '' };
+document.addEventListener('scroll', event => { if (event.target.id === 'conf-nav') navAt.top = event.target.scrollTop; }, true);
+function placeNav() {
+  const nav = $('#conf-nav');
+  if (!nav) return;
+  nav.scrollTop = navAt.top;
+  if (navAt.group === App.state.confGroup) return;
+  navAt.group = App.state.confGroup;
+  const tab = nav.querySelector('.conf-tab.active')?.getBoundingClientRect(), box = nav.getBoundingClientRect();
+  if (tab && (tab.top < box.top || tab.bottom > box.bottom)) nav.scrollTop += tab.top - box.top - box.height / 2;
+}
+
 function patchConfBar() {
   const holder = document.createElement('div');
   holder.innerHTML = settingsView();
   $('#conf-bar')?.replaceWith(holder.querySelector('#conf-bar'));
   $('#conf-nav')?.replaceWith(holder.querySelector('#conf-nav'));
+  placeNav();
   for (const element of $$('[data-warn]')) {
     const list = warnings(element.dataset.warn);
     element.hidden = !list.length;
@@ -984,7 +999,7 @@ App.pages.server = {
     const view = { services: servicesView, install: installView, backups: backupsView, upgrade: upgradeView, modules: modulesView, settings: settingsView }[s.srvTab];
     return `<div class="page server"><div class="page-head"><div><span class="eyebrow">${esc(t('server.eyebrow', 'On this PC'))}</span><h1>${esc(App.state.srvTab === 'settings' ? t('server.settingsTitle', 'Server settings') : t('server.title', 'Local server'))}</h1></div></div>${updateBanner()}<div class="srv-tabs-row">${tabs}${s.srvTab === 'settings' && info.path && App.state.conf && !App.state.conf.error ? realmPicker(App.state.conf.realm?.key || 'coa', 'conf-realm') : ''}</div><div class="srv-body">${view(info)}</div></div>`;
   },
-  mount() { if (!App.state.server) loadServer(); },
+  mount() { if (!App.state.server) loadServer(); placeNav(); },
 };
 
 // Says what is new and leads to the sub-tab that installs it.

@@ -430,7 +430,8 @@ label.switch input:checked + span::after, button.switch.on span::before { conten
 /* Server settings: the categories on the left, one at a time on the right. */
 .conf-bar .button .icon { width: 14px; height: 14px; }
 .conf-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
-.conf-nav { position: sticky; top: 50px; display: grid; gap: 4px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+/* Taller than the window with the advanced settings: it scrolls by itself, or its last tabs could only be reached at the end of the page. */
+.conf-nav { position: sticky; top: 50px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; display: grid; gap: 4px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
 .conf-tab { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; text-align: left; color: var(--muted); font-size: 13px; }
 .conf-tab .icon { width: 16px; height: 16px; flex: none; }
 .conf-tab span { flex: 1; min-width: 0; }
@@ -439,7 +440,7 @@ label.switch input:checked + span::after, button.switch.on span::before { conten
 .conf-tab.active { background: var(--tint-strong, rgba(255, 255, 255, .1)); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
 .conf-tab.active .icon { color: var(--accent); }
 .conf-pane .conf-group h3 { margin-top: 0; }
-@media (max-width: 860px) { .conf-layout { grid-template-columns: 1fr; } .conf-nav { position: static; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+@media (max-width: 860px) { .conf-layout { grid-template-columns: 1fr; } .conf-nav { position: static; max-height: none; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
 /* Picture texts in the launcher font. */
 .module-art text { font-family: var(--body); letter-spacing: .01em; }
 :root .conf-bar .spacer { flex: 1; order: 0; }

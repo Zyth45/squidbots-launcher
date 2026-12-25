@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "e091f060bb8f272d",
+ "catalog": "4b4edc250d890371",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -510,7 +510,14 @@
    "added": "0.4.0"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.Guilds.LoginGraceSeconds": {
-   "added": "0.4.0"
+   "added": "0.4.0",
+   "defaults": [
+    [
+     "0.6.5",
+     "40",
+     "120"
+    ]
+   ]
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.Guilds.Addon": {
    "added": "0.4.0"
@@ -1019,7 +1026,14 @@
    "added": "0.5.1"
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.EnchantOrders.MinFeePerLevel": {
-   "added": "0.5.1"
+   "added": "0.5.1",
+   "defaults": [
+    [
+     "0.6.5",
+     "50",
+     "80"
+    ]
+   ]
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.Formulas.LearnHeld": {
    "added": "0.5.1"
@@ -1088,7 +1102,14 @@
    "added": "0.5.2"
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.ItemTrail.MinQuality": {
-   "added": "0.5.2"
+   "added": "0.5.2",
+   "defaults": [
+    [
+     "0.6.5",
+     "4",
+     "3"
+    ]
+   ]
   },
   "playerbots.conf|AiPlayerbot.CoaEconomy.HighRiskReward.Enable": {
    "added": "0.5.2"
