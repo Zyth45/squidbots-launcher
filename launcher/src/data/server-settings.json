@@ -2691,10 +2691,10 @@
    },
    "help": {
     "en": "The tank lights the Brazier of Madness to call Gri'lek, an optional boss, and the raid kills him. No item needed.",
-    "fr": "Le tank allume le brasero de la folie pour appeler Gri'lek, un boss facultatif, et le raid le tue. Aucun objet nécessaire.",
+    "fr": "Le tank allume le Brasero de la Folie pour appeler Gri'lek, un boss facultatif, et le raid le tue. Aucun objet nécessaire.",
     "de": "Der Tank entzündet die Kohlenpfanne des Wahnsinns, um Gri'lek zu rufen, einen optionalen Boss, und der Schlachtzug tötet ihn. Kein Gegenstand nötig.",
-    "ru": "Танк зажигает жаровню безумия, чтобы призвать Гри'лека, необязательного босса, и рейд его убивает. Предметы не нужны.",
-    "zh": "坦克点燃疯狂火盆召唤可选首领格里雷克，由团队将其击杀。无需任何物品。"
+    "ru": "Танк зажигает Жаровню Безумия, чтобы призвать Гри'лека, необязательного босса, и рейд его убивает. Предметы не нужны.",
+    "zh": "坦克点燃疯狂之缘的火盆召唤可选首领格里雷克，由团队将其击杀。无需任何物品。"
    }
   },
   {
@@ -2714,10 +2714,10 @@
    },
    "help": {
     "en": "The tank touches the Blood Filled Orb to call Zelemar the Wrathful, an optional boss, and the party kills him. No item needed.",
-    "fr": "Le tank touche l'orbe rempli de sang pour appeler Zelemar le Courroucé, un boss facultatif, et le groupe le tue. Aucun objet nécessaire.",
+    "fr": "Le tank touche l'Orbe empli de sang pour appeler Zelemar le Courroucé, un boss facultatif, et le groupe le tue. Aucun objet nécessaire.",
     "de": "Der Tank berührt die blutgefüllte Kugel, um Zelemar den Hasserfüllten zu rufen, einen optionalen Boss, und die Gruppe tötet ihn. Kein Gegenstand nötig.",
-    "ru": "Танк касается наполненной кровью сферы, чтобы призвать Зелемара Гневного, необязательного босса, и группа его убивает. Предметы не нужны.",
-    "zh": "坦克触碰盛满鲜血的宝珠，召唤可选首领愤怒者塞雷玛尔，由小队将其击杀。无需任何物品。"
+    "ru": "Танк касается наполненного кровью шара, чтобы призвать Зелемара Гневного, необязательного босса, и группа его убивает. Предметы не нужны.",
+    "zh": "坦克触碰灌血宝珠，召唤可选首领愤怒者塞雷玛尔，由小队将其击杀。无需任何物品。"
    }
   },
   {
@@ -2762,7 +2762,7 @@
    },
    "help": {
     "en": "For two doors that only an event opens (Shadowfang Keep courtyard, Uldaman seal). The tank says it will open the way, waits this long, then does it. Say \"dc pause\" to do it yourself. 0: the tank never opens them for you and the run pauses.",
-    "fr": "Pour deux portes que seul un événement ouvre (cour du château d'Ombrecroc, sceau d'Uldaman). Le tank annonce qu'il va ouvrir la voie, attend ce délai, puis le fait. Dites « dc pause » pour le faire vous-même. 0 : le tank ne les ouvre jamais pour vous et le run se met en pause.",
+    "fr": "Pour deux portes que seul un événement ouvre (cour du donjon d'Ombrecroc, sceau d'Uldaman). Le tank annonce qu'il va ouvrir la voie, attend ce délai, puis le fait. Dites « dc pause » pour le faire vous-même. 0 : le tank ne les ouvre jamais pour vous et le run se met en pause.",
     "de": "Für zwei Türen, die nur ein Ereignis öffnet (Hof der Burg Schattenfang, Siegel in Uldaman). Der Tank kündigt an, den Weg zu öffnen, wartet so lange und tut es dann. Sagen Sie „dc pause“, um es selbst zu tun. 0: Der Tank öffnet sie nie für Sie, und der Durchlauf pausiert.",
     "ru": "Для двух дверей, которые открывает только событие (двор Крепости Темного Клыка, печать Ульдамана). Танк сообщает, что откроет путь, ждёт указанное время и открывает. Скажите «dc pause», чтобы сделать это самому. 0: танк никогда не открывает их за вас, и забег встаёт на паузу.",
     "zh": "针对两扇只能由事件打开的门（影牙城堡庭院、奥达曼封印）。坦克会先说明将打开通路，等待这段时间后再打开。想自己来就说“dc pause”。0：坦克绝不替你打开，流程会暂停。"
@@ -2981,8 +2981,8 @@
    "label": {
     "en": "Hold crowded rooms at the camp",
     "fr": "Tenir au camp les salles bondées",
-    "de": "Volle Räume am Lager halten",
-    "ru": "Держать людные залы у лагеря",
+    "de": "Volle Räume: am Lager kämpfen",
+    "ru": "Залы, полные врагов: бой у лагеря",
     "zh": "怪物密集的房间在营地作战"
    },
    "help": {
@@ -2990,7 +2990,7 @@
     "fr": "Avancé. Le groupe se bat au camp quand une salle contient au moins ce nombre de fois la limite Leeroy (maximum de monstres chargés à la fois). 0 : désactivé. L'héroïque et le mythique ont leur propre valeur dans le fichier.",
     "de": "Fortgeschritten. Die Gruppe kämpft am Lager, wenn ein Raum mindestens so viele Male die Leeroy-Grenze (Höchstzahl gleichzeitig angestürmter Monster) enthält. 0: aus. Heroisch und Mythisch haben einen eigenen Wert in der Datei.",
     "ru": "Для опытных. Группа сражается у лагеря, если врагов в зале во столько раз больше предела Leeroy (максимум мобов за раз). 0: выключено. Для героического и эпохального режимов в файле есть своё значение.",
-    "zh": "高级。当房间内的怪物数量至少达到Leeroy 上限（一次最多冲的怪物数）的这么多倍时，队伍在营地作战。0：关闭。英雄和史诗难度在文件中另有数值。"
+    "zh": "高级。当房间内的怪物数量至少达到 Leeroy 上限（一次最多冲的怪物数）的这么多倍时，队伍在营地作战。0：关闭。英雄和史诗难度在文件中另有数值。"
    }
   },
   {
