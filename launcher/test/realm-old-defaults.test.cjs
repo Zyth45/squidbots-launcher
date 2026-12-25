@@ -176,7 +176,7 @@ test('server firsts go off once on an existing Squid World; the choice of the pl
 });
 
 // User, 24/12: rerolls on on Squid World. They delete characters of bots: nothing is written before CoA Monde's bench.
-test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 only, once, never over a 0 or 1 of the player', async t => {
+test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 only, once, never over a 0 or 1 of its own, whatever CoA has', async t => {
   const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
   const read = dir => JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'))['playerbots.conf'][REROLLS];
   const set = (dir, value) => { const own = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8')); own['playerbots.conf'][REROLLS] = value; fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(own)); };
@@ -193,7 +193,7 @@ test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 
   assert.equal(read(dir), '1');
   set(dir, '0'); await look(root);
   assert.equal(read(dir), '0');
-  for (const [main, own, after] of [['0', undefined, undefined], ['1', undefined, undefined], ['-1', '0', '0'], ['-1', '-1', '1']]) {
+  for (const [main, own, after] of [['0', undefined, '1'], ['1', undefined, '1'], ['1', '0', '0'], ['-1', '0', '0'], ['-1', '-1', '1'], ['0', '1', '1']]) {
     const other = realm('0'); install(other.root, main); if (own !== undefined) set(other.dir, own);
     await look(other.root);
     assert.equal(read(other.dir), after, `main ${main}, own ${own}`);

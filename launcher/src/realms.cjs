@@ -149,8 +149,8 @@ function copyDump(root, args, target) {
 // nobody had touched).
 function changedCount(key, own) {
   // Auto-gear at 60 off is written at the creation of every realm (3.2.2): not a change of the player either.
-  const start = key === 'living' ? livingOwn({ rerolls: true }) : { 'playerbots.conf': { [AT60_OFF[0]]: AT60_OFF[1] } };
-  return Object.entries(own).reduce((sum, [file, keys]) => sum + Object.entries(keys).filter(([name, value]) => String(value) !== start[file]?.[name]).length, 0);
+  const start = key === 'living' ? livingOwn({ rerolls: READY.rerolls }) : { 'playerbots.conf': { [AT60_OFF[0]]: AT60_OFF[1] } };
+  return Object.entries(own).reduce((sum, [file, keys]) => sum + Object.entries(keys).filter(([name, value]) => String(value) !== start[file]?.[name] && !(name === REROLLS && String(value) === '-1')).length, 0);
 }
 async function realmFile(root, key) { return readJson(path.join(dirOf(root, key), 'realm.json')); }
 // One read at a time per realm: the status reads a realm's settings many times at once, and each read could see the
@@ -169,6 +169,7 @@ async function readOwn(root, key) {
   const saved = await realmFile(root, key);
   if (saved?.bots !== undefined && !own['playerbots.conf']?.[BOT_COUNT[1]]) own['playerbots.conf'] = { ...own['playerbots.conf'], [BOT_COUNT[0]]: String(saved.bots), [BOT_COUNT[1]]: String(saved.bots) };
   if (saved && await moveOldDefaults(root, key, own, saved)) return readOwn(root, key);
+  if (own['playerbots.conf']?.[REROLLS] === undefined && await distKnows(root, 'playerbots.conf', REROLLS)) own['playerbots.conf'] = { ...own['playerbots.conf'], [REROLLS]: '-1' };
   return own;
 }
 
@@ -184,12 +185,11 @@ const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
 // good, so a forgotten message must leave them off. While false, nothing is written and the item stays due.
 // This line is the only one to change: the test covers both values.
 const READY = { rerolls: false };
-// May Squid World get its 1? Only over the shipped -1: a 0 or a 1 the player set for every realm (the main conf) stays.
+// Each realm has its own value, never CoA's (Pilote, 25/12): one click on the card of CoA must not make another realm
+// delete characters. A realm without a value of its own reads -1 (off): see readOwn.
+// May Squid World get its 1? Once the installed CoA Bots knows the key; a 0 or a 1 of its own stays.
 async function rerollsDue(root) {
-  if (!READY.rerolls || !await distKnows(root, 'playerbots.conf', REROLLS)) return false;
-  const conf = await fsp.readFile(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', 'playerbots.conf'), 'utf8').catch(() => '');
-  const value = new RegExp(`^[ \\t]*${REROLLS.replaceAll('.', '\\.')}[ \\t]*=[ \\t]*"?([^"\\s#]*)`, 'm').exec(conf)?.[1];
-  return value === undefined || value === '-1';
+  return READY.rerolls && distKnows(root, 'playerbots.conf', REROLLS);
 }
 // Does the installed CoA Bots have this key (its .conf.dist)?
 async function distKnows(root, file, key) {
@@ -441,7 +441,7 @@ async function takeHandEdits(root, key) {
       // Changed in the realm's Settings page since the last start: the page is the newer choice, it wins.
       if (ref.own && (own[fileId]?.[k] ?? null) !== (ref.own[fileId]?.[k] ?? null)) { refused.push(`${fileId} ${k} (changed in Settings since)`); continue; }
       // Put back by hand to CoA's value: it follows CoA again (not pinned, so it gets the next defaults).
-      if ((await sourceOf(fileId))[k] === v) { if (own[fileId]?.[k] !== undefined) { delete own[fileId][k]; back.push(`${fileId} ${k}`); } continue; }
+      if (k !== REROLLS && (await sourceOf(fileId))[k] === v) { if (own[fileId]?.[k] !== undefined) { delete own[fileId][k]; back.push(`${fileId} ${k}`); } continue; }
       if (own[fileId]?.[k] === v) continue;
       own[fileId] = { ...own[fileId], [k]: v };
       taken.push(`${fileId} ${k} = ${v}`);
@@ -531,6 +531,8 @@ async function settingsOf(root, key, overview) {
     const mine = own[setting.file]?.[setting.key];
     if (locked !== undefined) return { ...setting, coaValue: setting.value, value: unquote(setting, locked), origin: 'mode' };
     const experimental = DC_OFF_FIRST.includes(key) && setting.key === 'DungeonClear.Enable' ? { experimental: true } : {};
+    // Never CoA's value: no « as CoA » to go back to.
+    if (setting.key === REROLLS && mine !== undefined) return { ...setting, value: unquote(setting, mine) };
     if (mine !== undefined) return { ...setting, ...experimental, coaValue: setting.value, value: unquote(setting, mine), origin: 'own' };
     return { ...setting, ...experimental, coaValue: setting.value, origin: 'coa' };
   });
@@ -579,7 +581,7 @@ async function ownList(root, key, own, lock) {
   const list = [];
   for (const [file, keys] of Object.entries(own || {})) {
     for (const [name, value] of Object.entries(keys || {})) {
-      if (lock[file]?.[name] !== undefined || LAUNCHER_KEYS[file]?.includes(name)) continue;
+      if (lock[file]?.[name] !== undefined || LAUNCHER_KEYS[file]?.includes(name) || (name === REROLLS && String(value) === '-1')) continue;
       const coa = base[file]?.[name];
       list.push({ file, key: name, value: unquoted(value), coaValue: coa === undefined ? null : unquoted(coa) });
     }
