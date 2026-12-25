@@ -448,6 +448,11 @@ for (const ready of [false, true]) test(`rerolls: CoA's switch never reaches ano
   fs.rmSync(path.join(folder, 'realm.json')); fs.rmSync(path.join(folder, 'configs'), { recursive: true });
   await realms.create(root, 'living', { db: fakeMysql().db, keep: { moved } });
   assert.strictEqual(inWorld('living'), '-1');
+  // The same with a 0 the player set: it stays.
+  await change('living', { value: '0' });
+  fs.rmSync(path.join(folder, 'realm.json')); fs.rmSync(path.join(folder, 'configs'), { recursive: true });
+  await realms.create(root, 'living', { db: fakeMysql().db, keep: { moved } });
+  assert.deepStrictEqual([own('living'), inWorld('living')], ['0', '0']);
   // Turned on by hand in the realm's own files, with CoA on too: the realm's own choice.
   const conf = path.join(root, 'Royaumes', 'wildcard', 'configs', 'modules', file);
   await realms.writeConfigs(root, 'wildcard', JSON.parse(fs.readFileSync(path.join(root, 'Royaumes', 'wildcard', 'realm.json'), 'utf8')));

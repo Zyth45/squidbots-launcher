@@ -340,3 +340,35 @@ test('the settings of CoA Bots 3.6.1: shown only when the installed bots know th
   // No ready-made set of values ever touches the player's lists.
   for (const pack of CATALOG.packs) assert.ok(!Object.hasOwn(pack.changes, guilds) && !Object.hasOwn(pack.changes, names), pack.id);
 });
+
+// This version turns the rerolls on for Squid World (accepted on a real realm): what ships, not a value set by the test.
+test('rerolls on from the start: Squid World only, new or updated; a choice of the player stays, also when its world is made again', async () => {
+  const realms = require('../src/realms.cjs');
+  const fs = require('node:fs');
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', file = 'playerbots.conf';
+  assert.equal(realms.READY.rerolls, true);
+  assert.match(JSON.stringify(require('../src/data/whats-new.json')[0]), /on from the start on Squid World/);
+  const make = async (key, value, moved) => {
+    const root = await tempDir();
+    const dir = path.join(root, 'Royaumes', key), modules = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules');
+    await fsp.mkdir(path.join(dir, 'configs'), { recursive: true });
+    await fsp.mkdir(modules, { recursive: true });
+    await fsp.writeFile(path.join(dir, 'configs', 'worldserver.conf'), '');
+    await fsp.writeFile(path.join(modules, file), `${REROLLS} = -1\n`);
+    await fsp.writeFile(path.join(modules, `${file}.dist`), `${REROLLS} = -1\n`);
+    await fsp.writeFile(path.join(dir, 'realm.json'), JSON.stringify({ key, id: 5, name: 'R', worldPort: 1, raPort: 2, ...(moved ? { moved } : {}) }));
+    await fsp.writeFile(path.join(dir, 'settings.json'), JSON.stringify(value === undefined ? {} : { [file]: { [REROLLS]: value } }));
+    await realms.status(root, { live: false });
+    return { root, own: () => JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'))[file]?.[REROLLS] };
+  };
+  // Updated from a launcher that did not know them (nothing) or held them off (-1).
+  assert.equal((await make('living', undefined)).own(), '1');
+  assert.equal((await make('living', '-1')).own(), '1');
+  // Turned off, or on, by the player: as it is.
+  assert.equal((await make('living', '0')).own(), '0');
+  assert.equal((await make('living', '1')).own(), '1');
+  // Back to off after the move: not turned on a second time.
+  assert.equal((await make('living', '-1', ['rerolls-3.7'])).own(), '-1');
+  for (const key of ['wildcard', 'reborn']) assert.notEqual((await make(key, undefined)).own(), '1', key);
+  assert.equal(realms.livingOwn({ rerolls: realms.READY.rerolls })[file][REROLLS], '1', 'a new Squid World');
+});
