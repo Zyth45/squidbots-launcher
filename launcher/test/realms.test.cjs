@@ -504,6 +504,60 @@ test('rerolls: « Default (off) » chosen by the player stays off, at the next v
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'src', 'main.cjs'), 'utf8'), /realms\.carryRealm\(old, target, key, made\)/);
 });
 
+// Review, 25/12: a 0 written by hand in the realm's file, then the version that turns the rerolls on, before any start.
+test('rerolls: a value written by hand in the realm file and not taken yet is read before any move, and by a reinstall', async t => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', BG = 'AiPlayerbot.CoaWorld.BgSim.Enable', file = 'playerbots.conf';
+  const shipped = realms.READY.rerolls;
+  t.after(() => { realms.READY.rerolls = shipped; });
+  const make = async () => { const root = repack(); fs.writeFileSync(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', `${file}.dist`), `${REROLLS} = -1\n`); return { root, made: await realms.create(root, 'living', { db: fakeMysql().db }) }; };
+  const at = (root, ...name) => path.join(root, 'Royaumes', 'living', ...name);
+  const read = (root, name) => JSON.parse(fs.readFileSync(at(root, name), 'utf8'));
+  const world = root => value(at(root, 'configs', 'modules', file), REROLLS);
+  const byHand = async (key, to) => {
+    realms.READY.rerolls = false;
+    const { root } = await make();
+    const conf = at(root, 'configs', 'modules', file), text = fs.readFileSync(conf, 'utf8');
+    const line = new RegExp(`^${key.replaceAll('.', '\\.')} = .*$`, 'm');
+    assert.match(text, line);
+    fs.writeFileSync(conf, text.replace(line, `${key} = ${to}`));
+    assert.ok(!(read(root, 'realm.json').moved || []).includes('rerolls-3.7'));
+    return root;
+  };
+  // The page is looked at first, or the realm is started at once: the 0 stays both ways.
+  for (const look of [true, false]) {
+    const root = await byHand(REROLLS, '0');
+    realms.READY.rerolls = true;
+    if (look) { await realms.status(root, { live: false }); assert.strictEqual(read(root, 'settings.json')[file][REROLLS], '0'); }
+    const hand = await realms.writeConfigs(root, 'living', read(root, 'realm.json'));
+    assert.deepStrictEqual([world(root), hand.refused], ['0', []], `looked ${look}`);
+    assert.match(fs.readFileSync(path.join(root, 'logs', 'launcher-realms.log'), 'utf8'), /kept in living, changed by hand: .*Rerolls = 0/);
+  }
+  // Taken by a start of the version that leaves them off: the move is marked done, so the next one keeps it off.
+  for (const to of ['0', '1']) {
+    const root = await byHand(REROLLS, to);
+    await realms.writeConfigs(root, 'living', read(root, 'realm.json'));
+    assert.ok(read(root, 'realm.json').moved.includes('rerolls-3.7'), to);
+    realms.READY.rerolls = true;
+    await realms.status(root, { live: false });
+    assert.strictEqual(read(root, 'settings.json')[file][REROLLS], to);
+  }
+  // Another key by hand is not that choice: Squid World gets its 1.
+  const other = await byHand(BG, '0');
+  realms.READY.rerolls = true;
+  await realms.writeConfigs(other, 'living', read(other, 'realm.json'));
+  assert.deepStrictEqual([world(other), value(at(other, 'configs', 'modules', file), BG)], ['1', '0']);
+  // Reinstalled before any start: the value by hand comes along, and the old folder is not touched.
+  for (const [key, to, rerolls] of [[REROLLS, '0', '0'], [BG, '0', '1']]) {
+    const root = await byHand(key, to), before = snapshot(root);
+    realms.READY.rerolls = true;
+    const fresh = await make();
+    await realms.carryRealm(root, fresh.root, 'living', fresh.made);
+    assert.strictEqual(snapshot(root), before);
+    await realms.writeConfigs(fresh.root, 'living', read(fresh.root, 'realm.json'));
+    assert.deepStrictEqual([world(fresh.root), value(at(fresh.root, 'configs', 'modules', file), key)], [rerolls, to], key);
+  }
+});
+
 test('rerolls: a realm never offers « As CoA » for them, only « Remove »', async () => {
   const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', file = 'playerbots.conf';
   const root = repack();
