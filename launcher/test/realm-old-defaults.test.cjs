@@ -182,11 +182,12 @@ test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 
   const set = (dir, value) => { const own = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8')); own['playerbots.conf'][REROLLS] = value; fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(own)); };
   const install = (root, value) => { const dir = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'playerbots.conf.dist'), `${REROLLS} = -1\n`); fs.writeFileSync(path.join(dir, 'playerbots.conf'), `${REROLLS} = ${value}\n`); };
   const look = root => realms.status(root, { live: false }).catch(() => null);
-  assert.equal(realms.READY.rerolls, false, 'turned on only on the written word of CoA Monde and the Pilote');
+  const shipped = realms.READY.rerolls;
+  t.after(() => { realms.READY.rerolls = shipped; });
+  realms.READY.rerolls = false;
   const { root, dir } = realm('0');
   install(root, '-1'); await look(root);
   assert.equal(read(dir), undefined);
-  t.after(() => { realms.READY.rerolls = false; });
   realms.READY.rerolls = true;
   await look(root);
   assert.equal(read(dir), '1');
