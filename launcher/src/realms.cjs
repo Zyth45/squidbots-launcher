@@ -238,11 +238,16 @@ async function moveOldDefaults(root, key, own, saved) {
   for (const item of OLD_CREATION_DEFAULTS) if ((item.key === key || item.key === '*') && !done.has(item.id) && (!item.when || await item.when(root))) due.push(item);
   const classicDue = CLASSIC_MOVES.filter(move => !done.has(move.id));
   if (!due.length && !classicDue.length) return false;
+  // A value the player wrote in the realm's own files and no start has taken yet comes first: it is no old default.
+  const hand = await handEdits(root, key, own, await readJson(path.join(dirOf(root, key), CONFIGS_REF)));
+  const byHand = (file, setting) => hand.taken.find(([f, k]) => f === file && k === setting);
   const lines = [];
   for (const item of due) {
+    const mine = byHand(item.file, item.setting);
+    if (mine) { applyEdits(own, { taken: [mine], back: [] }); done.add(item.id); lines.push(`kept in ${key}, changed by hand: ${item.setting} = ${mine[2]}`); continue; }
     const value = own[item.file]?.[item.setting];
     const moves = item.force ? String(value ?? '').trim() !== item.now : value === undefined ? item.absent : item.old.includes(String(value).trim());
-    if (moves) { own[item.file] = { ...own[item.file], [item.setting]: item.now }; lines.push(`${item.setting} ${value ?? '(as CoA)'} -> ${item.now}`); }
+    if (moves) { own[item.file] = { ...own[item.file], [item.setting]: item.now }; lines.push(`old default moved in ${key}: ${item.setting} ${value ?? '(as CoA)'} -> ${item.now}`); }
     done.add(item.id);
   }
   if (classicDue.length) {
@@ -250,15 +255,16 @@ async function moveOldDefaults(root, key, own, saved) {
     const listed = new Set(trace?.id === 'classic' && Array.isArray(trace.previous) ? trace.previous.map(item => item?.key) : []);
     for (const move of classicDue) {
       for (const item of move.items) {
+        if (byHand(item.file, item.setting)) continue;
         const value = own[item.file]?.[item.setting];
-        if (listed.has(item.setting) && value !== undefined && String(value).trim() === item.old) { own[item.file][item.setting] = item.now; lines.push(`${item.setting} ${item.old} -> ${item.now} (${move.note})`); }
+        if (listed.has(item.setting) && value !== undefined && String(value).trim() === item.old) { own[item.file][item.setting] = item.now; lines.push(`old default moved in ${key}: ${item.setting} ${item.old} -> ${item.now} (${move.note})`); }
       }
       done.add(move.id);
     }
   }
   if (lines.length) {
     await fsp.mkdir(path.join(root, 'logs'), { recursive: true }).catch(() => {});
-    await fsp.appendFile(path.join(root, 'logs', 'launcher-realms.log'), lines.map(line => `${new Date().toISOString()} old default moved in ${key}: ${line}\n`).join('')).catch(() => {});
+    await fsp.appendFile(path.join(root, 'logs', 'launcher-realms.log'), lines.map(line => `${new Date().toISOString()} ${line}\n`).join('')).catch(() => {});
   }
   await writeOwn(root, key, own);
   const fresh = (await realmFile(root, key)) || saved;
@@ -281,7 +287,16 @@ async function carryRealm(from, to, key, made) {
   const old = dirOf(from, key), dir = dirOf(to, key);
   const saved = (await readJson(path.join(old, 'realm.json'))) || {};
   for (const name of (await fsp.readdir(old).catch(() => [])).filter(item => /\.json$/i.test(item) && !['realm.json', CONFIGS_REF].includes(item))) await fsp.copyFile(path.join(old, name), path.join(dir, name));
-  await fsp.writeFile(path.join(dir, 'realm.json'), JSON.stringify({ ...made, name: saved.name || made.name, autostart: saved.autostart !== false, disabled: saved.disabled === true, moved: Array.isArray(saved.moved) ? saved.moved : [] }, null, 2));
+  // Changed by hand in the old folder and not taken by a start yet: taken here, the old folder is only read.
+  const own = (await readJson(path.join(old, 'settings.json'))) || {};
+  const edits = await handEdits(from, key, own, await readJson(path.join(old, CONFIGS_REF)));
+  const moved = new Set(Array.isArray(saved.moved) ? saved.moved : []);
+  if (edits.taken.length || edits.back.length) {
+    applyEdits(own, edits);
+    await fsp.writeFile(path.join(dir, 'settings.json'), JSON.stringify(own, null, 2));
+    for (const item of OLD_CREATION_DEFAULTS) if (edits.taken.some(([file, k]) => file === item.file && k === item.setting)) moved.add(item.id);
+  }
+  await fsp.writeFile(path.join(dir, 'realm.json'), JSON.stringify({ ...made, name: saved.name || made.name, autostart: saved.autostart !== false, disabled: saved.disabled === true, moved: [...moved] }, null, 2));
 }
 async function writeOwn(root, key, own) {
   for (const file of Object.keys(own)) if (!Object.keys(own[file]).length) delete own[file];
@@ -426,27 +441,18 @@ async function confsOf(target) {
   }
   return out;
 }
-async function takeHandEdits(root, key) {
-  const dir = dirOf(root, key);
-  const target = path.join(dir, 'configs');
-  if (!fs.existsSync(target)) return { taken: [], refused: [], back: [], first: false };
-  const ref = await readJson(path.join(dir, CONFIGS_REF));
-  // The record is dropped before the folder is made again, and written back only once it is whole: a start stopped
-  // half-way (an error, a locked file, a power cut) leaves no record, and the next one takes nothing rather than read
-  // CoA's fresh values as the player's (they would have dropped the realm's own values: bots, difficulty...).
-  await fsp.rm(path.join(dir, CONFIGS_REF), { force: true });
-  if (!ref?.files) {
-    const kept = path.join(dir, 'configs-before-0.6.3');
-    if (!fs.existsSync(kept)) await fsp.cp(target, kept, { recursive: true });
-    return { taken: [], refused: [], back: [], first: true };
-  }
-  const now = await confsOf(target);
-  const own = await ownSettings(root, key);
+// What differs in the realm's configs from the record of what the launcher wrote there: only read, nothing changed.
+// taken: [file, key, value] the player's; back: [file, key] put back to CoA's value; refused: said in the log.
+async function handEdits(root, key, own, ref) {
+  const taken = [], refused = [], back = [];
+  if (!ref?.files) return { taken, refused, back };
+  const now = await confsOf(path.join(dirOf(root, key), 'configs'));
   // The eco mode writes its own value in the running realm's playerbots.conf: not the player's.
   const asleep = await eco.activeRecord(root, key).catch(() => null);
-  const taken = [], refused = [], back = [];
   const source = {};
   const sourceOf = async fileId => (source[fileId] ??= confPairs(await fsp.readFile(path.join(BOTS_CONFIGS(root), relOf(fileId)), 'utf8').catch(() => '')));
+  // No value of its own for the rerolls is -1 (readOwn).
+  const valueIn = (values, fileId, k) => values?.[fileId]?.[k] ?? (k === REROLLS ? '-1' : null);
   for (const [fileId, pairs] of Object.entries(now)) {
     const before = ref.files[fileId] || null;
     const launcherKeys = new Set(ref.launcher?.[fileId] || []);
@@ -456,16 +462,39 @@ async function takeHandEdits(root, key) {
       if (asleep && fileId === 'playerbots.conf' && k === 'AiPlayerbot.BotActiveAlone') continue;
       if (launcherKeys.has(k)) { refused.push(`${fileId} ${k}`); continue; }
       // Changed in the realm's Settings page since the last start: the page is the newer choice, it wins.
-      if (ref.own && (own[fileId]?.[k] ?? null) !== (ref.own[fileId]?.[k] ?? null)) { refused.push(`${fileId} ${k} (changed in Settings since)`); continue; }
+      if (ref.own && valueIn(own, fileId, k) !== valueIn(ref.own, fileId, k)) { if (own[fileId]?.[k] !== v) refused.push(`${fileId} ${k} (changed in Settings since)`); continue; }
       // Put back by hand to CoA's value: it follows CoA again (not pinned, so it gets the next defaults).
-      if (k !== REROLLS && (await sourceOf(fileId))[k] === v) { if (own[fileId]?.[k] !== undefined) { delete own[fileId][k]; back.push(`${fileId} ${k}`); } continue; }
-      if (own[fileId]?.[k] === v) continue;
-      own[fileId] = { ...own[fileId], [k]: v };
-      taken.push(`${fileId} ${k} = ${v}`);
+      if (k !== REROLLS && (await sourceOf(fileId))[k] === v) { if (own[fileId]?.[k] !== undefined) back.push([fileId, k]); continue; }
+      if (own[fileId]?.[k] !== v) taken.push([fileId, k, v]);
     }
   }
+  return { taken, refused, back };
+}
+function applyEdits(own, { taken, back }) {
+  for (const [file, k] of back) delete own[file][k];
+  for (const [file, k, v] of taken) own[file] = { ...own[file], [k]: v };
+}
+async function takeHandEdits(root, key) {
+  const dir = dirOf(root, key);
+  const target = path.join(dir, 'configs');
+  if (!fs.existsSync(target)) return { taken: [], refused: [], back: [], first: false };
+  const ref = await readJson(path.join(dir, CONFIGS_REF));
+  // Read while the record is there: a move of old defaults looks at the changes by hand first.
+  const own = await ownSettings(root, key);
+  // The record is dropped before the folder is made again, and written back only once it is whole: a start stopped
+  // half-way (an error, a locked file, a power cut) leaves no record, and the next one takes nothing rather than read
+  // CoA's fresh values as the player's (they would have dropped the realm's own values: bots, difficulty...).
+  await fsp.rm(path.join(dir, CONFIGS_REF), { force: true });
+  if (!ref?.files) {
+    const kept = path.join(dir, 'configs-before-0.6.3');
+    if (!fs.existsSync(kept)) await fsp.cp(target, kept, { recursive: true });
+    return { taken: [], refused: [], back: [], first: true };
+  }
+  const edits = await handEdits(root, key, own, ref);
+  applyEdits(own, edits);
+  const taken = edits.taken.map(([file, k, v]) => `${file} ${k} = ${v}`), back = edits.back.map(([file, k]) => `${file} ${k}`), { refused } = edits;
   if (taken.length || back.length) await writeOwn(root, key, own);
-  if (taken.some(line => line.startsWith(`playerbots.conf ${REROLLS} =`))) await rerollsChosen(root, key);
+  if (edits.taken.some(([, k]) => k === REROLLS)) await rerollsChosen(root, key);
   if (taken.length || refused.length || back.length) {
     await fsp.mkdir(path.join(root, 'logs'), { recursive: true }).catch(() => {});
     const at = new Date().toISOString();
