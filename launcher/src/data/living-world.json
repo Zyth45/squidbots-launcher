@@ -1243,16 +1243,16 @@
    "label": {
     "en": "Respect Mr. Smite's Retaliation",
     "fr": "Tenir compte des Représailles de M. Smite",
-    "de": "Mr. Smites Vergeltung beachten",
+    "de": "Gegenschlag von Handlanger Pein beachten",
     "ru": "Учитывать «Возмездие» мистера Каюка",
-    "zh": "应对重拳先生的反击"
+    "zh": "应对重拳先生的“反击风暴”"
    },
    "help": {
     "en": "Heroic and Mythic Deadmines: the melee bots hold their special attacks while Mr. Smite strikes back at each of them. The tank goes on as before.",
     "fr": "Mortemines héroïques et mythiques : les bots de mêlée retiennent leurs attaques spéciales pendant que M. Smite riposte à chacune d'elles. Le tank continue comme avant.",
-    "de": "Todesminen heroisch und mythisch: Die Nahkampf-Bots halten ihre Spezialangriffe zurück, solange Mr. Smite jeden davon mit einem Gegenschlag beantwortet. Der Tank macht weiter wie bisher.",
+    "de": "Todesminen heroisch und mythisch: Die Nahkampf-Bots halten ihre Spezialangriffe zurück, solange Handlanger Pein jeden davon mit einem Gegenschlag beantwortet. Der Tank macht weiter wie bisher.",
     "ru": "Мертвые копи в героическом и эпохальном режиме: боты ближнего боя придерживают особые атаки, пока мистер Каюк отвечает ударом на каждую из них. Танк продолжает как раньше.",
-    "zh": "英雄和史诗死亡矿井：当重拳先生会对每次特殊攻击进行还击时，近战机器人会暂停使用特殊攻击。坦克照常行动。"
+    "zh": "英雄和史诗死亡矿井：重拳先生对每次特殊攻击进行还击期间，近战机器人会暂停使用特殊攻击。坦克照常行动。"
    }
   },
   {
@@ -1272,11 +1272,11 @@
     "zh": "Manastorm 词缀"
    },
    "help": {
-    "en": "The bots leave the ground marked by a floor's affixes before it hits. Below 60% health, all but the tank hold their attack spells on a creature that reflects.",
-    "fr": "Les bots quittent les zones marquées au sol par les affixes de l'étage avant l'impact. Sous 60 % de vie, tous sauf le tank retiennent leurs sorts d'attaque sur une créature qui renvoie les sorts.",
-    "de": "Die Bots verlassen den von den Affixen einer Ebene markierten Boden, bevor der Einschlag kommt. Unter 60 % Gesundheit halten alle außer dem Tank ihre Angriffszauber gegen reflektierende Gegner zurück.",
-    "ru": "Боты покидают места, отмеченные на земле модификаторами этажа, до удара. Если здоровья меньше 60 %, все, кроме танка, не применяют атакующие заклинания по существу, которое их отражает.",
-    "zh": "机器人会在楼层词缀标记的地面生效前离开。生命值低于 60% 时，除坦克外的机器人会停止对反射法术的生物施放攻击法术。"
+    "en": "The bots leave the ground marked by a floor's affixes before it hits. A bot below 60% health, unless it is the tank, holds its attack spells on a creature that reflects them.",
+    "fr": "Les bots quittent les zones marquées au sol par les affixes de l'étage avant l'impact. Quand sa propre vie passe sous 60 %, un bot, sauf le tank, retient ses sorts d'attaque sur une créature qui les renvoie.",
+    "de": "Die Bots verlassen Bodenflächen, die von den Affixen der Ebene markiert sind, bevor der Einschlag kommt. Unter 60 % eigener Gesundheit halten alle außer dem Tank ihre Angriffszauber gegen Gegner zurück, die Zauber reflektieren.",
+    "ru": "Боты покидают места, отмеченные на земле модификаторами этажа, до удара. Если у бота меньше 60 % здоровья, он не применяет атакующие заклинания по существу, которое их отражает; танка это не касается.",
+    "zh": "楼层词缀在地面标出危险区域后，机器人会在其生效前离开。自身生命值低于 60% 时，除坦克外的机器人会停止对反射法术的生物施放攻击法术。"
    }
   },
   {
@@ -1298,7 +1298,7 @@
    "help": {
     "en": "Against a player, a bot interrupts a cast a quarter to two thirds of a second after it started, never the instant it starts. The bots interrupt players less often with it.",
     "fr": "Contre un joueur, un bot interrompt une incantation entre un quart et deux tiers de seconde après son début, jamais à l'instant où elle commence. Avec ce réglage, les bots interrompent moins souvent les joueurs.",
-    "de": "Gegen einen Spieler unterbricht ein Bot einen Zauber erst eine viertel bis zwei drittel Sekunde nach dessen Beginn, nie im selben Augenblick. Damit unterbrechen die Bots Spieler seltener.",
+    "de": "Gegen einen Spieler unterbricht ein Bot einen Zauber erst eine Viertelsekunde bis zwei Drittel einer Sekunde nach dessen Beginn, nie im selben Augenblick. Damit unterbrechen die Bots Spieler seltener.",
     "ru": "Против игрока бот прерывает заклинание не мгновенно, а спустя от четверти до двух третей секунды после его начала. С этой настройкой боты реже прерывают игроков.",
     "zh": "面对玩家时，机器人会在施法开始后约四分之一秒到三分之二秒打断，绝不会在开始的瞬间打断。开启后，机器人打断玩家的次数会减少。"
    }
@@ -1403,7 +1403,7 @@
    "label": {
     "en": "Blackrock Caverns: bots handle the bosses",
     "fr": "Cavernes de Rochenoire : les bots gèrent les boss",
-    "de": "Schwarzfelshöhlen: Bots beherrschen die Bosse",
+    "de": "Schwarzfelshöhlen: Bots beachten die Bossmechaniken",
     "ru": "Пещеры Черной горы: боты справляются с боссами",
     "zh": "黑石岩窟：机器人应对首领机制"
    },
@@ -1411,7 +1411,7 @@
     "en": "The bots deal with Rom'ogg's chains, Karsh's lava fountain and Corla's beams.",
     "fr": "Les bots gèrent les chaînes de Rom'ogg, la fontaine de lave de Karsh et les rayons de Corla.",
     "de": "Die Bots kümmern sich um Rom'oggs Ketten, Karshs Lavafontäne und Corlas Strahlen.",
-    "ru": "Боты справляются с цепями Ром'огга, лавовым фонтаном Карша и лучами Корлы.",
+    "ru": "Боты справляются с оковами Ром'огга, лавовым фонтаном Карша и лучами Корлы.",
     "zh": "机器人会处理罗姆欧格的锁链、卡尔什的熔岩喷泉和柯尔拉的光束。"
    }
   },
@@ -8648,15 +8648,15 @@
     "en": "Bots look anywhere in the auction house",
     "fr": "Les bots cherchent partout dans l'hôtel des ventes",
     "de": "Bots sehen sich im ganzen Auktionshaus um",
-    "ru": "Боты просматривают аукцион с любого места",
-    "zh": "机器人从拍卖行任意位置开始浏览"
+    "ru": "Боты просматривают аукцион со случайного места",
+    "zh": "机器人从拍卖行随机位置开始浏览"
    },
    "help": {
     "en": "A bot looking for gear starts from a random place in the auction house, so a fresh listing has the same chance as an old one. Off: the oldest listings first.",
     "fr": "Un bot qui cherche de l'équipement commence à un endroit au hasard de l'hôtel des ventes : une nouvelle enchère a donc autant de chances qu'une ancienne. Désactivé : les plus anciennes d'abord.",
     "de": "Ein Bot, der Ausrüstung sucht, beginnt an einer zufälligen Stelle im Auktionshaus. So hat eine neue Auktion dieselbe Chance wie eine alte. Aus: die ältesten Auktionen zuerst.",
     "ru": "Бот, который ищет снаряжение, начинает со случайного места аукциона, поэтому у нового лота столько же шансов, сколько у старого. Выключено: сначала самые старые лоты.",
-    "zh": "寻找装备的机器人会从拍卖行的随机位置开始浏览，因此新上架的物品与旧的机会相同。关闭时：先看最早上架的物品。"
+    "zh": "寻找装备的机器人会从拍卖行的随机位置开始浏览，因此新上架的物品与早已上架的物品机会均等。关闭时：先看最早上架的物品。"
    }
   },
   {
