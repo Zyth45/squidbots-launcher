@@ -12,7 +12,7 @@
             "en": [
                 "A new page in the server settings, Raids & dungeons: the raid time, how many bots go to Molten Core and Zul'Gurub, on which day, how hard and how often they run dungeons. The top of the page says in plain words what the realm will do. Each realm can have its own. The raid settings need CoA Bots 3.6.0.",
                 "Another new page, PvP: the arenas and the battlegrounds bots play among themselves, who fills yours, and the ones they simulate while you are elsewhere.",
-                "On the card of a self-gear realm, a new switch, Recycle rerolls: level 60 bots start new level 1 characters. When their accounts are full, or the reroll limit is reached, an old reroll is deleted for good: back up first. It needs CoA Bots 3.7.",
+                "On the card of a self-gear realm, a new switch, Recycle rerolls: level 60 bots start new level 1 characters. When their accounts are full, or the reroll limit is reached, an old reroll is deleted for good: back up first. It needs CoA Bots 3.7. It is on from the start on Squid World, off everywhere else.",
                 "A saved setting that waits for a restart keeps a Restart now button until it is done.",
                 "The launcher is now in German too: Settings, Language, Deutsch.",
                 "Released content: stage 3 is Zul'Gurub and stage 4 is Molten Core. The launcher had the two names swapped; your value has not changed.",
@@ -25,7 +25,7 @@
             "fr": [
                 "Une nouvelle page dans les réglages du serveur, Raids et donjons : l'heure des raids, combien de bots vont au Cœur du Magma et à Zul'Gurub, quel jour, à quelle difficulté et combien de fois ils font des donjons. Le haut de la page dit en clair ce que fera le royaume. Chaque royaume peut avoir la sienne. Les réglages de raid demandent CoA Bots 3.6.0.",
                 "Une autre page, PvP : les arènes et les champs de bataille que les bots jouent entre eux, qui remplit les vôtres, et ceux qu'ils simulent quand vous êtes ailleurs.",
-                "Sur la carte d'un royaume en self-gear, un nouvel interrupteur, Recycler les rerolls : des bots de niveau 60 créent de nouveaux personnages de niveau 1. Quand leurs comptes sont pleins, ou que la limite de rerolls est atteinte, un ancien reroll est supprimé définitivement : faites d'abord une sauvegarde. Il demande CoA Bots 3.7.",
+                "Sur la carte d'un royaume en self-gear, un nouvel interrupteur, Recycler les rerolls : des bots de niveau 60 créent de nouveaux personnages de niveau 1. Quand leurs comptes sont pleins, ou que la limite de rerolls est atteinte, un ancien reroll est supprimé définitivement : faites d'abord une sauvegarde. Il demande CoA Bots 3.7. Il est allumé d'office sur Squid World, éteint partout ailleurs.",
                 "Un réglage enregistré qui attend un redémarrage garde un bouton Redémarrer maintenant tant que ce n'est pas fait.",
                 "Le launcher est aussi en allemand : Réglages, Langue, Deutsch.",
                 "Contenu sorti : l'étape 3 est Zul'Gurub et l'étape 4 le Cœur du Magma. Le launcher avait inversé les deux noms ; votre valeur n'a pas changé.",
@@ -38,7 +38,7 @@
             "ru": [
                 "Новая страница в настройках сервера, «Рейды и подземелья»: время рейдов, сколько ботов идёт в Огненные Недра и Зул'Гуруб, в какой день, на какой сложности и как часто они ходят в подземелья. Вверху страницы простыми словами сказано, что будет в мире. У каждого мира могут быть свои значения. Настройкам рейдов нужен CoA Bots 3.6.0.",
                 "Ещё одна страница, PvP: арены и поля боя, на которых боты играют между собой, кто заполняет ваши, и какие бои они симулируют, пока вас нет.",
-                "На карточке мира с self-gear новый переключатель «Перерабатывать рероллов»: боты 60 уровня заводят новых персонажей 1 уровня. Когда места на их учётных записях нет или достигнут предел числа рероллов, старый реролл удаляется навсегда: сначала сделайте резервную копию. Нужен CoA Bots 3.7.",
+                "На карточке мира с self-gear новый переключатель «Перерабатывать рероллов»: боты 60 уровня заводят новых персонажей 1 уровня. Когда места на их учётных записях нет или достигнут предел числа рероллов, старый реролл удаляется навсегда: сначала сделайте резервную копию. Нужен CoA Bots 3.7. В Squid World он включён с самого начала, в остальных мирах выключен.",
                 "Если сохранённая настройка ждёт перезапуска, кнопка «Перезапустить сейчас» остаётся до него.",
                 "Лаунчер теперь и на немецком: «Настройки» > «Язык» > Deutsch.",
                 "Открытый контент: этап 3 — Зул'Гуруб, этап 4 — Огненные Недра. В лаунчере эти названия были перепутаны; ваше значение не изменилось.",
@@ -51,7 +51,7 @@
             "zh": [
                 "服务器设置中的新页面“团队副本与地下城”：团队副本时间、前往熔火之心和祖尔格拉布的机器人数量、日期、地下城难度和次数。页面顶部用简单的话说明该国度会发生什么。每个国度都可以单独设置。团队副本设置需要 CoA Bots 3.6.0。",
                 "另一个新页面“PvP”：机器人之间进行的竞技场和战场、谁来填补你的竞技场和战场，以及你不在时它们模拟的对战。",
-                "自给装备国度的卡片上新增开关“回收重练角色”：60 级机器人会创建新的 1 级角色。账号已满或重练角色数量达到上限时，会永久删除一个旧的重练角色：请先备份。需要 CoA Bots 3.7。",
+                "自给装备国度的卡片上新增开关“回收重练角色”：60 级机器人会创建新的 1 级角色。账号已满或重练角色数量达到上限时，会永久删除一个旧的重练角色：请先备份。需要 CoA Bots 3.7。在 Squid World 默认开启，其他国度默认关闭。",
                 "已保存但需要重启的设置会一直显示“立即重启”按钮，直到完成重启。",
                 "启动器现在也有德语版：“设置 > 语言 > Deutsch”。",
                 "已开放内容：阶段 3 是祖尔格拉布，阶段 4 是熔火之心。启动器之前把两个名称弄反了；你的设置值没有改变。",
@@ -64,7 +64,7 @@
             "de": [
                 "Eine neue Seite in den Servereinstellungen, „Schlachtzüge & Dungeons“: die Uhrzeit der Schlachtzüge, wie viele Bots in den Geschmolzenen Kern und nach Zul'Gurub gehen, an welchem Tag, auf welchem Schwierigkeitsgrad und wie oft sie Dungeons besuchen. Oben auf der Seite steht in klaren Worten, was der Realm tun wird. Jeder Realm kann eigene Werte haben. Die Einstellungen für Schlachtzüge benötigen CoA Bots 3.6.0.",
                 "Noch eine neue Seite, PvP: die Arenen und Schlachtfelder, die Bots unter sich spielen, wer Ihre auffüllt und welche sie simulieren, während Sie woanders sind.",
-                "Auf der Karte eines Self-Gear-Realms ein neuer Schalter, „Rerolls recyceln“: Bots der Stufe 60 beginnen neue Charaktere auf Stufe 1. Sind ihre Konten voll oder ist die Reroll-Obergrenze erreicht, wird ein alter Reroll endgültig gelöscht: Erstellen Sie vorher eine Sicherung. Benötigt CoA Bots 3.7.",
+                "Auf der Karte eines Self-Gear-Realms ein neuer Schalter, „Rerolls recyceln“: Bots der Stufe 60 beginnen neue Charaktere auf Stufe 1. Sind ihre Konten voll oder ist die Reroll-Obergrenze erreicht, wird ein alter Reroll endgültig gelöscht: Erstellen Sie vorher eine Sicherung. Benötigt CoA Bots 3.7. Auf Squid World ist er von Anfang an eingeschaltet, sonst überall aus.",
                 "Eine gespeicherte Einstellung, die auf einen Neustart wartet, zeigt bis dahin die Schaltfläche „Jetzt neu starten“ an.",
                 "Der Launcher ist jetzt auch auf Deutsch: Einstellungen, Sprache, Deutsch.",
                 "Veröffentlichte Inhalte: Stufe 3 ist Zul'Gurub und Stufe 4 der Geschmolzene Kern. Der Launcher hatte die beiden Namen vertauscht; Ihr Wert ist unverändert.",

@@ -183,7 +183,7 @@ const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
 // OFF until CoA Monde writes « banc du recyclage vert, accord du Pilote » (24/12): rerolls delete characters of bots for
 // good, so a forgotten message must leave them off. While false, nothing is written and the item stays due.
 // This line is the only one to change: the test covers both values.
-const READY = { rerolls: false };
+const READY = { rerolls: true };
 // May Squid World get its 1? Only over the shipped -1: a 0 or a 1 the player set for every realm (the main conf) stays.
 async function rerollsDue(root) {
   if (!READY.rerolls || !await distKnows(root, 'playerbots.conf', REROLLS)) return false;
