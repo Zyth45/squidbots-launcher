@@ -1414,7 +1414,7 @@ Object.assign(App.actions, {
   'conf-reset': button => guard(async () => {
     await App.api.saveServerSettings([{ file: button.dataset.file, key: button.dataset.key, reset: true }], confRealm());
     delete App.state.pending[pendingKey(button.dataset.file, button.dataset.key)];
-    toast(t('realms.resetDone', 'Back to the value of Conquest of Azeroth.'), 'success');
+    toast(button.dataset.removed ? t('realms.removedDone', 'Removed: the default applies again.') : t('realms.resetDone', 'Back to the value of Conquest of Azeroth.'), 'success');
     await loadConf();
   }, button),
   'conf-save': button => guard(() => saveConf(false), button),
@@ -1761,7 +1761,7 @@ VIRTUAL_TABS['realm-own'] = {
       const setting = conf.settings.find(one => one.file === item.file && one.key === item.key);
       const name = setting ? loc(setting.label) : item.key;
       const back = item.coaValue === null
-        ? `<button class="button ghost small" data-action="conf-reset" data-file="${esc(item.file)}" data-key="${esc(item.key)}">${icon('close')}${esc(t('realms.ownRemove', 'Remove'))}</button>`
+        ? `<button class="button ghost small" data-action="conf-reset" data-file="${esc(item.file)}" data-key="${esc(item.key)}" data-removed="1">${icon('close')}${esc(t('realms.ownRemove', 'Remove'))}</button>`
         : `<button class="button ghost small" data-action="conf-reset" data-file="${esc(item.file)}" data-key="${esc(item.key)}">${icon('refresh')}${esc(t('realms.backToCoa', 'As CoA ({value})', { value: ownText(setting, item.coaValue) }))}</button>`;
       return `<div class="conf-row own-row"><div class="conf-label"><strong>${esc(name)}</strong><small class="own-key">${esc(setting ? `${item.key} · ${item.file}` : item.file)}</small></div><div class="conf-control own-value"><code>${esc(ownText(setting, item.value))}</code>${back}</div></div>`;
     }).join('');

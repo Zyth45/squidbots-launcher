@@ -2430,10 +2430,7 @@ function registerIpc() {
             const saved = JSON.parse(await fs.readFile(path.join(old, 'Royaumes', key, 'realm.json'), 'utf8').catch(() => '{}'));
             say(`Realm ${saved.name || key}…`);
             const made = await realms.create(target, key, { notify: say });
-            for (const name of (await fs.readdir(path.join(old, 'Royaumes', key)).catch(() => [])).filter(item => /\.json$/i.test(item) && item !== 'realm.json')) {
-              await fs.copyFile(path.join(old, 'Royaumes', key, name), path.join(target, 'Royaumes', key, name));
-            }
-            await fs.writeFile(path.join(target, 'Royaumes', key, 'realm.json'), JSON.stringify({ ...made, name: saved.name || made.name, autostart: saved.autostart !== false, disabled: saved.disabled === true }, null, 2));
+            await realms.carryRealm(old, target, key, made);
             if (saved.disabled) await realms.setDisabled(target, key, true).catch(() => {});
           }
           await requireControl().stopAll();
