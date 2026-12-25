@@ -408,6 +408,54 @@ test('the new living server: its own databases only, the launch mode imposed, it
   assert.strictEqual(snapshot(path.join(root, 'CoA-Bots')), coa);
 });
 
+// Pilote, 25/12: the rerolls delete characters of bots for good. The switch on the card of CoA writes the shared file: no
+// other realm may follow it. What a realm shows is what its world reads.
+for (const ready of [false, true]) test(`rerolls: CoA's switch never reaches another realm (Squid World ${ready ? 'on' : 'off'} from the start)`, async t => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', file = 'playerbots.conf';
+  const shipped = realms.READY.rerolls;
+  t.after(() => { realms.READY.rerolls = shipped; });
+  realms.READY.rerolls = ready;
+  const root = repack();
+  const main = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', file);
+  const base = fs.readFileSync(main, 'utf8');
+  const coa = value => fs.writeFileSync(main, `${base}${REROLLS} = ${value}\n`);
+  coa('1'); // the player turned it on for CoA
+  fs.writeFileSync(`${main}.dist`, `${REROLLS} = -1\n`);
+  const inWorld = key => value(path.join(root, 'Royaumes', key, 'configs', 'modules', file), REROLLS);
+  const shown = async key => (await realms.settingsOf(root, key, { settings: [{ file, key: REROLLS, kind: 'choice', value: '1' }] })).settings[0];
+  const inSearch = async key => (await realms.indexOf(root, key, [{ file, key: REROLLS, kind: 'int', value: '1' }]))[0].value;
+  const own = key => JSON.parse(fs.readFileSync(path.join(root, 'Royaumes', key, 'settings.json'), 'utf8'))[file]?.[REROLLS];
+  const change = (key, item) => realms.saveSettings(root, key, [{ file, key: REROLLS, ...item }]);
+  const squid = ready ? '1' : '-1';
+  for (const [key, expected] of [['living', squid], ['wildcard', '-1']]) {
+    await realms.create(root, key, { db: fakeMysql().db });
+    assert.deepStrictEqual([inWorld(key), (await shown(key)).value, await inSearch(key)], [expected, expected, expected], key);
+    assert.strictEqual((await shown(key)).origin, undefined, 'no « as CoA » on this one');
+  }
+  // On, then off again on the card of CoA: the others do not move.
+  for (const coaValue of ['0', '1']) { coa(coaValue); for (const [key, expected] of [['living', squid], ['wildcard', '-1']]) assert.strictEqual((await shown(key)).value, expected, `${key}, CoA ${coaValue}`); }
+  // The player's own choice on a realm stays, read after read.
+  for (const key of ['living', 'wildcard']) for (const mine of ['1', '0']) {
+    await change(key, { value: mine });
+    await realms.status(root, { live: false });
+    assert.deepStrictEqual([own(key), (await shown(key)).value], [mine, mine], key);
+  }
+  // Its value taken away: off, never CoA's 1, and never on again by itself.
+  for (const key of ['living', 'wildcard']) { await change(key, { reset: true }); await realms.status(root, { live: false }); assert.strictEqual((await shown(key)).value, '-1', key); }
+  // Its world made again: still off (« rerolls-3.7 » is done), not on as at the first creation.
+  const folder = path.join(root, 'Royaumes', 'living'), moved = JSON.parse(fs.readFileSync(path.join(folder, 'realm.json'), 'utf8')).moved;
+  assert.strictEqual(moved.includes('rerolls-3.7'), ready);
+  fs.rmSync(path.join(folder, 'realm.json')); fs.rmSync(path.join(folder, 'configs'), { recursive: true });
+  await realms.create(root, 'living', { db: fakeMysql().db, keep: { moved } });
+  assert.strictEqual(inWorld('living'), '-1');
+  // Turned on by hand in the realm's own files, with CoA on too: the realm's own choice.
+  const conf = path.join(root, 'Royaumes', 'wildcard', 'configs', 'modules', file);
+  await realms.writeConfigs(root, 'wildcard', JSON.parse(fs.readFileSync(path.join(root, 'Royaumes', 'wildcard', 'realm.json'), 'utf8')));
+  fs.writeFileSync(conf, fs.readFileSync(conf, 'utf8').replace(`${REROLLS} = -1`, `${REROLLS} = 1`));
+  await realms.takeHandEdits(root, 'wildcard');
+  assert.strictEqual(own('wildcard'), '1');
+});
+
 test('SquidBots-AH: the new living server takes the merged AH bot, and a realm switches it in playerbots.conf', async () => {
   const root = repack();
   fs.writeFileSync(path.join(root, 'CoA-Bots', 'coa_common.py'), 'MYSQL_DATA_KNOWN = {"acore_characters_living", "acore_playerbots_living"}\n');
