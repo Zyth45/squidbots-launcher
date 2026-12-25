@@ -266,6 +266,23 @@ async function moveOldDefaults(root, key, own, saved) {
   await fsp.writeFile(path.join(dirOf(root, key), 'realm.json'), JSON.stringify(fresh, null, 2));
   return true;
 }
+// The player's own choice of the rerolls (Settings, the card, « Remove », a file changed by hand), « Default (off) »
+// included, is final: Squid World's move to 1 no longer applies to this realm.
+async function rerollsChosen(root, key) {
+  const saved = await realmFile(root, key);
+  if (!saved || saved.moved?.includes('rerolls-3.7')) return;
+  await fsp.writeFile(path.join(dirOf(root, key), 'realm.json'), JSON.stringify({ ...saved, moved: [...(Array.isArray(saved.moved) ? saved.moved : []), 'rerolls-3.7'] }, null, 2));
+}
+// « Reinstall completely »: a realm made new in `to` takes the files of the one it replaces. Its list of moves comes with
+// its settings.json: without it each move would run again over the player's values (Pilote, 25/12). The record of the
+// written configs (CONFIGS_REF) stays behind: it tells of the old folder, and beside the new one every value that
+// differs would be read as changed by hand and replace the player's own.
+async function carryRealm(from, to, key, made) {
+  const old = dirOf(from, key), dir = dirOf(to, key);
+  const saved = (await readJson(path.join(old, 'realm.json'))) || {};
+  for (const name of (await fsp.readdir(old).catch(() => [])).filter(item => /\.json$/i.test(item) && !['realm.json', CONFIGS_REF].includes(item))) await fsp.copyFile(path.join(old, name), path.join(dir, name));
+  await fsp.writeFile(path.join(dir, 'realm.json'), JSON.stringify({ ...made, name: saved.name || made.name, autostart: saved.autostart !== false, disabled: saved.disabled === true, moved: Array.isArray(saved.moved) ? saved.moved : [] }, null, 2));
+}
 async function writeOwn(root, key, own) {
   for (const file of Object.keys(own)) if (!Object.keys(own[file]).length) delete own[file];
   await fsp.writeFile(path.join(dirOf(root, key), 'settings.json'), JSON.stringify(own, null, 2));
@@ -448,6 +465,7 @@ async function takeHandEdits(root, key) {
     }
   }
   if (taken.length || back.length) await writeOwn(root, key, own);
+  if (taken.some(line => line.startsWith(`playerbots.conf ${REROLLS} =`))) await rerollsChosen(root, key);
   if (taken.length || refused.length || back.length) {
     await fsp.mkdir(path.join(root, 'logs'), { recursive: true }).catch(() => {});
     const at = new Date().toISOString();
@@ -569,6 +587,7 @@ async function indexOf(root, key, index) {
     const locked = lock[entry.file]?.[entry.key];
     if (locked !== undefined) { out.push({ ...entry, coaValue, value: shown(locked), origin: 'mode' }); continue; }
     const mine = own[entry.file]?.[entry.key];
+    if (entry.key === REROLLS && mine !== undefined) { out.push({ ...entry, value: shown(mine) }); continue; }
     out.push(mine !== undefined ? { ...entry, coaValue, value: shown(mine), origin: 'own' } : { ...entry, coaValue, value: coaValue, origin: 'coa' });
   }
   return out;
@@ -582,7 +601,7 @@ async function ownList(root, key, own, lock) {
   for (const [file, keys] of Object.entries(own || {})) {
     for (const [name, value] of Object.entries(keys || {})) {
       if (lock[file]?.[name] !== undefined || LAUNCHER_KEYS[file]?.includes(name) || (name === REROLLS && String(value) === '-1')) continue;
-      const coa = base[file]?.[name];
+      const coa = name === REROLLS ? undefined : base[file]?.[name]; // never CoA's value: « Remove », not « As CoA »
       list.push({ file, key: name, value: unquoted(value), coaValue: coa === undefined ? null : unquoted(coa) });
     }
   }
@@ -616,6 +635,7 @@ async function saveSettings(root, key, changes, { index = null } = {}) {
   }
   if (Object.keys(errors).length) throw Object.assign(new Error(`Some values were refused: ${Object.entries(errors).map(([k, m]) => `${k}: ${m}`).join(' ')}`), { fields: errors });
   await writeOwn(root, key, own);
+  if (changes.some(change => change.file === 'playerbots.conf' && change.key === REROLLS)) await rerollsChosen(root, key);
   // A running world reads its own configs again on ".reload config": they are written now (before, only at its next
   // start, so a reload read the old values: the Bot chat switch of a running realm did nothing until a restart).
   const running = await portOpen(saved.worldPort);
@@ -1596,4 +1616,4 @@ async function restoreCoaState(root, backupName) {
 const PURPOSE_MS = 5 * 60 * 1000;
 function endedOnPurpose(now, ...times) { return times.some(at => at && now - at < PURPOSE_MS); }
 
-module.exports = { READY, indexOf, ownList, LAUNCHER_KEYS, configsFolder, takeHandEdits, confPairs, CONFIGS_REF, restoreCoaState, endedOnPurpose, followed, RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };
+module.exports = { READY, carryRealm, indexOf, ownList, LAUNCHER_KEYS, configsFolder, takeHandEdits, confPairs, CONFIGS_REF, restoreCoaState, endedOnPurpose, followed, RESETTABLE, coaPreview, resetCoa, COA_BOT_STATE, sellerOf, sameRealmName, worldPreview, backupRealm, resetWorld, realmBackups, restoreRealm, auctionPurgeSql, changedCount, imposedNow, lastWorldExit, endKind, logTail, realmEnd, stoppedOnPurpose, setPinner, livingOwn, clearOffline, setRealmName, ahbotSettingsOf, setAhbotSettingsOf, onlineRunning, shippedTables, syncShippedTables, MODES, queueMarked, memoryFor, neededMb, botsOnline, setDisabled, versionReady, modulesOf, setModule, coaAutostart, setCoaAutostart, skipCoaAtStart, anotherStarting, worldsRunning, realmPids, halted, stopTiming: timing, refreshBotConfigs, status, create, start, stop, stopAll, stopServer, startMarked, setOptions, settingsOf, saveSettings, purgeBots, writeConfigs, setKey };

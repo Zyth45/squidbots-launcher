@@ -444,7 +444,7 @@ for (const ready of [false, true]) test(`rerolls: CoA's switch never reaches ano
   for (const key of ['living', 'wildcard']) { await change(key, { reset: true }); await realms.status(root, { live: false }); assert.strictEqual((await shown(key)).value, '-1', key); }
   // Its world made again: still off (« rerolls-3.7 » is done), not on as at the first creation.
   const folder = path.join(root, 'Royaumes', 'living'), moved = JSON.parse(fs.readFileSync(path.join(folder, 'realm.json'), 'utf8')).moved;
-  assert.strictEqual(moved.includes('rerolls-3.7'), ready);
+  assert.ok(moved.includes('rerolls-3.7'), 'chosen by the player: final');
   fs.rmSync(path.join(folder, 'realm.json')); fs.rmSync(path.join(folder, 'configs'), { recursive: true });
   await realms.create(root, 'living', { db: fakeMysql().db, keep: { moved } });
   assert.strictEqual(inWorld('living'), '-1');
@@ -454,6 +454,63 @@ for (const ready of [false, true]) test(`rerolls: CoA's switch never reaches ano
   fs.writeFileSync(conf, fs.readFileSync(conf, 'utf8').replace(`${REROLLS} = -1`, `${REROLLS} = 1`));
   await realms.takeHandEdits(root, 'wildcard');
   assert.strictEqual(own('wildcard'), '1');
+});
+
+test('rerolls: a new Squid World, as this version ships', async () => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls';
+  const root = repack();
+  fs.writeFileSync(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', 'playerbots.conf.dist'), `${REROLLS} = -1\n`);
+  await realms.create(root, 'living', { db: fakeMysql().db });
+  assert.strictEqual(value(path.join(root, 'Royaumes', 'living', 'configs', 'modules', 'playerbots.conf'), REROLLS), realms.READY.rerolls ? '1' : '-1');
+});
+
+// Review, 25/12: a -1 the player chose looks like the shipped -1; the move to 1 must not run over it, neither at the
+// update nor after « Reinstall completely », which made a new realm.json without the list of moves.
+test('rerolls: « Default (off) » chosen by the player stays off, at the next version and after a complete reinstall', async t => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', file = 'playerbots.conf';
+  const shipped = realms.READY.rerolls;
+  t.after(() => { realms.READY.rerolls = shipped; });
+  const make = async () => { const root = repack(); fs.writeFileSync(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', `${file}.dist`), `${REROLLS} = -1\n`); return { root, made: await realms.create(root, 'living', { db: fakeMysql().db }) }; };
+  const read = (root, name) => JSON.parse(fs.readFileSync(path.join(root, 'Royaumes', 'living', name), 'utf8'));
+  const list = { index: [{ file, key: REROLLS, kind: 'int' }] };
+  for (const [chosen, after] of [[undefined, '1'], ['-1', '-1'], ['0', '0'], ['reset', '-1']]) {
+    realms.READY.rerolls = false;
+    const { root } = await make();
+    if (chosen) await realms.saveSettings(root, 'living', [{ file, key: REROLLS, ...(chosen === 'reset' ? { reset: true } : { value: chosen }) }], list);
+    // Another setting saved meanwhile does not count as that choice.
+    else await realms.saveSettings(root, 'living', [{ file, key: 'AiPlayerbot.CoaLive.Chat.Enable', value: '0' }], list);
+    realms.READY.rerolls = true;
+    await realms.status(root, { live: false });
+    const world = async at => { await realms.writeConfigs(at, 'living', read(at, 'realm.json')); return value(path.join(at, 'Royaumes', 'living', 'configs', 'modules', file), REROLLS); };
+    assert.strictEqual(await world(root), after, `chosen ${chosen}`);
+    // Reinstalled: the values and the list of moves come together, so no move runs again.
+    const own = read(root, 'settings.json');
+    own[file] = { ...own[file], 'AiPlayerbot.CoaEconomy.LaunchCurve.LaunchPremiumPercent': '100', 'AiPlayerbot.CoaWorld.BgSim.Enable': '0' };
+    delete own[file]['AiPlayerbot.CoaSelfFoundMaxLevel'];
+    fs.writeFileSync(path.join(root, 'Royaumes', 'living', 'settings.json'), JSON.stringify(own));
+    const fresh = await make();
+    await realms.carryRealm(root, fresh.root, 'living', fresh.made);
+    await realms.status(fresh.root, { live: false });
+    assert.deepStrictEqual(read(fresh.root, 'settings.json'), own, `reinstalled, chosen ${chosen}`);
+    assert.deepStrictEqual(read(fresh.root, 'realm.json').moved, read(root, 'realm.json').moved);
+    assert.strictEqual(await world(fresh.root), after, `reinstalled, chosen ${chosen}`);
+    assert.deepStrictEqual(read(fresh.root, 'settings.json'), own, `after a start, chosen ${chosen}`);
+  }
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'src', 'main.cjs'), 'utf8'), /realms\.carryRealm\(old, target, key, made\)/);
+});
+
+test('rerolls: a realm never offers « As CoA » for them, only « Remove »', async () => {
+  const REROLLS = 'AiPlayerbot.CoaWorld.Population.Rerolls', file = 'playerbots.conf';
+  const root = repack();
+  const main = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', file);
+  fs.appendFileSync(main, `${REROLLS} = 1\n`);
+  fs.writeFileSync(`${main}.dist`, `${REROLLS} = -1\n`);
+  await realms.create(root, 'wildcard', { db: fakeMysql().db });
+  await realms.saveSettings(root, 'wildcard', [{ file, key: REROLLS, value: '0' }], { index: [{ file, key: REROLLS, kind: 'int' }] });
+  const page = await realms.settingsOf(root, 'wildcard', { settings: [] });
+  assert.deepStrictEqual(page.own.find(item => item.key === REROLLS), { file, key: REROLLS, value: '0', coaValue: null });
+  const row = (await realms.indexOf(root, 'wildcard', [{ file, key: REROLLS, kind: 'int', value: '1' }]))[0];
+  assert.deepStrictEqual([row.value, row.origin], ['0', undefined]);
 });
 
 test('SquidBots-AH: the new living server takes the merged AH bot, and a realm switches it in playerbots.conf', async () => {
