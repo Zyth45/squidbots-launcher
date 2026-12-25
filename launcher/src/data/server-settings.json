@@ -2652,6 +2652,348 @@
    }
   },
   {
+   "key": "DungeonClear.SkipRareBosses",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "bool",
+   "when": "reload",
+   "default": "0",
+   "needsDist": true,
+   "label": {
+    "en": "Skip rare bosses",
+    "fr": "Passer les boss rares",
+    "de": "Seltene Bosse auslassen",
+    "ru": "Пропускать редких боссов",
+    "zh": "跳过稀有首领"
+   },
+   "help": {
+    "en": "Leaves optional rare bosses out of the run. Read when a run starts. The tank names the ones it skips, and \".dc go <boss>\" still goes for one.",
+    "fr": "Laisse les boss rares facultatifs hors du run. Lu au début d'un run. Le tank nomme ceux qu'il passe, et « .dc go <boss> » permet toujours d'aller en chercher un.",
+    "de": "Lässt optionale seltene Bosse im Durchlauf aus. Wird beim Start eines Durchlaufs gelesen. Der Tank nennt die ausgelassenen, und mit „.dc go <Boss>“ geht es trotzdem zu einem davon.",
+    "ru": "Необязательные редкие боссы не входят в забег. Читается в начале забега. Танк называет пропущенных, а команда «.dc go <босс>» по-прежнему ведёт к любому из них.",
+    "zh": "副本流程中不打可选的稀有首领。在流程开始时读取。坦克会说出跳过了哪些首领，仍可用“.dc go <首领>”前往其中一个。"
+   }
+  },
+  {
+   "key": "DungeonClear.SummonGrilek",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "bool",
+   "when": "reload",
+   "default": "1",
+   "needsDist": true,
+   "label": {
+    "en": "Summon Gri'lek (Zul'Gurub)",
+    "fr": "Invoquer Gri'lek (Zul'Gurub)",
+    "de": "Gri'lek beschwören (Zul'Gurub)",
+    "ru": "Призывать Гри'лека (Зул'Гуруб)",
+    "zh": "召唤格里雷克（祖尔格拉布）"
+   },
+   "help": {
+    "en": "The tank lights the Brazier of Madness to call Gri'lek, an optional boss, and the raid kills him. No item needed.",
+    "fr": "Le tank allume le brasero de la folie pour appeler Gri'lek, un boss facultatif, et le raid le tue. Aucun objet nécessaire.",
+    "de": "Der Tank entzündet die Kohlenpfanne des Wahnsinns, um Gri'lek zu rufen, einen optionalen Boss, und der Schlachtzug tötet ihn. Kein Gegenstand nötig.",
+    "ru": "Танк зажигает жаровню безумия, чтобы призвать Гри'лека, необязательного босса, и рейд его убивает. Предметы не нужны.",
+    "zh": "坦克点燃疯狂火盆召唤可选首领格里雷克，由团队将其击杀。无需任何物品。"
+   }
+  },
+  {
+   "key": "DungeonClear.SummonZelemar",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "bool",
+   "when": "reload",
+   "default": "1",
+   "needsDist": true,
+   "label": {
+    "en": "Summon Zelemar (Ragefire Chasm)",
+    "fr": "Invoquer Zelemar (gouffre de Ragefeu)",
+    "de": "Zelemar beschwören (Flammenschlund)",
+    "ru": "Призывать Зелемара (Огненная пропасть)",
+    "zh": "召唤塞雷玛尔（怒焰裂谷）"
+   },
+   "help": {
+    "en": "The tank touches the Blood Filled Orb to call Zelemar the Wrathful, an optional boss, and the party kills him. No item needed.",
+    "fr": "Le tank touche l'orbe rempli de sang pour appeler Zelemar le Courroucé, un boss facultatif, et le groupe le tue. Aucun objet nécessaire.",
+    "de": "Der Tank berührt die blutgefüllte Kugel, um Zelemar den Hasserfüllten zu rufen, einen optionalen Boss, und die Gruppe tötet ihn. Kein Gegenstand nötig.",
+    "ru": "Танк касается наполненной кровью сферы, чтобы призвать Зелемара Гневного, необязательного босса, и группа его убивает. Предметы не нужны.",
+    "zh": "坦克触碰盛满鲜血的宝珠，召唤可选首领愤怒者塞雷玛尔，由小队将其击杀。无需任何物品。"
+   }
+  },
+  {
+   "key": "DungeonClear.RezzerReturn",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "bool",
+   "when": "reload",
+   "default": "0",
+   "needsDist": true,
+   "label": {
+    "en": "A dead resurrecter comes back",
+    "fr": "Un bot mort qui sait ressusciter revient",
+    "de": "Ein toter Wiederbeleber kommt zurück",
+    "ru": "Погибший бот-воскреситель возвращается",
+    "zh": "会复活的阵亡机器人自行返回"
+   },
+   "help": {
+    "en": "Five-man dungeons: when nobody alive can resurrect, one dead bot that can comes back to life at the entrance, rejoins the group and raises the others. Never a player's own character.",
+    "fr": "Donjons à cinq : quand plus personne en vie ne peut ressusciter, un bot mort qui le peut revient à la vie à l'entrée, rejoint le groupe et relève les autres. Jamais le personnage d'un joueur.",
+    "de": "Dungeons für fünf Spieler: Kann kein Lebender mehr wiederbeleben, kehrt ein toter Bot, der es kann, am Eingang ins Leben zurück, schließt zur Gruppe auf und belebt die anderen wieder. Nie der Charakter eines Spielers.",
+    "ru": "Подземелья на пятерых: если среди живых некому воскрешать, один из погибших ботов, умеющий это, оживает у входа, возвращается к группе и поднимает остальных. Персонажа игрока это никогда не касается.",
+    "zh": "五人地下城：当存活者中无人能复活时，一个会复活的阵亡机器人会在入口处复活，回到队伍并复活其他人。绝不会动用玩家自己的角色。"
+   }
+  },
+  {
+   "key": "DungeonClear.EventDoorWaitSeconds",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "30",
+   "min": 0,
+   "max": 300,
+   "needsDist": true,
+   "label": {
+    "en": "Time to open event doors yourself (seconds)",
+    "fr": "Délai pour ouvrir vous-même les portes d'événement (secondes)",
+    "de": "Zeit, um Ereignistüren selbst zu öffnen (Sekunden)",
+    "ru": "Время, чтобы самому открыть двери событий (секунды)",
+    "zh": "留给你自己打开事件门的时间（秒）"
+   },
+   "help": {
+    "en": "For two doors that only an event opens (Shadowfang Keep courtyard, Uldaman seal). The tank says it will open the way, waits this long, then does it. Say \"dc pause\" to do it yourself. 0: the tank never opens them for you and the run pauses.",
+    "fr": "Pour deux portes que seul un événement ouvre (cour du château d'Ombrecroc, sceau d'Uldaman). Le tank annonce qu'il va ouvrir la voie, attend ce délai, puis le fait. Dites « dc pause » pour le faire vous-même. 0 : le tank ne les ouvre jamais pour vous et le run se met en pause.",
+    "de": "Für zwei Türen, die nur ein Ereignis öffnet (Hof der Burg Schattenfang, Siegel in Uldaman). Der Tank kündigt an, den Weg zu öffnen, wartet so lange und tut es dann. Sagen Sie „dc pause“, um es selbst zu tun. 0: Der Tank öffnet sie nie für Sie, und der Durchlauf pausiert.",
+    "ru": "Для двух дверей, которые открывает только событие (двор Крепости Темного Клыка, печать Ульдамана). Танк сообщает, что откроет путь, ждёт указанное время и открывает. Скажите «dc pause», чтобы сделать это самому. 0: танк никогда не открывает их за вас, и забег встаёт на паузу.",
+    "zh": "针对两扇只能由事件打开的门（影牙城堡庭院、奥达曼封印）。坦克会先说明将打开通路，等待这段时间后再打开。想自己来就说“dc pause”。0：坦克绝不替你打开，流程会暂停。"
+   }
+  },
+  {
+   "key": "DungeonClear.UnreachableBossTimeout",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "60",
+   "min": 0,
+   "max": 3600,
+   "needsDist": true,
+   "label": {
+    "en": "Skip a boss that cannot be reached (seconds)",
+    "fr": "Passer un boss inaccessible (secondes)",
+    "de": "Unerreichbaren Boss auslassen (Sekunden)",
+    "ru": "Пропустить недоступного босса (секунды)",
+    "zh": "跳过无法到达的首领（秒）"
+   },
+   "help": {
+    "en": "Seconds the tank waits at a boss it cannot reach before it goes on to the next one. It warns the group at half time; \"dc pause\" keeps it there. Only with a player in the dungeon. 0: off.",
+    "fr": "Secondes que le tank attend devant un boss qu'il ne peut pas atteindre avant de passer au suivant. Il prévient le groupe à la moitié du délai ; « dc pause » le fait rester. Seulement avec un joueur dans le donjon. 0 : désactivé.",
+    "de": "So viele Sekunden wartet der Tank bei einem Boss, den er nicht erreichen kann, bevor er zum nächsten geht. Nach der Hälfte der Zeit warnt er die Gruppe; mit „dc pause“ bleibt er dort. Nur mit einem Spieler im Dungeon. 0: aus.",
+    "ru": "Сколько секунд танк ждёт у босса, до которого не может добраться, прежде чем идти к следующему. На половине срока он предупреждает группу; «dc pause» оставляет его на месте. Только если в подземелье есть игрок. 0: выключено.",
+    "zh": "坦克在无法到达的首领处等待多少秒后前往下一个。时间过半时会提醒队伍；说“dc pause”可让其留下。仅当地下城内有玩家时有效。0：关闭。"
+   }
+  },
+  {
+   "key": "DungeonClear.DpsManaWaitSec",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "0",
+   "min": 0,
+   "max": 120,
+   "needsDist": true,
+   "label": {
+    "en": "Wait for damage dealers' mana (seconds)",
+    "fr": "Attendre le mana des dps (secondes)",
+    "de": "Auf Mana der Schadensklassen warten (Sekunden)",
+    "ru": "Ждать ману бойцов (секунды)",
+    "zh": "等待输出恢复法力（秒）"
+   },
+   "help": {
+    "en": "Longest wait between two packs when only the damage dealers lack mana. The tank and the healer are always waited for, and everyone is before a boss. Not used with Smart rest. 0: wait for everyone.",
+    "fr": "Attente la plus longue entre deux packs quand seuls les dps manquent de mana. Le tank et le soigneur sont toujours attendus, et tout le monde l'est avant un boss. Sans effet avec le Repos intelligent. 0 : attendre tout le monde.",
+    "de": "Längste Wartezeit zwischen zwei Gegnergruppen, wenn nur den Schadensklassen Mana fehlt. Auf Tank und Heiler wird immer gewartet, vor einem Boss auf alle. Ohne Wirkung mit der intelligenten Rast. 0: auf alle warten.",
+    "ru": "Самое долгое ожидание между двумя группами врагов, когда маны не хватает только бойцам. Танка и лекаря ждут всегда, а перед боссом ждут всех. Не действует вместе с умным отдыхом. 0: ждать всех.",
+    "zh": "仅输出缺少法力时，两波怪之间最长的等待时间。始终会等待坦克和治疗，首领战前等待所有人。启用智能休息时不生效。0：等待所有人。"
+   }
+  },
+  {
+   "key": "DungeonClear.BossImpasseTries",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "5",
+   "min": 0,
+   "max": 100,
+   "needsDist": true,
+   "label": {
+    "en": "Failed boss fights before pausing",
+    "fr": "Combats de boss ratés avant la pause",
+    "de": "Gescheiterte Bosskämpfe bis zur Pause",
+    "ru": "Неудачных боёв с боссом до паузы",
+    "zh": "首领战失败多少次后暂停"
+   },
+   "help": {
+    "en": "Fights in a row that a boss leaves without losing any health before the run pauses and says why. 0: no limit.",
+    "fr": "Nombre de combats de suite qu'un boss quitte sans perdre de vie avant que le run se mette en pause et dise pourquoi. 0 : sans limite.",
+    "de": "So viele Kämpfe in Folge verlässt ein Boss ohne Lebensverlust, bevor der Durchlauf pausiert und den Grund nennt. 0: keine Grenze.",
+    "ru": "Сколько боёв подряд босс может покинуть, не потеряв здоровья, прежде чем забег встанет на паузу и назовёт причину. 0: без ограничения.",
+    "zh": "首领连续多少次未损失生命值便脱离战斗后，流程暂停并说明原因。0：不限。"
+   }
+  },
+  {
+   "key": "DungeonClear.BossImpasseSeconds",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "180",
+   "min": 0,
+   "max": 3600,
+   "needsDist": true,
+   "label": {
+    "en": "Wait at a boss that cannot be fought (seconds)",
+    "fr": "Attente devant un boss impossible à combattre (secondes)",
+    "de": "Warten bei einem nicht angreifbaren Boss (Sekunden)",
+    "ru": "Ожидание у босса, с которым нельзя сразиться (секунды)",
+    "zh": "在无法交战的首领处等待（秒）"
+   },
+   "help": {
+    "en": "How long the tank stands at a hidden or protected boss before the run pauses. Rest, loot and events do not count. 0: no limit.",
+    "fr": "Combien de temps le tank reste devant un boss caché ou protégé avant que le run se mette en pause. Le repos, le butin et les événements ne comptent pas. 0 : sans limite.",
+    "de": "Wie lange der Tank bei einem verborgenen oder geschützten Boss steht, bevor der Durchlauf pausiert. Rast, Beute und Ereignisse zählen nicht. 0: keine Grenze.",
+    "ru": "Сколько танк стоит у скрытого или защищённого босса, прежде чем забег встанет на паузу. Отдых, добыча и события не считаются. 0: без ограничения.",
+    "zh": "坦克在隐藏或受保护的首领处停留多久后流程暂停。休息、拾取和事件不计入。0：不限。"
+   }
+  },
+  {
+   "key": "DungeonClear.BossImpasseFightMinutes",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "10",
+   "min": 0,
+   "max": 120,
+   "needsDist": true,
+   "label": {
+    "en": "Boss fight without progress (minutes)",
+    "fr": "Combat de boss sans progrès (minutes)",
+    "de": "Bosskampf ohne Fortschritt (Minuten)",
+    "ru": "Бой с боссом без прогресса (минуты)",
+    "zh": "首领战无进展时长（分钟）"
+   },
+   "help": {
+    "en": "How long a boss fight may go on with no enemy dying or dropping below its lowest health so far. 0: no limit.",
+    "fr": "Combien de temps un combat de boss peut durer sans qu'un ennemi meure ou descende sous sa vie la plus basse atteinte. 0 : sans limite.",
+    "de": "Wie lange ein Bosskampf dauern darf, ohne dass ein Gegner stirbt oder unter seinen bisher niedrigsten Gesundheitswert fällt. 0: keine Grenze.",
+    "ru": "Сколько может длиться бой с боссом, если ни один враг не умирает и не опускается ниже своего наименьшего здоровья. 0: без ограничения.",
+    "zh": "首领战中，没有敌人死亡、也没有敌人的生命值降到新低时，最多可持续多久。0：不限。"
+   }
+  },
+  {
+   "key": "DungeonClear.BossImpasseGiveUpMinutes",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "10",
+   "min": 0,
+   "max": 120,
+   "needsDist": true,
+   "label": {
+    "en": "Turn off after waiting (minutes)",
+    "fr": "S'éteindre après l'attente (minutes)",
+    "de": "Nach dem Warten abschalten (Minuten)",
+    "ru": "Выключиться после ожидания (минуты)",
+    "zh": "等待多久后关闭（分钟）"
+   },
+   "help": {
+    "en": "How long a run paused by one of these limits waits for a player before Dungeon Clear turns itself off. \"dc on\" takes it up again. 0: waits for ever.",
+    "fr": "Combien de temps un run mis en pause par une de ces limites attend un joueur avant que Dungeon Clear s'éteigne. « dc on » le reprend. 0 : attend sans fin.",
+    "de": "Wie lange ein durch eine dieser Grenzen pausierter Durchlauf auf einen Spieler wartet, bevor sich Dungeon Clear abschaltet. „dc on“ setzt ihn fort. 0: wartet unbegrenzt.",
+    "ru": "Сколько забег, остановленный одним из этих ограничений, ждёт игрока, прежде чем Dungeon Clear выключится. «dc on» продолжает его. 0: ждёт бесконечно.",
+    "zh": "流程因上述限制暂停后，等待玩家多久 Dungeon Clear 才自行关闭。说“dc on”可继续。0：一直等待。"
+   }
+  },
+  {
+   "key": "DungeonClear.BossImpasseGraceSeconds",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "int",
+   "when": "reload",
+   "default": "120",
+   "min": 0,
+   "max": 3600,
+   "needsDist": true,
+   "label": {
+    "en": "Keep the run after a disconnect (seconds)",
+    "fr": "Garder le run après une déconnexion (secondes)",
+    "de": "Durchlauf nach Verbindungsabbruch behalten (Sekunden)",
+    "ru": "Хранить забег после обрыва связи (секунды)",
+    "zh": "掉线后保留流程（秒）"
+   },
+   "help": {
+    "en": "How long such a paused run is kept once its last player loses the connection.",
+    "fr": "Combien de temps un run ainsi mis en pause est gardé après la déconnexion de son dernier joueur.",
+    "de": "Wie lange ein so pausierter Durchlauf erhalten bleibt, nachdem sein letzter Spieler die Verbindung verloren hat.",
+    "ru": "Сколько хранится такой приостановленный забег после того, как последний игрок потерял связь.",
+    "zh": "最后一名玩家掉线后，这样暂停的流程会保留多久。"
+   }
+  },
+  {
+   "key": "DungeonClear.PullPatrolForecastSec",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "float",
+   "when": "reload",
+   "default": "0",
+   "min": 0,
+   "max": 30,
+   "needsDist": true,
+   "label": {
+    "en": "Let patrols pass (seconds)",
+    "fr": "Laisser passer les patrouilles (secondes)",
+    "de": "Patrouillen vorbeilassen (Sekunden)",
+    "ru": "Пропускать патрули (секунды)",
+    "zh": "让巡逻怪先过（秒）"
+   },
+   "help": {
+    "en": "Advanced. Before charging a pack, the tank looks this many seconds ahead for a patrol that would walk into the fight, and waits for it. Dynamic pulls only. 0: off.",
+    "fr": "Avancé. Avant de charger un pack, le tank regarde ce nombre de secondes à l'avance si une patrouille arriverait dans le combat, et la laisse passer. Pulls dynamiques seulement. 0 : désactivé.",
+    "de": "Fortgeschritten. Bevor der Tank eine Gruppe angreift, prüft er so viele Sekunden im Voraus, ob eine Patrouille in den Kampf laufen würde, und wartet sie ab. Nur bei dynamischen Pulls. 0: aus.",
+    "ru": "Для опытных. Перед атакой группы танк проверяет на столько секунд вперёд, не войдёт ли в бой патруль, и пережидает его. Только для динамических пулов. 0: выключено.",
+    "zh": "高级。坦克冲向一波怪之前，会预判这么多秒内是否有巡逻怪走进战斗，并等其通过。仅限动态拉怪。0：关闭。"
+   }
+  },
+  {
+   "key": "DungeonClear.PullCrowdHoldRatio",
+   "file": "mod_dungeon_clear.conf",
+   "group": "dungeonclear",
+   "kind": "float",
+   "when": "reload",
+   "default": "0",
+   "min": 0,
+   "max": 20,
+   "needsDist": true,
+   "label": {
+    "en": "Hold crowded rooms at the camp",
+    "fr": "Tenir au camp les salles bondées",
+    "de": "Volle Räume am Lager halten",
+    "ru": "Держать людные залы у лагеря",
+    "zh": "怪物密集的房间在营地作战"
+   },
+   "help": {
+    "en": "Advanced. The party fights at the camp when a room holds at least this many times the Leeroy limit (most mobs charged at once). 0: off. Heroic and Mythic have their own value in the file.",
+    "fr": "Avancé. Le groupe se bat au camp quand une salle contient au moins ce nombre de fois la limite Leeroy (maximum de monstres chargés à la fois). 0 : désactivé. L'héroïque et le mythique ont leur propre valeur dans le fichier.",
+    "de": "Fortgeschritten. Die Gruppe kämpft am Lager, wenn ein Raum mindestens so viele Male die Leeroy-Grenze (Höchstzahl gleichzeitig angestürmter Monster) enthält. 0: aus. Heroisch und Mythisch haben einen eigenen Wert in der Datei.",
+    "ru": "Для опытных. Группа сражается у лагеря, если врагов в зале во столько раз больше предела Leeroy (максимум мобов за раз). 0: выключено. Для героического и эпохального режимов в файле есть своё значение.",
+    "zh": "高级。当房间内的怪物数量至少达到Leeroy 上限（一次最多冲的怪物数）的这么多倍时，队伍在营地作战。0：关闭。英雄和史诗难度在文件中另有数值。"
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaLfgRoleMinGear",
    "file": "playerbots.conf",
    "group": "behaviour",

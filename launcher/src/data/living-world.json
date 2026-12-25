@@ -105,7 +105,8 @@
   "AiPlayerbot.CoaUpkeepInTurn.Enable",
   "AiPlayerbot.CoaEconomy.BotAuctions.ScanAnywhere",
   "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables",
-  "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable"
+  "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable",
+  "AiPlayerbot.CoaCombat.Atalzul.Enable"
  ],
  "groups": [
   {
@@ -1413,6 +1414,246 @@
     "de": "Die Bots kümmern sich um Rom'oggs Ketten, Karshs Lavafontäne und Corlas Strahlen.",
     "ru": "Боты справляются с оковами Ром'огга, лавовым фонтаном Карша и лучами Корлы.",
     "zh": "机器人会处理罗姆欧格的锁链、卡尔什的熔岩喷泉和柯尔拉的光束。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.QuietWay.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Keep clear of sleeping packs",
+    "fr": "Rester loin des packs au repos",
+    "de": "Abstand zu ruhenden Gruppen halten",
+    "ru": "Держаться подальше от спокойных групп",
+    "zh": "避开未激活的怪群"
+   },
+   "help": {
+    "en": "In five-man dungeons, healers and looting bots wait a few seconds rather than walk past an idle pack. The loot is left and tried again later.",
+    "fr": "Dans les donjons à cinq, les soigneurs et les bots qui ramassent le butin attendent quelques secondes plutôt que de passer près d'un pack au repos. Le butin est laissé et retenté plus tard.",
+    "de": "In Dungeons für fünf Spieler warten Heiler und plündernde Bots lieber einige Sekunden, als an einer ruhenden Gruppe vorbeizulaufen. Die Beute bleibt liegen und wird später erneut versucht.",
+    "ru": "В подземельях на пятерых лекари и боты, собирающие добычу, ждут несколько секунд, а не проходят мимо спокойной группы врагов. Добыча остаётся, и бот вернётся к ней позже.",
+    "zh": "在五人地下城中，治疗和正在拾取的机器人会等待几秒，而不是从未激活的怪群旁走过。战利品先留下，稍后再试。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.FightCues.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Move as boss marks ask",
+    "fr": "Bouger selon les marques des boss",
+    "de": "Sich nach Boss-Markierungen bewegen",
+    "ru": "Двигаться по меткам боссов",
+    "zh": "按首领标记移动"
+   },
+   "help": {
+    "en": "A bot that carries a bomb walks away from the group, the group gathers for shared hits, and everyone leaves a boss that hits all around it. Not against world bosses.",
+    "fr": "Un bot qui porte une bombe s'éloigne du groupe, le groupe se rassemble pour les coups partagés, et tous s'écartent d'un boss qui frappe tout autour de lui. Pas contre les boss du monde.",
+    "de": "Ein Bot mit einer Bombe entfernt sich von der Gruppe, für geteilten Schaden sammelt sich die Gruppe, und alle weichen einem Boss aus, der rundum zuschlägt. Nicht gegen Weltbosse.",
+    "ru": "Бот с бомбой отходит от группы, для разделяемого урона группа собирается вместе, и все отходят от босса, который бьёт вокруг себя. Не действует против мировых боссов.",
+    "zh": "身上带有炸弹的机器人会远离队伍，遇到分摊伤害时队伍会集合，首领向四周攻击时所有人都会离开。对世界首领无效。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.KillFirst.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Kill dangerous adds first",
+    "fr": "Tuer d'abord les renforts dangereux",
+    "de": "Gefährliche Adds zuerst töten",
+    "ru": "Сначала убивать опасных помощников",
+    "zh": "优先击杀危险的小怪"
+   },
+   "help": {
+    "en": "Damage dealers kill the adds that matter before the boss, such as Thermaplugg's bombs or Rivendare's skeletons. Needs the dungeon priorities of the bots to be on.",
+    "fr": "Les dps tuent avant le boss les renforts qui comptent, comme les bombes de Thermojoncteur ou les squelettes de Vaillefendre. Demande que les priorités de donjon des bots soient allumées.",
+    "de": "Schadensklassen töten wichtige Adds vor dem Boss, etwa Thermapluggs Bomben oder Totenschwurs Skelette. Die Dungeon-Prioritäten der Bots müssen eingeschaltet sein.",
+    "ru": "Бойцы убивают важных помощников раньше босса, например бомбы Термоштепселя или скелетов Ривендера. Нужны включённые приоритеты ботов в подземельях.",
+    "zh": "输出会先击杀关键小怪再打首领，例如瑟玛普拉格的炸弹或瑞文戴尔的骷髅。需要开启机器人的地下城优先级。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.BossPools.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Leave boss pools and fire",
+    "fr": "Quitter les flaques et le feu des boss",
+    "de": "Bodenflächen und Feuer der Bosse verlassen",
+    "ru": "Выходить из луж и огня боссов",
+    "zh": "离开首领的水池和火焰"
+   },
+   "help": {
+    "en": "The bots leave Aku'mai's Shadow Pools, VanCleef's cannon fire, the spills of the Crown Chemical Co. and Ouro's mounds.",
+    "fr": "Les bots quittent les flaques d'ombre d'Aku'mai, les tirs de canon de VanCleef, les produits renversés de la Royale Chimie et les monticules d'Ouro.",
+    "de": "Die Bots verlassen Aku'mais Schattenpfützen, VanCleefs Kanonenfeuer, die Lachen der Königlich-Chemischen Manufaktur und Ouros Hügel.",
+    "ru": "Боты выходят из теневых луж Аку'маи, из-под пушечного огня ван Клифа, из разлитых веществ Королевской химической компании и с холмов Оуро.",
+    "zh": "机器人会离开阿库麦尔的暗影之池、范克里夫的炮火、皇冠药剂公司洒出的药剂以及奥罗的土堆。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.KillOrder.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Boss kill order",
+    "fr": "Ordre de mise à mort des boss",
+    "de": "Tötungsreihenfolge bei Bossen",
+    "ru": "Порядок убийства боссов",
+    "zh": "首领击杀顺序"
+   },
+   "help": {
+    "en": "Beauty before her pups, the bug trio one at a time, Jarien before Sothos. The bots leave alone what cannot be hurt.",
+    "fr": "La Belle avant ses petits, le trio d'insectes un par un, Jarien avant Sothos. Les bots laissent tranquille ce qui ne peut pas être blessé.",
+    "de": "Bella vor ihren Welpen, das Käfertrio nacheinander, Jarien vor Sothos. Was nicht verletzt werden kann, lassen die Bots in Ruhe.",
+    "ru": "Красавица раньше своих щенков, трое жуков по одному, Джариен раньше Сотоса. Боты не трогают тех, кому нельзя нанести урон.",
+    "zh": "先杀如花再杀幼崽，虫子三兄妹逐个击杀，先杀亚雷恩再杀索托斯。机器人不会攻击无法受到伤害的目标。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.BuruEggs.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Buru's eggs",
+    "fr": "Les œufs de Buru",
+    "de": "Burus Eier",
+    "ru": "Яйца Буру",
+    "zh": "布鲁的虫卵"
+   },
+   "help": {
+    "en": "Ruins of Ahn'Qiraj: the bot Buru chases leads him to his eggs, and the ranged bots burst them. Needs the Ahn'Qiraj setting to be on.",
+    "fr": "Ruines d'Ahn'Qiraj : le bot que Buru poursuit l'amène à ses œufs, et les bots à distance les font éclater. Demande que le réglage Ahn'Qiraj soit allumé.",
+    "de": "Ruinen von Ahn'Qiraj: Der von Buru verfolgte Bot führt ihn zu seinen Eiern, und die Fernkampf-Bots zerstören sie. Die Einstellung für Ahn'Qiraj muss eingeschaltet sein.",
+    "ru": "Руины Ан'Киража: бот, которого преследует Буру, ведёт его к яйцам, а боты дальнего боя их разбивают. Нужна включённая настройка Ан'Киража.",
+    "zh": "安其拉废墟：被布鲁追赶的机器人会将其引到虫卵旁，由远程机器人击破虫卵。需要开启安其拉设置。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.Basalthane.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Basalthane",
+    "fr": "Basalthane",
+    "de": "Basalthane",
+    "ru": "Basalthane",
+    "zh": "Basalthane"
+   },
+   "help": {
+    "en": "Onyxia's Lair: the bots kill his Molten Bloods, use his pillars and change tanks.",
+    "fr": "Repaire d'Onyxia : les bots tuent ses Sangs en fusion, utilisent ses piliers et changent de tank.",
+    "de": "Onyxias Hort: Die Bots töten seine geschmolzenen Blute, nutzen seine Säulen und wechseln den Tank.",
+    "ru": "Логово Ониксии: боты убивают его расплавленную кровь, используют его колонны и меняют танков.",
+    "zh": "奥妮克希亚的巢穴：机器人会击杀其熔火之血、利用石柱并轮换坦克。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.Greench.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "The Greench's reindeer",
+    "fr": "Les rennes du Grinch",
+    "de": "Die Rentiere des Griesgrams",
+    "ru": "Олени Гринча",
+    "zh": "格林奇的驯鹿"
+   },
+   "help": {
+    "en": "Winter Veil: three bots of the raid lasso the reindeer of the Greench's sleigh.",
+    "fr": "Voile d'hiver : trois bots du raid attrapent au lasso les rennes du traîneau du Grinch.",
+    "de": "Winterhauch: Drei Bots des Schlachtzugs fangen die Rentiere am Schlitten des Griesgrams mit dem Lasso.",
+    "ru": "Зимний Покров: три бота рейда ловят лассо оленей из упряжки Гринча.",
+    "zh": "冬幕节：团队中的三个机器人会用套索套住格林奇雪橇上的驯鹿。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.WorldBossShrines.Enable",
+   "type": "bool",
+   "default": 0,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Follow through world boss shrines",
+    "fr": "Suivre par les sanctuaires des boss du monde",
+    "de": "Durch Weltboss-Schreine folgen",
+    "ru": "Следовать через святилища мировых боссов",
+    "zh": "跟随使用世界首领圣坛"
+   },
+   "help": {
+    "en": "The bots use a world boss' shrine after the player they follow, to go in and to come out.",
+    "fr": "Les bots utilisent le sanctuaire d'un boss du monde après le joueur qu'ils suivent, pour entrer et pour sortir.",
+    "de": "Die Bots benutzen den Schrein eines Weltbosses nach dem Spieler, dem sie folgen, zum Betreten und zum Verlassen.",
+    "ru": "Боты используют святилище мирового босса вслед за игроком, за которым идут, чтобы войти и чтобы выйти.",
+    "zh": "机器人会跟随玩家使用世界首领的圣坛进入和离开。"
+   }
+  },
+  {
+   "file": "playerbots.conf",
+   "when": "restart",
+   "group": "lw-combat",
+   "key": "AiPlayerbot.CoaCombat.Atalzul.Enable",
+   "type": "bool",
+   "default": 1,
+   "needsDist": true,
+   "classic": false,
+   "label": {
+    "en": "Atal'zul's altars",
+    "fr": "Les autels d'Atal'zul",
+    "de": "Atal'zuls Altäre",
+    "ru": "Алтари Атал'зула",
+    "zh": "阿塔祖尔的祭坛"
+   },
+   "help": {
+    "en": "The bots hold the Altars of the Soul Vessel once a player channels one, and break a Soul Vessel during Spectral Veil.",
+    "fr": "Les bots tiennent les autels du Réceptacle d'âme dès qu'un joueur en canalise un, et brisent un réceptacle pendant le Voile spectral.",
+    "de": "Die Bots halten die Altäre des Seelengefäßes, sobald ein Spieler einen kanalisiert, und zerstören während des Spektralschleiers ein Seelengefäß.",
+    "ru": "Боты удерживают алтари сосуда души, как только игрок начинает направлять один из них, и разбивают сосуд души во время Призрачной завесы.",
+    "zh": "一旦有玩家引导灵魂容器祭坛，机器人就会守住这些祭坛，并在幽灵之幕期间击破一个灵魂容器。"
    }
   },
   {
@@ -10233,7 +10474,8 @@
     "AiPlayerbot.CoaEconomy.AHBot.MaterialFloor.Consumables": 1,
     "AiPlayerbot.CoaRecruit.KeepRealGuildBots": 1,
     "AiPlayerbot.RandomBotArenaPairing": 1,
-    "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": 1
+    "AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": 1,
+    "AiPlayerbot.CoaCombat.Atalzul.Enable": 1
    }
   }
  ]

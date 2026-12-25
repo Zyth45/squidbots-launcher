@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "6105c9346262efa5",
+ "catalog": "e091f060bb8f272d",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1211,6 +1211,48 @@
   "playerbots.conf|AiPlayerbot.CoaWorld.LfgBotLevelWindow": {
    "added": "0.6.4"
   },
+  "mod_dungeon_clear.conf|DungeonClear.SkipRareBosses": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.SummonGrilek": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.SummonZelemar": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.RezzerReturn": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.EventDoorWaitSeconds": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.UnreachableBossTimeout": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.DpsManaWaitSec": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BossImpasseTries": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BossImpasseSeconds": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BossImpasseFightMinutes": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BossImpasseGiveUpMinutes": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.BossImpasseGraceSeconds": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.PullPatrolForecastSec": {
+   "added": "0.6.5"
+  },
+  "mod_dungeon_clear.conf|DungeonClear.PullCrowdHoldRatio": {
+   "added": "0.6.5"
+  },
   "playerbots.conf|AiPlayerbot.CoaReachPathGuard.Enable": {
    "added": "0.6.5"
   },
@@ -1227,6 +1269,36 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.QuietWay.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.FightCues.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.KillFirst.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.BossPools.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.KillOrder.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.BuruEggs.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.Basalthane.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.Greench.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.WorldBossShrines.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.Atalzul.Enable": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaWorld.DungeonSim.Level60RunsPerDay": {
