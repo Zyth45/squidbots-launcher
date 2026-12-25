@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "4b4edc250d890371",
+ "catalog": "e8cad3033874a422",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"

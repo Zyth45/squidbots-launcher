@@ -2680,7 +2680,7 @@
    "group": "dungeonclear",
    "kind": "bool",
    "when": "reload",
-   "default": "1",
+   "default": "0",
    "needsDist": true,
    "label": {
     "en": "Summon Gri'lek (Zul'Gurub)",
