@@ -31,3 +31,21 @@ for (const [name, again] of [['the server was updated', p => p.App.reloadAll()],
     assert.equal(q.rerolls, '1');
   });
 }
+
+// Another server in the same window: its cards must not show the values of the one before.
+for (const [file, action] of [['serverhome.js', 'instance-create'], ['serverhome.js', 'instance-add'], ['serverhome.js', 'instance-switch'], ['server.js', 'upgrade-run'], ['server.js', 'upgrade-revert']]) {
+  test('realm cards: nothing kept from the server before, after ' + action, async () => {
+    const text = js(file), from = text.indexOf(`  '${action}': button => guard(`);
+    assert.ok(from >= 0, action);
+    const info = { path: 'B', installed: true }, result = { info, warnings: [] };
+    const api = new Proxy({ createInstance: async () => result, runUpgrade: async () => result }, { get: (all, key) => all[key] || (async () => info) });
+    const state = { server: { path: 'A' }, realmQuick: { living: { hasRerolls: false } }, tab: 'server', upgrade: { release: { version: '1', bytes: 1 }, folder: 'F' }, upgradeFolder: 'F' };
+    const none = () => {}, App = { state, api, go: none, render: none, refresh: none, reloadAll: async () => {} };
+    let done;
+    const context = vm.createContext({ App, button: null, $: id => (id === '#upgrade-folder' ? { value: 'F' } : null), t: key => key, esc: String, formatBytes: String, toast: none, appendLog: none, refreshUpdates: none, runVerify: none, loadUpgrade: none, confirmDialog: async () => true, dialog: { close: none }, guard: run => { done = run(); } });
+    vm.runInContext(`({${text.slice(from, text.indexOf('\n  }, button),', from))}\n  }, button)})['${action}']({ dataset: { path: 'B' } })`, context);
+    await done;
+    assert.deepEqual(state.server, info);
+    assert.deepEqual(Object.keys(state.realmQuick), []);
+  });
+}
