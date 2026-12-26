@@ -112,6 +112,12 @@ test('battlegrounds: the sentences follow the module (join, real, simulated), ol
   assert.match(old.context.battles().at(-1), /Warsong Gulch, Arathi Basin\. Up to 2/); assert.match(old.context.battlesView(), /Not in your CoA Bots version yet/);
 });
 
+// 26/12: the page had its own help, still at 10 to 25 minutes when the catalog said 8 to 40: one text only, the catalog's.
+test('the simulated battlegrounds have one help, and it follows CoA Bots 3.7', () => {
+  assert.doesNotMatch(code, /minutes later/);
+  for (const lang of ['en', 'fr', 'de', 'ru', 'zh']) assert.match(of(`${W}BgSim.Enable`).help[lang], /8\D{1,5}40/);
+});
+
 test('bounds: those of the installed CoA Bots (40 and more raiders since the raid evenings), typed or slid', () => {
   const wide = page().context.view(), old = page(); old.App.state.conf.settings = old.App.state.conf.settings.filter(item => !/RaidSim\.\w+Days$/.test(item.key));
   const bar = (html, key) => Number(new RegExp(`type="range"[^>]*max="(\\d+)"[^>]*data-raid-bar="[^"]*${key}"`).exec(html)[1]);

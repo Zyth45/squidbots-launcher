@@ -301,8 +301,6 @@ function battleRow(key) {
     const boxes = BATTLES.filter(([name]) => settingOf(name)).map(([name, say]) => `<button type="button" class="${botRaidNumber(name) > 0 ? 'on' : ''}" aria-pressed="${botRaidNumber(name) > 0}" data-action="battle-type" data-key="${esc(name)}"${raidLocked(settingOf(name))}>${esc(say())}</button>`).join('');
     return settingRow(setting, { changed, label: t('battles.types', 'Battlegrounds they simulate'), help: t('battles.typesHelp', 'Pick one or more. Alterac Valley: level 60 bots only.'), control: `<span class="raid-pick battle-pick" role="group">${boxes}</span>` });
   }
-  // The catalog's help names two battlegrounds: with the types below, they are said there.
-  if (key === SIM('Enable') && hasBattleTypes()) return settingRow(setting, { help: t('battles.simHelp', 'While no real player is queued, bots of one level bracket leave for a battleground, Alliance against Horde, and come back 10 to 25 minutes later with a win or a loss and the honor it gives.') });
   if (key === SIM('MatchesPerDay')) return settingRow(setting);
   const bar = barOf(BATTLE_BARS, key);
   const one = [...REAL, ...ARENAS].find(([name]) => name === key), team = key === `${TEAM}2v2Count` ? 2 : key === `${TEAM}3v3Count` ? 3 : 0;
