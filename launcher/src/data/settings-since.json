@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "e8cad3033874a422",
+ "catalog": "5fdb177f3885f9b0",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -206,6 +206,11 @@
      "0.4.5",
      "0",
      "1"
+    ],
+    [
+     "0.6.5",
+     "1",
+     "0"
     ]
    ]
   },
@@ -1287,6 +1292,12 @@
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaCombat.PvpReaction.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.MoltenCore.GeddonBomb.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.ZulGurub.HakkarSons.Enable": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaCombat.BlackrockCaverns.Enable": {

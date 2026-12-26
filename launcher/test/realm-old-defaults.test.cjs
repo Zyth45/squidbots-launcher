@@ -201,3 +201,38 @@ test('rerolls: nothing written while not ready; then Squid World gets 1 over -1 
   const old = realm('0'); await look(old.root);
   assert.equal(read(old.dir), undefined, 'a CoA Bots without the key');
 });
+
+// 3.7 ships Call of the Grave off again; the creation of Squid World wrote 1 (its pack), which no server update can change.
+const GRAVE = 'AiPlayerbot.CoaCombat.CallOfTheGrave.Enable';
+function grave(key, value, shipped) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'grave-')), dir = path.join(root, 'Royaumes', key), dist = path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules');
+  for (const folder of [path.join(dir, 'configs'), dist]) fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'configs', 'worldserver.conf'), '');
+  fs.writeFileSync(path.join(dir, 'realm.json'), JSON.stringify({ key, id: 5, name: 'Malfurion', worldPort: 8485, raPort: 3843 }));
+  const set = to => fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify({ 'playerbots.conf': { 'AiPlayerbot.CoaSelfFoundMaxLevel': '59', ...(to === undefined ? {} : { [GRAVE]: to }) } }));
+  const ship = to => fs.writeFileSync(path.join(dist, 'playerbots.conf.dist'), `${GRAVE} = ${to}\r\n`);
+  set(value); ship(shipped);
+  return { set, ship, read: async () => { await realms.status(root, { live: false }).catch(() => null); return own(dir)[GRAVE]; } };
+}
+test('Call of the Grave: the 1 written at the creation of Squid World goes to 0 once with a CoA Bots that ships 0', async () => {
+  const realm = grave('living', '1', 0);
+  assert.equal(await realm.read(), '0');
+  assert.equal(await realm.read(), '0');
+  assert.equal(realms.livingOwn({})['playerbots.conf'][GRAVE], '0', 'a new Squid World');
+});
+test('Call of the Grave: turned on again after the move, it stays on', async () => {
+  const realm = grave('living', '1', 0);
+  assert.equal(await realm.read(), '0');
+  realm.set('1');
+  assert.equal(await realm.read(), '1'); assert.equal(await realm.read(), '1');
+});
+test('Call of the Grave: nothing moves while the installed CoA Bots ships 1; the move stays due for the update', async () => {
+  const realm = grave('living', '1', 1);
+  assert.equal(await realm.read(), '1');
+  realm.ship(0);
+  assert.equal(await realm.read(), '0');
+});
+test('Call of the Grave: no value of its own is written, and no other realm is touched', async () => {
+  assert.equal(await grave('living', undefined, 0).read(), undefined);
+  assert.equal(await grave('wildcard', '1', 0).read(), '1');
+});

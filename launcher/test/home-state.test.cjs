@@ -58,3 +58,9 @@ test('before the Realms status is read, the realms of the server info give the l
   assert.equal(lights(home), 'MySQL:running Authserver:running Worldserver:stopped Living:starting');
   assert.equal(home.moving.state, 'starting');
 });
+
+// Pilote, 25/12: « saveall » freezes a large world for tens of seconds. The console still sends it when typed.
+test('the console has no shortcut that freezes the world', () => {
+  assert.match(source, /const CONSOLE_QUICK = \[/);
+  assert.doesNotMatch(source, /saveall/);
+});

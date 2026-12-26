@@ -5,6 +5,7 @@
   "AiPlayerbot.CoaFreshStart.CatchUp.CountGameMasters"
  ],
  "onInCore": [
+  "AiPlayerbot.CoaCombat.ZulGurub.HakkarSons.Enable",
   "AiPlayerbot.CoaCombat.MoltenCore.Enable",
   "AiPlayerbot.CoaLive.Chat.Enable",
   "AiPlayerbot.CoaLive.Enable",
@@ -66,7 +67,6 @@
   "AiPlayerbot.CoaCombat.StuckCombat.Enable",
   "AiPlayerbot.CoaCombat.CombatPurge.Enable",
   "AiPlayerbot.CoaCombat.SunkenTemple.Enable",
-  "AiPlayerbot.CoaCombat.CallOfTheGrave.Enable",
   "AiPlayerbot.CoaCombat.PlayerLed.Enable",
   "AiPlayerbot.CoaCombat.GearScore.Enable",
   "AiPlayerbot.CoaCombat.BlackwingLair.Enable",
@@ -98,7 +98,6 @@
   "AiPlayerbot.CoaLive.HealerDrinksWithGroup",
   "AiPlayerbot.CoaWorld.RaidSim.Enable",
   "AiPlayerbot.CoaStatWeights.Enable",
-  "AiPlayerbot.CoaReachPathGuard.Enable",
   "AiPlayerbot.CoaLongAbsentFirst.Enable",
   "AiPlayerbot.CoaBusyBotsKeepPlace.Enable",
   "AiPlayerbot.CoaAvoidLava.Enable",
@@ -1168,7 +1167,7 @@
    "group": "lw-combat",
    "key": "AiPlayerbot.CoaReachPathGuard.Enable",
    "type": "bool",
-   "default": 1,
+   "default": 0,
    "needsDist": true,
    "classic": false,
    "label": {
@@ -1327,6 +1326,36 @@
    }
   },
   {
+   "key": "AiPlayerbot.CoaCombat.MoltenCore.GeddonBomb.Enable",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "bool",
+   "default": 0,
+   "when": "restart",
+   "needsDist": true,
+   "label": {
+    "en": "Molten Core: safer way out for Geddon's bomb",
+    "fr": "Cœur du Magma : fuite plus sûre avec la bombe de Geddon",
+    "de": "Geschmolzener Kern: bessere Flucht mit Geddons Bombe",
+    "ru": "Огненные Недра: более безопасный отход с бомбой Геддона",
+    "zh": "熔火之心：中了迦顿的炸弹后更安全地撤离"
+   },
+   "help": {
+    "en": "Off by default: not seen in game yet. On: on Baron Geddon, the bot carrying Living Bomb turns aside from enemies that are not fighting yet, and looks for a place away from the other bots and from the lava. Off: it runs straight away from the raid. Needs the Molten Core boss tactics. Restart needed.",
+    "fr": "Désactivé par défaut : pas encore vu en jeu. Activé : contre le baron Geddon, le bot qui porte la Bombe vivante évite les ennemis qui ne combattent pas encore et cherche une place loin des autres bots et de la lave. Désactivé : il s'éloigne du raid en ligne droite. Demande les tactiques de boss du Cœur du Magma. Redémarrage nécessaire.",
+    "de": "Standardmäßig aus: im Spiel noch nicht erprobt. An: Bei Baron Geddon weicht der Bot mit der Lebenden Bombe Gegnern aus, die noch nicht kämpfen, und sucht einen Platz abseits der anderen Bots und der Lava. Aus: Er läuft geradewegs vom Schlachtzug weg. Benötigt die Bosstaktiken für den Geschmolzenen Kern. Neustart erforderlich.",
+    "ru": "Выключено по умолчанию: в игре ещё не проверено. Включено: в бою с бароном Геддоном бот с «Живой бомбой» обходит противников, которые ещё не вступили в бой, и ищет место подальше от других ботов и от лавы. Выключено: он бежит от рейда по прямой. Нужна тактика против боссов Огненных Недр. Требуется перезапуск.",
+    "zh": "默认关闭：尚未在游戏中验证。开启：在迦顿男爵战斗中，身上带有活化炸弹的机器人会避开尚未参战的敌人，并寻找远离其他机器人和熔岩的位置。关闭：它会径直跑离团队。需要开启熔火之心首领战术。需要重启。"
+   },
+   "classic": false,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaCombat.MoltenCore.Enable",
+    "values": [
+     0
+    ]
+   }
+  },
+  {
    "key": "AiPlayerbot.CoaCombat.BlackwingLair.Enable",
    "file": "playerbots.conf",
    "group": "lw-combat",
@@ -1365,9 +1394,39 @@
    "help": {
     "en": "On by default since 3.1.6. On: Mandokir's gaze respected, Hakkar's heart and poison pools during Blood Siphon, kill orders on Thekal's zealots and Jin'do's totems, Gri'lek's prey runs.",
     "fr": "Activé par défaut depuis la 3.1.6. Activé : le regard de Mandokir respecté, le cœur d'Hakkar et les flaques de poison pendant Siphon de sang, ordre d'élimination des fanatiques de Thekal et des totems de Jin'do, la proie de Gri'lek qui s'enfuit.",
-    "ru": "Включено по умолчанию с версии 3.1.6. Включено: взгляд Мандокира соблюдается, сердце Хаккара и ядовитые лужи во время Вытягивания крови, порядок убийства фанатиков Текала и тотемов Джин'до, жертва Гри'лека убегает.",
+    "ru": "Включено по умолчанию с версии 3.1.6. Включено: взгляд Мандокира соблюдается, сердце Хаккара и ядовитые лужи во время «Кровавого насоса», порядок убийства фанатиков Текала и тотемов Джин'до, жертва Гри'лека убегает.",
     "zh": "自 3.1.6 起默认开启。开启后：遵守曼多基尔的凝视，在血液虹吸期间处理哈卡之心和毒池，按顺序击杀塞卡尔的狂热者和金度的图腾，被格里雷克盯上的人会逃跑。",
-    "de": "Seit 3.1.6 standardmäßig an. An: Mandokirs Blick wird beachtet, Hakkars Herz und Giftpfützen während des Bluttrinkens, Tötungsreihenfolge bei Thekals Zeloten und Jin'dos Totems, wen Gri'lek verfolgt, der läuft weg."
+    "de": "Seit 3.1.6 standardmäßig an. An: Mandokirs Blick wird beachtet, Hakkars Herz und Giftpfützen während „Bluttrinker“, Tötungsreihenfolge bei Thekals Zeloten und Jin'dos Totems, wen Gri'lek verfolgt, der läuft weg."
+   }
+  },
+  {
+   "key": "AiPlayerbot.CoaCombat.ZulGurub.HakkarSons.Enable",
+   "file": "playerbots.conf",
+   "group": "lw-combat",
+   "type": "bool",
+   "default": 1,
+   "when": "restart",
+   "needsDist": true,
+   "classic": false,
+   "idleWhen": {
+    "key": "AiPlayerbot.CoaCombat.ZulGurub.Enable",
+    "values": [
+     0
+    ]
+   },
+   "label": {
+    "en": "Zul'Gurub: keep a Son of Hakkar for Blood Siphon",
+    "fr": "Zul'Gurub : garder un Fils d'Hakkar pour le Siphon de sang",
+    "de": "Zul'Gurub: einen Sohn von Hakkar für „Bluttrinker“ aufheben",
+    "ru": "Зул'Гуруб: оставлять Сына Хаккара до «Кровавого насоса»",
+    "zh": "祖尔格拉布：为血液虹吸保留一个哈卡之子"
+   },
+   "help": {
+    "en": "On by default since 3.7: not seen in game yet. On: against Hakkar, the damage dealers leave a lone Son of Hakkar to the tanks until Blood Siphon, then kill it before the Heart: its poisoned blood, which lasts 20 seconds, turns the siphon against Hakkar. Two Sons at once, or a Son about to kill a player, still die right away. Off: they kill each Son as it joins, after the Heart. Needs the Zul'Gurub boss tactics. Restart needed.",
+    "fr": "Activé par défaut depuis la 3.7 : pas encore vu en jeu. Activé : contre Hakkar, les DPS laissent un Fils d'Hakkar seul aux tanks jusqu'au Siphon de sang, puis le tuent avant le Cœur : son sang empoisonné, qui reste 20 secondes, retourne le siphon contre Hakkar. Deux Fils à la fois, ou un Fils sur le point de tuer un joueur, meurent toujours tout de suite. Désactivé : ils tuent chaque Fils dès son arrivée, après le Cœur. Demande les tactiques de boss de Zul'Gurub. Redémarrage nécessaire.",
+    "de": "Seit 3.7 standardmäßig an: im Spiel noch nicht erprobt. An: Gegen Hakkar überlassen die Schadensverursacher einen einzelnen Sohn von Hakkar den Tanks, bis „Bluttrinker“ beginnt, und töten ihn dann vor dem Herzen: Sein vergiftetes Blut, das 20 Sekunden anhält, richtet „Bluttrinker“ gegen Hakkar. Zwei Söhne gleichzeitig oder ein Sohn, der gleich einen Spieler tötet, sterben weiterhin sofort. Aus: Sie töten jeden Sohn, sobald er dazukommt, nach dem Herzen. Benötigt die Bosstaktiken für Zul'Gurub. Neustart erforderlich.",
+    "ru": "Включено по умолчанию с версии 3.7: в игре ещё не проверено. Включено: в бою с Хаккаром бойцы оставляют единственного Сына Хаккара танкам до «Кровавого насоса», а затем убивают его раньше Сердца: его отравленная кровь, которая держится 20 секунд, обращает «Кровавый насос» против Хаккара. Двух Сыновей сразу или Сына, который вот-вот убьёт игрока, по-прежнему убивают немедленно. Выключено: они убивают каждого Сына, как только он появится, после Сердца. Нужна тактика против боссов Зул'Гуруба. Требуется перезапуск.",
+    "zh": "自 3.7 起默认开启：尚未在游戏中验证。开启：对战哈卡时，输出会把单独的哈卡之子留给坦克，直到血液虹吸时再将其击杀，且先于心脏：它留下的毒血持续 20 秒，会让虹吸反噬哈卡。同时出现两个哈卡之子，或某个哈卡之子即将杀死玩家时，仍会立即击杀。关闭：每个哈卡之子一出现就击杀，顺序在心脏之后。需要开启祖尔格拉布首领战术。需要重启。"
    }
   },
   {
@@ -1661,7 +1720,7 @@
    "file": "playerbots.conf",
    "group": "lw-combat",
    "type": "bool",
-   "default": 1,
+   "default": 0,
    "when": "restart",
    "label": {
     "en": "Dire Maul: Call of the Grave handled",
@@ -2644,11 +2703,11 @@
     "de": "Bots gehen abends in Schlachtzüge"
    },
    "help": {
-    "en": "The raid is simulated: the level 60 bots stay in the world and receive loot from the bosses' own loot tables.",
-    "fr": "Le raid est simulé : les bots de niveau 60 restent dans le monde et reçoivent du butin tiré des vraies tables des boss.",
-    "ru": "Рейд симулируется: боты 60 уровня остаются в мире и получают добычу из настоящих таблиц боссов.",
-    "zh": "团队副本为模拟进行：60 级机器人留在世界中，并从首领的真实掉落表获得战利品。",
-    "de": "Der Schlachtzug wird simuliert: Die Bots der Stufe 60 bleiben in der Welt und erhalten Beute aus den echten Beutetabellen der Bosse."
+    "en": "The raid is simulated: the raiders log out for the time of the raid, then come back with loot from the bosses' own loot tables.",
+    "fr": "Le raid est simulé : les bots du raid se déconnectent le temps du raid, puis reviennent avec du butin tiré des vraies tables des boss.",
+    "ru": "Рейд симулируется: его участники выходят из игры на время рейда, а затем возвращаются с добычей из настоящих таблиц боссов.",
+    "zh": "团队副本为模拟进行：参加的机器人在副本期间下线，之后带着来自首领真实掉落表的战利品返回。",
+    "de": "Der Schlachtzug wird simuliert: Die Teilnehmer loggen sich für die Dauer des Schlachtzugs aus und kommen dann mit Beute aus den echten Beutetabellen der Bosse zurück."
    }
   },
   {
@@ -3663,11 +3722,11 @@
     "de": "Simulierte Schlachtfelder für Bots (Ehre)"
    },
    "help": {
-    "en": "While no real player is queued, bots of one level bracket queue for Warsong Gulch or Arathi Basin, Alliance against Horde, and come back 10 to 25 minutes later with a win or a loss and the honor it gives. No instance is loaded meanwhile.",
-    "fr": "Tant qu'aucun vrai joueur n'est en file, des bots d'une même tranche de niveau s'inscrivent au Goulet des Chanteguerres ou au Bassin Arathi, Alliance contre Horde, et reviennent 10 à 25 minutes plus tard avec une victoire ou une défaite et l'honneur qu'elle rapporte. Aucune instance n'est chargée pendant ce temps.",
-    "ru": "Пока ни один настоящий игрок не стоит в очереди, боты одного диапазона уровней записываются в Ущелье Песни Войны или Низину Арати, Альянс против Орды, и через 10–25 минут возвращаются с победой или поражением и полученной честью. Само поле боя при этом не загружается.",
-    "zh": "没有真实玩家排队时，同一等级段的机器人会以联盟对部落的形式排入战歌峡谷或阿拉希盆地，10 到 25 分钟后带着胜负和相应荣誉返回。期间不会加载副本。",
-    "de": "Solange kein echter Spieler in der Warteschlange ist, melden sich Bots eines Stufenbereichs für Kriegshymnenschlucht oder Arathibecken an, Allianz gegen Horde, und kommen 10 bis 25 Minuten später mit einem Sieg oder einer Niederlage und der Ehre dafür zurück. Dabei wird keine Instanz geladen."
+    "en": "While no real player is queued, bots of one level bracket queue for a battleground, Alliance against Horde. They log out, and come back 8 to 40 minutes later with a win or a loss and the honor it gives. No instance is loaded meanwhile.",
+    "fr": "Tant qu'aucun vrai joueur n'est en file, des bots d'une même tranche de niveau s'inscrivent à un champ de bataille, Alliance contre Horde. Ils se déconnectent, puis reviennent 8 à 40 minutes plus tard avec une victoire ou une défaite et l'honneur qu'elle rapporte. Aucune instance n'est chargée pendant ce temps.",
+    "ru": "Пока ни один настоящий игрок не стоит в очереди, боты одного диапазона уровней записываются на поле боя, Альянс против Орды. Они выходят из игры и через 8–40 минут возвращаются с победой или поражением и полученной честью. Само поле боя при этом не загружается.",
+    "zh": "没有真实玩家排队时，同一等级段的机器人会以联盟对部落的形式排入一个战场。它们会下线，8 到 40 分钟后带着胜负和相应荣誉返回。期间不会加载副本。",
+    "de": "Solange kein echter Spieler in der Warteschlange ist, melden sich Bots eines Stufenbereichs für ein Schlachtfeld an, Allianz gegen Horde. Sie loggen sich aus und kommen 8 bis 40 Minuten später mit einem Sieg oder einer Niederlage und der Ehre dafür zurück. Dabei wird keine Instanz geladen."
    }
   },
   {
@@ -4354,7 +4413,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotAutoJoinBGEYCount",
    "type": "int",
-   "default": 0,
+   "default": 1,
    "min": 0,
    "max": 20,
    "needsDist": true,
@@ -4482,7 +4541,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeam2v2Count",
    "type": "int",
-   "default": 10,
+   "default": -1,
    "min": -1,
    "max": 150,
    "needsDist": true,
@@ -4508,7 +4567,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeam3v3Count",
    "type": "int",
-   "default": 10,
+   "default": -1,
    "min": -1,
    "max": 150,
    "needsDist": true,
@@ -4558,7 +4617,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeamMinRating",
    "type": "int",
-   "default": 1000,
+   "default": 1400,
    "min": 0,
    "max": 3000,
    "needsDist": true,
@@ -4584,7 +4643,7 @@
    "group": "lw-pvp",
    "key": "AiPlayerbot.RandomBotArenaTeamMaxRating",
    "type": "int",
-   "default": 2000,
+   "default": 1600,
    "min": 0,
    "max": 3000,
    "needsDist": true,
@@ -10385,7 +10444,7 @@
     "AiPlayerbot.CoaEconomy.AuctionClock.Enable": 1,
     "AiPlayerbot.CoaLive.Sheath.Enable": 1,
     "AiPlayerbot.CoaLive.CleanWorld.Enable": 1,
-    "AiPlayerbot.CoaCombat.CallOfTheGrave.Enable": 1,
+    "AiPlayerbot.CoaCombat.CallOfTheGrave.Enable": 0,
     "AiPlayerbot.CoaCombat.PlayerLed.Enable": 1,
     "AiPlayerbot.CoaCombat.LootNeedMinUpgradePct": 10,
     "AiPlayerbot.CoaWorld.Leveling.Enable": 1,
@@ -10465,7 +10524,7 @@
     "AiPlayerbot.CoaLive.HealerDrinksWithGroup": "1",
     "AiPlayerbot.CoaStatWeights.Enable": 1,
     "AiPlayerbot.CoaWorld.RaidSim.Announce": 1,
-    "AiPlayerbot.CoaReachPathGuard.Enable": 1,
+    "AiPlayerbot.CoaReachPathGuard.Enable": 0,
     "AiPlayerbot.CoaLongAbsentFirst.Enable": 1,
     "AiPlayerbot.CoaBusyBotsKeepPlace.Enable": 1,
     "AiPlayerbot.CoaAvoidLava.Enable": 1,

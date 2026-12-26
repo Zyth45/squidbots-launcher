@@ -95,7 +95,7 @@ test('an older CoA Bots: raids greyed with their version, dungeons still there',
 
 test('battlegrounds: the sentences follow the module (join, real, simulated), old and new CoA Bots', () => {
   const JOIN = 'AiPlayerbot.RandomBotJoinBG', AUTO = 'AiPlayerbot.RandomBotAutoJoinBG', SIM = `${W}BgSim.`;
-  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}AkhenCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0, [`${SIM}EyeOfTheStormWeight`]: 0, [`${SIM}AkhenWeight`]: 0 };
+  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}AkhenCount`]: 0, [`${AUTO}EYCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0, [`${SIM}EyeOfTheStormWeight`]: 0, [`${SIM}AkhenWeight`]: 0 };
   const says = values => [...page({ ...base, ...values }).context.battles()].join(' ');
   assert.equal(says({}), 'About 20 bots in battlegrounds and 4 in arenas at any time, when enough level 60 bots are online. When you queue, bots of your level join both sides. Bots play these among themselves, and you can join: 1\u00a0×\u00a02v2 arena, 1\u00a0×\u00a0Warsong Gulch. No simulated battlegrounds.');
   assert.match(says({ [`${AUTO}EYCount`]: 2, [`${AUTO}RatedArena3v3Count`]: 3 }), /About 80 bots in battlegrounds and 22 in arenas/);

@@ -192,10 +192,11 @@ async function rerollsDue(root) {
   return READY.rerolls && distKnows(root, 'playerbots.conf', REROLLS);
 }
 // Does the installed CoA Bots have this key (its .conf.dist)?
-async function distKnows(root, file, key) {
+async function distKnows(root, file, key, value = '') {
   const text = await fsp.readFile(path.join(root, 'CoA-Bots', 'Core', 'configs', 'modules', `${file}.dist`), 'utf8').catch(() => '');
-  return new RegExp(`^[ \\t]*${key.replaceAll('.', '\\.')}[ \\t]*=`, 'm').test(text);
+  return new RegExp(`^[ \\t]*${key.replaceAll('.', '\\.')}[ \\t]*=${value && `[ \\t]*${value}[ \\t]*\\r?$`}`, 'm').test(text);
 }
+const GRAVE = 'AiPlayerbot.CoaCombat.CallOfTheGrave.Enable';
 const OLD_CREATION_DEFAULTS = [
   // Squid World made before 0.4.3 (livingOwn of 0.4.0 wrote 100, the first betas 150): no launch premium (Economie, 13/11).
   { id: 'launch-premium-0', key: 'living', file: 'playerbots.conf', setting: 'AiPlayerbot.CoaEconomy.LaunchCurve.LaunchPremiumPercent', old: ['100', '150'], now: '0' },
@@ -215,6 +216,9 @@ const OLD_CREATION_DEFAULTS = [
   // would now follow CoA (on): it gets 0 once, as before, so nothing turns on by surprise; a realm made later gets it at
   // its first read, so 0 is its creation default. Switched on afterwards (Settings or by hand), it is never undone.
   ...DC_OFF_FIRST.map(key => ({ id: 'dungeon-clear-off-0.6.3', key, file: 'mod_dungeon_clear.conf', setting: 'DungeonClear.Enable', old: [], absent: true, now: '0' })),
+  // 3.7: Call of the Grave is off again (Pilote, 26/12, by the users' rule of 13/11). The creation of Squid World wrote 1: a
+  // value still at 1 goes to 0 once, when the installed CoA Bots ships 0. Turned on again afterwards, it is never undone.
+  { id: 'callofthegrave-off-3.7', key: 'living', file: 'playerbots.conf', setting: GRAVE, old: ['1'], now: '0', when: root => distKnows(root, 'playerbots.conf', GRAVE, '0') },
   { id: 'serverfirst-off-3.2.2', key: 'living', file: 'playerbots.conf', setting: 'AiPlayerbot.CoaWorld.ServerFirst.Enable', old: ['1'], now: '0' },
 ];
 // The Classic pack of 0.4.2 wrote these at their 0.4.2 defaults, which 3.1 turns on (Pilote, 14/11). A realm's value
@@ -228,7 +232,7 @@ const CLASSIC_042 = [
 ].map(([setting, old, now]) => ({ file: 'playerbots.conf', setting, old, now }));
 // 3.1.6 turns on the combat options the Classic pack wrote off (user's decision, SquidBot f4ba8b1a): same rule, same trace.
 const CLASSIC_316 = [
-  ...['StuckCombat', 'CombatPurge', 'SunkenTemple', 'CallOfTheGrave', 'PlayerLed', 'GearScore', 'BlackwingLair', 'ZulGurub', 'AhnQiraj'].map(name => [`AiPlayerbot.CoaCombat.${name}.Enable`, '0', '1']),
+  ...['StuckCombat', 'CombatPurge', 'SunkenTemple', 'PlayerLed', 'GearScore', 'BlackwingLair', 'ZulGurub', 'AhnQiraj'].map(name => [`AiPlayerbot.CoaCombat.${name}.Enable`, '0', '1']),
   ['AiPlayerbot.CoaCombat.LootNeedMinUpgradePct', '0', '10'],
 ].map(([setting, old, now]) => ({ file: 'playerbots.conf', setting, old, now }));
 const CLASSIC_MOVES = [{ id: 'classic-pack-3.1', items: CLASSIC_042, note: 'Classic pack of 0.4.2' }, { id: 'classic-pack-3.1.6', items: CLASSIC_316, note: 'Classic pack, 3.1.6 defaults' }];

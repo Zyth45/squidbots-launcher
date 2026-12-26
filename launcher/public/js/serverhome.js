@@ -588,7 +588,7 @@ setTimeout(refreshLive, 1500);
 
 // ---------------------------------------------------------------- console
 App.state.consoleLog = [];
-const CONSOLE_QUICK = ['server info', 'account onlinelist', 'saveall', 'playerbots rndbot stats'];
+const CONSOLE_QUICK = ['server info', 'account onlinelist', 'playerbots rndbot stats'];
 // The console page: the server commands, or SQL on the repack databases (for what the support asks).
 function consoleTabs() {
   const mode = App.state.consoleMode || 'commands';

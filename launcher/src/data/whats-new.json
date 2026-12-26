@@ -20,7 +20,9 @@
                 "A server update downloads everything before it stops your realms, and starts again the ones that were running.",
                 "Restoring a backup stops the server for you.",
                 "A daily backup that fails is tried again an hour later, and you are told.",
-                "Saving settings writes every file or none, and keeps the accents of files saved by an old editor."
+                "Saving settings writes every file or none, and keeps the accents of files saved by an old editor.",
+                "Reinstall CoA + Bots completely could replace some of a realm's own settings with the defaults. I fixed it: your values are now kept.",
+                "I removed the \"saveall\" shortcut from the console: on a large realm that command can freeze the world for several tens of seconds. You can still type it."
             ],
             "fr": [
                 "Une nouvelle page dans les réglages du serveur, Raids et donjons : l'heure des raids, combien de bots vont au Cœur du Magma et à Zul'Gurub, quel jour, à quelle difficulté et combien de fois ils font des donjons. Le haut de la page dit en clair ce que fera le royaume. Chaque royaume peut avoir la sienne. Les réglages de raid demandent CoA Bots 3.6.0.",
@@ -33,7 +35,9 @@
                 "Une mise à jour du serveur télécharge tout avant d'arrêter vos royaumes, et relance ceux qui tournaient.",
                 "Restaurer une sauvegarde arrête le serveur pour vous.",
                 "Une sauvegarde du jour qui échoue est retentée une heure plus tard, et vous êtes prévenu.",
-                "Enregistrer les réglages écrit tous les fichiers ou aucun, et garde les accents des fichiers d'un ancien éditeur."
+                "Enregistrer les réglages écrit tous les fichiers ou aucun, et garde les accents des fichiers d'un ancien éditeur.",
+                "« Réinstaller complètement CoA + Bots » pouvait remplacer certains réglages propres à un royaume par les valeurs par défaut. Je l'ai corrigé : vos valeurs sont maintenant gardées.",
+                "J'ai retiré le bouton « saveall » de la console : sur un gros royaume, cette commande peut figer le monde pendant plusieurs dizaines de secondes. Vous pouvez toujours la taper."
             ],
             "ru": [
                 "Новая страница в настройках сервера, «Рейды и подземелья»: время рейдов, сколько ботов идёт в Огненные Недра и Зул'Гуруб, в какой день, на какой сложности и как часто они ходят в подземелья. Вверху страницы простыми словами сказано, что будет в мире. У каждого мира могут быть свои значения. Настройкам рейдов нужен CoA Bots 3.6.0.",
@@ -46,7 +50,9 @@
                 "Обновление сервера сначала всё скачивает и только потом останавливает миры, а затем снова запускает те, что работали.",
                 "Восстановление копии само останавливает сервер.",
                 "Неудавшаяся ежедневная копия повторяется через час, и вы получаете уведомление.",
-                "Настройки записываются либо во все файлы, либо ни в один, а кириллица и другие особые буквы в файлах из старых редакторов не портятся."
+                "Настройки записываются либо во все файлы, либо ни в один, а кириллица и другие особые буквы в файлах из старых редакторов не портятся.",
+                "Кнопка «Полностью переустановить CoA + Bots» могла заменить некоторые собственные настройки мира значениями по умолчанию. Это исправлено: ваши значения теперь сохраняются.",
+                "Кнопка «saveall» убрана из консоли: в большом мире из-за этой команды игра может зависнуть на несколько десятков секунд. Команду по-прежнему можно ввести вручную."
             ],
             "zh": [
                 "服务器设置中的新页面“团队副本与地下城”：团队副本时间、前往熔火之心和祖尔格拉布的机器人数量、日期、地下城难度和次数。页面顶部用简单的话说明该国度会发生什么。每个国度都可以单独设置。团队副本设置需要 CoA Bots 3.6.0。",
@@ -59,7 +65,9 @@
                 "服务器更新会先下载全部内容再停止你的国度，之后重新启动原本正在运行的国度。",
                 "恢复备份时会自动停止服务器。",
                 "每日备份失败后会在一小时后重试，并通知你。",
-                "保存设置时要么写入全部文件，要么都不写入，并保留旧编辑器文件中的特殊字符。"
+                "保存设置时要么写入全部文件，要么都不写入，并保留旧编辑器文件中的特殊字符。",
+                "“完全重新安装 CoA + Bots”以前可能会把国度自身的部分设置替换为默认值。我已修复此问题：现在会保留你设定的值。",
+                "我已从控制台移除“saveall”快捷按钮：在大型国度中，该命令可能会让世界卡住数十秒。你仍然可以手动输入它。"
             ],
             "de": [
                 "Eine neue Seite in den Servereinstellungen, „Schlachtzüge & Dungeons“: die Uhrzeit der Schlachtzüge, wie viele Bots in den Geschmolzenen Kern und nach Zul'Gurub gehen, an welchem Tag, auf welchem Schwierigkeitsgrad und wie oft sie Dungeons besuchen. Oben auf der Seite steht in klaren Worten, was der Realm tun wird. Jeder Realm kann eigene Werte haben. Die Einstellungen für Schlachtzüge benötigen CoA Bots 3.6.0.",
@@ -72,7 +80,9 @@
                 "Ein Server-Update lädt erst alles herunter, bevor es Ihre Realms stoppt, und startet danach die wieder, die zuvor liefen.",
                 "Das Wiederherstellen einer Sicherung stoppt den Server für Sie.",
                 "Eine fehlgeschlagene tägliche Sicherung wird nach einer Stunde erneut versucht, und Sie werden benachrichtigt.",
-                "Das Speichern der Einstellungen schreibt alle Dateien oder keine und behält die Umlaute von Dateien aus alten Editoren."
+                "Das Speichern der Einstellungen schreibt alle Dateien oder keine und behält die Umlaute von Dateien aus alten Editoren.",
+                "„CoA + Bots vollständig neu installieren“ konnte einige eigene Einstellungen eines Realms durch die Standardwerte ersetzen. Ich habe das behoben: Ihre Werte bleiben jetzt erhalten.",
+                "Ich habe die Schaltfläche „saveall“ aus der Konsole entfernt: Auf einem großen Realm kann dieser Befehl die Welt mehrere Dutzend Sekunden lang einfrieren. Sie können ihn weiterhin eintippen."
             ]
         }
     },
