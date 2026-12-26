@@ -139,7 +139,7 @@ function subscribe() {
 // read again, as after a restart of the launcher, so a new player never sees a check taken on a half-made server.
 App.reloadAll = async () => {
   try { const boot = await App.api.bootstrap(); Object.assign(App.state, { settings: boot.settings, client: boot.client }); } catch {}
-  Object.assign(App.state, { verify: null, serverCheck: null, botsCheck: null, conf: null, backups: null });
+  Object.assign(App.state, { verify: null, serverCheck: null, botsCheck: null, conf: null, realmQuick: {}, backups: null });
   try { App.state.server = await App.api.serverInfo(); } catch {}
   App.render();
   if (App.state.config.edition !== 'server') return;

@@ -256,6 +256,7 @@ function appendLog(line) {
 // ---------------------------------------------------------------- bot settings
 async function loadConf() {
   App.state.confIndex = null;
+  App.state.realmQuick = {}; // the realm cards read their values again too (a save, a reset or an import changed them)
   if (!App.state.realms && typeof loadRealms === 'function') loadRealms();
   try { App.state.conf = await App.api.serverSettings(confRealm()); }
   catch (error) { App.state.conf = { error: translateError(error.message) }; }
@@ -1387,7 +1388,7 @@ Object.assign(App.actions, {
     s.upgradeRunning = true;
     App.refresh('server');
     const result = await App.api.runUpgrade(options);
-    Object.assign(s, { server: result.info, serverCheck: null, botsCheck: null, upgrade: null, upgradeFolder: '', conf: null, backups: null, verify: null, network: null });
+    Object.assign(s, { server: result.info, serverCheck: null, botsCheck: null, upgrade: null, upgradeFolder: '', conf: null, realmQuick: {}, backups: null, verify: null, network: null });
     for (const warning of result.warnings) appendLog(`! ${warning}`);
     toast(t('upgrade.done', 'Done. Start the server to play on the new version.'), 'success');
     refreshUpdates();
@@ -1396,7 +1397,7 @@ Object.assign(App.actions, {
   'upgrade-cancel': () => guard(() => App.api.cancelUpgrade()),
   'upgrade-revert': button => guard(async () => {
     if (!await confirmDialog({ title: t('upgrade.revertTitle', 'Go back to the previous version?'), body: esc(t('upgrade.revertBody', 'The launcher uses the previous folder again, with its database as it was before the move. What players did since then stays in the new folder.')), confirm: t('upgrade.revert', 'Go back to it') })) return;
-    Object.assign(App.state, { server: await App.api.revertUpgrade(), serverCheck: null, upgrade: null, conf: null, backups: null, verify: null, network: null });
+    Object.assign(App.state, { server: await App.api.revertUpgrade(), serverCheck: null, upgrade: null, conf: null, realmQuick: {}, backups: null, verify: null, network: null });
     toast(t('upgrade.reverted', 'Back on the previous version.'), 'success');
     if (App.state.tab === 'verify') { Object.assign(App.state, { reinstall: null, reinstallDone: false }); await App.reloadAll(); return; }
     refreshUpdates();

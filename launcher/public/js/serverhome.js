@@ -1254,7 +1254,7 @@ Object.assign(App.actions, {
     const result = await App.api.createInstance({ otherPorts: $('#instance-ports')?.checked === true });
     if (!result) return;
     dialog.close();
-    Object.assign(App.state, { server: result.info, serverCheck: null, botsCheck: null, conf: null, backups: null, upgrade: null, verify: null, network: null, pending: {}, withBots: true, srvTab: 'install' });
+    Object.assign(App.state, { server: result.info, serverCheck: null, botsCheck: null, conf: null, realmQuick: {}, backups: null, upgrade: null, verify: null, network: null, pending: {}, withBots: true, srvTab: 'install' });
     toast(result.ports ? t('instance.createdPorts', 'New server folder ready, on ports {mysql}/{auth}/{world}. Install it now.', { mysql: result.ports.mysqlPort, auth: result.ports.authPort, world: result.ports.worldPort }) : t('instance.created', 'New server folder ready. Install it now.'), 'success');
     App.go('server');
     refreshUpdates();
@@ -1269,7 +1269,7 @@ Object.assign(App.actions, {
     const info = await App.api.chooseServer();
     if (!info) return;
     dialog.close();
-    Object.assign(App.state, { server: info, serverCheck: null, botsCheck: null, conf: null, backups: null, upgrade: null, verify: null, network: null, botsError: '', pending: {} });
+    Object.assign(App.state, { server: info, serverCheck: null, botsCheck: null, conf: null, realmQuick: {}, backups: null, upgrade: null, verify: null, network: null, botsError: '', pending: {} });
     toast(info.installed ? t('instance.switched', 'Now managing {path}.', { path: info.path }) : t('instance.notRepack', 'This folder is not a complete repack (Start_All_Server.bat, Core, mysql…): choose the folder that holds them.'), info.installed ? 'success' : 'error');
     App.go('home');
     refreshUpdates();
@@ -1278,7 +1278,7 @@ Object.assign(App.actions, {
   'instance-switch': button => guard(async () => {
     const info = await App.api.switchInstance(button.dataset.path);
     dialog.close();
-    Object.assign(App.state, { server: info, serverCheck: null, botsCheck: null, conf: null, backups: null, upgrade: null, verify: null, network: null, pending: {} });
+    Object.assign(App.state, { server: info, serverCheck: null, botsCheck: null, conf: null, realmQuick: {}, backups: null, upgrade: null, verify: null, network: null, pending: {} });
     toast(t('instance.switched', 'Now managing {path}.', { path: info.path }), 'success');
     App.render();
     refreshUpdates();
