@@ -70,6 +70,8 @@ const App = {
     page.mount?.();
   },
   refresh(tab) { if (!tab || App.state.tab === tab || (tab === 'play' && App.state.tab === 'addons') || (tab === 'server' && App.state.tab === 'home')) App.redraw(); },
+  // The mouse is pressed: a window that opens by itself waits too (26/12: it took the release, and the click was lost).
+  pressing: () => Date.now() - pressedAt < 2000,
   // A redraw between the press and the release of the mouse would lose the click: it waits for the release.
   // A list being chosen in (a select with the focus: its list may be open) waits too: a redraw closed it and the
   // choice was lost, e.g. the rights of a new account left at Player (Pilote, 05/12). It is drawn once the choice is made.

@@ -1662,6 +1662,7 @@ function livingOfferDialog() {
   const r = App.state.realms;
   const realm = r?.realms?.find(item => item.key === 'living');
   if (!r?.supported || !realm?.ready || realm.state !== 'absent' || !isNew('livingOffer') || $('#dialog')?.open) return;
+  if (App.pressing()) { setTimeout(livingOfferDialog, 150); return; }
   markSeen('livingOffer');
   dialog.open(`${dialog.header(t('offer.title', 'New: the Squid World realm'))}<div class="dialog-content"><p>${esc(t('offer.text', 'Squid World is our own take on levelling and a living world, next to your classic CoA realm: a fresh realm, 1000 bots from level 1, self-loot, a growing auction house, server firsts. Your CoA realm and characters are not touched.'))}</p></div><footer class="dialog-foot"><button class="button ghost" data-choice="later">${esc(t('offer.later', 'Later'))}</button><button class="button primary" data-choice="create">${icon('play')}${esc(t('offer.create', 'Create it'))}</button></footer>`);
   const element = $('#dialog');
