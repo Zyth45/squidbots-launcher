@@ -2703,11 +2703,11 @@
     "de": "Bots gehen abends in Schlachtzüge"
    },
    "help": {
-    "en": "The raid is simulated: the raiders log out for the time of the raid, then come back with loot from the bosses' own loot tables.",
-    "fr": "Le raid est simulé : les bots du raid se déconnectent le temps du raid, puis reviennent avec du butin tiré des vraies tables des boss.",
-    "ru": "Рейд симулируется: его участники выходят из игры на время рейда, а затем возвращаются с добычей из настоящих таблиц боссов.",
-    "zh": "团队副本为模拟进行：参加的机器人在副本期间下线，之后带着来自首领真实掉落表的战利品返回。",
-    "de": "Der Schlachtzug wird simuliert: Die Teilnehmer loggen sich für die Dauer des Schlachtzugs aus und kommen dann mit Beute aus den echten Beutetabellen der Bosse zurück."
+    "en": "The raid is simulated: the raiders log out for the time of the raid, then come back with loot from the bosses' own loot tables. Those in a guild with a real player online stay in the world.",
+    "fr": "Le raid est simulé : les bots du raid se déconnectent le temps du raid, puis reviennent avec du butin tiré des vraies tables des boss. Ceux d'une guilde où un vrai joueur est connecté restent en jeu.",
+    "ru": "Рейд симулируется: его участники выходят из игры на время рейда, а затем возвращаются с добычей из настоящих таблиц боссов. Те, в чьей гильдии в сети есть настоящий игрок, остаются в игре.",
+    "zh": "团队副本为模拟进行：参加的机器人在副本期间下线，之后带着来自首领真实掉落表的战利品返回。所在公会有真实玩家在线的机器人会留在游戏中。",
+    "de": "Der Schlachtzug wird simuliert: Die Teilnehmer loggen sich für die Dauer des Schlachtzugs aus und kommen dann mit Beute aus den echten Beutetabellen der Bosse zurück. Wer in einer Gilde mit einem echten Spieler online ist, bleibt in der Welt."
    }
   },
   {
@@ -3724,8 +3724,8 @@
    "help": {
     "en": "While no real player is queued, bots of one level bracket queue for a battleground, Alliance against Horde. They log out, and come back 8 to 40 minutes later with a win or a loss and the honor it gives. No instance is loaded meanwhile.",
     "fr": "Tant qu'aucun vrai joueur n'est en file, des bots d'une même tranche de niveau s'inscrivent à un champ de bataille, Alliance contre Horde. Ils se déconnectent, puis reviennent 8 à 40 minutes plus tard avec une victoire ou une défaite et l'honneur qu'elle rapporte. Aucune instance n'est chargée pendant ce temps.",
-    "ru": "Пока ни один настоящий игрок не стоит в очереди, боты одного диапазона уровней записываются на поле боя, Альянс против Орды. Они выходят из игры и через 8–40 минут возвращаются с победой или поражением и полученной честью. Само поле боя при этом не загружается.",
-    "zh": "没有真实玩家排队时，同一等级段的机器人会以联盟对部落的形式排入一个战场。它们会下线，8 到 40 分钟后带着胜负和相应荣誉返回。期间不会加载副本。",
+    "ru": "Пока ни один настоящий игрок не стоит в очереди, боты одного диапазона уровней записываются на поле боя, Альянс против Орды. Они выходят из игры и через 8–40 минут возвращаются с победой или поражением и полученными очками чести. Само поле боя при этом не загружается.",
+    "zh": "没有真实玩家排队时，同一等级段的机器人会排队参加战场，联盟对阵部落。它们会下线，8 到 40 分钟后带着胜负和相应荣誉返回。期间不会加载战场地图。",
     "de": "Solange kein echter Spieler in der Warteschlange ist, melden sich Bots eines Stufenbereichs für ein Schlachtfeld an, Allianz gegen Horde. Sie loggen sich aus und kommen 8 bis 40 Minuten später mit einem Sieg oder einer Niederlage und der Ehre dafür zurück. Dabei wird keine Instanz geladen."
    }
   },
