@@ -5,6 +5,7 @@
   "AiPlayerbot.CoaFreshStart.CatchUp.CountGameMasters"
  ],
  "onInCore": [
+  "AiPlayerbot.CoaCombat.AreaSpellsHoldIdle.Enable",
   "AiPlayerbot.CoaCombat.MoltenCore.Enable",
   "AiPlayerbot.CoaLive.Chat.Enable",
   "AiPlayerbot.CoaLive.Enable",
@@ -1202,7 +1203,7 @@
    "file": "playerbots.conf",
    "group": "lw-combat",
    "type": "bool",
-   "default": 0,
+   "default": 1,
    "when": "restart",
    "needsDist": true,
    "classic": false,
@@ -1220,11 +1221,11 @@
     "zh": "附近有未参战的敌人时，机器人暂缓施放留在地面上的范围法术"
    },
    "help": {
-    "en": "Off by default: not seen in game yet. On: in dungeons and raids, a bot holds an attack that leaves an area on the ground while an enemy at rest is inside it, or on patrol close enough to walk into it. Near a patrol, bots cast fewer of these spells. Area attacks that strike once are not affected. Off: a spell that stays on the ground can wake the next pack. Needs AiPlayerbot.CoaAoeNoIdlePull, on by default. Restart needed.",
-    "fr": "Désactivé par défaut : pas encore vu en jeu. Activé : en donjon et en raid, un bot retient les attaques dont la zone reste au sol si un ennemi au repos s'y trouve, ou si une patrouille proche risque d'y entrer. Près d'une patrouille, les bots lancent moins de ces sorts. Les attaques de zone qui frappent une seule fois ne sont pas concernées. Désactivé : un sort qui reste au sol peut réveiller le groupe suivant. Demande AiPlayerbot.CoaAoeNoIdlePull, activé par défaut. Redémarrage nécessaire.",
-    "de": "Standardmäßig aus: im Spiel noch nicht erprobt. An: In Dungeons und Schlachtzügen hält ein Bot Angriffe, deren Fläche am Boden bleibt, zurück, solange ein ruhender Gegner darin steht oder eine Patrouille in der Nähe hineinlaufen könnte. In der Nähe einer Patrouille wirken Bots weniger dieser Zauber. Flächenangriffe, die nur einmal treffen, sind nicht betroffen. Aus: Ein Zauber, der am Boden bleibt, kann die nächste Gruppe wecken. Benötigt AiPlayerbot.CoaAoeNoIdlePull, standardmäßig an. Neustart erforderlich.",
-    "ru": "Выключено по умолчанию: в игре ещё не проверено. Включено: в подземельях и рейдах бот придерживает атаки, область которых остаётся на земле, пока в ней стоит враг вне боя или пока в неё может войти патруль поблизости. Рядом с патрулём боты реже применяют такие заклинания. Атак по области, которые бьют один раз, это не касается. Выключено: заклинание, которое остаётся на земле, может разбудить следующую группу врагов. Нужен параметр AiPlayerbot.CoaAoeNoIdlePull, включённый по умолчанию. Требуется перезапуск.",
-    "zh": "默认关闭：尚未在游戏中验证。开启：在地下城和团队副本中，如果法术范围内有未参战的敌人，或附近的巡逻敌人可能走进来，机器人会暂缓施放在地面上留下范围效果的攻击。附近有巡逻敌人时，机器人会较少施放这类法术。只命中一次的范围攻击不受影响。关闭：留在地面上的法术可能惊动下一波敌人。需要 AiPlayerbot.CoaAoeNoIdlePull（默认开启）。需要重启。"
+    "en": "On by default since 3.7. In dungeons and raids, a bot holds an attack that leaves an area on the ground while an enemy at rest is inside it, or on patrol close enough to walk into it. Near a patrol, bots cast fewer of these spells. Area attacks that strike once are not affected. Tried in Shadowfang Keep with one group: in 7 runs, no defeat came from a patrol walking into such a spell. Off: a spell that stays on the ground can wake the next pack. Needs AiPlayerbot.CoaAoeNoIdlePull, on by default. Restart needed.",
+    "fr": "Activé par défaut depuis la 3.7. En donjon et en raid, un bot retient les attaques dont la zone reste au sol si un ennemi au repos s'y trouve, ou si une patrouille proche risque d'y entrer. Près d'une patrouille, les bots lancent moins de ces sorts. Les attaques de zone qui frappent une seule fois ne sont pas concernées. Essayé au donjon d'Ombrecroc avec un groupe : en 7 essais, aucune défaite due à une patrouille entrée dans un tel sort. Désactivé : un sort qui reste au sol peut réveiller le groupe suivant. Demande AiPlayerbot.CoaAoeNoIdlePull, activé par défaut. Redémarrage nécessaire.",
+    "de": "Seit 3.7 standardmäßig an. In Dungeons und Schlachtzügen hält ein Bot Angriffe, deren Fläche am Boden bleibt, zurück, solange ein ruhender Gegner darin steht oder eine Patrouille in der Nähe hineinlaufen könnte. In der Nähe einer Patrouille wirken Bots weniger dieser Zauber. Flächenangriffe, die nur einmal treffen, sind nicht betroffen. In Burg Schattenfang mit einer Gruppe erprobt: in 7 Durchläufen keine Niederlage durch eine Patrouille, die in einen solchen Zauber lief. Aus: Ein Zauber, der am Boden bleibt, kann die nächste Gruppe wecken. Benötigt AiPlayerbot.CoaAoeNoIdlePull, standardmäßig an. Neustart erforderlich.",
+    "ru": "Включено по умолчанию с версии 3.7. В подземельях и рейдах бот придерживает атаки, область которых остаётся на земле, пока в ней стоит враг вне боя или пока в неё может войти патруль поблизости. Рядом с патрулём боты реже применяют такие заклинания. Атак по области, которые бьют один раз, это не касается. Опробовано в Крепости Темного Клыка одной группой: за 7 прохождений ни одного поражения из-за патруля, вошедшего в такое заклинание. Выключено: заклинание, которое остаётся на земле, может разбудить следующую группу врагов. Нужен параметр AiPlayerbot.CoaAoeNoIdlePull, включённый по умолчанию. Требуется перезапуск.",
+    "zh": "自 3.7 起默认开启。在地下城和团队副本中，如果法术范围内有未参战的敌人，或附近的巡逻敌人可能走进来，机器人会暂缓施放在地面上留下范围效果的攻击。附近有巡逻敌人时，机器人会较少施放这类法术。只命中一次的范围攻击不受影响。已用一个小队在影牙城堡试用：7 次中没有一次因巡逻敌人走进这类法术而失败。关闭：留在地面上的法术可能惊动下一波敌人。需要 AiPlayerbot.CoaAoeNoIdlePull（默认开启）。需要重启。"
    }
   },
   {

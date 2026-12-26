@@ -1903,7 +1903,7 @@ async function restartRealmNow(target) {
   finally { step(''); if (typeof loadRealms === 'function') loadRealms(); }
 }
 async function restartSteps(target, step) {
-  if (target) { App.state.realms = await App.api.realmsStop(target); step('start'); await App.api.realmsStart(target); } else {
+  if (target) { App.state.realms = await App.api.realmsStop(target); step('start'); App.state.realms = await App.api.realmsStart(target); } else {
     // Stopping the server stops every realm; its start brings back only those marked to start with it: the others that
     // ran are started again too.
     const ran = realmList().filter(realm => realm.key !== 'coa' && ['running', 'starting'].includes(realm.state)).map(realm => realm.key);

@@ -41,8 +41,9 @@ test('another realm: its card is busy, the big button is not', async () => {
   assert.deepEqual(calls, ['stop living', 'start living']);
   assert.deepEqual(seen.map(row => row.slice(0, 4)), [['stop', false, false, 'living'], ['start', false, false, 'living'], ['', false, false, '']]);
   assert.match(seen[0][4], /Squid World is stopping/); assert.match(seen[1][4], /Squid World is starting/);
-  // What its card says: the state read when the restart began must not come back as « running » while it starts.
-  assert.deepEqual(seen.slice(0, 2).map(row => row[5]), ['stopping', 'starting']);
+  // What its card says: the state read when the restart began must not come back as « running » while it starts,
+  // nor the one read after the stop as « stopped » once it runs.
+  assert.deepEqual(seen.map(row => row[5]), ['stopping', 'starting', 'running']);
   assert.equal(box.restartNotice('living'), '');
 });
 
