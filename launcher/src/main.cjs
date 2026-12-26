@@ -1062,11 +1062,13 @@ function registerIpc() {
     try {
       if (id === 'dashboard') { restart = (await dashboard.status(serverPath())).running; if (restart) await dashboard.stop(); }
       const dirs = { cacheDir: path.join(app.getPath('userData'), 'updates'), backupDir: path.join(app.getPath('userData'), 'component-backups'), fetchImpl: netFetch };
-      const version = await components.install(serverPath(), offer, dirs);
+      // Refused or failed, or installed: a dashboard that was running runs again (26/12, a refused zip left it stopped).
+      let version;
+      try { version = await components.install(serverPath(), offer, dirs); }
+      finally { if (restart) await dashboard.start(serverPath()).catch(() => {}); }
       let game = '';
       // The addon goes on into the game, as at every start (only when the game is closed).
       if (id === 'addon' && settings.installPaths.addon) game = await addonSync.gameRunning() ? 'running' : (await addonInstall().then(() => 'installed').catch(() => 'failed'));
-      if (restart) await dashboard.start(serverPath()).catch(() => {});
       componentsBusy = false;
       return { version, game, state: componentsState() };
     } finally { componentsBusy = false; send('components:state', componentsState()); }
