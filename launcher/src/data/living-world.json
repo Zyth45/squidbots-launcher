@@ -5,7 +5,6 @@
   "AiPlayerbot.CoaFreshStart.CatchUp.CountGameMasters"
  ],
  "onInCore": [
-  "AiPlayerbot.CoaCombat.ZulGurub.HakkarSons.Enable",
   "AiPlayerbot.CoaCombat.MoltenCore.Enable",
   "AiPlayerbot.CoaLive.Chat.Enable",
   "AiPlayerbot.CoaLive.Enable",
@@ -1178,11 +1177,11 @@
     "zh": "以自身为中心的法术在机器人周围生效"
    },
    "help": {
-    "en": "Off by default: not seen in game yet. On: area spells cast around oneself, such as Seismic Wave, go off around the bot, as for a player. The bot waits until its target is in reach, or, for a spell that heals, until at least three hurt allies are around it. In dungeons and raids it also holds the spell when it would hit an enemy that is not fighting yet. That part needs AiPlayerbot.CoaAoeNoIdlePull, on by default. Off: they go off around the bot's target, however far. Restart needed.",
-    "fr": "Désactivé par défaut : pas encore vu en jeu. Activé : les sorts de zone lancés autour de soi, comme Seismic Wave, partent autour du bot, comme pour un joueur. Le bot attend que sa cible soit à portée ou, pour un sort qui soigne, qu'au moins trois alliés blessés soient autour de lui. En donjon et en raid, il retient aussi le sort s'il devait toucher un ennemi qui ne combat pas encore. Cette partie demande AiPlayerbot.CoaAoeNoIdlePull, activé par défaut. Désactivé : ils partent autour de la cible du bot, même très loin. Redémarrage nécessaire.",
-    "de": "Standardmäßig aus: im Spiel noch nicht erprobt. An: Flächenzauber, die um den Zaubernden wirken, etwa Seismic Wave, wirken rund um den Bot, wie bei einem Spieler. Der Bot wartet, bis sein Ziel in Reichweite ist oder, bei einem heilenden Zauber, bis mindestens drei verletzte Verbündete um ihn stehen. In Dungeons und Schlachtzügen hält er den Zauber auch zurück, wenn er einen Gegner treffen würde, der noch nicht kämpft. Dieser Teil benötigt AiPlayerbot.CoaAoeNoIdlePull, standardmäßig an. Aus: Sie wirken rund um das Ziel des Bots, egal wie weit es entfernt ist. Neustart erforderlich.",
-    "ru": "Выключено по умолчанию: в игре ещё не проверено. Включено: заклинания по области вокруг себя, например Seismic Wave, срабатывают вокруг бота, как у игрока. Бот ждёт, пока цель окажется в радиусе действия или, если заклинание исцеляет, пока рядом не будет хотя бы трёх раненых союзников. В подземельях и рейдах он также придерживает заклинание, если оно заденет врага, который ещё не сражается. Для этого нужен параметр AiPlayerbot.CoaAoeNoIdlePull, включённый по умолчанию. Выключено: они срабатывают вокруг цели бота, как бы далеко она ни была. Требуется перезапуск.",
-    "zh": "默认关闭：尚未在游戏中验证。开启：以自身为中心的范围法术（例如 Seismic Wave）会像玩家施放时一样在机器人周围生效。机器人会等到目标进入范围再施放；若该法术能治疗，身边至少有三名受伤的盟友时也会施放。在地下城和团队副本中，如果法术会击中尚未参战的敌人，机器人也会暂缓施放。这一部分需要 AiPlayerbot.CoaAoeNoIdlePull（默认开启）。关闭：法术会在机器人的目标周围生效，无论距离多远。需要重启。"
+    "en": "Off by default: when tried in a dungeon, the bots healed about 15% less. On: area spells cast around oneself, such as Seismic Wave, go off around the bot, as for a player. The bot waits until its target is in reach, or, for a spell that heals, until at least three hurt allies are around it. In dungeons and raids it also holds the spell when it would hit an enemy that is not fighting yet. That part needs AiPlayerbot.CoaAoeNoIdlePull, on by default. Off: they go off around the bot's target, however far. Restart needed.",
+    "fr": "Désactivé par défaut : à l'essai dans un donjon, les bots ont soigné environ 15 % de moins. Activé : les sorts de zone lancés autour de soi, comme Seismic Wave, partent autour du bot, comme pour un joueur. Le bot attend que sa cible soit à portée ou, pour un sort qui soigne, qu'au moins trois alliés blessés soient autour de lui. En donjon et en raid, il retient aussi le sort s'il devait toucher un ennemi qui ne combat pas encore. Cette partie demande AiPlayerbot.CoaAoeNoIdlePull, activé par défaut. Désactivé : ils partent autour de la cible du bot, même très loin. Redémarrage nécessaire.",
+    "de": "Standardmäßig aus: Beim Test in einem Dungeon heilten die Bots etwa 15 % weniger. An: Flächenzauber, die um den Zaubernden wirken, etwa Seismic Wave, wirken rund um den Bot, wie bei einem Spieler. Der Bot wartet, bis sein Ziel in Reichweite ist oder, bei einem heilenden Zauber, bis mindestens drei verletzte Verbündete um ihn stehen. In Dungeons und Schlachtzügen hält er den Zauber auch zurück, wenn er einen Gegner treffen würde, der noch nicht kämpft. Dieser Teil benötigt AiPlayerbot.CoaAoeNoIdlePull, standardmäßig an. Aus: Sie wirken rund um das Ziel des Bots, egal wie weit es entfernt ist. Neustart erforderlich.",
+    "ru": "Выключено по умолчанию: при проверке в подземелье боты лечили примерно на 15 % меньше. Включено: заклинания по области вокруг себя, например Seismic Wave, срабатывают вокруг бота, как у игрока. Бот ждёт, пока цель окажется в радиусе действия или, если заклинание исцеляет, пока рядом не будет хотя бы трёх раненых союзников. В подземельях и рейдах он также придерживает заклинание, если оно заденет врага, который ещё не сражается. Для этого нужен параметр AiPlayerbot.CoaAoeNoIdlePull, включённый по умолчанию. Выключено: они срабатывают вокруг цели бота, как бы далеко она ни была. Требуется перезапуск.",
+    "zh": "默认关闭：在地下城试用时，机器人的治疗量减少了约 15%。开启：以自身为中心的范围法术（例如 Seismic Wave）会像玩家施放时一样在机器人周围生效。机器人会等到目标进入范围再施放；若该法术能治疗，身边至少有三名受伤的盟友时也会施放。在地下城和团队副本中，如果法术会击中尚未参战的敌人，机器人也会暂缓施放。这一部分需要 AiPlayerbot.CoaAoeNoIdlePull（默认开启）。关闭：法术会在机器人的目标周围生效，无论距离多远。需要重启。"
    }
   },
   {
@@ -1408,11 +1407,11 @@
     "zh": "熔火之心：中了迦顿的炸弹后更安全地撤离"
    },
    "help": {
-    "en": "Off by default: not seen in game yet. On: on Baron Geddon, the bot carrying Living Bomb turns aside from enemies that are not fighting yet, and looks for a place away from the other bots and from the lava. Off: it runs straight away from the raid. Needs the Molten Core boss tactics. Restart needed.",
-    "fr": "Désactivé par défaut : pas encore vu en jeu. Activé : contre le baron Geddon, le bot qui porte la Bombe vivante évite les ennemis qui ne combattent pas encore et cherche une place loin des autres bots et de la lave. Désactivé : il s'éloigne du raid en ligne droite. Demande les tactiques de boss du Cœur du Magma. Redémarrage nécessaire.",
-    "de": "Standardmäßig aus: im Spiel noch nicht erprobt. An: Bei Baron Geddon weicht der Bot mit der Lebenden Bombe Gegnern aus, die noch nicht kämpfen, und sucht einen Platz abseits der anderen Bots und der Lava. Aus: Er läuft geradewegs vom Schlachtzug weg. Benötigt die Bosstaktiken für den Geschmolzenen Kern. Neustart erforderlich.",
-    "ru": "Выключено по умолчанию: в игре ещё не проверено. Включено: в бою с бароном Геддоном бот с «Живой бомбой» обходит противников, которые ещё не вступили в бой, и ищет место подальше от других ботов и от лавы. Выключено: он бежит от рейда по прямой. Нужна тактика против боссов Огненных Недр. Требуется перезапуск.",
-    "zh": "默认关闭：尚未在游戏中验证。开启：在迦顿男爵战斗中，身上带有活化炸弹的机器人会避开尚未参战的敌人，并寻找远离其他机器人和熔岩的位置。关闭：它会径直跑离团队。需要开启熔火之心首领战术。需要重启。"
+    "en": "Off by default: tried in one raid, without a proven gain. On: on Baron Geddon, the bot carrying Living Bomb turns aside from enemies that are not fighting yet, and looks for a place away from the other bots and from the lava. Off: it runs straight away from the raid. Needs the Molten Core boss tactics. Restart needed.",
+    "fr": "Désactivé par défaut : essayé dans un seul raid, sans gain prouvé. Activé : contre le baron Geddon, le bot qui porte la Bombe vivante évite les ennemis qui ne combattent pas encore et cherche une place loin des autres bots et de la lave. Désactivé : il s'éloigne du raid en ligne droite. Demande les tactiques de boss du Cœur du Magma. Redémarrage nécessaire.",
+    "de": "Standardmäßig aus: in nur einem Schlachtzug erprobt, ohne nachgewiesenen Vorteil. An: Bei Baron Geddon weicht der Bot mit der Lebenden Bombe Gegnern aus, die noch nicht kämpfen, und sucht einen Platz abseits der anderen Bots und der Lava. Aus: Er läuft geradewegs vom Schlachtzug weg. Benötigt die Bosstaktiken für den Geschmolzenen Kern. Neustart erforderlich.",
+    "ru": "Выключено по умолчанию: опробовано только в одном рейде, польза не доказана. Включено: в бою с бароном Геддоном бот с «Живой бомбой» обходит противников, которые ещё не вступили в бой, и ищет место подальше от других ботов и от лавы. Выключено: он бежит от рейда по прямой. Нужна тактика против боссов Огненных Недр. Требуется перезапуск.",
+    "zh": "默认关闭：已在一次团队副本中试用，未能证明有效果。开启：在迦顿男爵战斗中，身上带有活化炸弹的机器人会避开尚未参战的敌人，并寻找远离其他机器人和熔岩的位置。关闭：它会径直跑离团队。需要开启熔火之心首领战术。需要重启。"
    },
    "classic": false,
    "idleWhen": {
@@ -1471,7 +1470,7 @@
    "file": "playerbots.conf",
    "group": "lw-combat",
    "type": "bool",
-   "default": 1,
+   "default": 0,
    "when": "restart",
    "needsDist": true,
    "classic": false,
@@ -1489,11 +1488,11 @@
     "zh": "祖尔格拉布：为血液虹吸保留一个哈卡之子"
    },
    "help": {
-    "en": "On by default since 3.7: not seen in game yet. On: against Hakkar, the damage dealers leave a lone Son of Hakkar to the tanks until Blood Siphon, then kill it before the Heart: its poisoned blood, which lasts 20 seconds, turns the siphon against Hakkar. Two Sons at once, or a Son about to kill a player, still die right away. Off: they kill each Son as it joins, after the Heart. Needs the Zul'Gurub boss tactics. Restart needed.",
-    "fr": "Activé par défaut depuis la 3.7 : pas encore vu en jeu. Activé : contre Hakkar, les DPS laissent un Fils d'Hakkar seul aux tanks jusqu'au Siphon de sang, puis le tuent avant le Cœur : son sang empoisonné, qui reste 20 secondes, retourne le siphon contre Hakkar. Deux Fils à la fois, ou un Fils sur le point de tuer un joueur, meurent toujours tout de suite. Désactivé : ils tuent chaque Fils dès son arrivée, après le Cœur. Demande les tactiques de boss de Zul'Gurub. Redémarrage nécessaire.",
-    "de": "Seit 3.7 standardmäßig an: im Spiel noch nicht erprobt. An: Gegen Hakkar überlassen die Schadensverursacher einen einzelnen Sohn von Hakkar den Tanks, bis „Bluttrinker“ beginnt, und töten ihn dann vor dem Herzen: Sein vergiftetes Blut, das 20 Sekunden anhält, richtet „Bluttrinker“ gegen Hakkar. Zwei Söhne gleichzeitig oder ein Sohn, der gleich einen Spieler tötet, sterben weiterhin sofort. Aus: Sie töten jeden Sohn, sobald er dazukommt, nach dem Herzen. Benötigt die Bosstaktiken für Zul'Gurub. Neustart erforderlich.",
-    "ru": "Включено по умолчанию с версии 3.7: в игре ещё не проверено. Включено: в бою с Хаккаром бойцы оставляют единственного Сына Хаккара танкам до «Кровавого насоса», а затем убивают его раньше Сердца: его отравленная кровь, которая держится 20 секунд, обращает «Кровавый насос» против Хаккара. Двух Сыновей сразу или Сына, который вот-вот убьёт игрока, по-прежнему убивают немедленно. Выключено: они убивают каждого Сына, как только он появится, после Сердца. Нужна тактика против боссов Зул'Гуруба. Требуется перезапуск.",
-    "zh": "自 3.7 起默认开启：尚未在游戏中验证。开启：对战哈卡时，输出会把单独的哈卡之子留给坦克，直到血液虹吸时再将其击杀，且先于心脏：它留下的毒血持续 20 秒，会让虹吸反噬哈卡。同时出现两个哈卡之子，或某个哈卡之子即将杀死玩家时，仍会立即击杀。关闭：每个哈卡之子一出现就击杀，顺序在心脏之后。需要开启祖尔格拉布首领战术。需要重启。"
+    "en": "Off by default: tried in one raid, without a proven gain. On: against Hakkar, the damage dealers leave a lone Son of Hakkar to the tanks until Blood Siphon, then kill it before the Heart: its poisoned blood, which lasts 20 seconds, turns the siphon against Hakkar. Two Sons at once, or a Son about to kill a player, still die right away. Off: they kill each Son as it joins, after the Heart. Needs the Zul'Gurub boss tactics. Restart needed.",
+    "fr": "Désactivé par défaut : essayé dans un seul raid, sans gain prouvé. Activé : contre Hakkar, les DPS laissent un Fils d'Hakkar seul aux tanks jusqu'au Siphon de sang, puis le tuent avant le Cœur : son sang empoisonné, qui reste 20 secondes, retourne le siphon contre Hakkar. Deux Fils à la fois, ou un Fils sur le point de tuer un joueur, meurent toujours tout de suite. Désactivé : ils tuent chaque Fils dès son arrivée, après le Cœur. Demande les tactiques de boss de Zul'Gurub. Redémarrage nécessaire.",
+    "de": "Standardmäßig aus: in nur einem Schlachtzug erprobt, ohne nachgewiesenen Vorteil. An: Gegen Hakkar überlassen die Schadensverursacher einen einzelnen Sohn von Hakkar den Tanks, bis „Bluttrinker“ beginnt, und töten ihn dann vor dem Herzen: Sein vergiftetes Blut, das 20 Sekunden anhält, richtet „Bluttrinker“ gegen Hakkar. Zwei Söhne gleichzeitig oder ein Sohn, der gleich einen Spieler tötet, sterben weiterhin sofort. Aus: Sie töten jeden Sohn, sobald er dazukommt, nach dem Herzen. Benötigt die Bosstaktiken für Zul'Gurub. Neustart erforderlich.",
+    "ru": "Выключено по умолчанию: опробовано только в одном рейде, польза не доказана. Включено: в бою с Хаккаром бойцы оставляют единственного Сына Хаккара танкам до «Кровавого насоса», а затем убивают его раньше Сердца: его отравленная кровь, которая держится 20 секунд, обращает «Кровавый насос» против Хаккара. Двух Сыновей сразу или Сына, который вот-вот убьёт игрока, по-прежнему убивают немедленно. Выключено: они убивают каждого Сына, как только он появится, после Сердца. Нужна тактика против боссов Зул'Гуруба. Требуется перезапуск.",
+    "zh": "默认关闭：已在一次团队副本中试用，未能证明有效果。开启：对战哈卡时，输出会把单独的哈卡之子留给坦克，直到血液虹吸时再将其击杀，且先于心脏：它留下的毒血持续 20 秒，会让虹吸反噬哈卡。同时出现两个哈卡之子，或某个哈卡之子即将杀死玩家时，仍会立即击杀。关闭：每个哈卡之子一出现就击杀，顺序在心脏之后。需要开启祖尔格拉布首领战术。需要重启。"
    }
   },
   {
