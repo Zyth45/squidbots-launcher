@@ -96,6 +96,12 @@ test('the living world manifest shipped with the launcher is valid and makes its
   assert.ok(!odd.sections.some(item => item.id === 'living'));
 });
 
+// 3.7: AreaSpellsHoldIdle works through CoaAoeNoIdlePull, which the settings do not show: hidden, it still greys it.
+test('the area spells held near idle enemies are greyed while the guard they need is off', () => {
+  assert.deepEqual(CATALOG.settings.find(setting => setting.key === 'AiPlayerbot.CoaCombat.AreaSpellsHoldIdle.Enable').offWhen, { key: 'AiPlayerbot.CoaAoeNoIdlePull', values: ['0'] });
+  assert.ok(CATALOG.hidden.includes('AiPlayerbot.CoaAoeNoIdlePull'));
+});
+
 test('a manifest option is turned into a setting; a malformed one is refused, never guessed', () => {
   const built = CATALOG.build(require('../src/data/server-settings.json'), {
     groups: GROUPS,
@@ -340,10 +346,4 @@ test('the settings of CoA Bots 3.6.1: shown only when the installed bots know th
   await assert.rejects(config.save([{ file: 'playerbots.conf', key: level, value: '-2' }]), /from -1 to 80/);
   // No ready-made set of values ever touches the player's lists.
   for (const pack of CATALOG.packs) assert.ok(!Object.hasOwn(pack.changes, guilds) && !Object.hasOwn(pack.changes, names), pack.id);
-});
-
-// 3.7: AreaSpellsHoldIdle works through CoaAoeNoIdlePull, which the settings do not show: hidden, it still greys it.
-test('the area spells held near idle enemies are greyed while the guard they need is off', () => {
-  assert.deepEqual(CATALOG.settings.find(setting => setting.key === 'AiPlayerbot.CoaCombat.AreaSpellsHoldIdle.Enable').offWhen, { key: 'AiPlayerbot.CoaAoeNoIdlePull', values: ['0'] });
-  assert.ok(CATALOG.hidden.includes('AiPlayerbot.CoaAoeNoIdlePull'));
 });
