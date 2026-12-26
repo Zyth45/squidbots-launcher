@@ -1,7 +1,7 @@
 {
  "from": "0.3.59",
  "next": "0.6.5",
- "catalog": "5fdb177f3885f9b0",
+ "catalog": "c1840885df2fc746",
  "keys": {
   "worldserver.conf|CharactersPerRealm": {
    "added": "0.4.0"
@@ -1277,6 +1277,15 @@
    "added": "0.6.5"
   },
   "mod_dungeon_clear.conf|DungeonClear.PullCrowdHoldRatio": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.SelfAreaSpells.Enable": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaAoeNoIdlePull": {
+   "added": "0.6.5"
+  },
+  "playerbots.conf|AiPlayerbot.CoaCombat.AreaSpellsHoldIdle.Enable": {
    "added": "0.6.5"
   },
   "playerbots.conf|AiPlayerbot.CoaReachPathGuard.Enable": {
