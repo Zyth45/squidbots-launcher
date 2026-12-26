@@ -95,7 +95,7 @@ test('an older CoA Bots: raids greyed with their version, dungeons still there',
 
 test('battlegrounds: the sentences follow the module (join, real, simulated), old and new CoA Bots', () => {
   const JOIN = 'AiPlayerbot.RandomBotJoinBG', AUTO = 'AiPlayerbot.RandomBotAutoJoinBG', SIM = `${W}BgSim.`;
-  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}AkhenCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0, [`${SIM}EyeOfTheStormWeight`]: 0, [`${SIM}AkhenWeight`]: 0 };
+  const base = { [JOIN]: 1, [AUTO]: 1, [`${AUTO}WSCount`]: 1, [`${AUTO}ABCount`]: 0, [`${AUTO}AkhenCount`]: 0, [`${AUTO}EYCount`]: 0, [`${AUTO}RatedArena2v2Count`]: 1, [`${AUTO}RatedArena3v3Count`]: 0, [`${SIM}EyeOfTheStormWeight`]: 0, [`${SIM}AkhenWeight`]: 0 };
   const says = values => [...page({ ...base, ...values }).context.battles()].join(' ');
   assert.equal(says({}), 'About 20 bots in battlegrounds and 4 in arenas at any time, when enough level 60 bots are online. When you queue, bots of your level join both sides. Bots play these among themselves, and you can join: 1\u00a0×\u00a02v2 arena, 1\u00a0×\u00a0Warsong Gulch. No simulated battlegrounds.');
   assert.match(says({ [`${AUTO}EYCount`]: 2, [`${AUTO}RatedArena3v3Count`]: 3 }), /About 80 bots in battlegrounds and 22 in arenas/);
@@ -110,6 +110,12 @@ test('battlegrounds: the sentences follow the module (join, real, simulated), ol
   type('Akhen'); type('Warsong'); assert.deepEqual(p.pending(), { 'BgSim.AkhenWeight': '1' });
   const old = page({ ...base, [`${SIM}Enable`]: 1 }); old.App.state.conf.settings = old.App.state.conf.settings.filter(item => !item.needsDist);
   assert.match(old.context.battles().at(-1), /Warsong Gulch, Arathi Basin\. Up to 2/); assert.match(old.context.battlesView(), /Not in your CoA Bots version yet/);
+});
+
+// 26/12: the page had its own help, still at 10 to 25 minutes when the catalog said 8 to 40: one text only, the catalog's.
+test('the simulated battlegrounds have one help, and it follows CoA Bots 3.7', () => {
+  assert.doesNotMatch(code, /minutes later/);
+  for (const lang of ['en', 'fr', 'de', 'ru', 'zh']) assert.match(of(`${W}BgSim.Enable`).help[lang], /8\D{1,5}40/);
 });
 
 test('bounds: those of the installed CoA Bots (40 and more raiders since the raid evenings), typed or slid', () => {

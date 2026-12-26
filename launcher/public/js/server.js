@@ -59,7 +59,7 @@ function servicesView(info) {
     <section class="panel"><header><h2>${icon('user')}${esc(t('server.account', 'Game account'))}</h2></header>
       <p class="muted">${esc(t('server.accountHint', 'Create the account you log in with on your own server. The worldserver must be running.'))}</p>
       <form id="game-account" class="form-grid"><input id="ga-name" maxlength="17" placeholder="${esc(t('server.accountName', 'Account name'))}" autocomplete="off"><input id="ga-password" type="password" maxlength="16" placeholder="${esc(t('server.password', 'Password'))}" autocomplete="new-password">${accountRights()}<button class="button primary small" type="submit" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.create', 'Create'))}</button><button class="button ghost small" type="button" data-action="account-password" title="${esc(t('server.passwordHint', 'Give this existing account the password typed here'))}" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('server.newPassword', 'New password'))}</button><button class="button ghost small" type="button" data-action="accounts-open" ${worldRunning(info) ? '' : 'disabled'}>${esc(t('accounts.open', 'Rights of the accounts'))}</button></form>
-      ${info.bots?.installed && info.canPurgeBots ? `<div class="line-action">${icon('bot')}<span>${esc(t('server.purgeHint', 'Bots acting strangely after an update? Recreate them: your own characters stay.'))}</span><button class="button ghost small" data-action="purge-bots" ${worldRunning(info) ? 'disabled' : ''}>${esc(t('server.purge', 'Recreate the bots'))}</button>${worldRunning(info) ? `<small class="muted purge-stop">${esc(t('server.purgeStop', 'Stop the server first.'))}</small>` : ''}</div>` : ''}
+      ${info.bots?.installed && info.canPurgeBots ? `<div class="line-action">${icon('bot')}<span>${esc(t('server.purgeHint', 'Bots acting strangely after an update? Recreate them: your own characters stay.'))}</span><button class="button ghost small" data-action="purge-bots" ${worldRunning(info) || App.state.realmBusy || App.state.stoppingAll || App.state.startingAll ? 'disabled' : ''}>${esc(t('server.purge', 'Recreate the bots'))}</button>${worldRunning(info) ? `<small class="muted purge-stop">${esc(t('server.purgeStop', 'Stop the server first.'))}</small>` : ''}</div>` : ''}
     </section></div>`;
 }
 
@@ -699,8 +699,10 @@ function settingsView() {
   const realmKey = conf.realm?.key || '';
   const realmOn = realmKey && realmList().some(realm => realm.key === realmKey && realm.state === 'running');
   // While its bots are being recreated (a few minutes), the button says so.
-  const purging = realmKey && App.state.realmBusy === realmKey;
-  const purge = realmKey ? `<button class="button ghost small" data-action="realm-purge" data-key="${realmKey}" ${realmOn || purging ? 'disabled' : ''}>${icon(purging ? 'refresh' : 'bot')}${esc(purging ? t('realms.purging', 'Recreating its bots…') : t('realms.purge', 'Recreate its bots'))}</button>` : info.bots?.installed && info.canPurgeBots ? `<button class="button ghost small" data-action="purge-bots" ${worldRunning(info) ? `disabled title="${esc(t('server.purgeStop', 'Stop the server first.'))}"` : `title="${esc(t('conf.purgeHint', 'Recreate the random bots (after changing their number, classes or levels): your characters stay. The server must be stopped.'))}"`}>${icon('bot')}${esc(t('server.purge', 'Recreate the bots'))}</button>` : '';
+  // Greyed while anything starts, stops or is recreated: the state read last may still say « stopped ».
+  const moves = !!(App.state.realmBusy || App.state.stoppingAll || App.state.startingAll);
+  const purging = realmKey && App.state.realmBusy === realmKey && !App.state.realmBusyKind;
+  const purge = realmKey ? `<button class="button ghost small" data-action="realm-purge" data-key="${realmKey}" ${realmOn || moves ? 'disabled' : ''}>${icon(purging ? 'refresh' : 'bot')}${esc(purging ? t('realms.purging', 'Recreating its bots…') : t('realms.purge', 'Recreate its bots'))}</button>` : info.bots?.installed && info.canPurgeBots ? `<button class="button ghost small" data-action="purge-bots" ${worldRunning(info) || moves ? `disabled title="${esc(t('server.purgeStop', 'Stop the server first.'))}"` : `title="${esc(t('conf.purgeHint', 'Recreate the random bots (after changing their number, classes or levels): your characters stay. The server must be stopped.'))}"`}>${icon('bot')}${esc(t('server.purge', 'Recreate the bots'))}</button>` : '';
   const logs = `<button class="button ghost small" data-action="open-logs" title="${esc(t('conf.logsHint', 'The server logs (Server.log, errors, bots): the console scrolls too fast, these files keep everything.'))}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>`;
   const bar = `<div class="conf-bar${count ? ' dirty' : ''}" id="conf-bar"><span>${esc(count ? t('conf.pending', '{n} unsaved change(s)', { n: count }) : t('conf.savedShort', 'All saved.'))}</span><span class="spacer"></span>${count ? `<button class="button ghost small" data-action="conf-discard">${esc(t('conf.discard', 'Discard'))}</button><button class="button primary small" data-action="conf-save">${esc(t('common.save', 'Save'))}</button>${(realmKey ? realmOn : worldRunning(App.state.server)) ? `<button class="button primary small" data-action="conf-save-restart">${esc(t('conf.saveRestart', 'Save and restart'))}</button>` : ''}` : realmKey ? `<button class="button ghost small" data-action="realm-logs" data-key="${realmKey}">${icon('book')}${esc(t('conf.openLogs', 'Open the logs'))}</button>${purge}` : `${logs}${purge}<button class="button ghost small" data-action="conf-history" title="${esc(t('conf.saved', 'Saved. A copy of each file is kept before any change.'))}">${icon('refresh')}${esc(t('conf.history', 'History'))}</button>`}</div>${restartNotice(confRealm())}`;
   const advanced = !!App.state.settings?.advancedSettings;
@@ -1875,16 +1877,38 @@ function waitsRestart(target, count) {
 }
 function restartNotice(target) {
   const waits = App.state.restartWaits || {}, key = restartKey(target);
+  // A restart takes minutes: it is said here until the end, or the page looks as if the click did nothing.
+  if (App.state.restarting?.key === key) {
+    const stops = App.state.restarting.step === 'stop', name = target && realmTitle(target);
+    const text = target ? (stops ? t('home.realmStopping', '{name} is stopping…', { name }) : t('home.realmStarting', '{name} is starting…', { name }))
+      : stops ? t('server.stoppingAll', 'Stopping the server…') : t('server.startingAll', 'Starting the server…');
+    return `<div class="restart-notice" role="status">${icon('refresh')}<span>${esc(text)}</span></div>`;
+  }
   if (waits[key] && !targetRuns(target)) delete waits[key];
   if (!waits[key]) return '';
   return `<div class="restart-notice" role="status">${icon('refresh')}<span>${esc(t('conf.waitsRestart', '{n} saved change(s) wait for a restart of this realm.', { n: waits[key] }))}</span><button class="button primary small" data-action="restart-now" data-key="${esc(target)}">${esc(t('conf.restartNow', 'Restart now'))}</button></div>`;
 }
 async function restartRealmNow(target) {
-  if (target) { await App.api.realmsStop(target); await App.api.realmsStart(target); } else {
+  // The big button of the home page and the realm cards show the same two steps as for Stop and Start.
+  const step = name => {
+    App.state.restarting = name ? { key: restartKey(target), step: name } : null;
+    if (target) { App.state.realmBusy = name ? target : ''; App.state.realmBusyKind = name; }
+    else { App.state.stoppingAll = name === 'stop'; App.state.startingAll = name === 'start'; }
+    App.render();
+  };
+  if (!target) App.state.startFailed = '';
+  step('stop');
+  try { await restartSteps(target, step); }
+  catch (error) { if (!target && App.state.startingAll) App.state.startFailed = String(error?.message || error); throw error; }
+  finally { step(''); if (typeof loadRealms === 'function') loadRealms(); }
+}
+async function restartSteps(target, step) {
+  if (target) { App.state.realms = await App.api.realmsStop(target); step('start'); App.state.realms = await App.api.realmsStart(target); } else {
     // Stopping the server stops every realm; its start brings back only those marked to start with it: the others that
     // ran are started again too.
     const ran = realmList().filter(realm => realm.key !== 'coa' && ['running', 'starting'].includes(realm.state)).map(realm => realm.key);
     App.state.server = await App.api.stopService('all');
+    step('start');
     App.state.server = await App.api.startService('all');
     if (ran.length) {
       const now = (await App.api.realmsStatus().catch(() => null))?.realms || [];
