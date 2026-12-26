@@ -256,6 +256,7 @@ function appendLog(line) {
 // ---------------------------------------------------------------- bot settings
 async function loadConf() {
   App.state.confIndex = null;
+  App.state.realmQuick = {}; // the realm cards read their values again too (a save, a reset or an import changed them)
   if (!App.state.realms && typeof loadRealms === 'function') loadRealms();
   try { App.state.conf = await App.api.serverSettings(confRealm()); }
   catch (error) { App.state.conf = { error: translateError(error.message) }; }
