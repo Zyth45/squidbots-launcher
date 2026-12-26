@@ -620,7 +620,7 @@ Object.assign(App.actions, {
       if (memory && !memory.enough && !await confirmDialog({ title: t('realms.memoryTitle', 'Not much free memory'), body: esc(t('realms.memoryBody', '{name} needs about {need} GB with its bots, and {free} GB are free. The whole PC may slow down. Stop another realm or lower its bots first, or start anyway.', { name: realmTitle(key), need: (memory.need / 1024).toFixed(1), free: (memory.free / 1024).toFixed(1) })), confirm: t('realms.startAnyway', 'Start anyway'), danger: true })) return;
     }
     toast(t('realms.startingLong', 'Starting {name}… the first start with bots takes a few minutes.', { name: realmTitle(key) }));
-    await realmAction(key, () => App.api.realmsStart(key));
+    await realmAction(key, () => App.api.realmsStart(key), 'start');
     toast(t('realms.started', '{name} is running.', { name: realmTitle(key) }), 'success');
   }, button),
   'realm-stop': button => guard(async () => {
